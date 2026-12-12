@@ -1599,6 +1599,10 @@ export interface AppliedPromoState {
   applicableCategories?: string[];
   applicablePackageIds?: string[];
   applicableBranches?: string | string[];
+  discountApplyTarget?: 'subtotal' | 'package_only';
+  dateValidationMode?: 'booking_date' | 'transaction_date' | 'both';
+  validFrom?: string;
+  validUntil?: string;
 }
 
 export interface PromoValidationInput {
@@ -1610,7 +1614,9 @@ export interface PromoValidationInput {
   extraPackageIds?: string[];
   branch?: string;
   subtotal?: number;
+  packagePrice?: number;
   todayDateStr?: string;
+  bookingDateStr?: string;
   allPackages?: Array<{ id: string; name?: string; title?: string; category?: string }>;
 }
 
@@ -1700,20 +1706,65 @@ export function resolvePromoDiscountSpec(promo: any): {
 }
 
 export function calculatePromoDiscountAmount(
-  promo: Pick<AppliedPromoState, 'discountPercent' | 'discountAmount' | 'maxDiscountAmount'> | null | undefined,
-  subtotal: number
+  promo: Pick<AppliedPromoState, 'discountPercent' | 'discountAmount' | 'maxDiscountAmount' | 'discountApplyTarget'> | null | undefined,
+  subtotal: number,
+  packagePrice?: number
 ): number {
   if (!promo || subtotal <= 0) return 0;
+  const targetBase =
+    promo.discountApplyTarget === 'package_only' && typeof packagePrice === 'number' && packagePrice >= 0
+      ? Math.min(subtotal, packagePrice)
+      : subtotal;
+  if (targetBase <= 0) return 0;
+
   let rawDiscount = 0;
   if (promo.discountPercent && promo.discountPercent > 0) {
-    rawDiscount = Math.round((subtotal * promo.discountPercent) / 100);
+    rawDiscount = Math.round((targetBase * promo.discountPercent) / 100);
     if (promo.maxDiscountAmount && promo.maxDiscountAmount > 0) {
       rawDiscount = Math.min(rawDiscount, promo.maxDiscountAmount);
     }
   } else if (promo.discountAmount && promo.discountAmount > 0) {
     rawDiscount = Math.round(promo.discountAmount);
   }
-  return Math.max(0, Math.min(subtotal, rawDiscount));
+  return Math.max(0, Math.min(targetBase, rawDiscount));
+}
+
+const PROMO_MONTH_NAMES_ID = [
+  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+];
+
+export function formatPromoDateIndo(ymd?: string): string {
+  const s = String(ymd || '').trim();
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return s;
+  const year = Number(m[1]);
+  const monthIdx = Number(m[2]) - 1;
+  const day = Number(m[3]);
+  const monthName = PROMO_MONTH_NAMES_ID[monthIdx] || m[2];
+  return `${day} ${monthName} ${year}`;
+}
+
+export function getPromoDateRangeLabel(
+  promo: { validFrom?: string; validUntil?: string; dateValidationMode?: string } | null | undefined
+): string | null {
+  const from = String(promo?.validFrom || '').trim();
+  const until = String(promo?.validUntil || '').trim();
+  const hasFrom = /^\d{4}-\d{2}-\d{2}$/.test(from);
+  const hasUntil = /^\d{4}-\d{2}-\d{2}$/.test(until);
+  if (!hasFrom && !hasUntil) return null;
+  const isTxOnly = promo?.dateValidationMode === 'transaction_date';
+  const prefix = isTxOnly ? 'Pemesanan' : 'Sesi Foto';
+  if (hasFrom && hasUntil && from === until) {
+    return `Khusus ${prefix} ${formatPromoDateIndo(from)}`;
+  }
+  if (hasFrom && hasUntil) {
+    return `${prefix} ${formatPromoDateIndo(from)} – ${formatPromoDateIndo(until)}`;
+  }
+  if (hasFrom) {
+    return `Mulai ${prefix} ${formatPromoDateIndo(from)}`;
+  }
+  return `Berlaku s.d. ${formatPromoDateIndo(until)}`;
 }
 
 function getAllowedPromoBranchKeys(
@@ -1821,19 +1872,58 @@ export function validatePromoCodeForBooking(input: PromoValidationInput): PromoV
 
   // 2. Validasi periode tanggal (jika diatur di dashboard)
   const todayStr = input.todayDateStr || getTodayYmdJakarta();
+  const bookingDateStr = String(input.bookingDateStr || '').trim();
+  const hasBookingDate = /^\d{4}-\d{2}-\d{2}$/.test(bookingDateStr);
   const validFrom = String(matchedPromo.validFrom || '').trim();
   const validUntil = String(matchedPromo.validUntil || '').trim();
-  if (validFrom && /^\d{4}-\d{2}-\d{2}$/.test(validFrom) && todayStr < validFrom) {
+  const hasValidFrom = /^\d{4}-\d{2}-\d{2}$/.test(validFrom);
+  const hasValidUntil = /^\d{4}-\d{2}-\d{2}$/.test(validUntil);
+  const rawDateMode = String(matchedPromo.dateValidationMode || 'booking_date').trim().toLowerCase();
+  const dateValidationMode: 'booking_date' | 'transaction_date' | 'both' =
+    rawDateMode === 'transaction_date' ? 'transaction_date'
+      : (rawDateMode === 'both' ? 'both' : 'booking_date');
+
+  // Promo yang tanggal akhirnya sudah lewat dari hari ini otomatis berakhir
+  if (hasValidUntil && todayStr > validUntil) {
     return {
       valid: false,
-      error: `Kode promo '${cleanedCode}' baru berlaku mulai tanggal ${validFrom}.`
+      error: `Kode promo '${cleanedCode}' sudah berakhir pada tanggal ${formatPromoDateIndo(validUntil)}.`
     };
   }
-  if (validUntil && /^\d{4}-\d{2}-\d{2}$/.test(validUntil) && todayStr > validUntil) {
-    return {
-      valid: false,
-      error: `Kode promo '${cleanedCode}' sudah berakhir pada tanggal ${validUntil}.`
-    };
+
+  // Validasi tanggal hari transaksi (khusus mode transaction_date atau both, atau fallback bila bookingDate tidak dikirim)
+  if (dateValidationMode === 'transaction_date' || dateValidationMode === 'both' || !hasBookingDate) {
+    if (hasValidFrom && todayStr < validFrom) {
+      return {
+        valid: false,
+        error: `Kode promo '${cleanedCode}' baru bisa digunakan mulai tanggal ${formatPromoDateIndo(validFrom)}.`
+      };
+    }
+  }
+
+  // Validasi tanggal sesi foto yang dipilih klien di kalender (mode booking_date [default] atau both)
+  if ((dateValidationMode === 'booking_date' || dateValidationMode === 'both') && hasBookingDate) {
+    if (hasValidFrom && hasValidUntil && validFrom === validUntil) {
+      if (bookingDateStr !== validFrom) {
+        return {
+          valid: false,
+          error: `Kode promo '${cleanedCode}' hanya berlaku untuk jadwal sesi foto tanggal ${formatPromoDateIndo(validFrom)}. Silakan ubah tanggal sesi ke ${formatPromoDateIndo(validFrom)}.`
+        };
+      }
+    } else {
+      if (hasValidFrom && bookingDateStr < validFrom) {
+        return {
+          valid: false,
+          error: `Kode promo '${cleanedCode}' hanya berlaku untuk sesi foto mulai tanggal ${formatPromoDateIndo(validFrom)}.`
+        };
+      }
+      if (hasValidUntil && bookingDateStr > validUntil) {
+        return {
+          valid: false,
+          error: `Kode promo '${cleanedCode}' hanya berlaku untuk sesi foto maksimal tanggal ${formatPromoDateIndo(validUntil)}.`
+        };
+      }
+    }
   }
 
   // 3. Validasi Studio / Cabang yang berlaku
@@ -1960,6 +2050,10 @@ export function validatePromoCodeForBooking(input: PromoValidationInput): PromoV
     };
   }
 
+  const rawApplyTarget = String(matchedPromo.discountApplyTarget || 'subtotal').trim().toLowerCase();
+  const discountApplyTarget: 'subtotal' | 'package_only' =
+    rawApplyTarget === 'package_only' ? 'package_only' : 'subtotal';
+
   const appliedPromo: AppliedPromoState = {
     promoId: String(matchedPromo.id || cleanedCode),
     code: cleanedCode,
@@ -1971,12 +2065,16 @@ export function validatePromoCodeForBooking(input: PromoValidationInput): PromoV
     applicableScope: effectiveScope,
     applicableCategories: effectiveCategories.length > 0 ? effectiveCategories : undefined,
     applicablePackageIds: effectivePkgIds.length > 0 ? effectivePkgIds : undefined,
-    applicableBranches: matchedPromo.applicableBranches
+    applicableBranches: matchedPromo.applicableBranches,
+    discountApplyTarget,
+    dateValidationMode,
+    validFrom: hasValidFrom ? validFrom : undefined,
+    validUntil: hasValidUntil ? validUntil : undefined
   };
 
   return {
     valid: true,
     appliedPromo,
-    discountAmountCalculated: calculatePromoDiscountAmount(appliedPromo, subtotal)
+    discountAmountCalculated: calculatePromoDiscountAmount(appliedPromo, subtotal, input.packagePrice)
   };
 }

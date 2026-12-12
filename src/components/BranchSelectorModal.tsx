@@ -1,5 +1,5 @@
 import studioConfig from '../data/studioConfig.json';
-import { useStudioConfig, getActiveReviews, getGoogleReviewSummary, isPromoApplicableToBranch, getPromoBranchRestrictionLabel } from '../utils/studioConfigManager';
+import { useStudioConfig, getActiveReviews, getGoogleReviewSummary, isPromoApplicableToBranch, getPromoBranchRestrictionLabel, getPromoDateRangeLabel } from '../utils/studioConfigManager';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { StudioBranch } from '../types';
 import { STUDIO_BRANCHES } from '../data/pricelistData';
@@ -1698,7 +1698,7 @@ export const PromoSpecialSection: React.FC<{
                     }
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/15" />
 
                 {/* Floating Badge Diskon di Gambar */}
                 <div className="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap max-w-[75%]">
@@ -1817,6 +1817,7 @@ export const PromoDetailModal: React.FC<{
   const [currentImgIndex, setCurrentImgIndex] = useState<number>(0);
   const [selectedGalleryCategory, setSelectedGalleryCategory] = useState<string>('Semua');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [isPosterZoomed, setIsPosterZoomed] = useState<boolean>(false);
 
   // Integrasi tombol Back fisik / Swipe Back HP untuk modal info & promo
   useMobileBackButton(Boolean(promo), onClose, 'promo-detail');
@@ -1826,6 +1827,7 @@ export const PromoDetailModal: React.FC<{
     setCurrentImgIndex(0);
     setSelectedGalleryCategory('Semua');
     setLightboxIndex(null);
+    setIsPosterZoomed(false);
   }, [promo?.id]);
 
   if (!promo) return null;
@@ -1878,84 +1880,113 @@ export const PromoDetailModal: React.FC<{
             const safeImgIndex = Math.min(currentImgIndex, Math.max(0, promoImages.length - 1));
 
             return (
-              <div className="relative h-44 sm:h-52 w-full rounded-2xl overflow-hidden border border-[#E8DDD6] shadow-2xs bg-stone-100 group">
-                <img
-                  src={promoImages[safeImgIndex] || promo.imageUrl}
-                  alt={promo.title}
-                  className="w-full h-full object-cover object-center transition-all duration-300"
-                  onError={(e) => {
-                    const target = e.currentTarget as HTMLImageElement;
-                    if (!target.src.includes('selfphoto.jpg')) {
-                      target.src = '/images/categories/selfphoto.jpg';
-                    }
-                  }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+              <div className="space-y-2">
+                <div
+                  onClick={() => setIsPosterZoomed(true)}
+                  className="relative w-full rounded-2xl overflow-hidden border border-[#E8DDD6] shadow-2xs bg-[#F5F0EB] group cursor-zoom-in flex items-center justify-center"
+                >
+                  <img
+                    src={promoImages[safeImgIndex] || promo.imageUrl}
+                    alt={promo.title}
+                    className="w-full max-h-[380px] sm:max-h-[440px] object-contain object-center transition-all duration-300"
+                    onError={(e) => {
+                      const target = e.currentTarget as HTMLImageElement;
+                      if (!target.src.includes('selfphoto.jpg')) {
+                        target.src = '/images/categories/selfphoto.jpg';
+                      }
+                    }}
+                  />
 
-                {/* Kontrol Navigasi Slider Panah jika foto > 1 */}
-                {promoImages.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setCurrentImgIndex((prev) => (prev > 0 ? prev - 1 : promoImages.length - 1));
-                      }}
-                      aria-label="Foto Sebelumnya"
-                      className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-xs z-10"
-                    >
-                      <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setCurrentImgIndex((prev) => (prev < promoImages.length - 1 ? prev + 1 : 0));
-                      }}
-                      aria-label="Foto Selanjutnya"
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-xs z-10"
-                    >
-                      <ChevronRight className="w-4 h-4 stroke-[2.5]" />
-                    </button>
+                  {/* Kontrol Navigasi Slider Panah jika foto > 1 */}
+                  {promoImages.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setCurrentImgIndex((prev) => (prev > 0 ? prev - 1 : promoImages.length - 1));
+                        }}
+                        aria-label="Foto Sebelumnya"
+                        className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-xs z-10"
+                      >
+                        <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setCurrentImgIndex((prev) => (prev < promoImages.length - 1 ? prev + 1 : 0));
+                        }}
+                        aria-label="Foto Selanjutnya"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-xs z-10"
+                      >
+                        <ChevronRight className="w-4 h-4 stroke-[2.5]" />
+                      </button>
 
-                    {/* Indikator Angka Foto */}
-                    <div className="absolute top-3 right-3 z-10">
-                      <span className="bg-[#2A2A2A]/85 backdrop-blur-xs text-white border border-white/20 px-2 py-0.5 rounded-full text-[9.5px] font-mono font-bold flex items-center gap-1 shadow-sm">
-                        <Images className="w-3 h-3 text-[#A9BCA7]" />
-                        <span>{safeImgIndex + 1} / {promoImages.length}</span>
-                      </span>
-                    </div>
-                  </>
-                )}
+                      {/* Indikator Angka Foto */}
+                      <div className="absolute top-3 right-3 z-10">
+                        <span className="bg-[#2A2A2A]/85 backdrop-blur-xs text-white border border-white/20 px-2 py-0.5 rounded-full text-[9.5px] font-mono font-bold flex items-center gap-1 shadow-sm">
+                          <Images className="w-3 h-3 text-[#A9BCA7]" />
+                          <span>{safeImgIndex + 1} / {promoImages.length}</span>
+                        </span>
+                      </div>
+                    </>
+                  )}
 
-                {/* Bottom Bar: Badge & Dots atau Period */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between z-10">
-                  <span className="bg-[#2A2A2A]/90 backdrop-blur-xs text-[#A9BCA7] border border-[#A9BCA7]/40 px-3 py-1 rounded-full text-[10.5px] font-mono font-black uppercase tracking-wider">
+                  {/* Hint Perbesar Poster */}
+                  <div className="absolute bottom-2.5 right-2.5 z-10 pointer-events-none">
+                    <span className="bg-[#2A2A2A]/80 backdrop-blur-xs text-white border border-white/20 px-2.5 py-1 rounded-full text-[9.5px] font-sans font-semibold shadow-sm">
+                      🔍 Ketuk untuk perbesar
+                    </span>
+                  </div>
+                </div>
+
+                {/* Strip Info Badge & Periode di bawah poster (tidak menimpa teks poster) */}
+                <div className="flex items-center justify-between flex-wrap gap-2 px-0.5">
+                  <span className="bg-[#2A2A2A] text-[#A9BCA7] border border-[#A9BCA7]/40 px-3 py-1 rounded-full text-[10px] font-mono font-black uppercase tracking-wider">
                     {promo.badge}
                   </span>
-
                   {promoImages.length > 1 ? (
-                    <div className="flex items-center gap-1 bg-black/50 backdrop-blur-xs px-2.5 py-1 rounded-full">
+                    <div className="flex items-center gap-1 bg-stone-200/80 px-2.5 py-1 rounded-full">
                       {promoImages.map((_, dotIdx) => (
                         <button
                           key={dotIdx}
                           type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setCurrentImgIndex(dotIdx);
-                          }}
+                          onClick={() => setCurrentImgIndex(dotIdx)}
                           aria-label={`Lihat Foto ${dotIdx + 1}`}
-                          className={`h-1.5 rounded-full transition-all cursor-pointer ${safeImgIndex === dotIdx ? 'w-4 bg-[#A9BCA7]' : 'w-1.5 bg-white/60 hover:bg-white'
-                            }`}
+                          className={`h-1.5 rounded-full transition-all cursor-pointer ${safeImgIndex === dotIdx ? 'w-4 bg-[#5C725A]' : 'w-1.5 bg-stone-400 hover:bg-stone-600'}`}
                         />
                       ))}
                     </div>
                   ) : (
-                    <span className="text-white text-xs font-serif font-bold drop-shadow">
+                    <span className="text-stone-600 text-[11px] font-sans font-bold">
                       {promo.period}
                     </span>
                   )}
                 </div>
+
+                {/* Fullscreen Lightbox Poster */}
+                {isPosterZoomed && (
+                  <div
+                    className="fixed inset-0 z-70 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
+                    onClick={() => setIsPosterZoomed(false)}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setIsPosterZoomed(false)}
+                      aria-label="Tutup Perbesar Poster"
+                      className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center cursor-pointer transition-all"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                    <img
+                      src={promoImages[safeImgIndex] || promo.imageUrl}
+                      alt={promo.title}
+                      onClick={(e) => e.stopPropagation()}
+                      className="max-h-[88vh] max-w-[95vw] w-auto object-contain rounded-2xl shadow-2xl border border-white/15"
+                    />
+                  </div>
+                )}
               </div>
             );
           })()}
@@ -1987,12 +2018,20 @@ export const PromoDetailModal: React.FC<{
                 <span className="text-[10px] text-stone-600 block mt-0.5">
                   {promo.discountHighlight}
                 </span>
-                {getPromoBranchRestrictionLabel(promo) && (
-                  <span className="inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full bg-white text-[#5C725A] border border-[#A9BCA7] text-[10px] font-sans font-bold shadow-2xs">
-                    <MapPin className="w-3 h-3 text-[#5C725A]" />
-                    <span>Berlaku {getPromoBranchRestrictionLabel(promo)}</span>
-                  </span>
-                )}
+                <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                  {getPromoBranchRestrictionLabel(promo) && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white text-[#5C725A] border border-[#A9BCA7] text-[10px] font-sans font-bold shadow-2xs">
+                      <MapPin className="w-3 h-3 text-[#5C725A]" />
+                      <span>Berlaku {getPromoBranchRestrictionLabel(promo)}</span>
+                    </span>
+                  )}
+                  {getPromoDateRangeLabel(promo as any) && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-[10px] font-sans font-bold shadow-2xs">
+                      <Calendar className="w-3 h-3 text-amber-700" />
+                      <span>{getPromoDateRangeLabel(promo as any)}</span>
+                    </span>
+                  )}
+                </div>
               </div>
 
               <button
@@ -2023,7 +2062,7 @@ export const PromoDetailModal: React.FC<{
             <h5 className="font-serif font-bold text-xs uppercase tracking-wider text-[#3A3A3A]">
               {promo.kind === 'promo' ? 'Tentang Penawaran Ini:' : 'Tentang Informasi Ini:'}
             </h5>
-            <p className="text-xs sm:text-sm font-sans text-stone-700 leading-relaxed">
+            <p className="text-xs sm:text-sm font-sans text-stone-700 leading-relaxed whitespace-pre-line">
               {promo.fullDesc}
             </p>
           </div>

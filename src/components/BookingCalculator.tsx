@@ -3519,7 +3519,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
   const subtotal = packagePrice + addOnsTotalPrice + muaCartTotal + overtimeFee;
 
-  const discountValue = calculatePromoDiscountAmount(appliedPromo, subtotal);
+  const discountValue = calculatePromoDiscountAmount(appliedPromo, subtotal, packagePrice);
 
   const baseTotal = Math.max(0, subtotal - discountValue);
   const qrisFeePercent = Math.min(100, Math.max(0, Number(paymentConfig.qrisFeePercent ?? 1) || 0));
@@ -3541,7 +3541,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
     return [...activePackages, ...PACKAGES, ...selfOpts];
   }, [activePackages, activeSelfStudioGroups]);
 
-  const validateCurrentPromoCode = (rawCode: string) => {
+  const validateCurrentPromoCode = (rawCode: string, overrideBookingDate?: string) => {
     return validatePromoCodeForBooking({
       cfg: studioConfig,
       code: rawCode,
@@ -3553,11 +3553,13 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
         : [],
       branch: selectedBranch,
       subtotal,
+      packagePrice,
+      bookingDateStr: overrideBookingDate || bookingDate,
       allPackages: promoLookupPackages
     });
   };
 
-  // Sinkronisasi initialPromoCode saat modal dibuka dari kartu promo di beranda (tetap divalidasi ke dashboard & paket)
+  // Sinkronisasi initialPromoCode saat modal dibuka dari kartu promo di beranda (otomatis sesuaikan tanggal sesi bila promo khusus tanggal tertentu)
   useEffect(() => {
     if (!isOpen) {
       lastInitialPromoAppliedRef.current = '';
@@ -3568,7 +3570,27 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
     if (!cleaned || lastInitialPromoAppliedRef.current === cleaned) return;
     lastInitialPromoAppliedRef.current = cleaned;
     setPromoCodeInput(cleaned);
-    const res = validateCurrentPromoCode(cleaned);
+
+    // Jika promo memiliki tanggal khusus di masa depan/hari ini (mode booking_date), arahkan kalender otomatis ke tanggal tersebut
+    let targetDateForPromo = bookingDate;
+    const rawPromos: any[] = Array.isArray((studioConfig as any)?.promos) ? (studioConfig as any).promos : [];
+    const matchedCfgPromo = rawPromos.find(
+      (p: any) => p && String(p.kind || 'promo').toLowerCase() === 'promo' && p.active !== false && String(p.code || '').trim().toUpperCase() === cleaned
+    );
+    if (matchedCfgPromo && String(matchedCfgPromo.dateValidationMode || 'booking_date').toLowerCase() !== 'transaction_date') {
+      const vf = String(matchedCfgPromo.validFrom || '').trim();
+      const vu = String(matchedCfgPromo.validUntil || '').trim();
+      const hasVf = /^\d{4}-\d{2}-\d{2}$/.test(vf);
+      const hasVu = /^\d{4}-\d{2}-\d{2}$/.test(vu);
+      const todayIso = getTodayJakartaYmd();
+      const isCurrentOutOfRange = (hasVf && bookingDate < vf) || (hasVu && bookingDate > vu);
+      if (isCurrentOutOfRange && hasVf && vf >= todayIso) {
+        targetDateForPromo = vf;
+        setBookingDate(vf);
+      }
+    }
+
+    const res = validateCurrentPromoCode(cleaned, targetDateForPromo);
     if (res.valid && res.appliedPromo) {
       setAppliedPromo(res.appliedPromo);
       setPromoError('');
@@ -3576,23 +3598,24 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       setAppliedPromo(null);
       setPromoError(res.error || 'Kode promo tidak berlaku untuk paket yang dipilih.');
     }
-  }, [initialPromoCode, isOpen, selectedPackageId, selfStudioSubPackage, selectedBranch, studioConfig]);
+  }, [initialPromoCode, isOpen, selectedPackageId, selfStudioSubPackage, selectedBranch, bookingDate, studioConfig]);
 
-  // Validasi ulang otomatis jika klien mengganti paket, studio, atau nominal transaksi turun di bawah minimal promo
+  // Validasi ulang otomatis jika klien mengganti tanggal sesi, paket, studio, atau nominal transaksi turun di bawah minimal promo
   useEffect(() => {
     if (!appliedPromo) return;
     const res = validateCurrentPromoCode(appliedPromo.code);
     if (!res.valid || !res.appliedPromo) {
       setAppliedPromo(null);
-      setPromoError(res.error || `Kode promo '${appliedPromo.code}' tidak berlaku untuk paket yang dipilih.`);
+      setPromoError(res.error || `Kode promo '${appliedPromo.code}' tidak berlaku untuk jadwal/paket yang dipilih.`);
     } else if (
       res.appliedPromo.discountPercent !== appliedPromo.discountPercent ||
       res.appliedPromo.discountAmount !== appliedPromo.discountAmount ||
-      res.appliedPromo.maxDiscountAmount !== appliedPromo.maxDiscountAmount
+      res.appliedPromo.maxDiscountAmount !== appliedPromo.maxDiscountAmount ||
+      res.appliedPromo.discountApplyTarget !== appliedPromo.discountApplyTarget
     ) {
       setAppliedPromo(res.appliedPromo);
     }
-  }, [selectedPackageId, selfStudioSubPackage, selectedBranch, subtotal, studioConfig]);
+  }, [selectedPackageId, selfStudioSubPackage, selectedBranch, bookingDate, subtotal, packagePrice, studioConfig]);
 
   const handleApplyPromo = () => {
     setPromoError('');
@@ -3792,6 +3815,17 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
     if (!customerName.trim()) {
       alert('⚠️ Mohon masukkan Nama Pemesan terlebih dahulu.');
       return;
+    }
+
+    // Validasi final promo sebelum submit (mencegah bypass tanggal sesi / studio / paket)
+    if (appliedPromo) {
+      const finalPromoCheck = validateCurrentPromoCode(appliedPromo.code);
+      if (!finalPromoCheck.valid) {
+        setAppliedPromo(null);
+        setPromoError(finalPromoCheck.error || `Kode promo '${appliedPromo.code}' tidak berlaku untuk jadwal/paket ini.`);
+        alert(`⚠️ ${finalPromoCheck.error || `Kode promo '${appliedPromo.code}' tidak berlaku untuk jadwal/paket ini.`}`);
+        return;
+      }
     }
     if (!customerPhone.trim()) {
       alert('⚠️ Mohon masukkan Nomor WhatsApp aktif terlebih dahulu.');

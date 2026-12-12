@@ -5827,6 +5827,30 @@
             </div>
           </div>
 
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Basis Validasi Tanggal Promo</label>
+              <select id="promoDateValidationModeSelect" class="form-control">
+                <option value="booking_date">📅 Tanggal Sesi Foto (Jadwal Booking) — Rekomendasi</option>
+                <option value="both">🔒 Ketat Keduanya (Booking &amp; Sesi di Tanggal Tsb)</option>
+                <option value="transaction_date">🕒 Hari Transaksi Saja (Sesi Boleh Tanggal Lain)</option>
+              </select>
+              <div style="font-size: 0.69rem; color: #5C725A; margin-top: 0.25rem; line-height: 1.35;">
+                Mode <strong>Tanggal Sesi Foto</strong>: klien boleh booking lebih awal, tapi diskon HANYA aktif jika memilih jadwal foto di tanggal yang ditentukan.
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Potongan Diskon Berlaku Pada</label>
+              <select id="promoDiscountApplyTargetSelect" class="form-control">
+                <option value="subtotal">🧾 Total Transaksi (Paket + Add-Ons + MUA)</option>
+                <option value="package_only">🎯 Harga Paket Utama Saja (Tidak Potong Add-Ons / MUA)</option>
+              </select>
+              <div style="font-size: 0.69rem; color: #71717A; margin-top: 0.25rem; line-height: 1.35;">
+                Pilih <strong>Harga Paket Utama Saja</strong> jika tidak ingin biaya MUA/add-ons ikut terpotong diskon.
+              </div>
+            </div>
+          </div>
+
           <!-- Picker: Kategori Paket Tertentu -->
           <div id="promoCategoriesPickerWrap"
             style="display: none; background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem; margin-top: 0.35rem;">
@@ -9903,13 +9927,33 @@
               : '⚠️ Belum pilih kategori';
           }
 
-          const expLabel = p.validUntil ? `<span style="font-size: 0.68rem; font-weight: 700; color: #92400E; background: #FEF3C7; border: 1px solid #FDE68A; padding: 0.14rem 0.45rem; border-radius: 999px;">📅 s.d. ${escapeHtml(p.validUntil)}</span>` : '';
+          const fmtShortDate = (ymd) => {
+            const m = String(ymd || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!m) return ymd;
+            const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+            return `${Number(m[3])} ${months[Number(m[2]) - 1] || m[2]} ${m[1]}`;
+          };
+          let dateRangeText = '';
+          if (p.validFrom && p.validUntil && p.validFrom === p.validUntil) {
+            dateRangeText = `📅 Khusus ${fmtShortDate(p.validFrom)}`;
+          } else if (p.validFrom && p.validUntil) {
+            dateRangeText = `📅 ${fmtShortDate(p.validFrom)} – ${fmtShortDate(p.validUntil)}`;
+          } else if (p.validFrom) {
+            dateRangeText = `📅 Mulai ${fmtShortDate(p.validFrom)}`;
+          } else if (p.validUntil) {
+            dateRangeText = `📅 s.d. ${fmtShortDate(p.validUntil)}`;
+          }
+          const expLabel = dateRangeText ? `<span style="font-size: 0.68rem; font-weight: 700; color: #92400E; background: #FEF3C7; border: 1px solid #FDE68A; padding: 0.14rem 0.45rem; border-radius: 999px;">${escapeHtml(dateRangeText)}</span>` : '';
+          const targetBaseLabel = p.discountApplyTarget === 'package_only'
+            ? `<span style="font-size: 0.68rem; font-weight: 700; color: #1E40AF; background: #DBEAFE; border: 1px solid #BFDBFE; padding: 0.14rem 0.45rem; border-radius: 999px;">🎯 Khusus Harga Paket</span>`
+            : '';
 
           promoRuleBadgesHtml = `
             <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem; margin-bottom: 0.35rem;">
               ${brBadgeHtml}
               <span style="font-size: 0.68rem; font-weight: 700; color: #166534; background: #DCFCE7; border: 1px solid #BBF7D0; padding: 0.14rem 0.45rem; border-radius: 999px;">${escapeHtml(discLabel)}</span>
               <span style="font-size: 0.68rem; font-weight: 700; color: #3F553D; background: #EBF2EA; border: 1px solid #C6D8C4; padding: 0.14rem 0.45rem; border-radius: 999px;">${escapeHtml(scopeLabel)}</span>
+              ${targetBaseLabel}
               ${expLabel}
             </div>
           `;
@@ -11020,6 +11064,10 @@
       document.getElementById('promoApplicableScopeSelect').value = 'packages';
       document.getElementById('promoValidFromInput').value = '';
       document.getElementById('promoValidUntilInput').value = '';
+      const dateModeEl = document.getElementById('promoDateValidationModeSelect');
+      if (dateModeEl) dateModeEl.value = 'booking_date';
+      const applyTargetEl = document.getElementById('promoDiscountApplyTargetSelect');
+      if (applyTargetEl) applyTargetEl.value = 'subtotal';
       const pkgSearch = document.getElementById('promoPackageSearchInput');
       if (pkgSearch) pkgSearch.value = '';
       selectedPromoCategoryKeys = new Set();
@@ -11070,6 +11118,10 @@
       selectPromoTargetBranch(branchVal);
       document.getElementById('promoValidFromInput').value = p.validFrom || '';
       document.getElementById('promoValidUntilInput').value = p.validUntil || '';
+      const dateModeEl = document.getElementById('promoDateValidationModeSelect');
+      if (dateModeEl) dateModeEl.value = p.dateValidationMode || 'booking_date';
+      const applyTargetEl = document.getElementById('promoDiscountApplyTargetSelect');
+      if (applyTargetEl) applyTargetEl.value = p.discountApplyTarget || 'subtotal';
 
       const detectedScope = p.applicableScope ||
         (Array.isArray(p.applicablePackageIds) && p.applicablePackageIds.length > 0 ? 'packages'
@@ -11222,6 +11274,8 @@
       let applicableScope = 'packages';
       let validFrom = '';
       let validUntil = '';
+      let dateValidationMode = 'booking_date';
+      let discountApplyTarget = 'subtotal';
 
       if (kind === 'promo') {
         if (!code) {
@@ -11235,6 +11289,8 @@
         applicableScope = document.getElementById('promoApplicableScopeSelect')?.value || 'packages';
         validFrom = (document.getElementById('promoValidFromInput')?.value || '').trim();
         validUntil = (document.getElementById('promoValidUntilInput')?.value || '').trim();
+        dateValidationMode = document.getElementById('promoDateValidationModeSelect')?.value || 'booking_date';
+        discountApplyTarget = document.getElementById('promoDiscountApplyTargetSelect')?.value || 'subtotal';
 
         if (!discountValue || discountValue <= 0) {
           alert('Mohon isi Nilai Diskon yang valid (lebih dari 0)!');
@@ -11297,6 +11353,8 @@
         }
         if (validFrom) promoData.validFrom = validFrom;
         if (validUntil) promoData.validUntil = validUntil;
+        promoData.dateValidationMode = dateValidationMode;
+        promoData.discountApplyTarget = discountApplyTarget;
       }
 
       if (kind === 'tim') {

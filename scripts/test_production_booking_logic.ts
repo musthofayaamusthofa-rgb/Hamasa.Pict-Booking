@@ -1137,4 +1137,104 @@ assert(
   'Validasi checkout promo menolak kode khusus Studio 1 di Studio 2 dan menolak kode khusus Studio 2 di Studio 1'
 );
 
+// Kasus 18: Promo Tanggal Khusus (mis. ANNIVSTUD2 khusus 14 Des 2026) — Validasi Booking Date & Basis Paket Saja
+const mockAnnivPromoCfg = {
+  promos: [
+    {
+      id: 'anniv-test',
+      kind: 'promo',
+      code: 'ANNIVSTUD2',
+      title: 'One Year Anniversary Studio 2',
+      active: true,
+      discountType: 'percent',
+      discountValue: 50,
+      applicableBranches: 'cabang-2',
+      applicableScope: 'all',
+      validFrom: '2026-12-14',
+      validUntil: '2026-12-14',
+      dateValidationMode: 'booking_date'
+    },
+    {
+      id: 'anniv-strict',
+      kind: 'promo',
+      code: 'ANNIVSTRICT',
+      title: 'Strict Both Dates',
+      active: true,
+      discountType: 'percent',
+      discountValue: 50,
+      applicableBranches: 'cabang-2',
+      applicableScope: 'all',
+      validFrom: '2026-12-14',
+      validUntil: '2026-12-14',
+      dateValidationMode: 'both',
+      discountApplyTarget: 'package_only'
+    }
+  ]
+};
+
+assert(
+  // Booking lebih awal di tanggal 12 Des untuk sesi foto 14 Des -> VALID!
+  validatePromoCodeForBooking({
+    cfg: mockAnnivPromoCfg,
+    code: 'ANNIVSTUD2',
+    branch: 'cabang-2',
+    packageId: 'paket-1',
+    subtotal: 300000,
+    todayDateStr: '2026-12-12',
+    bookingDateStr: '2026-12-14'
+  }).valid === true &&
+  // Booking di tanggal 14 Des tapi memilih sesi foto 15 Des -> DITOLAK!
+  validatePromoCodeForBooking({
+    cfg: mockAnnivPromoCfg,
+    code: 'ANNIVSTUD2',
+    branch: 'cabang-2',
+    packageId: 'paket-1',
+    subtotal: 300000,
+    todayDateStr: '2026-12-14',
+    bookingDateStr: '2026-12-15'
+  }).valid === false &&
+  // Booking di tanggal 12 Des untuk sesi foto 13 Des -> DITOLAK!
+  validatePromoCodeForBooking({
+    cfg: mockAnnivPromoCfg,
+    code: 'ANNIVSTUD2',
+    branch: 'cabang-2',
+    packageId: 'paket-1',
+    subtotal: 300000,
+    todayDateStr: '2026-12-12',
+    bookingDateStr: '2026-12-13'
+  }).valid === false &&
+  // Setelah tanggal 14 Des lewat (hari ini 15 Des) -> DITOLAK!
+  validatePromoCodeForBooking({
+    cfg: mockAnnivPromoCfg,
+    code: 'ANNIVSTUD2',
+    branch: 'cabang-2',
+    packageId: 'paket-1',
+    subtotal: 300000,
+    todayDateStr: '2026-12-15',
+    bookingDateStr: '2026-12-14'
+  }).valid === false &&
+  // Mode ketat keduanya (both): booking tgl 12 untuk tgl 14 -> DITOLAK, tgl 14 untuk tgl 14 -> VALID
+  validatePromoCodeForBooking({
+    cfg: mockAnnivPromoCfg,
+    code: 'ANNIVSTRICT',
+    branch: 'cabang-2',
+    packageId: 'paket-1',
+    subtotal: 500000,
+    packagePrice: 200000,
+    todayDateStr: '2026-12-12',
+    bookingDateStr: '2026-12-14'
+  }).valid === false &&
+  validatePromoCodeForBooking({
+    cfg: mockAnnivPromoCfg,
+    code: 'ANNIVSTRICT',
+    branch: 'cabang-2',
+    packageId: 'paket-1',
+    subtotal: 500000,
+    packagePrice: 200000,
+    todayDateStr: '2026-12-14',
+    bookingDateStr: '2026-12-14'
+  }).discountAmountCalculated === 100000,
+  'Validasi tanggal sesi promo (ANNIVSTUD2 khusus 14 Des), mode ketat keduanya, dan basis potongan khusus harga paket (package_only) berfungsi akurat'
+);
+
 console.log('Production booking logic tests passed.');
