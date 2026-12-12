@@ -358,11 +358,20 @@ export default function App() {
   const handleCloseDisclaimer = () => {
     setIsDisclaimerModalOpen(false);
     setPendingBookingPackageId(undefined);
+    setInitialPromoCode(undefined);
   };
 
-  const handleOpenBookingWithPromo = (promoCode?: string, packageId?: string) => {
+  const handleOpenBookingWithPromo = (promoCode?: string, packageId?: string, targetBranch?: StudioBranch) => {
+    if (targetBranch) {
+      setSelectedBranch(targetBranch);
+      setSelectedMuaStudio(targetBranch === 'cabang-2' ? 'Studio 2' : 'Studio 1');
+      localStorage.setItem('alviero_selected_branch', targetBranch);
+      localStorage.setItem('alviero_selected_mua_studio', targetBranch === 'cabang-2' ? 'Studio 2' : 'Studio 1');
+    }
     if (promoCode) {
       setInitialPromoCode(promoCode);
+    } else {
+      setInitialPromoCode(undefined);
     }
     if (packageId) {
       setPendingBookingPackageId(packageId);
@@ -374,6 +383,7 @@ export default function App() {
 
   const handleDirectOpenBooking = () => {
     setPendingBookingPackageId(undefined);
+    setInitialPromoCode(undefined);
     setIsDisclaimerModalOpen(true);
   };
 

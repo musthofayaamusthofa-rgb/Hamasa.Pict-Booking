@@ -46,7 +46,7 @@ interface BranchSelectorViewProps {
   selectedBranch: StudioBranch;
   onSelectBranch: (branch: StudioBranch) => void;
   onSelectCategory?: (category: string, branch?: StudioBranch) => void;
-  onOpenBooking?: (promoCode?: string, packageId?: string) => void;
+  onOpenBooking?: (promoCode?: string, packageId?: string, targetBranch?: StudioBranch) => void;
   onNavigateToLocation?: () => void;
   onOpenBeautyModal?: (studio: 'Studio 1' | 'Studio 2') => void;
   onClose?: () => void;
@@ -1570,11 +1570,24 @@ export const PromoSpecialSection: React.FC<{
   onSelectPromo: (promo: StudioPromo) => void;
 }> = ({ selectedBranch, onSelectPromo }) => {
   const studioConfig = useStudioConfig();
-  const displayPromos = useMemo(() => {
+  const [branchFilter, setBranchFilter] = useState<'all' | 'cabang-1' | 'cabang-2'>('all');
+
+  const allActivePromos = useMemo(() => {
     const raw = (studioConfig as any)?.promos as StudioPromo[];
     const list = Array.isArray(raw) ? raw : STUDIO_PROMOS;
-    return list.filter(p => (p as any)?.active !== false && isPromoApplicableToBranch(p, selectedBranch));
-  }, [studioConfig, selectedBranch]);
+    return list.filter(p => (p as any)?.active !== false);
+  }, [studioConfig]);
+
+  const hasBranchRestrictedPromo = useMemo(
+    () => allActivePromos.some(p => Boolean(getPromoBranchRestrictionLabel(p))),
+    [allActivePromos]
+  );
+
+  const displayPromos = useMemo(() => {
+    if (branchFilter === 'all') return allActivePromos;
+    return allActivePromos.filter(p => isPromoApplicableToBranch(p, branchFilter));
+  }, [allActivePromos, branchFilter]);
+
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [activePromoIdx, setActivePromoIdx] = useState<number>(0);
 
@@ -1583,9 +1596,9 @@ export const PromoSpecialSection: React.FC<{
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTo({ left: 0, behavior: 'smooth' });
     }
-  }, [selectedBranch]);
+  }, [branchFilter, selectedBranch]);
 
-  if (displayPromos.length === 0) {
+  if (allActivePromos.length === 0) {
     return null;
   }
 
@@ -1667,6 +1680,29 @@ export const PromoSpecialSection: React.FC<{
           </button>
         </div>
       </div>
+
+      {/* Filter Pill Studio (muncul otomatis jika ada promo khusus Studio 1 / Studio 2) */}
+      {hasBranchRestrictedPromo && (
+        <div className="flex items-center gap-1.5 flex-wrap">
+          {([
+            { id: 'all', label: 'Semua Studio' },
+            { id: 'cabang-1', label: 'Studio 1 (Junrejo)' },
+            { id: 'cabang-2', label: 'Studio 2 (Dinoyo)' }
+          ] as const).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setBranchFilter(tab.id)}
+              className={`px-3 py-1 rounded-full text-[11px] font-sans font-bold transition-all cursor-pointer border ${branchFilter === tab.id
+                ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-2xs'
+                : 'bg-white text-stone-600 border-[#E8DDD6] hover:border-[#A9BCA7] hover:text-[#3A3A3A]'
+                }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Horizontal Carousel (Bisa digeser ke samping, dan TIDAK MENGUNCI scroll halaman ke bawah/atas) */}
       <div className="relative -mx-3.5 sm:-mx-6 md:mx-0 px-3.5 sm:px-6 md:px-0">
@@ -1809,7 +1845,7 @@ export const PromoSpecialSection: React.FC<{
 export const PromoDetailModal: React.FC<{
   promo: StudioPromo | null;
   onClose: () => void;
-  onApplyPromo?: (promoCode: string, packageId?: string) => void;
+  onApplyPromo?: (promoCode: string, packageId?: string, targetBranch?: StudioBranch) => void;
   selectedBranch?: StudioBranch;
 }> = ({ promo, onClose, onApplyPromo, selectedBranch = 'cabang-1' }) => {
   const [copiedCode, setCopiedCode] = useState<boolean>(false);
@@ -1838,7 +1874,11 @@ export const PromoDetailModal: React.FC<{
     setTimeout(() => setCopiedCode(false), 2000);
   };
 
-  const whatsappPhone = selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164';
+  const rawPromoBranch = Array.isArray(promo.applicableBranches) ? promo.applicableBranches[0] : promo.applicableBranches;
+  const exclusivePromoBranch: StudioBranch | undefined =
+    rawPromoBranch === 'cabang-1' ? 'cabang-1' : (rawPromoBranch === 'cabang-2' ? 'cabang-2' : undefined);
+  const effectivePromoBranch: StudioBranch = exclusivePromoBranch || selectedBranch;
+  const whatsappPhone = effectivePromoBranch === 'cabang-2' ? '6285168879214' : '6287777538164';
   const whatsappUrl = `https://wa.me/${whatsappPhone}?text=Halo%20Admin%20Alviero%20Studio,%20saya%20tertarik%20dengan%20promo:%20${encodeURIComponent(promo.title)}%20(Kode%20Promo:%20${promo.code}).%20Bagaimana%20cara%20klaimnya?`;
 
   return (
@@ -2504,7 +2544,7 @@ export const PromoDetailModal: React.FC<{
             onClick={() => {
               if (onApplyPromo) {
                 const targetPkgId = promo.preselectedPackageId || (Array.isArray(promo.applicablePackageIds) && promo.applicablePackageIds[0]) || undefined;
-                onApplyPromo(promo.code, targetPkgId);
+                onApplyPromo(promo.code, targetPkgId, exclusivePromoBranch);
               }
             }}
             className="flex-1 min-h-[44px] rounded-xl bg-[#3A3A3A] hover:bg-[#2A2A2A] text-white font-serif font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md active:scale-98"
@@ -3681,12 +3721,12 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
       <PromoDetailModal
         promo={selectedPromoModal}
         onClose={() => setSelectedPromoModal(null)}
-        onApplyPromo={(promoCode, packageId) => {
+        onApplyPromo={(promoCode, packageId, targetBranch) => {
           setSelectedPromoModal(null);
           if (onOpenBooking) {
-            onOpenBooking(promoCode, packageId);
+            onOpenBooking(promoCode, packageId, targetBranch);
           } else {
-            onSelectBranch(selectedBranch);
+            onSelectBranch(targetBranch || selectedBranch);
           }
         }}
         selectedBranch={selectedBranch}
