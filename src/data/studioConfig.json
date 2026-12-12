@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T11:36:25.055Z",
+  "lastUpdated": "2026-12-12T11:39:18.360Z",
   "operationalHours": "Buka Setiap Hari: 08:00 - 21:00 WIB",
   "announcement": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉",
   "landingQuickServices": {
@@ -1403,7 +1403,7 @@
       "discountPercent": 50,
       "applicableBranches": "cabang-2",
       "applicableScope": "all",
-      "validFrom": "2026-12-12",
+      "validFrom": "2026-12-14",
       "validUntil": "2026-12-14",
       "_origIndex": 2
     }
