@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T08:22:00.878Z",
+  "lastUpdated": "2026-12-12T11:28:57.618Z",
   "operationalHours": "Buka Setiap Hari: 08:00 - 21:00 WIB",
-  "announcement": "",
+  "announcement": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉",
   "landingQuickServices": {
     "active": true,
     "title": "Siap Berekspresi? Jelajahi Pricelist & Booking!",
@@ -1370,6 +1370,42 @@
         }
       ],
       "_origIndex": 1
+    },
+    {
+      "id": "promo-1797074928196",
+      "kind": "promo",
+      "code": "ANNIVSTUD2",
+      "badge": "DISKON 50%",
+      "category": "ANNIVERSARY  STUDIO 2",
+      "title": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉",
+      "shortDesc": "Sebagai bentuk terima kasih atas dukungan dan kepercayaan kalian, Alviero Studio Cabang 2 Dinoyo menghadirkan PROMO SPESIAL DISKON 50% UNTUK SEMUA PAKET di Studio! 😍🔥",
+      "fullDesc": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉\n\nSatu tahun perjalanan, ribuan cerita, dan banyak momen indah bersama kalian! 🤎\n\nSebagai bentuk terima kasih atas dukungan dan kepercayaan kalian, Alviero Studio Cabang 2 Dinoyo menghadirkan PROMO SPESIAL DISKON 50% UNTUK SEMUA PAKET di Studio! 😍🔥\n\n📅 Promo khusus hanya tgl\n14 DESEMBER 2026\n\nJangan lewatkan kesempatan spesial ini! Yuk, rayakan anniversary Alviero Studio 2 bersama kami! 🥳\n\n\n⚡ Kuota terbatas, jangan sampai kelewatan!\n\nTerima kasih sudah menjadi bagian dari perjalanan Alviero Studio. Here's to more beautiful moments together! 🤎\n\n#AlvieroStudio2 #OneYearAnniversary #AnniversaryPromo #Promo50Persen  #SpecialPromo",
+      "discountHighlight": "Potongan 50% Total Transaksi",
+      "period": "Berlaku Di Tanggal 14 • Kuota Terbatas",
+      "imageUrl": "/images/promos/promo_promo_foto1_1797074002569_1797074004872.jpg",
+      "images": [
+        "/images/promos/promo_promo_foto1_1797074002569_1797074004872.jpg"
+      ],
+      "terms": [
+        "1. Follow Instagram Alviero Studio.",
+        "2. Berikan rating 5 di Google Maps.",
+        "3. Upload story postingan ini & tag @Alvierostudio.",
+        "4. Tag 3 temanmu di kolom komentar."
+      ],
+      "howToUse": [
+        "Salin kode kupon promo.",
+        "Tekan tombol reservasi atau booking.",
+        "Kode akan otomatis memotong total biaya."
+      ],
+      "active": true,
+      "discountType": "percent",
+      "discountValue": 50,
+      "discountPercent": 50,
+      "applicableBranches": "all",
+      "applicableScope": "all",
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-14",
+      "_origIndex": 2
     }
   ],
   "history": {
