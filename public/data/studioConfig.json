@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T11:57:28.055Z",
+  "lastUpdated": "2026-12-12T12:18:38.450Z",
   "operationalHours": "Buka Setiap Hari: 08:00 - 21:00 WIB",
   "announcement": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉",
   "landingQuickServices": {
@@ -1397,14 +1397,29 @@
         "Tekan tombol reservasi atau booking.",
         "Kode akan otomatis memotong total biaya."
       ],
-      "active": false,
+      "applicableBranches": "cabang-2",
+      "active": true,
       "discountType": "percent",
       "discountValue": 50,
       "discountPercent": 50,
-      "applicableBranches": "cabang-2",
-      "applicableScope": "all",
+      "applicableScope": "categories",
+      "applicableCategories": [
+        "grad-indoor",
+        "group",
+        "family",
+        "couple",
+        "maternity",
+        "personal",
+        "pass-foto",
+        "birthday",
+        "prewed",
+        "undangan",
+        "self-studio"
+      ],
       "validFrom": "2026-12-14",
       "validUntil": "2026-12-14",
+      "dateValidationMode": "booking_date",
+      "discountApplyTarget": "subtotal",
       "_origIndex": 2
     }
   ],
