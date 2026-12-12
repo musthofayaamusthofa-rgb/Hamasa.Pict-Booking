@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-12T11:29:34.286Z",
+  "lastUpdated": "2026-12-12T11:29:58.061Z",
   "operationalHours": "Buka Setiap Hari: 08:00 - 21:00 WIB",
   "announcement": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉",
   "landingQuickServices": {
@@ -1397,7 +1397,7 @@
         "Tekan tombol reservasi atau booking.",
         "Kode akan otomatis memotong total biaya."
       ],
-      "active": false,
+      "active": true,
       "discountType": "percent",
       "discountValue": 50,
       "discountPercent": 50,
