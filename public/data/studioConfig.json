@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T05:34:35.116Z",
+  "lastUpdated": "2026-12-13T11:06:24.467Z",
   "operationalHours": "Buka Setiap Hari: 08:00 - 21:00 WIB",
   "announcement": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉",
   "landingQuickServices": {
@@ -1146,35 +1146,55 @@
   },
   "promos": [
     {
-      "id": "promo-wisuda",
+      "id": "promo-1797074928196",
       "kind": "promo",
-      "code": "STUDENT10",
-      "badge": "DISKON 10%",
-      "category": "WISUDA & MAHASISWA",
-      "title": "Promo Spesial Wisuda: Diskon 10% All Package",
-      "shortDesc": "Rayakan kelulusan bersama teman & keluarga dengan potongan 10% untuk semua paket wisuda.",
-      "fullDesc": "Dapatkan diskon istimewa 10% untuk seluruh paket Foto Wisuda Indoor (Studio) dan Wisuda Outdoor di Alviero Studio. Fasilitas lengkap mencakup ruang ganti privat, peminjaman toga wisuda, serta seluruh soft file resolusi tinggi via Google Drive.",
-      "discountHighlight": "Potongan 10% Total Transaksi",
-      "period": "Berlaku Setiap Hari • Kuota Terbatas",
-      "imageUrl": "/images/categories/graduation.jpg",
+      "code": "ANNIVSTUD2",
+      "badge": "DISKON 50%",
+      "category": "ANNIVERSARY  STUDIO 2",
+      "title": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉",
+      "shortDesc": "Sebagai bentuk terima kasih atas dukungan dan kepercayaan kalian, Alviero Studio Cabang 2 Dinoyo menghadirkan PROMO SPESIAL DISKON 50% UNTUK SEMUA PAKET di Studio! 😍🔥",
+      "fullDesc": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉\n\nSatu tahun perjalanan, ribuan cerita, dan banyak momen indah bersama kalian! 🤎\n\nSebagai bentuk terima kasih atas dukungan dan kepercayaan kalian, Alviero Studio Cabang 2 Dinoyo menghadirkan PROMO SPESIAL DISKON 50% UNTUK SEMUA PAKET di Studio! 😍🔥\n\n📅 Promo khusus hanya tgl\n14 DESEMBER 2026\n\nJangan lewatkan kesempatan spesial ini! Yuk, rayakan anniversary Alviero Studio 2 bersama kami! 🥳\n\n\n⚡ Kuota terbatas, jangan sampai kelewatan!\n\nTerima kasih sudah menjadi bagian dari perjalanan Alviero Studio. Here's to more beautiful moments together! 🤎\n\n#AlvieroStudio2 #OneYearAnniversary #AnniversaryPromo #Promo50Persen  #SpecialPromo",
+      "discountHighlight": "Potongan 50% Total Transaksi",
+      "period": "Berlaku Di Tanggal 14 • Kuota Terbatas",
+      "imageUrl": "/images/promos/promo_promo_foto1_1797074002569_1797074004872.jpg",
+      "images": [
+        "/images/promos/promo_promo_foto1_1797074002569_1797074004872.jpg"
+      ],
       "terms": [
-        "Berlaku untuk paket Graduation Indoor dan Outdoor di Studio 1 maupun Studio 2.",
-        "Wajib menunjukkan Kartu Tanda Mahasiswa (KTM) aktif saat registrasi atau konfirmasi WhatsApp.",
-        "Berlaku untuk pemesanan jadwal secara online via website Alviero Studio.",
-        "Kuota voucher promo terbatas setiap harinya.",
-        "Tidak dapat diuangkan atau digabungkan dengan diskon promosi sejenis lainnya."
+        "1. Follow Instagram Alviero Studio.",
+        "2. Berikan rating 5 di Google Maps.",
+        "3. Upload story postingan ini & tag @Alvierostudio.",
+        "4. Tag 3 temanmu di kolom komentar."
       ],
       "howToUse": [
-        "Salin kode kupon STUDENT10 di kotak voucher.",
-        "Tekan tombol \"Gunakan Promo & Booking\" di bawah.",
-        "Kode akan langsung memotong total biaya saat simulasi pembayaran."
+        "Salin kode kupon promo.",
+        "Tekan tombol reservasi atau booking.",
+        "Kode akan otomatis memotong total biaya."
       ],
-      "preselectedPackageId": "grad-indoor-1",
-      "active": false,
-      "_origIndex": 0,
-      "images": [
-        "/images/categories/graduation.jpg"
-      ]
+      "applicableBranches": "cabang-2",
+      "active": true,
+      "discountType": "percent",
+      "discountValue": 50,
+      "discountPercent": 50,
+      "applicableScope": "categories",
+      "applicableCategories": [
+        "grad-indoor",
+        "group",
+        "family",
+        "couple",
+        "maternity",
+        "personal",
+        "pass-foto",
+        "birthday",
+        "prewed",
+        "undangan",
+        "self-studio"
+      ],
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-14",
+      "dateValidationMode": "booking_date",
+      "discountApplyTarget": "subtotal",
+      "_origIndex": 0
     },
     {
       "id": "team-alviero",
@@ -1370,57 +1390,6 @@
         }
       ],
       "_origIndex": 1
-    },
-    {
-      "id": "promo-1797074928196",
-      "kind": "promo",
-      "code": "ANNIVSTUD2",
-      "badge": "DISKON 50%",
-      "category": "ANNIVERSARY  STUDIO 2",
-      "title": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉",
-      "shortDesc": "Sebagai bentuk terima kasih atas dukungan dan kepercayaan kalian, Alviero Studio Cabang 2 Dinoyo menghadirkan PROMO SPESIAL DISKON 50% UNTUK SEMUA PAKET di Studio! 😍🔥",
-      "fullDesc": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉\n\nSatu tahun perjalanan, ribuan cerita, dan banyak momen indah bersama kalian! 🤎\n\nSebagai bentuk terima kasih atas dukungan dan kepercayaan kalian, Alviero Studio Cabang 2 Dinoyo menghadirkan PROMO SPESIAL DISKON 50% UNTUK SEMUA PAKET di Studio! 😍🔥\n\n📅 Promo khusus hanya tgl\n14 DESEMBER 2026\n\nJangan lewatkan kesempatan spesial ini! Yuk, rayakan anniversary Alviero Studio 2 bersama kami! 🥳\n\n\n⚡ Kuota terbatas, jangan sampai kelewatan!\n\nTerima kasih sudah menjadi bagian dari perjalanan Alviero Studio. Here's to more beautiful moments together! 🤎\n\n#AlvieroStudio2 #OneYearAnniversary #AnniversaryPromo #Promo50Persen  #SpecialPromo",
-      "discountHighlight": "Potongan 50% Total Transaksi",
-      "period": "Berlaku Di Tanggal 14 • Kuota Terbatas",
-      "imageUrl": "/images/promos/promo_promo_foto1_1797074002569_1797074004872.jpg",
-      "images": [
-        "/images/promos/promo_promo_foto1_1797074002569_1797074004872.jpg"
-      ],
-      "terms": [
-        "1. Follow Instagram Alviero Studio.",
-        "2. Berikan rating 5 di Google Maps.",
-        "3. Upload story postingan ini & tag @Alvierostudio.",
-        "4. Tag 3 temanmu di kolom komentar."
-      ],
-      "howToUse": [
-        "Salin kode kupon promo.",
-        "Tekan tombol reservasi atau booking.",
-        "Kode akan otomatis memotong total biaya."
-      ],
-      "applicableBranches": "cabang-2",
-      "active": true,
-      "discountType": "percent",
-      "discountValue": 50,
-      "discountPercent": 50,
-      "applicableScope": "categories",
-      "applicableCategories": [
-        "grad-indoor",
-        "group",
-        "family",
-        "couple",
-        "maternity",
-        "personal",
-        "pass-foto",
-        "birthday",
-        "prewed",
-        "undangan",
-        "self-studio"
-      ],
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-14",
-      "dateValidationMode": "booking_date",
-      "discountApplyTarget": "subtotal",
-      "_origIndex": 2
     }
   ],
   "history": {
@@ -6124,6 +6093,66 @@
       "imageUrl": "",
       "imageUrls": [],
       "_origIndex": 67
+    },
+    {
+      "id": "pass-foto-bundling",
+      "category": "pass-foto",
+      "categoryLabel": "Pass Foto",
+      "subtitle": "Pass Foto Bundling",
+      "badge": "Pass Foto X MUA Aya Cantik",
+      "name": "Pass Foto Bundling",
+      "originalPrice": "200K",
+      "price": "135K",
+      "priceUnit": "per sesi",
+      "duration": "Setengah Badan",
+      "background": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)",
+      "people": "Setengah Badan",
+      "edit": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)",
+      "print": "Cetak 1 Ukuran Paket",
+      "fileDelivery": "Kirim File Edit via WhatsApp Dokumen",
+      "facilities": [
+        {
+          "icon": "🪪",
+          "label": "Kapasitas",
+          "text": "Setengah Badan"
+        },
+        {
+          "icon": "✏️",
+          "label": "Edit",
+          "text": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)"
+        },
+        {
+          "icon": "🖼️",
+          "label": "Jatah Cetak Foto",
+          "text": "Cetak 1 Ukuran Paket"
+        },
+        {
+          "icon": "📱",
+          "label": "Pengiriman File",
+          "text": "Kirim File Edit via WhatsApp Dokumen"
+        },
+        {
+          "icon": "👔",
+          "label": "Ketentuan Outfit",
+          "text": "Maksimal 1 Outfit Formal / Bebas (Free Jas, Dasi, dan Kemeja Putih)"
+        }
+      ],
+      "specificAddOnIds": [
+        "passfoto-print-2x3",
+        "passfoto-print-3x3",
+        "passfoto-print-3x4",
+        "passfoto-print-4x6",
+        "passfoto-edit"
+      ],
+      "note": "",
+      "terms": "",
+      "hasTerms": false,
+      "imageUrl": "/images/packages/pass_foto_bundling__foto1_1797159042131.jpg",
+      "imageUrls": [
+        "/images/packages/pass_foto_bundling__foto1_1797159042131.jpg",
+        "/images/packages/pass_foto_bundling__foto2_1797159090830.jpg"
+      ],
+      "_origIndex": 68
     }
   ],
   "bundlingPackages": [
@@ -8106,6 +8135,42 @@
       "caption": "Paket 1 — Travel & Trip (Foto + Video) (Dokumentasi Travel & Trip • Foto + Video)",
       "tag": "HASIL FOTO STUDIO",
       "badge": "HASIL FOTO STUDIO",
+      "active": true,
+      "_userCustomized": false
+    },
+    {
+      "id": "showcase-pkg-pass-foto-bundling-1",
+      "packageId": "pass-foto-bundling",
+      "photoIndex": 0,
+      "source": "package",
+      "packageName": "Pass Foto Bundling",
+      "branchId": "all",
+      "src": "/images/packages/pass_foto_bundling__foto1_1797159042131.jpg",
+      "imageUrl": "/images/packages/pass_foto_bundling__foto1_1797159042131.jpg",
+      "image": "/images/packages/pass_foto_bundling__foto1_1797159042131.jpg",
+      "title": "Pass Foto Bundling (Pass Foto Bundling) — Foto 1",
+      "subtitle": "Sesi Pas foto • Foto Pemotretan Asli Klien",
+      "caption": "Pass Foto Bundling (Pass Foto Bundling) — Foto 1",
+      "tag": "HASIL FOTO PAS FOTO",
+      "badge": "HASIL FOTO PAS FOTO",
+      "active": true,
+      "_userCustomized": false
+    },
+    {
+      "id": "showcase-pkg-pass-foto-bundling-2",
+      "packageId": "pass-foto-bundling",
+      "photoIndex": 1,
+      "source": "package",
+      "packageName": "Pass Foto Bundling",
+      "branchId": "all",
+      "src": "/images/packages/pass_foto_bundling__foto2_1797159090830.jpg",
+      "imageUrl": "/images/packages/pass_foto_bundling__foto2_1797159090830.jpg",
+      "image": "/images/packages/pass_foto_bundling__foto2_1797159090830.jpg",
+      "title": "Pass Foto Bundling (Pass Foto Bundling) — Foto 2",
+      "subtitle": "Sesi Pas foto • Foto Pemotretan Asli Klien",
+      "caption": "Pass Foto Bundling (Pass Foto Bundling) — Foto 2",
+      "tag": "HASIL FOTO PAS FOTO",
+      "badge": "HASIL FOTO PAS FOTO",
       "active": true,
       "_userCustomized": false
     },
@@ -11411,8 +11476,12 @@
       "subtitle": "Paket Undangan 1 (95K) & Paket Undangan 2 (155K)",
       "badgeText": "Hemat & Praktis",
       "icon": "💌",
-      "thumbnailImage": "",
-      "active": true
+      "thumbnailImage": "/images/categories/cat_1797159943589_1797159948916.jpg",
+      "active": true,
+      "label": "Undangan",
+      "badge": "Hemat & Praktis",
+      "tagline": "Paket Undangan 1 (95K) & Paket Undangan 2 (155K)",
+      "image": "/images/categories/cat_1797159943589_1797159948916.jpg"
     },
     {
       "id": "prewed-paket",
@@ -11431,8 +11500,12 @@
       "subtitle": "Paket 1, Paket 2 & Paket Nikah 2 Orang",
       "badgeText": "Kilat & Resmi",
       "icon": "🪪",
-      "thumbnailImage": "",
-      "active": true
+      "thumbnailImage": "/images/categories/cat_1797159389905_1797159391133.jpg",
+      "active": true,
+      "label": "Pass photo",
+      "badge": "Kilat & Resmi",
+      "tagline": "Paket 1, Paket 2 & Paket Nikah 2 Orang",
+      "image": "/images/categories/cat_1797159389905_1797159391133.jpg"
     },
     {
       "id": "sewa-studio",
