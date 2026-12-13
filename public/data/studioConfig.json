@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T03:52:38.445Z",
+  "lastUpdated": "2026-12-13T05:34:28.461Z",
   "operationalHours": "Buka Setiap Hari: 08:00 - 21:00 WIB",
   "announcement": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉",
   "landingQuickServices": {
@@ -15248,6 +15248,101 @@
     {
       "id": "date-ov-2026-12-15-cabang-2-1797133937792",
       "date": "2026-12-15",
+      "branches": [
+        "cabang-2"
+      ],
+      "mode": "custom_slots",
+      "note": "",
+      "closedSlots": [],
+      "openedSlots": [],
+      "slotOverrides": {
+        "08:00": {
+          "maxCapacity": 1
+        },
+        "08:30": {
+          "maxCapacity": 1
+        },
+        "09:00": {
+          "maxCapacity": 1
+        },
+        "09:30": {
+          "maxCapacity": 1
+        },
+        "10:00": {
+          "maxCapacity": 1
+        },
+        "10:30": {
+          "maxCapacity": 1
+        },
+        "11:00": {
+          "maxCapacity": 1
+        },
+        "11:30": {
+          "maxCapacity": 1
+        },
+        "12:00": {
+          "maxCapacity": 1
+        },
+        "12:30": {
+          "maxCapacity": 1
+        },
+        "13:00": {
+          "maxCapacity": 2
+        },
+        "13:30": {
+          "maxCapacity": 2
+        },
+        "14:00": {
+          "maxCapacity": 2
+        },
+        "14:30": {
+          "maxCapacity": 2
+        },
+        "15:00": {
+          "maxCapacity": 2
+        },
+        "15:30": {
+          "maxCapacity": 2
+        },
+        "16:00": {
+          "maxCapacity": 1
+        },
+        "16:30": {
+          "maxCapacity": 1
+        },
+        "17:00": {
+          "maxCapacity": 1
+        },
+        "17:30": {
+          "maxCapacity": 1
+        },
+        "18:00": {
+          "maxCapacity": 1
+        },
+        "18:30": {
+          "maxCapacity": 1
+        },
+        "19:00": {
+          "maxCapacity": 1
+        },
+        "19:30": {
+          "maxCapacity": 1
+        },
+        "20:00": {
+          "maxCapacity": 1
+        },
+        "20:30": {
+          "maxCapacity": 1
+        },
+        "21:00": {
+          "maxCapacity": 1
+        }
+      },
+      "active": true
+    },
+    {
+      "id": "date-ov-2026-12-14-cabang-2-1797140061193",
+      "date": "2026-12-14",
       "branches": [
         "cabang-2"
       ],
