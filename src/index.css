@@ -264,3 +264,37 @@ img {
 .pb-safe {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
+
+/* Seamless running-text announcement marquee (iklan berjalan halus) */
+@keyframes alvieroMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.alviero-marquee-wrap {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent 0%, black 20px, black calc(100% - 20px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20px, black calc(100% - 20px), transparent 100%);
+}
+
+.alviero-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: alvieroMarquee 22s linear infinite;
+}
+
+.alviero-marquee-track-desktop {
+  animation-duration: 18s;
+}
+
+.alviero-marquee-wrap:hover .alviero-marquee-track {
+  animation-play-state: paused;
+}

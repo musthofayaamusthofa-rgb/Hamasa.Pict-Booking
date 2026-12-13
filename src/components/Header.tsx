@@ -73,9 +73,21 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
     {announcementInfo.active && announcementInfo.text && (
-      <div className="lg:hidden bg-[#2A2A2A] text-amber-200 border-b border-amber-400/30 py-1.5 px-3 text-[10.5px] font-bold flex items-center justify-center gap-1.5 text-center sticky top-0 z-40">
-        <Sparkles className="w-3 h-3 text-amber-300 shrink-0 animate-pulse" />
-        <span className="truncate">{announcementInfo.text}</span>
+      <div className="lg:hidden bg-[#2A2A2A] text-amber-200 border-b border-amber-400/30 py-1.5 text-[10.5px] font-bold sticky top-0 z-40">
+        <div className="alviero-marquee-wrap w-full">
+          <div className="alviero-marquee-track">
+            {[0, 1].map((dupIdx) => (
+              <div key={dupIdx} className="inline-flex items-center shrink-0" aria-hidden={dupIdx === 1}>
+                {[0, 1, 2].map((itemIdx) => (
+                  <span key={itemIdx} className="inline-flex items-center gap-1.5 pr-10 tracking-wide">
+                    <Sparkles className="w-3 h-3 text-amber-300 shrink-0 animate-pulse" />
+                    <span>{announcementInfo.text}</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     )}
     <header className={`hidden lg:block sticky top-0 z-40 transition-all duration-300 ${
@@ -100,9 +112,21 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
           {announcementInfo.active && announcementInfo.text && (
-            <div className="hidden md:flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/30 text-[10px] font-bold max-w-md truncate">
-              <Sparkles className="w-3 h-3 text-amber-300 shrink-0 animate-pulse" />
-              <span className="truncate">{announcementInfo.text}</span>
+            <div className="hidden md:flex items-center px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/30 text-[10px] font-bold w-full max-w-md overflow-hidden">
+              <div className="alviero-marquee-wrap w-full">
+                <div className="alviero-marquee-track alviero-marquee-track-desktop">
+                  {[0, 1].map((dupIdx) => (
+                    <div key={dupIdx} className="inline-flex items-center shrink-0" aria-hidden={dupIdx === 1}>
+                      {[0, 1, 2].map((itemIdx) => (
+                        <span key={itemIdx} className="inline-flex items-center gap-1.5 pr-8 tracking-wide">
+                          <Sparkles className="w-3 h-3 text-amber-300 shrink-0 animate-pulse" />
+                          <span>{announcementInfo.text}</span>
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
           <div className="flex items-center gap-4 text-[#F2E9E4]/90 text-[10.5px]">
