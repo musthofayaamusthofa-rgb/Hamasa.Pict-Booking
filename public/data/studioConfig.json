@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T11:06:31.554Z",
+  "lastUpdated": "2026-12-13T11:18:39.069Z",
   "operationalHours": "Buka Setiap Hari: 08:00 - 21:00 WIB",
   "announcement": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉",
   "landingQuickServices": {
@@ -4603,19 +4603,23 @@
           "text": "Maksimal 1 kostum (dari client)"
         }
       ],
-      "note": "",
-      "imageUrl": "",
-      "imageUrls": [],
-      "_origIndex": 41,
       "specificAddOnIds": [
         "undangan-edit",
-        "undangan-makeup",
         "undangan-extra-bg",
-        "undangan-kostum",
-        "undangan-spotlight",
         "undangan-color-spotlight",
-        "undangan-extra-time"
-      ]
+        "undangan-extra-time",
+        "undangan-kostum",
+        "undangan-makeup",
+        "undangan-spotlight"
+      ],
+      "note": "",
+      "terms": "",
+      "hasTerms": false,
+      "imageUrl": "/images/packages/paket_lite_1_foto1_1797160447660.jpg",
+      "imageUrls": [
+        "/images/packages/paket_lite_1_foto1_1797160447660.jpg"
+      ],
+      "_origIndex": 41
     },
     {
       "id": "undangan-paket-2",
@@ -4670,8 +4674,12 @@
         "undangan-spotlight"
       ],
       "note": "",
-      "imageUrl": "",
-      "imageUrls": [],
+      "terms": "",
+      "hasTerms": false,
+      "imageUrl": "/images/packages/paket_lite_2_foto1_1797160712750.jpg",
+      "imageUrls": [
+        "/images/packages/paket_lite_2_foto1_1797160712750.jpg"
+      ],
       "_origIndex": 42
     },
     {
@@ -7757,6 +7765,42 @@
       "caption": "Sweet Exclusive (Birthday 4)",
       "tag": "HASIL FOTO BIRTHDAY",
       "badge": "HASIL FOTO BIRTHDAY",
+      "active": true,
+      "_userCustomized": false
+    },
+    {
+      "id": "showcase-pkg-undangan-paket-1-1",
+      "packageId": "undangan-paket-1",
+      "photoIndex": 0,
+      "source": "package",
+      "packageName": "Paket Lite 1",
+      "branchId": "all",
+      "src": "/images/packages/paket_lite_1_foto1_1797160447660.jpg",
+      "imageUrl": "/images/packages/paket_lite_1_foto1_1797160447660.jpg",
+      "image": "/images/packages/paket_lite_1_foto1_1797160447660.jpg",
+      "title": "Paket Lite 1 (Undangan Digital 1) — Foto 1",
+      "subtitle": "Sesi Undangan • Foto Pemotretan Asli Klien",
+      "caption": "Paket Lite 1 (Undangan Digital 1) — Foto 1",
+      "tag": "HASIL FOTO UNDANGAN",
+      "badge": "HASIL FOTO UNDANGAN",
+      "active": true,
+      "_userCustomized": false
+    },
+    {
+      "id": "showcase-pkg-undangan-paket-2-1",
+      "packageId": "undangan-paket-2",
+      "photoIndex": 0,
+      "source": "package",
+      "packageName": "Paket Lite 2",
+      "branchId": "all",
+      "src": "/images/packages/paket_lite_2_foto1_1797160712750.jpg",
+      "imageUrl": "/images/packages/paket_lite_2_foto1_1797160712750.jpg",
+      "image": "/images/packages/paket_lite_2_foto1_1797160712750.jpg",
+      "title": "Paket Lite 2 (Undangan Digital 2)",
+      "subtitle": "Sesi Undangan • Foto Pemotretan Asli Klien",
+      "caption": "Paket Lite 2 (Undangan Digital 2)",
+      "tag": "HASIL FOTO UNDANGAN",
+      "badge": "HASIL FOTO UNDANGAN",
       "active": true,
       "_userCustomized": false
     },
