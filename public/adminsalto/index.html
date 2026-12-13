@@ -9888,8 +9888,13 @@
         return;
       }
 
-      promos.forEach(p => {
+      const totalVisible = promos.length;
+      promos.forEach((p, visIdx) => {
         const origIdx = p._origIndex;
+        const isFirst = visIdx === 0;
+        const isLast = visIdx === totalVisible - 1;
+        const prevTargetOrigIdx = visIdx > 0 ? promos[visIdx - 1]._origIndex : -1;
+        const nextTargetOrigIdx = visIdx < totalVisible - 1 ? promos[visIdx + 1]._origIndex : -1;
         const isAct = p.active !== false;
         const kindIcon = p.kind === 'berita' ? '📰' : p.kind === 'tim' ? '👥' : '🏷️';
         const tagCodePrefix = p.kind === 'berita' ? 'INFO:' : p.kind === 'tim' ? 'PROFIL:' : 'KODE:';
@@ -9967,6 +9972,28 @@
 
         const card = document.createElement('div');
         card.className = 'promo-item-card' + (isAct ? '' : ' inactive-promo');
+        card.setAttribute('draggable', 'true');
+        card.dataset.origIdx = String(origIdx);
+        card.addEventListener('dragstart', (e) => handlePromoDragStart(e, origIdx, card));
+        card.addEventListener('dragover', (e) => handlePromoDragOver(e, card));
+        card.addEventListener('dragleave', () => { card.style.outline = ''; });
+        card.addEventListener('dragend', () => { card.style.opacity = ''; card.style.outline = ''; draggedPromoOrigIdx = -1; });
+        card.addEventListener('drop', (e) => handlePromoDrop(e, origIdx, card));
+
+        const orderBarHtml = totalVisible > 1 ? `
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.45rem 0.65rem; background: #FAF8F5; border: 1px solid #EAE2D9; border-radius: 10px; margin-bottom: 0.55rem; flex-wrap: wrap;">
+            <span style="font-size: 0.7rem; font-weight: 800; color: ${origIdx === 0 ? '#166534' : '#57534E'}; display: inline-flex; align-items: center; gap: 0.3rem; cursor: grab;" title="Seret kartu ini atau gunakan tombol panah untuk ubah urutan">
+              <span>⋮⋮</span>
+              <span>${origIdx === 0 ? '⭐ Urutan #1 (Paling Depan)' : `Urutan #${origIdx + 1}`}</span>
+            </span>
+            <div style="display: flex; align-items: center; gap: 0.25rem;">
+              ${origIdx > 0 ? `<button type="button" onclick="movePromoToFront(${origIdx})" title="Pindahkan ke Urutan #1 (Paling Depan)" style="border: 1px solid #A9BCA7; background: #EEF4EE; color: #2D452B; font-size: 0.68rem; font-weight: 800; padding: 0.2rem 0.48rem; border-radius: 7px; cursor: pointer;">⏫ #1</button>` : ''}
+              <button type="button" onclick="swapPromoOrder(${origIdx}, ${prevTargetOrigIdx})" ${isFirst ? 'disabled' : ''} title="Geser ke Kiri / Lebih Depan" style="border: 1px solid var(--border); background: ${isFirst ? '#F4F4F5' : '#FFFFFF'}; color: ${isFirst ? '#A1A1AA' : 'var(--charcoal)'}; font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.46rem; border-radius: 7px; cursor: ${isFirst ? 'not-allowed' : 'pointer'};">⬅️</button>
+              <button type="button" onclick="swapPromoOrder(${origIdx}, ${nextTargetOrigIdx})" ${isLast ? 'disabled' : ''} title="Geser ke Kanan / Lebih Belakang" style="border: 1px solid var(--border); background: ${isLast ? '#F4F4F5' : '#FFFFFF'}; color: ${isLast ? '#A1A1AA' : 'var(--charcoal)'}; font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.46rem; border-radius: 7px; cursor: ${isLast ? 'not-allowed' : 'pointer'};">➡️</button>
+            </div>
+          </div>
+        ` : '';
+
         card.innerHTML = `
           <div class="promo-card-image-wrap">
             <img src="${escapeHtml((p.images && p.images[0]) || p.imageUrl || '/images/categories/selfphoto.jpg')}" alt="${escapeHtml(p.title)}" onerror="this.src='/images/categories/selfphoto.jpg'">
@@ -9980,6 +10007,7 @@
             ${p.discountHighlight ? `<div class="promo-image-highlight-bar"><span>✨</span> ${escapeHtml(p.discountHighlight)}</div>` : ''}
           </div>
           <div class="promo-card-body">
+            ${orderBarHtml}
             <div class="promo-card-meta">
               <span class="promo-category-tag">${escapeHtml(p.category || 'INFORMASI')}</span>
               <span class="status-indicator ${isAct ? 'online' : 'offline'}">${isAct ? '● Aktif di Web' : '○ Disembunyikan'}</span>
@@ -10004,6 +10032,62 @@
         `;
         container.appendChild(card);
       });
+    }
+
+    let draggedPromoOrigIdx = -1;
+
+    function handlePromoDragStart(e, origIdx, cardEl) {
+      draggedPromoOrigIdx = origIdx;
+      if (cardEl) cardEl.style.opacity = '0.55';
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', String(origIdx));
+      }
+    }
+
+    function handlePromoDragOver(e, cardEl) {
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+      if (cardEl) cardEl.style.outline = '2.5px dashed #5C725A';
+    }
+
+    function handlePromoDrop(e, targetOrigIdx, cardEl) {
+      e.preventDefault();
+      if (cardEl) cardEl.style.outline = '';
+      if (draggedPromoOrigIdx < 0 || draggedPromoOrigIdx === targetOrigIdx) return;
+      reorderPromoItem(draggedPromoOrigIdx, targetOrigIdx);
+      draggedPromoOrigIdx = -1;
+    }
+
+    function swapPromoOrder(fromOrigIdx, toOrigIdx) {
+      if (!appConfig || !Array.isArray(appConfig.promos)) return;
+      const list = appConfig.promos;
+      if (fromOrigIdx < 0 || toOrigIdx < 0 || fromOrigIdx >= list.length || toOrigIdx >= list.length || fromOrigIdx === toOrigIdx) return;
+      const movedItem = list[fromOrigIdx];
+      const temp = list[fromOrigIdx];
+      list[fromOrigIdx] = list[toOrigIdx];
+      list[toOrigIdx] = temp;
+      list.forEach((item, i) => { item._origIndex = i; });
+      renderPromos();
+      saveConfigLocally(true);
+      showToast(`Urutan "${movedItem.title || movedItem.code}" dipindahkan ke posisi #${toOrigIdx + 1}!`, '↕️');
+    }
+
+    function reorderPromoItem(fromOrigIdx, toOrigIdx) {
+      if (!appConfig || !Array.isArray(appConfig.promos)) return;
+      const list = appConfig.promos;
+      if (fromOrigIdx < 0 || toOrigIdx < 0 || fromOrigIdx >= list.length || toOrigIdx >= list.length || fromOrigIdx === toOrigIdx) return;
+      const [moved] = list.splice(fromOrigIdx, 1);
+      list.splice(toOrigIdx, 0, moved);
+      list.forEach((item, i) => { item._origIndex = i; });
+      renderPromos();
+      saveConfigLocally(true);
+      showToast(`Urutan "${moved.title || moved.code}" dipindahkan ke posisi #${toOrigIdx + 1}!`, '↕️');
+    }
+
+    function movePromoToFront(origIdx) {
+      if (origIdx <= 0) return;
+      reorderPromoItem(origIdx, 0);
     }
 
     function filterPromosKind(kind, btn) {
