@@ -1,5 +1,5 @@
 import studioConfig from '../data/studioConfig.json';
-import { useStudioConfig, formatPriceDisplay, formatBackgroundDimension, getActiveLabPrintItems, getActiveLabPrintBanner, getActiveFrameItems, getActiveAlbumItems, getActiveCategories, getActivePackages, getActiveDisclaimer } from '../utils/studioConfigManager';
+import { useStudioConfig, formatPriceDisplay, formatBackgroundDimension, getActiveLabPrintItems, getActiveLabPrintBanner, getActiveFrameItems, getActiveAlbumItems, getActiveCategories, getActivePackages, getActiveDisclaimer, tryGitHubRawImageFallback } from '../utils/studioConfigManager';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { PRICELIST_SHEETS, PACKAGES, STUDIO_BRANCHES, BACKGROUNDS } from '../data/pricelistData';
 import { PricelistSheet, StudioBranch } from '../types';
@@ -233,7 +233,8 @@ const StudioFacilitySpotlightBanner: React.FC<StudioFacilitySpotlightBannerProps
           alt={currentSlide.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500 ease-out"
           onError={(e) => {
-            (e.target as HTMLImageElement).src = '/images/backdrops/backdrop-7.jpg';
+            if (tryGitHubRawImageFallback(e.currentTarget, currentSlide.image)) return;
+            e.currentTarget.src = '/images/backdrops/backdrop-7.jpg';
           }}
         />
 
@@ -2548,7 +2549,8 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 className="w-full h-full object-cover rounded-full transition-transform duration-300 group-hover:scale-110"
                                 loading="lazy"
                                 onError={(e) => {
-                                  (e.target as HTMLElement).style.display = 'none';
+                                  if (tryGitHubRawImageFallback(e.currentTarget, item.img)) return;
+                                  e.currentTarget.style.display = 'none';
                                 }}
                               />
                             ) : (
@@ -2588,7 +2590,8 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 className="w-full h-full object-cover rounded-full transition-transform duration-300 group-hover:scale-110"
                                 loading="lazy"
                                 onError={(e) => {
-                                  (e.target as HTMLElement).style.display = 'none';
+                                  if (tryGitHubRawImageFallback(e.currentTarget, item.img)) return;
+                                  e.currentTarget.style.display = 'none';
                                 }}
                               />
                             ) : (
@@ -2619,7 +2622,8 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           className="w-full h-full object-cover rounded-full"
                           loading="lazy"
                           onError={(e) => {
-                            (e.target as HTMLElement).style.display = 'none';
+                            if (tryGitHubRawImageFallback(e.currentTarget, selfStudioGridItem.img)) return;
+                            e.currentTarget.style.display = 'none';
                           }}
                         />
                       ) : (
@@ -2673,7 +2677,8 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 className="w-full h-full object-cover rounded-full transition-transform duration-300 group-hover:scale-110"
                                 loading="lazy"
                                 onError={(e) => {
-                                  (e.target as HTMLElement).style.display = 'none';
+                                  if (tryGitHubRawImageFallback(e.currentTarget, item.img)) return;
+                                  e.currentTarget.style.display = 'none';
                                 }}
                               />
                             ) : (
@@ -2944,7 +2949,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                     <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-1 touch-pan-x">
                       {pricelistPreviewPhotos.map((photo, photoIdx) => (
                         <div
-                          key={photo.id}
+                          key={`${photo.id}-${photo.imageUrl}`}
                           role="button"
                           tabIndex={0}
                           onClick={() => setPreviewPhotoIndex(photoIdx)}
@@ -2962,7 +2967,8 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                             alt={`${photo.title} - ${photo.packageName}`}
                             loading="lazy"
                             onError={(e) => {
-                              const parent = (e.target as HTMLElement).closest('[role="button"]');
+                              if (tryGitHubRawImageFallback(e.currentTarget, photo.imageUrl)) return;
+                              const parent = e.currentTarget.closest('[role="button"]');
                               if (parent) (parent as HTMLElement).style.display = 'none';
                             }}
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-108"
@@ -6321,6 +6327,9 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                   key={currentPhoto.id + currentPhoto.imageUrl}
                   src={currentPhoto.imageUrl}
                   alt={currentPhoto.title}
+                  onError={(e) => {
+                    tryGitHubRawImageFallback(e.currentTarget, currentPhoto.imageUrl);
+                  }}
                   className="max-h-[76vh] max-w-[92vw] sm:max-w-[85vw] object-contain rounded-xl sm:rounded-2xl shadow-2xl border border-white/10 animate-in zoom-in-95 duration-200 select-none"
                 />
               </div>

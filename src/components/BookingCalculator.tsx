@@ -24,7 +24,8 @@ import {
   BackdropRotationBranchSettings,
   validatePromoCodeForBooking,
   calculatePromoDiscountAmount,
-  AppliedPromoState
+  AppliedPromoState,
+  tryGitHubRawImageFallback
 } from '../utils/studioConfigManager';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { StudioBranch } from '../types';
@@ -5532,7 +5533,8 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                                     src={backdrop.previewImage}
                                     alt={backdrop.name}
                                     onError={(e) => {
-                                      (e.target as HTMLElement).style.display = 'none';
+                                      if (tryGitHubRawImageFallback(e.currentTarget, backdrop.previewImage)) return;
+                                      e.currentTarget.style.display = 'none';
                                     }}
                                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover/thumb:scale-110"
                                   />

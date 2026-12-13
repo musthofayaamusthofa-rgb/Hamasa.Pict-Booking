@@ -1,5 +1,5 @@
 import studioConfig from '../data/studioConfig.json';
-import { useStudioConfig, getActiveReviews, getGoogleReviewSummary, isPromoApplicableToBranch, getPromoBranchRestrictionLabel, getPromoDateRangeLabel } from '../utils/studioConfigManager';
+import { useStudioConfig, getActiveReviews, getGoogleReviewSummary, isPromoApplicableToBranch, getPromoBranchRestrictionLabel, getPromoDateRangeLabel, tryGitHubRawImageFallback } from '../utils/studioConfigManager';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { StudioBranch } from '../types';
 import { STUDIO_BRANCHES } from '../data/pricelistData';
@@ -1729,6 +1729,7 @@ export const PromoSpecialSection: React.FC<{
                   loading="lazy"
                   onError={(e) => {
                     const target = e.currentTarget as HTMLImageElement;
+                    if (tryGitHubRawImageFallback(target)) return;
                     if (!target.src.includes('selfphoto.jpg')) {
                       target.src = '/images/categories/selfphoto.jpg';
                     }
@@ -1926,6 +1927,7 @@ export const PromoDetailModal: React.FC<{
                     className="w-full max-h-[380px] sm:max-h-[440px] object-contain object-center transition-all duration-300"
                     onError={(e) => {
                       const target = e.currentTarget as HTMLImageElement;
+                      if (tryGitHubRawImageFallback(target)) return;
                       if (!target.src.includes('selfphoto.jpg')) {
                         target.src = '/images/categories/selfphoto.jpg';
                       }
@@ -2406,6 +2408,7 @@ export const PromoDetailModal: React.FC<{
                             className="absolute inset-0 w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
                             onError={(e) => {
                               const target = e.currentTarget as HTMLImageElement;
+                              if (tryGitHubRawImageFallback(target)) return;
                               if (!target.src.includes('selfphoto.jpg')) {
                                 target.src = '/images/categories/selfphoto.jpg';
                               }
