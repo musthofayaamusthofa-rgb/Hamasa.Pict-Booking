@@ -1737,15 +1737,23 @@ export const PromoSpecialSection: React.FC<{
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/15" />
 
                 {/* Floating Badge Diskon di Gambar */}
-                <div className="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap max-w-[75%]">
-                  <span className="inline-flex items-center gap-1 bg-[#2A2A2A]/90 backdrop-blur-xs text-[#A9BCA7] border border-[#A9BCA7]/40 px-2.5 py-1 rounded-full text-[10px] font-mono font-black tracking-wider uppercase shadow-md">
-                    <Tag className="w-3 h-3 text-[#A9BCA7]" />
-                    {promo.badge}
-                  </span>
-                  {branchRestrictionLabel && (
-                    <span className="inline-flex items-center gap-1 bg-white/95 backdrop-blur-xs text-[#3A3A3A] border border-[#A9BCA7] px-2 py-0.5 rounded-full text-[9.5px] font-sans font-bold shadow-md">
-                      <MapPin className="w-2.5 h-2.5 text-[#5C725A]" />
-                      {branchRestrictionLabel.replace(/\s*\([^)]*\)/, '')}
+                <div className="absolute top-3 left-3 right-3 z-10 flex items-start justify-between flex-wrap gap-1.5">
+                  <div className="flex items-center gap-1.5 flex-wrap min-w-0">
+                    <span className="inline-flex items-center gap-1 bg-[#2A2A2A]/90 backdrop-blur-xs text-[#A9BCA7] border border-[#A9BCA7]/40 px-2.5 py-1 rounded-full text-[10px] font-mono font-black tracking-wider uppercase shadow-md shrink-0">
+                      <Tag className="w-3 h-3 text-[#A9BCA7] shrink-0" />
+                      {promo.badge}
+                    </span>
+                    {branchRestrictionLabel && (
+                      <span className="inline-flex items-center gap-1 bg-white/95 backdrop-blur-xs text-[#3A3A3A] border border-[#A9BCA7] px-2 py-0.5 rounded-full text-[9.5px] font-sans font-bold shadow-md shrink-0">
+                        <MapPin className="w-2.5 h-2.5 text-[#5C725A] shrink-0" />
+                        {branchRestrictionLabel.replace(/\s*\([^)]*\)/, '')}
+                      </span>
+                    )}
+                  </div>
+                  {/* Floating Periode Pill (Desktop only agar foto mobile bersih, otomatis turun rapi jika panjang) */}
+                  {promo.period && (
+                    <span className="hidden sm:inline-flex items-center bg-white/95 backdrop-blur-xs text-stone-700 px-2.5 py-0.5 rounded-full text-[9px] font-sans font-bold shadow-xs max-w-full truncate">
+                      {promo.period}
                     </span>
                   )}
                 </div>
@@ -1759,13 +1767,6 @@ export const PromoSpecialSection: React.FC<{
                     </span>
                   </div>
                 )}
-
-                {/* Floating Periode Pill (Desktop only agar foto mobile bersih) */}
-                <div className="hidden sm:block absolute top-3 right-3">
-                  <span className="bg-white/90 backdrop-blur-xs text-stone-700 px-2 py-0.5 rounded-full text-[9px] font-sans font-bold shadow-xs">
-                    {promo.period}
-                  </span>
-                </div>
 
                 {/* Highlight Potongan Bawah Gambar */}
                 <div className="absolute bottom-2.5 left-3 right-16 sm:right-3">
