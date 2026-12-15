@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 
 export const GITHUB_REPO_OWNER = 'musthofayaamusthofa-rgb';
-export const GITHUB_REPO_NAME = 'alviero-self-studio.-Pilih-Public-a';
+export const GITHUB_REPO_NAME = process.env.GITHUB_REPO_NAME || 'alviero-studio-foto';
 export const GITHUB_BRANCH = 'main';
 
 const ALLOWED_UPLOAD_FOLDERS = new Set([

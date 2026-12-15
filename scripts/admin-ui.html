@@ -7752,13 +7752,12 @@
 
     // Konfigurasi Repository GitHub Alviero Studio
     const GITHUB_REPO_OWNER = 'musthofayaamusthofa-rgb';
-    const GITHUB_REPO_NAME = 'alviero-self-studio.-Pilih-Public-a';
+    const GITHUB_REPO_NAME = 'alviero-studio-foto';
     const GITHUB_BRANCH = 'main';
 
-    // Global instant image fallback untuk mode Cloud Vercel:
-    // Jika foto baru diunggah ke GitHub dan Vercel masih build (~30-45 detik), langsung tampilkan dari cache memori lokal atau raw.githubusercontent.com!
+    // Global instant image fallback untuk mode Cloud Vercel (mendukung Private Repo via /api/image):
+    // Jika foto baru diunggah ke GitHub dan Vercel masih build (~30-45 detik), langsung tampilkan dari cache memori lokal atau proxy aman /api/image!
     (function setupAdminInstantImageFallback() {
-      const RAW_GH_BASE = `https://raw.githubusercontent.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/${GITHUB_BRANCH}/public`;
       document.addEventListener('error', function (evt) {
         const img = evt.target;
         if (!img || img.tagName !== 'IMG') return;
@@ -7775,13 +7774,13 @@
           }
           evt.stopImmediatePropagation();
           img.dataset.adminImgFallbackStep = '2';
-          img.src = RAW_GH_BASE + origAttr;
+          img.src = '/api/image?path=' + encodeURIComponent(origAttr);
           return;
         }
         if (step === 1) {
           evt.stopImmediatePropagation();
           img.dataset.adminImgFallbackStep = '2';
-          img.src = RAW_GH_BASE + origAttr;
+          img.src = '/api/image?path=' + encodeURIComponent(origAttr);
         }
       }, true);
     })();

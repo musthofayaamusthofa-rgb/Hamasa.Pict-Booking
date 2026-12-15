@@ -239,12 +239,10 @@ if (typeof window !== 'undefined') {
   });
 }
 
-const GITHUB_RAW_PUBLIC_BASE =
-  'https://raw.githubusercontent.com/musthofayaamusthofa-rgb/alviero-self-studio.-Pilih-Public-a/main/public';
-
 /**
- * Fallback otomatis ke GitHub Raw CDN jika foto baru yang diunggah via Cloud Dashboard
- * belum selesai ter-build di static Vercel (~30-60 detik setelah upload).
+ * Fallback otomatis ke proxy aman Vercel (`/api/image?path=...`) jika foto baru yang diunggah
+ * via Cloud Dashboard belum selesai ter-build di static Vercel (~30-60 detik setelah upload).
+ * Mendukung penuh repositori GitHub Private melalui server-side GITHUB_TOKEN.
  * Mengembalikan true jika fallback sedang dicoba (agar handler onError tidak menyembunyikan gambar).
  */
 export function tryGitHubRawImageFallback(
@@ -255,7 +253,7 @@ export function tryGitHubRawImageFallback(
   const candidate = String(originalSrc || imgEl.getAttribute('src') || '').trim();
   if (!candidate.startsWith('/images/')) return false;
   imgEl.dataset.ghFallbackTried = '1';
-  imgEl.src = `${GITHUB_RAW_PUBLIC_BASE}${candidate}`;
+  imgEl.src = `/api/image?path=${encodeURIComponent(candidate)}`;
   return true;
 }
 
