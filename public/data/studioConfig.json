@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-13T11:19:44.955Z",
+  "lastUpdated": "2026-12-17T09:38:21.652Z",
   "operationalHours": "Buka Setiap Hari: 08:00 - 21:00 WIB",
   "announcement": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉",
   "landingQuickServices": {
@@ -4453,7 +4453,7 @@
       "priceUnit": "per sesi (Paket Request Konsepan untuk harga bisa langsung whatsapp admin)",
       "duration": "25 Menit Unlimited Foto",
       "background": "1 Background Studio",
-      "people": "1 Wisudawan + Maks 10 Org",
+      "people": "1 Person (additional orang 20K/org)",
       "edit": "Edit 6 Foto High-Res",
       "print": "Cetak 2 Uk 10Rs / 3 Uk 4R",
       "fileDelivery": "All File via Google Drive",
@@ -4471,7 +4471,7 @@
         {
           "icon": "👥",
           "label": "Kapasitas Orang",
-          "text": "1 Wisudawan + Maks 10 Org"
+          "text": "1 Person (additional orang 20K/org)"
         },
         {
           "icon": "✏️",
