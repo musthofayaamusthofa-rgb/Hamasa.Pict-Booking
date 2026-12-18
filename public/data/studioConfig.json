@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-17T09:38:30.996Z",
+  "lastUpdated": "2026-12-18T04:27:41.090Z",
   "operationalHours": "Buka Setiap Hari: 08:00 - 21:00 WIB",
   "announcement": "🎉✨ ONE YEAR ANNIVERSARY ALVIERO STUDIO 2 ! ✨🎉",
   "landingQuickServices": {
@@ -15515,6 +15515,59 @@
         },
         "15:30": {
           "maxCapacity": 2
+        },
+        "16:00": {
+          "maxCapacity": 1
+        },
+        "16:30": {
+          "maxCapacity": 1
+        },
+        "17:00": {
+          "maxCapacity": 1
+        },
+        "17:30": {
+          "maxCapacity": 1
+        },
+        "18:00": {
+          "maxCapacity": 1
+        },
+        "18:30": {
+          "maxCapacity": 1
+        },
+        "19:00": {
+          "maxCapacity": 1
+        },
+        "19:30": {
+          "maxCapacity": 1
+        },
+        "20:00": {
+          "maxCapacity": 1
+        },
+        "20:30": {
+          "maxCapacity": 1
+        },
+        "21:00": {
+          "maxCapacity": 1
+        }
+      },
+      "active": true
+    },
+    {
+      "id": "date-ov-2026-12-20-cabang-2-1797568054648",
+      "date": "2026-12-20",
+      "branches": [
+        "cabang-2"
+      ],
+      "mode": "custom_slots",
+      "note": "",
+      "closedSlots": [],
+      "openedSlots": [],
+      "slotOverrides": {
+        "15:00": {
+          "maxCapacity": 1
+        },
+        "15:30": {
+          "maxCapacity": 1
         },
         "16:00": {
           "maxCapacity": 1
