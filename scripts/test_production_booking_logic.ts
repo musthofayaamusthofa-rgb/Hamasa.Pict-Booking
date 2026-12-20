@@ -7,7 +7,9 @@ import {
   generateOutdoorTimeSlots,
   getPackageMaxBackdrops,
   getPackageIndoorSlotsCount,
-  getCanonicalBackdropKeyForBranch
+  getCanonicalBackdropKeyForBranch,
+  addDaysToYmd,
+  isOutdoorLeadTimeValid
 } from '../src/components/BookingCalculator';
 import studioConfigData from '../src/data/studioConfig.json';
 import { PACKAGES } from '../src/data/pricelistData';
@@ -1235,6 +1237,21 @@ assert(
     bookingDateStr: '2026-12-14'
   }).discountAmountCalculated === 100000,
   'Validasi tanggal sesi promo (ANNIVSTUD2 khusus 14 Des), mode ketat keduanya, dan basis potongan khusus harga paket (package_only) berfungsi akurat'
+);
+
+// Kasus 17: Aturan Minimal H-2 (2 Hari Sebelum Hari H) untuk Jadwal Outdoor
+assert(addDaysToYmd('2026-12-20', 2) === '2026-12-22', 'addDaysToYmd menghitung H+2 dengan akurat (2026-12-20 -> 2026-12-22)');
+assert(addDaysToYmd('2026-12-30', 2) === '2027-01-01', 'addDaysToYmd menangani pergantian tahun dengan akurat');
+assert(!isOutdoorLeadTimeValid('2026-12-20', '2026-12-20', 2), 'Outdoor H-0 (hari ini) ditolak (tidak bisa dadakan)');
+assert(!isOutdoorLeadTimeValid('2026-12-21', '2026-12-20', 2), 'Outdoor H-1 (besok) ditolak (minimal H-2)');
+assert(isOutdoorLeadTimeValid('2026-12-22', '2026-12-20', 2), 'Outdoor H-2 (lusa) DIIZINKAN');
+assert(isOutdoorLeadTimeValid('2026-12-28', '2026-12-20', 2), 'Outdoor H+8 DIIZINKAN');
+assert(
+  gasSandbox.getDaysDiffYmd('2026-12-20', '2026-12-20') === 0 &&
+  gasSandbox.getDaysDiffYmd('2026-12-21', '2026-12-20') === 1 &&
+  gasSandbox.getDaysDiffYmd('2026-12-22', '2026-12-20') === 2 &&
+  gasSource.includes('OUTDOOR_MIN_LEAD_TIME'),
+  'Apps Script memvalidasi minimal H-2 untuk jadwal Outdoor secara akurat'
 );
 
 console.log('Production booking logic tests passed.');

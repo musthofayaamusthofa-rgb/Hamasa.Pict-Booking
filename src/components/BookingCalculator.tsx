@@ -1877,6 +1877,29 @@ export const getOutdoorSlotCapacity = (slotTime: string, cfg?: any, branch: stri
   return 1;
 };
 
+export const OUTDOOR_MIN_LEAD_DAYS = 2;
+
+export function addDaysToYmd(ymd: string, days: number): string {
+  const match = String(ymd || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return ymd;
+  const dt = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]) + days));
+  const y = dt.getUTCFullYear();
+  const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(dt.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function isOutdoorLeadTimeValid(
+  bookingDateYmd: string,
+  todayYmd: string,
+  minLeadDays: number = OUTDOOR_MIN_LEAD_DAYS
+): boolean {
+  const cleanTarget = String(bookingDateYmd || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanTarget)) return false;
+  const minDate = addDaysToYmd(todayYmd, minLeadDays);
+  return cleanTarget >= minDate;
+}
+
 export const checkOutdoorSlotAvailability = (
   slotTime: string,
   existingBookings: { [slot: string]: number } = {},
@@ -2603,6 +2626,16 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
     [studioConfig, bookingDate, selectedBranch]
   );
   const isBookingDateClosed = activeDateOverride?.mode === 'closed_all_day';
+  const minOutdoorBookingDate = useMemo(() => addDaysToYmd(today, OUTDOOR_MIN_LEAD_DAYS), [today]);
+  const effectiveMinBookingDate = hasOutdoorSession ? minOutdoorBookingDate : today;
+  const isOutdoorLeadTimeViolated = hasOutdoorSession && Boolean(bookingDate) && !isOutdoorLeadTimeValid(bookingDate, today, OUTDOOR_MIN_LEAD_DAYS);
+
+  // Otomatis arahkan ke tanggal minimal H+2 saat memilih paket Outdoor agar tidak bisa booking dadakan
+  useEffect(() => {
+    if (hasOutdoorSession && (!bookingDate || bookingDate < minOutdoorBookingDate)) {
+      setBookingDate(minOutdoorBookingDate);
+    }
+  }, [hasOutdoorSession, bookingDate, minOutdoorBookingDate]);
 
   const outdoorTimeSlots = useMemo(() => {
     if (isBookingDateClosed) return [];
@@ -3109,6 +3142,12 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
   };
 
   const isOutdoorTimeSlotAvailable = (startSlot: string): { isAvailable: boolean; reason?: string } => {
+    if (isOutdoorLeadTimeViolated) {
+      return {
+        isAvailable: false,
+        reason: `Booking jadwal Outdoor tidak bisa dadakan — minimal H-2 (mulai ${formatIndonesianDate(minOutdoorBookingDate)})`
+      };
+    }
     if (isBookingDateClosed) {
       return {
         isAvailable: false,
@@ -3781,6 +3820,13 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       return;
     }
 
+    if (hasOutdoorSession && isOutdoorLeadTimeViolated) {
+      alert(`⚠️ Booking jadwal Outdoor tidak bisa dadakan — wajib minimal 2 hari sebelum hari H (H-2), mulai ${formatIndonesianDate(minOutdoorBookingDate)}.`);
+      setBookingDate(minOutdoorBookingDate);
+      goToStep(1);
+      return;
+    }
+
     if (hasOutdoorSession && !outdoorLocation.trim()) {
       alert((isWeddingPackage || isEventDocPackage) ? 'Lokasi acara / destinasi wajib diisi!' : 'Lokasi foto outdoor wajib diisi!');
       goToStep(1);
@@ -3836,6 +3882,13 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       alert('⚠️ Mohon pilih izin publikasi foto terlebih dahulu.');
       return;
     }
+    if (hasOutdoorSession && isOutdoorLeadTimeViolated) {
+      alert(`⚠️ Booking jadwal Outdoor tidak bisa dadakan — wajib minimal 2 hari sebelum hari H (H-2), mulai ${formatIndonesianDate(minOutdoorBookingDate)}.`);
+      setBookingDate(minOutdoorBookingDate);
+      goToStep(1);
+      return;
+    }
+
     if (hasOutdoorSession && !outdoorLocation.trim()) {
       alert((isWeddingPackage || isEventDocPackage) ? 'Lokasi acara / destinasi wajib diisi!' : 'Lokasi foto outdoor wajib diisi!');
       goToStep(1);
@@ -4742,19 +4795,26 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                       <div className="flex flex-1 items-center gap-2 flex-wrap">
                         {upcomingDays.slice(0, 5).map((item) => {
                           const isSelected = bookingDate === item.dateStr;
+                          const isLockedLeadTime = hasOutdoorSession && item.dateStr < minOutdoorBookingDate;
                           const label = item.isToday ? 'Hari Ini' : item.isTomorrow ? 'Besok' : `${item.dayName} (${item.dateNum} ${item.monthShort})`;
                           return (
                             <button
                               key={item.dateStr}
                               type="button"
-                              onClick={() => setBookingDate(item.dateStr)}
-                              className={`min-h-[40px] px-3.5 py-2 rounded-full text-[11px] font-sans font-semibold transition-all border cursor-pointer active:scale-95 flex items-center justify-center gap-1 whitespace-nowrap ${isSelected
-                                ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-xs'
-                                : 'bg-[#F2E9E4]/60 text-stone-700 border-[#E8DDD6] hover:border-[#3A3A3A]'
+                              disabled={isLockedLeadTime}
+                              title={isLockedLeadTime ? `Jadwal Outdoor minimal H-2 (mulai ${formatIndonesianDate(minOutdoorBookingDate)})` : undefined}
+                              onClick={() => {
+                                if (!isLockedLeadTime) setBookingDate(item.dateStr);
+                              }}
+                              className={`min-h-[40px] px-3.5 py-2 rounded-full text-[11px] font-sans font-semibold transition-all border flex items-center justify-center gap-1 whitespace-nowrap ${isLockedLeadTime
+                                ? 'bg-stone-100 text-stone-400 border-stone-200 opacity-60 cursor-not-allowed line-through'
+                                : isSelected
+                                  ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-xs cursor-pointer active:scale-95'
+                                  : 'bg-[#F2E9E4]/60 text-stone-700 border-[#E8DDD6] hover:border-[#3A3A3A] cursor-pointer active:scale-95'
                                 }`}
                             >
                               <span>{label}</span>
-                              {item.isWeekend && <span className="text-[10px] text-amber-600">✨</span>}
+                              {!isLockedLeadTime && item.isWeekend && <span className="text-[10px] text-amber-600">✨</span>}
                             </button>
                           );
                         })}
@@ -4766,6 +4826,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                       <div className="flex items-center gap-2 min-w-max">
                         {upcomingDays.map((item) => {
                           const isSelected = bookingDate === item.dateStr;
+                          const isLockedLeadTime = hasOutdoorSession && item.dateStr < minOutdoorBookingDate;
                           const dayOv = getDateScheduleOverride(studioConfig, item.dateStr, selectedBranch);
                           const isDayClosed = dayOv?.mode === 'closed_all_day';
                           const isDayCustom = dayOv?.mode === 'custom_slots';
@@ -4773,34 +4834,44 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                             <button
                               key={item.dateStr}
                               type="button"
-                              onClick={() => setBookingDate(item.dateStr)}
-                              className={`w-[68px] sm:w-[76px] py-2.5 px-1.5 rounded-2xl flex flex-col items-center justify-center transition-all border cursor-pointer active:scale-95 relative ${isSelected
-                                ? (isDayClosed
-                                  ? 'bg-rose-800 text-white border-rose-900 ring-2 ring-rose-300 shadow-md scale-[1.02] z-10'
-                                  : 'bg-[#3A3A3A] text-white border-[#3A3A3A] ring-2 ring-[#A9BCA7] shadow-md scale-[1.02] z-10')
-                                : isDayClosed
-                                  ? 'bg-rose-50/90 hover:bg-rose-100/80 text-rose-800 border-rose-200 opacity-85'
-                                  : item.isWeekend
-                                    ? 'bg-[#F2E9E4] hover:bg-[#EBDDD6] text-stone-800 border-[#DFCFC5]'
-                                    : 'bg-[#FDFBF7] hover:bg-white text-stone-800 border-[#E8DDD6]'
+                              disabled={isLockedLeadTime}
+                              title={isLockedLeadTime ? `Jadwal Outdoor minimal dipesan 2 hari sebelum hari H (mulai ${formatIndonesianDate(minOutdoorBookingDate)})` : undefined}
+                              onClick={() => {
+                                if (!isLockedLeadTime) setBookingDate(item.dateStr);
+                              }}
+                              className={`w-[68px] sm:w-[76px] py-2.5 px-1.5 rounded-2xl flex flex-col items-center justify-center transition-all border relative ${isLockedLeadTime
+                                ? 'bg-stone-100/90 text-stone-400 border-stone-200 opacity-55 cursor-not-allowed'
+                                : isSelected
+                                  ? (isDayClosed
+                                    ? 'bg-rose-800 text-white border-rose-900 ring-2 ring-rose-300 shadow-md scale-[1.02] z-10 cursor-pointer active:scale-95'
+                                    : 'bg-[#3A3A3A] text-white border-[#3A3A3A] ring-2 ring-[#A9BCA7] shadow-md scale-[1.02] z-10 cursor-pointer active:scale-95')
+                                  : isDayClosed
+                                    ? 'bg-rose-50/90 hover:bg-rose-100/80 text-rose-800 border-rose-200 opacity-85 cursor-pointer active:scale-95'
+                                    : item.isWeekend
+                                      ? 'bg-[#F2E9E4] hover:bg-[#EBDDD6] text-stone-800 border-[#DFCFC5] cursor-pointer active:scale-95'
+                                      : 'bg-[#FDFBF7] hover:bg-white text-stone-800 border-[#E8DDD6] cursor-pointer active:scale-95'
                                 }`}
                             >
                               {/* Day Header */}
-                              <span className={`text-[9.5px] font-mono font-bold uppercase tracking-wider ${isSelected ? (isDayClosed ? 'text-rose-200' : 'text-[#A9BCA7]') : isDayClosed ? 'text-rose-600' : item.isWeekend ? 'text-[#6E856C]' : 'text-stone-500'}`}>
+                              <span className={`text-[9.5px] font-mono font-bold uppercase tracking-wider ${isLockedLeadTime ? 'text-stone-400' : isSelected ? (isDayClosed ? 'text-rose-200' : 'text-[#A9BCA7]') : isDayClosed ? 'text-rose-600' : item.isWeekend ? 'text-[#6E856C]' : 'text-stone-500'}`}>
                                 {item.dayShort}
                               </span>
 
                               {/* Date Number */}
-                              <span className={`text-base sm:text-lg font-serif font-bold leading-tight my-0.5 ${isSelected ? 'text-white' : isDayClosed ? 'text-rose-800 line-through' : 'text-[#3A3A3A]'}`}>
+                              <span className={`text-base sm:text-lg font-serif font-bold leading-tight my-0.5 ${isLockedLeadTime ? 'text-stone-400 line-through' : isSelected ? 'text-white' : isDayClosed ? 'text-rose-800 line-through' : 'text-[#3A3A3A]'}`}>
                                 {item.dateNum}
                               </span>
 
                               {/* Month & Label */}
-                              <span className={`text-[9.5px] font-sans font-medium ${isSelected ? 'text-stone-200' : isDayClosed ? 'text-rose-700 font-bold' : 'text-stone-500'}`}>
-                                {isDayClosed ? 'Tutup' : item.isToday ? 'Hari Ini' : item.isTomorrow ? 'Besok' : item.monthShort}
+                              <span className={`text-[9.5px] font-sans font-medium ${isLockedLeadTime ? 'text-stone-400' : isSelected ? 'text-stone-200' : isDayClosed ? 'text-rose-700 font-bold' : 'text-stone-500'}`}>
+                                {isLockedLeadTime ? 'Min H-2' : isDayClosed ? 'Tutup' : item.isToday ? 'Hari Ini' : item.isTomorrow ? 'Besok' : item.monthShort}
                               </span>
 
-                              {isDayClosed ? (
+                              {isLockedLeadTime ? (
+                                <span className="absolute -top-1.5 -right-1 text-[8px] bg-stone-500 text-white px-1.5 py-0.2 rounded-full font-sans font-bold leading-tight shadow-2xs">
+                                  H-2
+                                </span>
+                              ) : isDayClosed ? (
                                 <span className="absolute -top-1.5 -right-1 text-[8px] bg-rose-600 text-white px-1.5 py-0.2 rounded-full font-sans font-bold leading-tight shadow-2xs">
                                   Libur
                                 </span>
@@ -4832,13 +4903,30 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                         </label>
                         <input
                           type="date"
-                          min={today}
+                          min={effectiveMinBookingDate}
                           value={bookingDate}
-                          onChange={(e) => setBookingDate(e.target.value)}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            if (hasOutdoorSession && val && val < minOutdoorBookingDate) {
+                              alert(`⚠️ Jadwal Outdoor tidak bisa dibooking dadakan. Minimal 2 hari sebelum hari H (H-2), mulai ${formatIndonesianDate(minOutdoorBookingDate)}.`);
+                              setBookingDate(minOutdoorBookingDate);
+                              return;
+                            }
+                            setBookingDate(val);
+                          }}
                           className="px-2.5 py-1 rounded-lg border border-[#E8DDD6] text-xs text-[#3A3A3A] font-semibold focus:outline-none focus:border-[#3A3A3A] bg-white cursor-pointer"
                         />
                       </div>
                     </div>
+
+                    {hasOutdoorSession && (
+                      <div className="pt-2 border-t border-[#F2E9E4] flex items-center gap-2 text-[11px] font-sans text-[#5C725A] bg-[#EBF2EA]/70 border border-[#A9BCA7]/50 rounded-xl px-3 py-2">
+                        <span className="shrink-0">📅</span>
+                        <span>
+                          <strong>Ketentuan Sesi Outdoor:</strong> Reservasi wajib dilakukan minimal <strong>H-2 (2 hari sebelum hari H)</strong> — tersedia mulai <strong>{formatIndonesianDate(minOutdoorBookingDate)}</strong>.
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Banner Pengumuman Jadwal Khusus Tanggal Tertentu / Studio Tutup */}

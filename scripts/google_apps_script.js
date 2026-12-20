@@ -63,6 +63,16 @@
 var SPREADSHEET_ID = '1Wahcv51L357M1K_JtJozY6JcKwZfJzUQW-JAnFH6sKg';
 var TIMEZONE = 'Asia/Jakarta';
 var PROOF_FOLDER_NAME = 'Bukti Pembayaran Alviero Studio';
+var OUTDOOR_MIN_LEAD_DAYS = 2;
+
+function getDaysDiffYmd(targetYmd, baseYmd) {
+  var tMatch = String(targetYmd || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  var bMatch = String(baseYmd || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!tMatch || !bMatch) return NaN;
+  var tUtc = Date.UTC(Number(tMatch[1]), Number(tMatch[2]) - 1, Number(tMatch[3]));
+  var bUtc = Date.UTC(Number(bMatch[1]), Number(bMatch[2]) - 1, Number(bMatch[3]));
+  return Math.round((tUtc - bUtc) / 86400000);
+}
 
 function doGet(e) {
   return handleRequest(e);
@@ -502,6 +512,19 @@ function handleBookSlot(params) {
       code: 'MISSING_OUTDOOR_LOCATION',
       message: 'Lokasi foto outdoor / acara wajib diisi.'
     });
+  }
+
+  // Aturan Minimal H-2 (2 hari sebelum hari H) untuk seluruh jadwal sesi Outdoor
+  if (outdoorTime) {
+    var todayWibYmd = Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd');
+    var outdoorLeadDiff = getDaysDiffYmd(bookingDate, todayWibYmd);
+    if (!isNaN(outdoorLeadDiff) && outdoorLeadDiff < OUTDOOR_MIN_LEAD_DAYS) {
+      return jsonResponse({
+        status: 'ERROR',
+        code: 'OUTDOOR_MIN_LEAD_TIME',
+        message: 'Booking jadwal Outdoor tidak bisa dadakan — wajib minimal ' + OUTDOOR_MIN_LEAD_DAYS + ' hari sebelum hari H (H-' + OUTDOOR_MIN_LEAD_DAYS + ').'
+      });
+    }
   }
 
   if (publicationPermission !== 'Ya' && publicationPermission !== 'Tidak') {
