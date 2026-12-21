@@ -14,8 +14,8 @@ Dokumen ini berisi seluruh memori proyek, aturan desain, struktur data, dan inst
 ---
 
 ## ⚡ 2. Aturan Eksekusi Otonom (Autonomous Execution)
-- **Izin Penuh**: Pengguna telah memberikan izin penuh kepada AI untuk menjalankan perintah terminal (`npm run build`, `npm run dev`, script PowerShell, git commit & git push) secara mandiri tanpa perlu konfirmasi manual berulang.
-- **Setiap Perubahan Kode**: Wajib divalidasi dengan `npm run build` sebelum di-push ke GitHub via `.\scripts\sync.ps1`.
+- **Izin Penuh**: Pengguna telah memberikan izin penuh kepada AI untuk menjalankan perintah terminal (`npm run build`, `npm run dev`, script PowerShell, `git commit`, `git pull`, & `git push`) secara mandiri tanpa perlu konfirmasi manual berulang.
+- **Wajib Auto Commit, Pull & Push Setiap Perubahan**: Setiap kali pengguna meminta perubahan apa pun pada proyek ini, AI **wajib** langsung memvalidasi (`npm run build` untuk perubahan kode) lalu menjalankan sinkronisasi otomatis (`git add`, `git commit`, `git pull`, `git push` ke `https://github.com/musthofayaamusthofa-rgb/Hamasa.Pict-Booking.git` branch `main`) via `.\scripts\sync.ps1` di akhir setiap tugas tanpa menunggu diminta ulang.
 
 ---
 
