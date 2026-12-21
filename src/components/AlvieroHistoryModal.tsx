@@ -45,41 +45,41 @@ export const AlvieroHistoryModal: React.FC<AlvieroHistoryModalProps> = ({
 }) => {
   const studioConfig = useStudioConfig();
   // Dukungan tombol Back fisik / Swipe Back HP (Native PWA Experience)
-  useMobileBackButton(isOpen, onClose, 'alviero-history');
+  useMobileBackButton(isOpen, onClose, 'hamasapict-history');
 
   if (!isOpen) return null;
 
   const history = (studioConfig as any).history || {};
 
   const header = history.header || {
-    tag: 'Dokumentasi Resmi Alviero Studio',
-    title: 'Sejarah & Perjalanan Alviero Studio'
+    tag: 'Dokumentasi Resmi Hamasa.Pict',
+    title: 'Sejarah & Perjalanan Hamasa.Pict'
   };
 
   const prologue = history.prologue || {
     badge: 'Awal Mula Pendirian',
     title: 'Dedikasi Mengabadikan Setiap Detik Berharga Tanpa Batas Rasa Kaku',
-    paragraph1: 'Alviero Studio Foto didirikan atas dasar kecintaan mendalam terhadap seni visual fotografi serta tekad untuk menghadirkan ruang studio yang hangat, ramah, dan bebas dari rasa canggung bagi siapa saja. Berangkat dari keresahan masyarakat bahwa sesi foto studio kerap kali terkesan kaku, mahal, dan penuh batasan, Alviero Studio hadir membawa konsep segar: "Kenyamanan maksimal, pelayanan bersahabat, dan kualitas visual setara majalah terkemuka."',
-    paragraph2: 'Sejak hari pertama berdiri di Malang, komitmen Alviero Studio tetap teguh: memberikan seluruh file asli tanpa biaya tambahan, mengutamakan pengarahan pose yang sabar dan natural, serta menyediakan tata cahaya berstandar profesional yang menonjolkan kecantikan asli setiap klien.'
+    paragraph1: 'Hamasa.Pict didirikan atas dasar kecintaan mendalam terhadap seni visual fotografi serta tekad untuk menghadirkan pengalaman pemotretan yang hangat, ramah, dan bebas dari rasa canggung bagi siapa saja. Berangkat dari keresahan bahwa sesi foto kerap kali terkesan kaku dan penuh batasan, Hamasa.Pict hadir membawa konsep segar: "Kenyamanan maksimal, pelayanan bersahabat, dan kualitas visual setara majalah terkemuka."',
+    paragraph2: 'Sejak hari pertama berdiri, komitmen Hamasa.Pict tetap teguh: memberikan seluruh file asli tanpa biaya tambahan, mengutamakan pengarahan pose yang sabar dan natural, serta menyediakan tata cahaya berstandar profesional yang menonjolkan karakter asli setiap klien.'
   };
 
-  const milestonesSectionTitle = history.milestonesSectionTitle || 'Tonggak Perjalanan Alviero Studio';
+  const milestonesSectionTitle = history.milestonesSectionTitle || 'Tonggak Perjalanan Hamasa.Pict';
   const milestones: MilestoneItem[] = history.milestones || [
     {
       id: 'milestone-1',
       icon: 'pin',
-      title: 'Lahirnya Alviero Studio 1 — Junrejo',
+      title: 'Lahirnya Hamasa.Pict — Studio 1',
       badge: 'Studio Pertama (Pusat)',
       badgeStyle: 'green',
-      description: 'Dibuka di kawasan sejuk Junrejo. Hadir dengan fasilitas ikonik Limbo Putih Seamless (Infinity Curve) tanpa batas sudut lantai, pencahayaan softbox besar berdifuser ganda, dan ruangan berdaya tampung luas yang menjadi favorit wisudawan serta keluarga besar di Malang Raya.'
+      description: 'Hadir dengan fasilitas ikonik Limbo Putih Seamless (Infinity Curve) tanpa batas sudut lantai, pencahayaan softbox besar berdifuser ganda, dan ruangan berdaya tampung luas yang menjadi favorit wisudawan serta keluarga besar.'
     },
     {
       id: 'milestone-2',
       icon: 'sparkles',
-      title: 'Ekspansi Alviero Studio 2 — Dinoyo (Gajayana)',
-      badge: 'Studio Kedua (Pusat Kota)',
+      title: 'Ekspansi Hamasa.Pict — Studio 2',
+      badge: 'Studio Kedua',
       badgeStyle: 'dark',
-      description: 'Merespons antusiasme ribuan mahasiswa dan keluarga muda di pusat Kota Malang, Alviero Studio membuka studio kedua di Ruko Gajayana Dinoyo. Menghadirkan teknologi modern Self Studio Nirkabel mandiri tanpa rasa canggung, spotlight pencahayaan warna warni (RGB), serta dekorasi tematik cream yang homey dan berkarakter.'
+      description: 'Merespons antusiasme klien, Hamasa.Pict menghadirkan konsep modern Self Studio Nirkabel mandiri tanpa rasa canggung, spotlight pencahayaan warna warni (RGB), serta dekorasi tematik cream yang homey dan berkarakter.'
     },
     {
       id: 'milestone-3',
@@ -87,11 +87,11 @@ export const AlvieroHistoryModal: React.FC<AlvieroHistoryModalProps> = ({
       title: 'Lebih dari 10.000++ Momen Berharga Terabadikan',
       badge: 'Kepercayaan Pelanggan',
       badgeStyle: 'amber',
-      description: 'Mulai dari wisuda sarjana, pernikahan & prewedding romantis, momen kehamilan ibu (maternity), ulang tahun ceria, hingga potret kebersamaan keluarga dan sahabat. Alviero Studio terus bertumbuh sebagai studio foto terpercaya dengan rating ulasan bintang 5 di Google Maps.'
+      description: 'Mulai dari wisuda sarjana, pernikahan & prewedding romantis, momen kehamilan ibu (maternity), ulang tahun ceria, hingga potret kebersamaan keluarga dan sahabat. Hamasa.Pict terus bertumbuh sebagai vendor fotografi terpercaya.'
     }
   ];
 
-  const valuesSectionTitle = history.valuesSectionTitle || 'Visi, Misi & Nilai Luhur Pelayanan Alviero Studio';
+  const valuesSectionTitle = history.valuesSectionTitle || 'Visi, Misi & Nilai Luhur Pelayanan Hamasa.Pict';
   const values: ValueItem[] = history.values || [
     {
       id: 'value-1',
@@ -115,7 +115,7 @@ export const AlvieroHistoryModal: React.FC<AlvieroHistoryModalProps> = ({
 
   const quote = history.quote || {
     text: '"Bagi kami, setiap jepretan bukan sekadar gambar, melainkan prasasti kenangan indah yang akan Anda tersenyumi kembali di masa depan."',
-    author: '— Tim Manajemen Alviero Studio Foto Malang'
+    author: '— Tim Manajemen Hamasa.Pict'
   };
 
   const operationalHoursText = studioConfig.operationalHours 

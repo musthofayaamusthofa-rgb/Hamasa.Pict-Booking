@@ -335,7 +335,7 @@ export const PhotoStripCustomizer: React.FC = () => {
             Fitur Kustomisasi Photo Strip Sedang Dinonaktifkan
           </h2>
           <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto">
-            Silakan hubungi Admin Alviero Studio atau lihat katalog paket foto kami.
+            Silakan hubungi Admin Hamasa.Pict atau lihat katalog paket foto kami.
           </p>
         </div>
       </section>
@@ -351,10 +351,10 @@ export const PhotoStripCustomizer: React.FC = () => {
           <span>{stripConfig.badgeText || 'Interactive Photo Grid Customizer & Live Frame Generator'}</span>
         </div>
         <h2 className="text-xl sm:text-3xl font-black text-[#3A3A3A] tracking-tight">
-          {stripConfig.title || 'Kustomisasi Grid & Bingkai Alviero'}
+          {stripConfig.title || 'Kustomisasi Grid & Bingkai Hamasa.Pict'}
         </h2>
         <p className="text-xs sm:text-sm text-stone-600 leading-relaxed px-2">
-          {stripConfig.subtitle || 'Pilih tata letak format 3R/4R, tentukan tema warna bingkai resmi Alviero Studio, posisikan foto secara utuh, dan unduh hasil PNG siap cetak!'}
+          {stripConfig.subtitle || 'Pilih tata letak format 3R/4R, tentukan tema warna bingkai resmi Hamasa.Pict, posisikan foto secara utuh, dan unduh hasil PNG siap cetak!'}
         </p>
       </div>
 
@@ -685,10 +685,10 @@ export const PhotoStripCustomizer: React.FC = () => {
               );
             })}
 
-            {/* 2. Official Alviero Studio Frame Overlay PNG (Crisp & Pixel-Perfect) */}
+            {/* 2. Official Hamasa.Pict Frame Overlay PNG (Crisp & Pixel-Perfect) */}
             <img
               src={overlayImageUrl}
-              alt="Alviero Frame Overlay"
+              alt="Hamasa.Pict Frame Overlay"
               className="absolute inset-0 w-full h-full object-fill pointer-events-none z-10"
             />
           </div>

@@ -44,7 +44,7 @@ interface StudioGalleryPhoto {
 /**
  * Komponen Spotlight Foto Utama Fasilitas & Background
  * Menampilkan preview foto utama dari setiap bagian (Background, Fasilitas, dan Peralatan Studio)
- * untuk menarik perhatian klien saat pertama kali membuka menu mobile Alviero Studio.
+ * untuk menarik perhatian klien saat pertama kali membuka menu mobile Hamasa.Pict.
  */
 interface StudioFacilitySpotlightBannerProps {
   selectedBranch: StudioBranch;
@@ -550,12 +550,12 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
     }
     if (list.length === 0) {
       list = [
-        'Follow salah satu akun Instagram kami (@alviero.selfstudio, @alvierostudiofoto, @alviero.graduation, atau @alvierowedding) — 1 akun untuk 1x booking.',
-        'Tag 3 temanmu di kolom komentar feed Instagram @alviero.selfstudio.',
-        'Share di Instagram kamu (story/feed/reels) & tag @alviero.selfstudio, lalu like minimal 1 postingan kami.',
-        'Simpan nomor WhatsApp Alviero Studio di kontak HP kamu.',
+        'Follow akun Instagram resmi kami (@hamasa.pict) — 1 akun untuk 1x booking.',
+        'Tag 3 temanmu di kolom komentar feed Instagram @hamasa.pict.',
+        'Share di Instagram kamu (story/feed/reels) & tag @hamasa.pict, lalu like minimal 1 postingan kami.',
+        'Simpan nomor WhatsApp Hamasa.Pict di kontak HP kamu.',
         'Konfirmasi ke admin WhatsApp setelah memenuhi syarat & ketentuan untuk klaim all file softfile Google Drive.',
-        'Bonus: Free cetak 1 lembar polaroid tambahan jika memberi rating bintang 5 dan ulasan positif di Google Maps Alviero Studio Foto!'
+        'Bonus: Free cetak 1 lembar polaroid tambahan jika memberi rating bintang 5 dan ulasan positif di Google Maps Hamasa.Pict!'
       ];
     }
     setActiveSnkModalPkg({
@@ -570,7 +570,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
     const extracted = vendors.flatMap((v: any) =>
       (v.kebayas || []).map((k: any) => ({
         ...k,
-        vendorName: v.name || 'Alviero Studio',
+        vendorName: v.name || 'Hamasa.Pict',
         vendorId: v.id || 'novita'
       }))
     );
@@ -578,14 +578,14 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
     // Fallback warna resmi studio jika data vendor belum diisi
     return [
-      { id: 'kebaya-sage', name: 'Sage Green', hex: '#8FA38D', tag: 'Best Seller Wisuda', desc: 'Hijau sage pastel redup berpadu brokat payet halus timbul. Sangat fotogenik di studio foto dan menjadi warna terfavorit para wisudawati.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 12, vendorName: 'Alviero Wardrobe' },
-      { id: 'kebaya-nude', name: 'Nude Cream', hex: '#D8B89E', tag: 'Warm Natural', desc: 'Nuansa krem nude hangat yang menyatu lembut dengan warna kulit alami. Memberi kesan anggun, bersih, dan memancarkan aura natural.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 10, vendorName: 'Alviero Wardrobe' },
-      { id: 'kebaya-maroon', name: 'Maroon Bold', hex: '#7A1C29', tag: 'Bold Elegance', desc: 'Merah maroon anggun berkarakter mewah. Pilihan sempurna untuk sesi foto wisuda resmi, lamaran, maupun foto keluarga.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 8, vendorName: 'Alviero Wardrobe' },
-      { id: 'kebaya-navy', name: 'Navy Blue', hex: '#1D2A44', tag: 'Exclusive Modern', desc: 'Biru navy tua berkilau payet kristal mewah. Kontras sangat tajam dan memukau di bawah pencahayaan softbox studio.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 8, vendorName: 'Alviero Wardrobe' },
-      { id: 'kebaya-black', name: 'Black Royal', hex: '#242424', tag: 'Royal Classic', desc: 'Hitam elegan mewah klasik dengan aksen payet berkilau. Memberikan efek siluet tubuh yang ramping, tegas, dan berwibawa.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 6, vendorName: 'Alviero Wardrobe' },
-      { id: 'kebaya-gold', name: 'Champagne Gold', hex: '#C8A34A', tag: 'Glamour Luxury', desc: 'Kuning keemasan berpayet timbul premium. Memancarkan aura megah, cerah, dan berkelas khas pesta formal.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 6, vendorName: 'Alviero Wardrobe' },
-      { id: 'kebaya-silver', name: 'Silver Lilac', hex: '#B8BAC2', tag: 'Chic Futuristic', desc: 'Abu-abu perak berkilau dingin yang modern dan bersih. Tampil sangat modis dan kekinian untuk konsep wisuda minimalis.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 8, vendorName: 'Alviero Wardrobe' },
-      { id: 'kebaya-dusty-pink', name: 'Dusty Pink', hex: '#DDA7A5', tag: 'Sweet Feminine', desc: 'Merah muda dusty lembut feminin yang memancarkan pesona manis, muda, dan ceria.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 7, vendorName: 'Alviero Wardrobe' }
+      { id: 'kebaya-sage', name: 'Sage Green', hex: '#8FA38D', tag: 'Best Seller Wisuda', desc: 'Hijau sage pastel redup berpadu brokat payet halus timbul. Sangat fotogenik di studio foto dan menjadi warna terfavorit para wisudawati.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 12, vendorName: 'Hamasa.Pict Wardrobe' },
+      { id: 'kebaya-nude', name: 'Nude Cream', hex: '#D8B89E', tag: 'Warm Natural', desc: 'Nuansa krem nude hangat yang menyatu lembut dengan warna kulit alami. Memberi kesan anggun, bersih, dan memancarkan aura natural.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 10, vendorName: 'Hamasa.Pict Wardrobe' },
+      { id: 'kebaya-maroon', name: 'Maroon Bold', hex: '#7A1C29', tag: 'Bold Elegance', desc: 'Merah maroon anggun berkarakter mewah. Pilihan sempurna untuk sesi foto wisuda resmi, lamaran, maupun foto keluarga.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 8, vendorName: 'Hamasa.Pict Wardrobe' },
+      { id: 'kebaya-navy', name: 'Navy Blue', hex: '#1D2A44', tag: 'Exclusive Modern', desc: 'Biru navy tua berkilau payet kristal mewah. Kontras sangat tajam dan memukau di bawah pencahayaan softbox studio.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 8, vendorName: 'Hamasa.Pict Wardrobe' },
+      { id: 'kebaya-black', name: 'Black Royal', hex: '#242424', tag: 'Royal Classic', desc: 'Hitam elegan mewah klasik dengan aksen payet berkilau. Memberikan efek siluet tubuh yang ramping, tegas, dan berwibawa.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 6, vendorName: 'Hamasa.Pict Wardrobe' },
+      { id: 'kebaya-gold', name: 'Champagne Gold', hex: '#C8A34A', tag: 'Glamour Luxury', desc: 'Kuning keemasan berpayet timbul premium. Memancarkan aura megah, cerah, dan berkelas khas pesta formal.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 6, vendorName: 'Hamasa.Pict Wardrobe' },
+      { id: 'kebaya-silver', name: 'Silver Lilac', hex: '#B8BAC2', tag: 'Chic Futuristic', desc: 'Abu-abu perak berkilau dingin yang modern dan bersih. Tampil sangat modis dan kekinian untuk konsep wisuda minimalis.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 8, vendorName: 'Hamasa.Pict Wardrobe' },
+      { id: 'kebaya-dusty-pink', name: 'Dusty Pink', hex: '#DDA7A5', tag: 'Sweet Feminine', desc: 'Merah muda dusty lembut feminin yang memancarkan pesona manis, muda, dan ceria.', sizes: ['S', 'M', 'L', 'XL', 'XXL'], totalStock: 7, vendorName: 'Hamasa.Pict Wardrobe' }
     ];
   }, [studioConfig]);
 
@@ -1459,7 +1459,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
         edit: 'Template Kolase Siap Cetak',
         print: 'Softfile Only (Cetak opsional)',
         fileDelivery: 'All File via Google Drive',
-        note: '*Syarat mudah: follow IG @alviero.selfstudio & tag 3 teman di feed',
+        note: '*Syarat mudah: follow IG @hamasa.pict & tag 3 teman di feed',
         imageUrl: '/images/packages/spesial_narsis_1791787912728.jpg'
       },
       {
@@ -1576,11 +1576,8 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
   // Social Media Links (From Figma Footer)
   const socialLinks = [
-    { label: '@alvierostudiofoto', icon: 'tiktok', url: 'https://tiktok.com/@alvierostudiofoto' },
-    { label: '@alvierostudiofoto', icon: 'instagram', url: 'https://instagram.com/alvierostudiofoto' },
-    { label: '@alviero.selfstudio', icon: 'instagram', url: 'https://instagram.com/alviero.selfstudio' },
-    { label: '@alviero.graduation', icon: 'instagram', url: 'https://instagram.com/alviero.graduation' },
-    { label: '@alviero.wedding', icon: 'instagram', url: 'https://instagram.com/alviero.wedding' }
+    { label: '@hamasa.pict', icon: 'tiktok', url: 'https://tiktok.com/@hamasa.pict' },
+    { label: '@hamasa.pict', icon: 'instagram', url: 'https://instagram.com/hamasa.pict' }
   ];
 
   // Pertanyaan Umum (FAQ) Data
@@ -1603,7 +1600,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
     },
     {
       q: 'Apakah saya bisa membawa binatang peliharaan (Pet-friendly)?',
-      a: 'Bisa! Alviero Studio menyambut binatang peliharaan kucing/anjing kecil selama membawa alas pampers/kandang saat masuk studio.'
+      a: 'Bisa! Hamasa.Pict menyambut binatang peliharaan kucing/anjing kecil selama membawa alas pampers/kandang saat masuk studio.'
     },
     {
       q: 'Apakah soft file foto asli resolusi tinggi diberikan gratis?',
@@ -1625,7 +1622,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
       imageUrl: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85',
       description: 'Ruang studio yang rapi, luas, dan nyaman untuk sesi foto personal, keluarga, grup, maupun self studio.',
       conceptNote: 'Area utama dapat disesuaikan untuk kebutuhan pemotretan dan aktivitas klien.',
-      tags: ['#RuangStudio', '#StudioNyaman', '#FasilitasAlviero']
+      tags: ['#RuangStudio', '#StudioNyaman', '#FasilitasHamasaPict']
     },
     {
       id: 'facility-makeup-room',
@@ -1709,7 +1706,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
       imageUrl: 'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1000&q=85',
       description: 'Informasi akses lokasi dan area parkir untuk membantu kedatangan klien ke studio.',
       conceptNote: 'Detail alamat dan petunjuk arah tersedia pada menu Lokasi.',
-      tags: ['#AksesStudio', '#Parkir', '#LokasiAlviero']
+      tags: ['#AksesStudio', '#Parkir', '#LokasiHamasaPict']
     }
   ];
 
@@ -2054,7 +2051,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
             />
           </div>
           <div className="pt-1 text-center">
-            <div style={{ color: textColor }} className="text-[8px] font-black tracking-widest leading-none">ALVIERO</div>
+            <div style={{ color: textColor }} className="text-[8px] font-black tracking-widest leading-none">HAMASA.PICT</div>
             <div style={{ color: isDark ? '#94A3B8' : '#64748B' }} className="text-[6.5px] font-bold tracking-wider">STUDIO</div>
           </div>
         </div>
@@ -2079,7 +2076,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
             ))}
           </div>
           <div className="pt-1 text-center">
-            <div style={{ color: textColor }} className="text-[7.5px] font-black tracking-widest leading-none">ALVIERO</div>
+            <div style={{ color: textColor }} className="text-[7.5px] font-black tracking-widest leading-none">HAMASA.PICT</div>
             <div style={{ color: isDark ? '#94A3B8' : '#64748B' }} className="text-[6.5px] font-bold tracking-wider">STUDIO</div>
           </div>
         </div>
@@ -2104,7 +2101,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
             ))}
           </div>
           <div className="pt-1 text-center">
-            <div style={{ color: textColor }} className="text-[7.5px] font-black tracking-widest leading-none">ALVIERO</div>
+            <div style={{ color: textColor }} className="text-[7.5px] font-black tracking-widest leading-none">HAMASA.PICT</div>
             <div style={{ color: isDark ? '#94A3B8' : '#64748B' }} className="text-[6.5px] font-bold tracking-wider">STUDIO</div>
           </div>
         </div>
@@ -2128,14 +2125,14 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
           </div>
         ))}
         <div className="pt-1 text-center">
-          <div style={{ color: textColor }} className="text-[7.5px] font-black tracking-widest leading-none">ALVIERO</div>
+          <div style={{ color: textColor }} className="text-[7.5px] font-black tracking-widest leading-none">HAMASA.PICT</div>
           <div style={{ color: isDark ? '#94A3B8' : '#64748B' }} className="text-[6.5px] font-bold tracking-wider">STUDIO</div>
         </div>
       </div>
     );
   };
 
-  // Helper render kartu paket mewah standar Alviero (Sesuai Desain Acuan Foto 1)
+  // Helper render kartu paket mewah standar Hamasa.Pict (Sesuai Desain Acuan Foto 1)
   const renderLuxuryPackageCard = (pkg: any, idx: number, defaultNote = '*Harap konfirmasi jadwal terlebih dahulu') => {
     const badgeColorClass =
       idx === 0
@@ -2320,10 +2317,10 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
           <div>
             <h2 className="font-serif font-bold text-sm sm:text-base text-[#3A3A3A] uppercase tracking-wide leading-tight">
               {isWeddingOnlyMode
-                ? 'Pricelist Wedding & Prewedding Alviero Studio'
+                ? 'Pricelist Wedding & Prewedding Hamasa.Pict'
                 : isEventDocOnlyMode
-                  ? 'Pricelist Event Dokumentasi Alviero Studio'
-                  : 'Katalog Resmi & Fasilitas Alviero Studio'}
+                  ? 'Pricelist Event Dokumentasi Hamasa.Pict'
+                  : 'Katalog Resmi & Fasilitas Hamasa.Pict'}
             </h2>
             <p className="text-[11px] sm:text-xs text-stone-500 font-sans">
               {isWeddingOnlyMode
@@ -2725,11 +2722,11 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                 </div>
               </div>
 
-              {/* Logo Utama & Tagline (Logo Resmi Alviero Studio) */}
+              {/* Logo Utama & Tagline (Logo Resmi Hamasa.Pict) */}
               <div className={`w-full pt-4 mt-1 border-t border-slate-200/80 space-y-2 flex flex-col items-center justify-center ${isSelfStudioOnlyMode ? 'hidden md:flex' : ''}`}>
                 <img
                   src="/images/alviero-logo-official.png"
-                  alt="Alviero Studio"
+                  alt="Hamasa.Pict"
                   className="h-14 sm:h-16 max-w-[220px] sm:max-w-[260px] w-auto object-contain transition-transform duration-300 hover:scale-105"
                   loading="lazy"
                 />
@@ -2993,10 +2990,10 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           <Sparkles className="w-3 h-3 text-[#5C725A]" />
                           SELF PHOTO STUDIO 2026
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400 font-serif">Studio 1 & 2 Alviero</span>
+                        <span className="text-[11px] font-medium text-slate-400 font-serif">Studio 1 & 2 Hamasa.Pict</span>
                       </div>
                       <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
-                        Pricelist Self Studio Alviero
+                        Pricelist Self Studio Hamasa.Pict
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
                         Bebas berekspresi sepuasnya tanpa rasa canggung di private booth profesional dengan wireless remote shutter otomatis, pencahayaan studio estetik, dan cetakan kolase siap bawa pulang.
@@ -3092,7 +3089,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                   const isSpecial = pid.includes('special') || pid.includes('spesial');
                                   const isSpotlight = pid.includes('spotlight');
                                   const defaultNote = isSpecial
-                                    ? '*Wajib follow & tag salah satu akun IG Alviero Studio'
+                                    ? '*Wajib follow & tag akun IG Hamasa.Pict'
                                     : isSpotlight
                                       ? '*Dilengkapi lampu spotlight warna untuk nuansa sinematik artistik'
                                       : '*Tanpa syarat & ketentuan, bebas berekspresi sepuasnya';
@@ -3135,23 +3132,23 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                             <ul className="space-y-2 text-xs font-century text-slate-700 leading-relaxed">
                               <li className="flex items-start gap-2">
                                 <span className="text-[#5C725A] font-bold shrink-0">•</span>
-                                <span>Follow salah satu akun Instagram kami (<strong>@alviero.selfstudio</strong>, <strong>@alvierostudiofoto</strong>, <strong>@alviero.graduation</strong>, atau <strong>@alvierowedding</strong>) — <em>1 akun untuk 1x booking</em>.</span>
+                                <span>Follow akun Instagram resmi kami (<strong>@hamasa.pict</strong>) — <em>1 akun untuk 1x booking</em>.</span>
                               </li>
                               <li className="flex items-start gap-2">
                                 <span className="text-[#5C725A] font-bold shrink-0">•</span>
-                                <span><strong>Tag 3 temanmu</strong> di kolom komentar feed Instagram <strong>@alviero.selfstudio</strong>.</span>
+                                <span><strong>Tag 3 temanmu</strong> di kolom komentar feed Instagram <strong>@hamasa.pict</strong>.</span>
                               </li>
                               <li className="flex items-start gap-2">
                                 <span className="text-[#5C725A] font-bold shrink-0">•</span>
-                                <span>Share di Instagram kamu (story/feed/reels) & <strong>tag @alviero.selfstudio</strong>, lalu beri like pada minimal 1 postingan kami.</span>
+                                <span>Share di Instagram kamu (story/feed/reels) & <strong>tag @hamasa.pict</strong>, lalu beri like pada minimal 1 postingan kami.</span>
                               </li>
                               <li className="flex items-start gap-2">
                                 <span className="text-[#5C725A] font-bold shrink-0">•</span>
-                                <span>Simpan nomor WhatsApp Alviero Studio di kontak HP kamu.</span>
+                                <span>Simpan nomor WhatsApp Hamasa.Pict di kontak HP kamu.</span>
                               </li>
                               <li className="flex items-start gap-2">
                                 <span className="text-[#5C725A] font-bold shrink-0">•</span>
-                                <span className="text-[#3D6345] font-semibold">🎁 Bonus: <strong>Free Cetak 1 Polaroid Tambahan</strong> jika memberikan <strong>Rating Bintang 5 & Ulasan Positif di Google Maps</strong> Alviero Studio Foto!</span>
+                                <span className="text-[#3D6345] font-semibold">🎁 Bonus: <strong>Free Cetak 1 Polaroid Tambahan</strong> jika memberikan <strong>Rating Bintang 5 & Ulasan Positif di Google Maps</strong> Hamasa.Pict!</span>
                               </li>
                             </ul>
                           </div>
@@ -3263,7 +3260,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                                     packageName: gl.title || 'Self Studio Grid Cetak',
                                                     imageUrl: item.previewImage,
                                                     description: item.title || `Format cetak ${gl.formatBadge || 'Photo Strip'} siap bawa pulang`,
-                                                    conceptNote: `Ukuran & Desain Grid Cetak Alviero Studio`
+                                                    conceptNote: `Ukuran & Desain Grid Cetak Hamasa.Pict`
                                                   } as any);
                                                 }}
                                                 className="w-full p-2 pb-3 rounded-lg shadow-md border border-black/10 flex flex-col items-center space-y-1.5 transition-transform duration-300 group-hover:scale-103 group-hover:shadow-xl overflow-hidden cursor-pointer bg-white relative"
@@ -3336,7 +3333,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           <Sparkles className="w-3 h-3 text-[#5C725A]" />
                           COLLECTION 2026
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400 font-serif">Alviero Studio</span>
+                        <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
                         Pricelist Undangan Digital Website
@@ -3386,7 +3383,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           <Sparkles className="w-3 h-3 text-[#5C725A]" />
                           COLLECTION 2026
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400 font-serif">Alviero Studio</span>
+                        <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
                         Pricelist Sewa Studio Hourly
@@ -3451,7 +3448,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           <Sparkles className="w-3 h-3 text-[#5C725A]" />
                           COLLECTION 2026
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400 font-serif">Alviero Studio</span>
+                        <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
                         Pricelist Prewedding Studio & Bundling
@@ -3541,7 +3538,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           <Sparkles className="w-3 h-3 text-[#5C725A]" />
                           COLLECTION 2026
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400 font-serif">Alviero Studio</span>
+                        <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
                         Pricelist Couple Romance Studio
@@ -3591,7 +3588,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           <Sparkles className="w-3 h-3 text-[#5C725A]" />
                           COLLECTION 2026
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400 font-serif">Alviero Studio</span>
+                        <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
                         Pricelist Personal Portrait Studio
@@ -3641,7 +3638,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           <Sparkles className="w-3 h-3 text-[#5C725A]" />
                           COLLECTION 2026
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400 font-serif">Alviero Studio</span>
+                        <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
                         Pricelist Maternity Studio
@@ -3691,7 +3688,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           <Sparkles className="w-3 h-3 text-[#5C725A]" />
                           COLLECTION 2026
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400 font-serif">Alviero Studio</span>
+                        <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
                         Pricelist Birthday Celebration Studio
@@ -3791,7 +3788,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           <Sparkles className="w-3 h-3 text-[#5C725A]" />
                           COLLECTION 2026
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400 font-serif">Alviero Studio</span>
+                        <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
                         Pricelist Family Photo Studio
@@ -3856,7 +3853,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           <Sparkles className="w-3 h-3 text-[#5C725A]" />
                           COLLECTION 2026
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400 font-serif">Alviero Studio</span>
+                        <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
                         Pricelist Group Photo Studio
@@ -3951,7 +3948,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           <Sparkles className="w-3 h-3 text-[#5C725A]" />
                           COLLECTION 2026
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400 font-serif">Alviero Studio</span>
+                        <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
                         Pricelist Pass Foto Studio
@@ -4017,15 +4014,15 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           <Sparkles className="w-3 h-3 text-[#5C725A]" />
                           COLLECTION 2026
                         </span>
-                        <span className="text-[11px] font-medium text-slate-400 font-serif">Alviero Studio</span>
+                        <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
                         {activeMenuCategory === 'grad-outdoor' ? 'Pricelist Wisuda Outdoor Kampus' : 'Pricelist Graduation Studio'}
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
                         {activeMenuCategory === 'grad-outdoor'
-                          ? 'Abadikan momen kelulusan bersejarah Anda bersama sahabat & keluarga di area kampus dengan fotografer profesional Alviero Studio.'
-                          : 'Abadikan momen kelulusan bersejarah Anda bersama keluarga & sahabat dengan pencahayaan studio mewah dan fotografer profesional Alviero Studio.'}
+                          ? 'Abadikan momen kelulusan bersejarah Anda bersama sahabat & keluarga di area kampus dengan fotografer profesional Hamasa.Pict.'
+                          : 'Abadikan momen kelulusan bersejarah Anda bersama keluarga & sahabat dengan pencahayaan studio mewah dan fotografer profesional Hamasa.Pict.'}
                       </p>
                     </div>
 
@@ -4816,7 +4813,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <div className="text-center space-y-1 pb-2 border-b border-slate-100">
                           <div className="flex items-center justify-center gap-1.5 mb-1">
                             <div className="font-black text-xs text-slate-900 tracking-widest leading-none uppercase">
-                              ALVIERO STUDIO
+                              HAMASA.PICT
                             </div>
                           </div>
                           <h3 className="font-black text-xl sm:text-2xl text-slate-900 tracking-wider uppercase">
@@ -4900,7 +4897,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <div className="text-center space-y-1 pb-2 border-b border-[#e2d0bd]">
                           <div className="flex items-center justify-center gap-1.5 mb-1">
                             <div className="font-black text-xs text-amber-900 tracking-widest leading-none uppercase">
-                              ALVIERO STUDIO
+                              HAMASA.PICT
                             </div>
                           </div>
                           <h3 className="font-serif font-black text-xl sm:text-3xl text-amber-950 tracking-wider uppercase">
@@ -4966,7 +4963,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <div className="text-center space-y-1 pb-2 border-b border-[#c2d3e5]">
                           <div className="flex items-center justify-center gap-1.5 mb-1">
                             <div className="font-black text-xs text-slate-800 tracking-widest leading-none uppercase">
-                              ALVIERO STUDIO
+                              HAMASA.PICT
                             </div>
                           </div>
                           <h3 className="font-serif font-black text-xl sm:text-3xl text-slate-900 tracking-wider uppercase">
@@ -5103,7 +5100,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 <Sparkles className="w-3 h-3 text-[#8A5A36]" />
                                 {wHeader.tag || 'COLLECTION 2026 • WARDROBE STUDIO'}
                               </span>
-                              <span className="text-[11px] font-medium text-slate-400 font-serif">Alviero Studio</span>
+                              <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                             </div>
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                               <div>
@@ -5242,7 +5239,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         const sizesList: string[] = Array.isArray(item.sizes) && item.sizes.length > 0 ? item.sizes : ['S', 'M', 'L', 'XL', 'XXL'];
                         const hexColor = item.hex || '#8FA38D';
                         const waText = encodeURIComponent(
-                          `Halo Admin Alviero Studio (${currentBranchInfo.name}), saya ingin menanyakan ketersediaan dan sewa busana Kebaya warna ${item.name} untuk sesi foto.`
+                          `Halo Admin Hamasa.Pict (${currentBranchInfo.name}), saya ingin menanyakan ketersediaan dan sewa busana Kebaya warna ${item.name} untuk sesi foto.`
                         );
                         const waUrl = `https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')}?text=${waText}`;
 
@@ -5363,13 +5360,13 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           Ingin Konsultasi Konsep Gaun &amp; Fitting di Studio?
                         </h4>
                         <p className="text-xs text-stone-600 font-century">
-                          Tim Alviero Studio siap membantu Anda memilih perpaduan warna kebaya, gaun wisuda, kain jarik, hingga riasan MUA yang paling cocok dengan warna kulit dan tema pemotretan Anda.
+                          Tim Hamasa.Pict siap membantu Anda memilih perpaduan warna kebaya, gaun wisuda, kain jarik, hingga riasan MUA yang paling cocok dengan warna kulit dan tema pemotretan Anda.
                         </p>
                       </div>
 
                       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
                         <a
-                          href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')}?text=Halo%20Admin%20Alviero%20Studio%20(${encodeURIComponent(currentBranchInfo.name)}),%20saya%20ingin%20konsultasi%20mengenai%20sewa%20Kebaya%20dan%20Gaun.`}
+                          href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')}?text=Halo%20Admin%20Hamasa.Pict%20(${encodeURIComponent(currentBranchInfo.name)}),%20saya%20ingin%20konsultasi%20mengenai%20sewa%20Kebaya%20dan%20Gaun.`}
                           target="_blank"
                           rel="noreferrer"
                           className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#2A2A2A] hover:bg-black text-white font-serif font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer active:scale-95"
@@ -5543,7 +5540,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')
                       ).replace(/[^\d]/g, '');
                       const companyProfileWaUrl = `https://wa.me/${branchWaRaw}?text=${encodeURIComponent(
-                        `Halo Admin Alviero ${currentBranchInfo.shortName}, saya ingin konsultasi & meminta penawaran khusus untuk layanan *Company Profile* (Foto / Video Perusahaan / Instansi).`
+                        `Halo Admin Hamasa.Pict ${currentBranchInfo.shortName}, saya ingin konsultasi & meminta penawaran khusus untuk layanan *Company Profile* (Foto / Video Perusahaan / Instansi).`
                       )}`;
 
                       return (
@@ -6188,7 +6185,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
                 {/* Footer Modal */}
                 <div className="pt-3 border-t border-[#3A3A3A] flex items-center justify-between text-xs text-stone-400 font-sans">
-                  <span>Alviero Studio Foto © 2026</span>
+                  <span>Hamasa.Pict © 2026</span>
                   <button
                     onClick={() => setActiveModalPhoto(null)}
                     className="px-4 py-2 bg-[#3A3A3A] hover:bg-[#4A4A4A] text-[#A9BCA7] hover:text-white font-serif font-bold text-xs uppercase tracking-wider border border-[#5A5A5A] transition-colors cursor-pointer active:scale-95"
@@ -6235,7 +6232,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
               </div>
 
               <div className="pt-2 border-t border-[#3A3A3A] flex items-center justify-between text-xs text-stone-400 font-sans">
-                <span>Alviero Studio Foto © 2026</span>
+                <span>Hamasa.Pict © 2026</span>
                 <button
                   onClick={() => setActiveModalSheet(null)}
                   className="text-[#A9BCA7] hover:text-white font-serif font-bold text-xs uppercase tracking-wider cursor-pointer p-1"
@@ -6436,7 +6433,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
               <div className="bg-[#F2F7F1] border border-[#CDE0CB] rounded-xl p-3 text-[11px] text-[#2D452B] font-century flex items-center gap-2">
                 <span className="text-sm shrink-0">💡</span>
                 <span>
-                  Tunjukkan bukti tangkapan layar (screenshot) saat konfirmasi WhatsApp kepada admin studio Alviero untuk klaim seluruh file softfile.
+                  Tunjukkan bukti tangkapan layar (screenshot) saat konfirmasi WhatsApp kepada admin Hamasa.Pict untuk klaim seluruh file softfile.
                 </span>
               </div>
             </div>

@@ -112,7 +112,7 @@ export function useMobileBackButton(
       if (cancelled) return;
 
       const stateData = {
-        isAlvieroModal: true,
+        isHamasaModal: true,
         modalId: id,
         modalToken: token,
         timestamp: Date.now(),

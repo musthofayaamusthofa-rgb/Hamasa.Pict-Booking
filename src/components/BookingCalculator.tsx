@@ -605,7 +605,7 @@ export const getPackagePastelTheme = (pkg?: { id?: string; category?: string; na
       };
 
     case 'self-studio':
-      // Pastel Dusty Sage Alviero
+      // Pastel Dusty Sage Hamasa.Pict
       return {
         key: 'self-studio',
         categoryLabel: 'Self Studio',
@@ -2480,7 +2480,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
   const bookingSubmissionInFlight = useRef(false);
   const bookingIdRef = useRef<string | null>(null);
 
-  const PENDING_BOOKINGS_STORAGE_KEY = 'alviero_pending_bookings_v1';
+  const PENDING_BOOKINGS_STORAGE_KEY = 'hamasapict_pending_bookings_v1';
 
   const readPendingBookingsQueue = (): any[] => {
     try {
@@ -3516,7 +3516,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
           id: v.id || v.name,
           name: v.name || 'Vendor MUA',
           specialty: v.tagline || 'Makeup & Styling Studio',
-          location: 'Alviero Studio',
+          location: 'Hamasa.Pict',
           priceStart: prices.length > 0 ? Math.min(...prices) : 0,
           services
         };
@@ -3611,7 +3611,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
     renderDynamicQrisPosterDataUrl({
       staticPayload: paymentConfig.qrisStaticPayload,
       amount: dpAmount,
-      referenceLabel: currentPackage?.name || 'Alviero Studio'
+      referenceLabel: currentPackage?.name || 'Hamasa.Pict'
     })
       .then((res) => {
         if (!cancelled) setDynamicQrisDataUrl(res.dataUrl);
@@ -3753,7 +3753,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
   const generateWhatsAppMessageText = () => {
     const lines: string[] = [];
 
-    lines.push('*HALO ADMIN ALVIERO STUDIO FOTO!*');
+    lines.push('*HALO ADMIN HAMASA.PICT!*');
     lines.push('Saya mau reservasi/booking sesi foto dengan rincian berikut:');
     lines.push(`• No. E-Invoice: *${generateInvoiceNumber(getBookingId(), bookingDate)}*`);
     lines.push('');
@@ -3848,7 +3848,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
     const paymentMethodLabel = paymentMethod === 'bca'
       ? `Transfer ${paymentConfig.bcaBankName || 'Bank BCA'} (No. Rek ${paymentConfig.bcaAccountNumber || '0113324021'} a.n ${paymentConfig.bcaAccountName || 'Muhammad Azzam Fakhri'})`
-      : 'QRIS Resmi Alviero Studio';
+      : 'QRIS Resmi Hamasa.Pict';
 
     lines.push('');
     lines.push(`*METODE PEMBAYARAN:* ${paymentOption === 'dp' ? `DP 50% (Rp ${dpAmount.toLocaleString('id-ID')})` : `LUNAS FULL (Rp ${grandTotal.toLocaleString('id-ID')})`} via ${paymentMethodLabel}`);
@@ -4248,7 +4248,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       remainingAmount: remainingDueAmount,
       paymentMethodLabel: paymentMethod === 'bca'
         ? `Transfer BCA ${paymentConfig.bcaAccountNumber || '0113324021'}`
-        : (qrisFeePercent > 0 ? `QRIS Alviero (Fee ${qrisFeePercentLabel}%)` : 'QRIS Alviero'),
+        : (qrisFeePercent > 0 ? `QRIS Hamasa.Pict (Fee ${qrisFeePercentLabel}%)` : 'QRIS Hamasa.Pict'),
       proofUploaded: proofUploadedInPhase1
     };
 
@@ -4415,7 +4415,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                 </h3>
                 <p className="text-[10.5px] sm:text-xs text-stone-300 font-sans tracking-wide truncate">
                   <span className="sm:hidden">Konfirmasi Otomatis via WhatsApp</span>
-                  <span className="hidden sm:inline">Alviero Studio Foto • Konfirmasi Cepat &amp; Otomatis via WhatsApp</span>
+                  <span className="hidden sm:inline">Hamasa.Pict • Konfirmasi Cepat &amp; Otomatis via WhatsApp</span>
                 </p>
               </div>
             </div>
@@ -4509,7 +4509,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           : 'bg-[#F2E9E4]/60 text-stone-700 border-[#E8DDD6] hover:border-[#3A3A3A]'
                           }`}
                       >
-                        {b.shortName.replace('Alviero Studio — ', '')}
+                        {b.shortName.replace(/^(Alviero Studio|Hamasa\.Pict)\s*[—–-]\s*/i, '')}
                       </button>
                     ))}
                   </div>
@@ -5033,7 +5033,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           SESI KHUSUS: WEDDING &amp; PREWEDDING
                           <span className="text-[9px] bg-[#F5E5DD] text-[#7C4A3A] border border-[#EBD6CE] px-2.5 py-0.5 rounded-full font-bold">WEDDING SUITE</span>
                         </p>
-                        <p className="text-[11px] text-[#7C4A3A]/90 mt-0.5">Dokumentasi Lamaran / Akad, Resepsi, atau Prewedding Outdoor bersama tim fotografer &amp; videografer profesional Alviero Studio. Tambahan Drone &amp; Photo Booth tersedia di tahap Add-Ons.</p>
+                        <p className="text-[11px] text-[#7C4A3A]/90 mt-0.5">Dokumentasi Lamaran / Akad, Resepsi, atau Prewedding Outdoor bersama tim fotografer &amp; videografer profesional Hamasa.Pict. Tambahan Drone &amp; Photo Booth tersedia di tahap Add-Ons.</p>
                       </div>
                     </div>
                   ) : isEventDocPackage ? (
@@ -5046,7 +5046,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           SESI KHUSUS: EVENT DOKUMENTASI &amp; TRIP
                           <span className="text-[9px] bg-[#E6F0E4] text-[#3A5A38] border border-[#CFE0CD] px-2.5 py-0.5 rounded-full font-bold">EVENT SUITE</span>
                         </p>
-                        <p className="text-[11px] text-[#3A5A38]/90 mt-0.5">Dokumentasi Event Outdoor, Seminar &amp; Workshop, Catalog Produk, Home Birthday, Group Outdoor hingga Travel &amp; Trip bersama tim profesional Alviero Studio (All File Google Drive).</p>
+                        <p className="text-[11px] text-[#3A5A38]/90 mt-0.5">Dokumentasi Event Outdoor, Seminar &amp; Workshop, Catalog Produk, Home Birthday, Group Outdoor hingga Travel &amp; Trip bersama tim profesional Hamasa.Pict (All File Google Drive).</p>
                       </div>
                     </div>
                   ) : isOutdoorOnly ? (
@@ -6741,7 +6741,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                 {/* Honeypot anti-bot field (aman dari false-positive Chrome Autofill) */}
                 <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
                   <input
-                    id="alviero_internal_fax_token"
+                    id="hamasapict_internal_fax_token"
                     type="text"
                     name="alv_internal_fax_token_9x"
                     tabIndex={-1}
@@ -6918,7 +6918,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                     </label>
                     <textarea
                       rows={2}
-                      placeholder="Sampaikan kritik, masukan, atau saran untuk pelayanan & website Alviero Studio..."
+                      placeholder="Sampaikan kritik, masukan, atau saran untuk pelayanan & website Hamasa.Pict..."
                       value={kritikSaran}
                       onChange={(e) => setKritikSaran(e.target.value)}
                       className="w-full min-h-[52px] p-3 rounded-xl border border-[#E8DDD6] text-xs text-[#3A3A3A] focus:outline-none focus:border-[#3A3A3A] bg-white shadow-2xs resize-y"
@@ -7287,7 +7287,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           </div>
                           <div>
                             <h4 className="font-serif font-bold text-xs sm:text-sm text-[#3A3A3A] uppercase tracking-wide">
-                              Scan QRIS Dinamis Alviero Studio
+                              Scan QRIS Dinamis Hamasa.Pict
                             </h4>
                             <p className="text-[10.5px] text-stone-500 font-sans">
                               Nominal DP otomatis terisi saat di-scan • BCA, Mandiri, BRI, BNI, GoPay, OVO, Dana, ShopeePay
@@ -7310,14 +7310,14 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                             ) : (
                               <img
                                 src={dynamicQrisDataUrl || paymentConfig.qrisImageUrl || '/images/qris-alviero.png'}
-                                alt={`QRIS Dinamis Alviero Studio Rp ${dpAmount.toLocaleString('id-ID')}`}
+                                alt={`QRIS Dinamis Hamasa.Pict Rp ${dpAmount.toLocaleString('id-ID')}`}
                                 className="w-full h-auto object-contain rounded-lg"
                               />
                             )}
                           </div>
                           <a
                             href={dynamicQrisDataUrl || paymentConfig.qrisImageUrl || '/images/qris-alviero.png'}
-                            download={`QRIS-Dinamis-Alviero-DP-Rp${dpAmount}.png`}
+                            download={`QRIS-Dinamis-HamasaPict-DP-Rp${dpAmount}.png`}
                             className="mt-2.5 w-full max-w-[230px] py-2 px-3 rounded-xl bg-[#3A3A3A] hover:bg-[#2A2A2A] text-white font-serif text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95"
                           >
                             <Download className="w-3.5 h-3.5 text-[#A9BCA7]" />
@@ -7380,7 +7380,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                               A.n {paymentConfig.bcaAccountName || 'Muhammad Azzam Fakhri'}
                             </span>
                             <span className="text-[10.5px] text-stone-500 block mt-0.5">
-                              Rekening Resmi Alviero Studio
+                              Rekening Resmi Hamasa.Pict
                             </span>
                           </div>
                         </div>
@@ -7725,7 +7725,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
               </h3>
               <p className="text-xs text-stone-600 font-century leading-relaxed">
                 {waReadyOverlay.sheetSaved
-                  ? 'Data reservasi Anda sudah masuk ke sistem jadwal Alviero Studio. Wajib unduh E-Invoice resmi terlebih dahulu untuk membuka tombol konfirmasi WhatsApp Admin.'
+                  ? 'Data reservasi Anda sudah masuk ke sistem jadwal Hamasa.Pict. Wajib unduh E-Invoice resmi terlebih dahulu untuk membuka tombol konfirmasi WhatsApp Admin.'
                   : 'Koneksi sedang kurang stabil — data jadwal Anda otomatis antre kirim ulang di latar belakang. Wajib unduh E-Invoice terlebih dahulu untuk membuka tombol WhatsApp Admin.'}
               </p>
             </div>
@@ -7926,7 +7926,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
             {/* Footer Aksi */}
             <div className="p-4 sm:p-5 bg-white border-t border-[#E8DDD6] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
               <div className="text-xs text-stone-600 font-century text-center sm:text-left">
-                <span className="font-bold text-[#3A3A3A]">✨ Kualitas Cetak Alviero:</span> Warna jernih, kertas foto premium, cetak instan siap bawa pulang.
+                <span className="font-bold text-[#3A3A3A]">✨ Kualitas Cetak Hamasa.Pict:</span> Warna jernih, kertas foto premium, cetak instan siap bawa pulang.
               </div>
               <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
                 <button

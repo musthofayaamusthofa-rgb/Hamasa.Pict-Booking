@@ -1,7 +1,7 @@
 import QRCode from 'qrcode';
 
 /**
- * Payload EMVCo resmi milik Alviero Studio (diekstrak langsung dari /images/qris-alviero.png).
+ * Payload EMVCo default (diekstrak dari /images/qris-alviero.png hingga QRIS Hamasa.Pict diunggah via Dashboard).
  * Merchant: ALVIERO STUDIO 1 (MALANG) • NMID: ID1026539313332
  */
 export const DEFAULT_ALVIERO_STATIC_QRIS =
@@ -131,7 +131,7 @@ export function generateDynamicQrisPayload(
  */
 export function extractQrisMerchantMeta(payload: string): { merchantName: string; merchantCity: string; nmid: string } {
   const nodes = parseEmvTlv(payload || DEFAULT_ALVIERO_STATIC_QRIS);
-  const merchantName = nodes.find((n) => n.tag === '59')?.value || 'ALVIERO STUDIO 1';
+  const merchantName = nodes.find((n) => n.tag === '59')?.value || 'HAMASA.PICT';
   const merchantCity = nodes.find((n) => n.tag === '60')?.value || 'MALANG';
   const tag51 = nodes.find((n) => n.tag === '51')?.value || '';
   const sub51 = parseEmvTlv(tag51);
@@ -140,7 +140,7 @@ export function extractQrisMerchantMeta(payload: string): { merchantName: string
 }
 
 /**
- * Validasi aturan bisnis QRIS Alviero Studio:
+ * Validasi aturan bisnis QRIS Hamasa.Pict:
  * 1. Hanya aktif untuk pembayaran DP (`paymentOption === 'dp'`).
  * 2. Nominal pembayaran tidak boleh melebihi Rp 500.000 (`amount <= 500000`).
  */

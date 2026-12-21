@@ -41,7 +41,7 @@ import {
   saveClientInvoiceToHistory,
 } from '../utils/downloadBookingInvoice';
 
-const EXTRA_PENDING_QUEUE_KEY = 'alviero_pending_extra_bookings_v1';
+const EXTRA_PENDING_QUEUE_KEY = 'hamasapict_pending_extra_bookings_v1';
 
 function formatIndonesianExtraDate(ymd: string): string {
   try {
@@ -91,7 +91,7 @@ export interface ExtraCartItem {
 const ADMIN_STUDIO_1_WA = '6287777538164';
 const ADMIN_STUDIO_2_WA = '6285168879214';
 
-const FORM_STORAGE_KEY = 'alviero_extra_checkout_form';
+const FORM_STORAGE_KEY = 'hamasapict_extra_checkout_form';
 
 interface PersistedExtraForm {
   step?: 1 | 2 | 3;
@@ -682,8 +682,8 @@ export const ExtraCheckoutModal: React.FC<ExtraCheckoutModalProps> = ({
 
     const studioFullName =
       selectedStudio === 'Studio 2'
-        ? 'Alviero Studio – Studio 2'
-        : 'Alviero Studio – Studio 1';
+        ? 'Hamasa.Pict – Studio 2'
+        : 'Hamasa.Pict – Studio 1';
     const studioAddress =
       selectedStudio === 'Studio 2'
         ? 'Ruko Gajayana, Jl. Simpang Gajayana No.Kav.P, Dinoyo, Kota Malang'
@@ -733,7 +733,7 @@ export const ExtraCheckoutModal: React.FC<ExtraCheckoutModalProps> = ({
       paymentMethodLabel:
         paymentMethod === 'bca'
           ? `Transfer BCA ${paymentConfig.accountNumber || paymentConfig.bcaAccountNumber || '0113324021'}`
-          : (qrisFeePercent > 0 ? `QRIS Alviero (Fee ${qrisFeePercentLabel}%)` : 'QRIS Alviero'),
+          : (qrisFeePercent > 0 ? `QRIS Hamasa.Pict (Fee ${qrisFeePercentLabel}%)` : 'QRIS Hamasa.Pict'),
       proofUploaded: sheetResult.proofUploadedInPhase1,
     };
 
@@ -759,7 +759,7 @@ export const ExtraCheckoutModal: React.FC<ExtraCheckoutModalProps> = ({
     // Clear form draft storage setelah tersimpan
     try {
       localStorage.removeItem(FORM_STORAGE_KEY);
-      localStorage.removeItem('alviero_extra_cart');
+      localStorage.removeItem('hamasapict_extra_cart');
     } catch {}
 
     // Fase 2 (di latar belakang jika Percobaan 1 belum menyertakan link Drive)
@@ -833,7 +833,7 @@ export const ExtraCheckoutModal: React.FC<ExtraCheckoutModalProps> = ({
     const locationName = selectedStudio === 'Studio 2' ? 'Dinoyo (Kota Malang)' : 'Junrejo / Karangploso (Kab. Malang)';
 
     const message = encodeURIComponent(
-      `Halo Admin ${selectedStudio} Alviero, saya ingin konfirmasi ketersediaan jadwal untuk pesanan layanan ekstra berikut:
+      `Halo Admin ${selectedStudio} Hamasa.Pict, saya ingin konfirmasi ketersediaan jadwal untuk pesanan layanan ekstra berikut:
 
 *Rincian Pesanan:*
 ${cartDetailsString}
@@ -903,7 +903,7 @@ Apakah slot dan layanan di atas tersedia?`
             </h3>
             <p className="text-xs text-stone-600 font-century leading-relaxed">
               {extraWaReadyOverlay.sheetSaved
-                ? 'Data pesanan Anda sudah masuk ke sistem jadwal Alviero Studio. Wajib unduh E-Invoice resmi terlebih dahulu untuk membuka tombol konfirmasi WhatsApp Admin.'
+                ? 'Data pesanan Anda sudah masuk ke sistem jadwal Hamasa.Pict. Wajib unduh E-Invoice resmi terlebih dahulu untuk membuka tombol konfirmasi WhatsApp Admin.'
                 : 'Koneksi sedang kurang stabil — data pesanan Anda otomatis antre kirim ulang di latar belakang. Wajib unduh E-Invoice terlebih dahulu untuk membuka tombol WhatsApp Admin.'}
             </p>
           </div>
@@ -1042,7 +1042,7 @@ Apakah slot dan layanan di atas tersedia?`
                 setPaymentProofFileName('');
                 try {
                   localStorage.removeItem(FORM_STORAGE_KEY);
-                  localStorage.removeItem('alviero_extra_checkout_open');
+                  localStorage.removeItem('hamasapict_extra_checkout_open');
                 } catch {}
                 onClose();
               }}
@@ -1229,10 +1229,10 @@ Apakah slot dan layanan di atas tersedia?`
                   </div>
                 </div>
 
-                {/* Studio Alviero Tujuan */}
+                {/* Studio Hamasa.Pict Tujuan */}
                 <div>
                   <label className="mb-1.5 block text-[9.5px] font-mono font-bold uppercase tracking-wider text-stone-600">
-                    Pilih Studio Alviero Tujuan
+                    Pilih Studio Hamasa.Pict Tujuan
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
@@ -1419,7 +1419,7 @@ Apakah slot dan layanan di atas tersedia?`
                 {/* Honeypot anti-bot field (aman dari false-positive Chrome Autofill) */}
                 <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
                   <input
-                    id="alviero_extra_fax_token"
+                    id="hamasapict_extra_fax_token"
                     type="text"
                     name="alv_extra_fax_token_9x"
                     tabIndex={-1}
@@ -1609,17 +1609,17 @@ Apakah slot dan layanan di atas tersedia?`
                       <div className="h-24 w-20 bg-white rounded-md p-1 shrink-0 flex items-center justify-center">
                         <img
                           src={dynamicQrisDataUrl || paymentConfig.qrisImageUrl || '/images/qris-alviero.png'}
-                          alt={`QRIS Dinamis Alviero Rp ${paymentAmount.toLocaleString('id-ID')}`}
+                          alt={`QRIS Dinamis Hamasa.Pict Rp ${paymentAmount.toLocaleString('id-ID')}`}
                           className="h-full w-full object-contain"
                         />
                       </div>
                       <div className="text-[10px] text-stone-300 space-y-1 flex-1 min-w-0">
-                        <span className="font-bold text-white block">QRIS Dinamis Alviero (Nominal Otomatis)</span>
+                        <span className="font-bold text-white block">QRIS Dinamis Hamasa.Pict (Nominal Otomatis)</span>
                         <span className="block">Nominal DP <strong className="text-[#A9BCA7]">Rp {paymentAmount.toLocaleString('id-ID')}</strong> otomatis terisi saat scan.</span>
                         {dynamicQrisDataUrl && (
                           <a
                             href={dynamicQrisDataUrl}
-                            download={`QRIS-Dinamis-Alviero-DP-Rp${paymentAmount}.png`}
+                            download={`QRIS-Dinamis-HamasaPict-DP-Rp${paymentAmount}.png`}
                             className="inline-flex items-center gap-1 mt-1 px-2.5 py-1 rounded-md bg-[#A9BCA7] text-[#222222] font-bold text-[9.5px] hover:bg-[#b8cab6]"
                           >
                             <Download className="w-3 h-3" /> Unduh QRIS Dinamis

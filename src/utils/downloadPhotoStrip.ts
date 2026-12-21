@@ -33,7 +33,7 @@ export const GRID_DEFINITIONS: Record<GridTypeId, GridDefinition> = {
     canvasWidth: 1050,
     canvasHeight: 1500,
     prefix: '1',
-    description: '1 Foto Utuh Portrait Minimalis dengan Logo Alviero',
+    description: '1 Foto Utuh Portrait Minimalis dengan Logo Hamasa.Pict',
     slots: [
       { x: 100, y: 80, width: 850, height: 1200 }
     ]
@@ -68,7 +68,7 @@ export const GRID_DEFINITIONS: Record<GridTypeId, GridDefinition> = {
     canvasWidth: 1050,
     canvasHeight: 1500,
     prefix: '4',
-    description: '2x2 Grid Klasik 4 Foto dengan Logo Alviero',
+    description: '2x2 Grid Klasik 4 Foto dengan Logo Hamasa.Pict',
     slots: [
       { x: 52, y: 65, width: 463, height: 566 },
       { x: 535, y: 65, width: 463, height: 566 },
@@ -116,7 +116,7 @@ export const FRAME_THEMES: FrameThemeDefinition[] = [
     previewBg: '#FFFFFF',
     previewTextColor: '#1E293B',
     borderColor: '#E2E8F0',
-    description: 'Bingkai putih bersih minimalis elegan dengan logo Alviero'
+    description: 'Bingkai putih bersih minimalis elegan dengan logo Hamasa.Pict'
   },
   {
     id: 'B',
@@ -293,12 +293,12 @@ export const downloadPhotoStripAsImage = async (options: ExportGridOptions): Pro
       }
     });
 
-    // 3. Draw the official Alviero Studio PNG frame overlay on top
+    // 3. Draw the official Hamasa.Pict PNG frame overlay on top
     const frameOverlaySrc = customOverlayUrl || getFrameOverlayUrl(gridType, frameTheme);
     const frameOverlayImg = await loadSafeImage(frameOverlaySrc);
     ctx.drawImage(frameOverlayImg, 0, 0, canvas.width, canvas.height);
 
-    const filename = `Alviero-${gridDef.name.replace(/\s+/g, '-')}-Tema${frameTheme}-${Date.now()}.png`;
+    const filename = `HamasaPict-${gridDef.name.replace(/\s+/g, '-')}-Tema${frameTheme}-${Date.now()}.png`;
 
     // Process Download using Blob (most reliable across mobile & desktop)
     return new Promise<{ success: boolean; dataUrl?: string; blobUrl?: string }>((resolve) => {

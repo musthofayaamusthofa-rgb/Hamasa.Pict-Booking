@@ -77,7 +77,7 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
 
     return {
       id: branch.id as StudioBranch,
-      name: branch.name || (branch.id === 'cabang-2' ? 'Alviero Studio — Studio 2' : 'Alviero Studio — Studio 1'),
+      name: branch.name || (branch.id === 'cabang-2' ? 'Hamasa.Pict — Studio 2' : 'Hamasa.Pict — Studio 1'),
       subtitle: branch.tagline || (branch.id === 'cabang-2' ? 'Dinoyo, Kota Malang' : 'Junrejo, Kota Batu'),
       badge: branch.badge || (branch.id === 'cabang-2' ? 'Studio 2' : 'Studio 1'),
       address: branch.address || '',
@@ -104,11 +104,11 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
         </div>
 
         <h1 className="text-xl sm:text-4xl font-serif font-black text-[#3A3A3A] tracking-wide uppercase leading-snug">
-          Lokasi Alviero Studio Foto
+          Lokasi Hamasa.Pict
         </h1>
 
         <p className="text-xs sm:text-sm text-stone-600 font-sans max-w-2xl mx-auto leading-relaxed">
-          Alviero Studio hadir di dua lokasi strategis: <strong>Studio 1 Junrejo</strong> dan <strong>Studio 2 Dinoyo</strong>. Seluruh studio buka setiap hari pukul <strong>08:00 - 21:00 WIB</strong>.
+          Hamasa.Pict hadir di dua lokasi strategis: <strong>Studio 1 Junrejo</strong> dan <strong>Studio 2 Dinoyo</strong>. Seluruh studio buka setiap hari pukul <strong>08:00 - 21:00 WIB</strong>.
         </p>
       </div>
 

@@ -1,11 +1,11 @@
-# Alviero Studio Web Application — Agent Guidelines & Memory (AGENTS.md)
+# Hamasa.Pict Web Application — Agent Guidelines & Memory (AGENTS.md)
 
 Dokumen ini berisi seluruh memori proyek, aturan desain, struktur data, dan instruksi permanen untuk AI Agent (Antigravity IDE / Pair Programmer) di perangkat mana pun saat membuka repositori ini.
 
 ---
 
 ## 📌 1. Project Overview & Tech Stack
-- **Nama Proyek**: Alviero Studio & SelfStudio — Interactive Web Pricelist, Studio Selector & Strip Builder
+- **Nama Proyek**: Hamasa.Pict — Interactive Web Pricelist, Studio Selector & Strip Builder
 - **Teknologi**: React 18, TypeScript, Tailwind CSS, Vite, Lucide React Icons, HTML5 Canvas API.
 - **Port Dev Lokal**: `http://localhost:3000/`
 - **Hosting / Deploy**: Vercel & GitHub Repository (`main` branch).
@@ -31,7 +31,7 @@ Dokumen ini berisi seluruh memori proyek, aturan desain, struktur data, dan inst
    - **Heading & Judul Editorial (`h1-h6`, `.font-serif`, `.font-heading`, `.font-editorial`)**: Menggunakan `Book Antiqua` (Regular 400 & Bold 700) dimuat secara lokal via `@font-face` di `/fonts/bookantiqua.ttf` dan `/fonts/bookantiqua_bold.ttf`. Memberikan sentuhan klasik, mewah, dan berkelas khas editorial majalah ternama.
    - **Body, Paragraf & UI Elements (`body`, `p`, `.font-sans`, `.font-body`, `.font-century`, form, tombol, navigasi, tabel, badges)**: Menggunakan `Century Gothic` (Regular 400 & Bold 700) dimuat secara lokal via `@font-face` di `/fonts/centurygothic.ttf` dan `/fonts/centurygothic_bold.ttf`. Memberikan keterbacaan yang sangat jernih, modern, dan seimbang.
 3. **Standar Penamaan**:
-   - **Wajib gunakan kata "Studio"** (bukan "Cabang"). Contoh: *Alviero Studio — Studio 1*, *Alviero Studio — Studio 2*.
+   - **Wajib gunakan kata "Studio"** (bukan "Cabang"). Contoh: *Hamasa.Pict — Studio 1*, *Hamasa.Pict — Studio 2*.
    - **Logo Resmi**: Wajib menggunakan Logo Vektor Resmi (`/images/alviero-logo-official.png`), bukan ikon kotak kamera generic.
 
 ---
@@ -39,8 +39,8 @@ Dokumen ini berisi seluruh memori proyek, aturan desain, struktur data, dan inst
 ## 📍 4. Data Lokasi & WhatsApp Studio
 | Studio | Nama Tampilan | Alamat Lengkap | Link Google Maps | Link Google Review | Nomor WhatsApp | Pilihan Background |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Studio 1** | Alviero Studio — Studio 1 (Junrejo) | Ruko Hijau, Jl. Ir. Soekarno No.2, Dadaprejo, Kec. Junrejo, Kota Batu, Jawa Timur 65233 | [https://maps.app.goo.gl/Jk52HH9ZxmBads9q6](https://maps.app.goo.gl/Jk52HH9ZxmBads9q6) | [Google Review Studio 1](https://www.google.com/maps/place/Alviero+Studio+Foto/@-7.8935471,112.5930502,17z/data=!4m18!1m9!3m8!1s0x2e788121b3705f25:0xed1add8fb06fdc8!2sAlviero+Studio+Foto!8m2!3d-7.8935471!4d112.5956251!9m1!1b1!16s%2Fg%2F11q9m93g86!3m7!1s0x2e788121b3705f25:0xed1add8fb06fdc8!8m2!3d-7.8935471!4d112.5956251!9m1!1b1!16s%2Fg%2F11q9m93g86?entry=ttu) | **087777538164** (`6287777538164`) | Hijau Pastel, Cream, Limbo, Putih Tengah, Putih Jendela |
-| **Studio 2** | Alviero Studio — Studio 2 (Dinoyo) | Ruko Gajayana, Jl. Simpang Gajayana No.Kav.P, Dinoyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144 | [https://maps.app.goo.gl/W4Jojd1B9TBZxWWP9](https://maps.app.goo.gl/W4Jojd1B9TBZxWWP9) | [Google Review Studio 2](https://www.google.com/maps/place/Alviero+Studio+Foto+2/@-7.9465117,112.6053447,17z/data=!3m1!4b1!4m6!3m5!1s0x2e78830048878fc5:0x90e97fc84d555935!8m2!3d-7.946517!4d112.6079196!16s%2Fg%2F11yqbx4j72?entry=ttu&g_ep=EgoyMDI2MDkyMy4wIKXMDSoASAFQAw%3D%3D) | **085168879214** (`6285168879214`) | **• Studio Foto:** 1. Hitam, 2. Putih, 3. Abu-abu, 4. Coklat Jendela, 5. Tematik Cream (Maks. 5 Orang)<br>**• SelfStudio:** 1. Abu-abu, 2. Biru, 3. Putih, 4. Tematik Cream (Maks. 5 Orang) |
+| **Studio 1** | Hamasa.Pict — Studio 1 (Junrejo) | Ruko Hijau, Jl. Ir. Soekarno No.2, Dadaprejo, Kec. Junrejo, Kota Batu, Jawa Timur 65233 | [https://maps.app.goo.gl/Jk52HH9ZxmBads9q6](https://maps.app.goo.gl/Jk52HH9ZxmBads9q6) | [Google Review Studio 1](https://www.google.com/maps/place/Alviero+Studio+Foto/@-7.8935471,112.5930502,17z/data=!4m18!1m9!3m8!1s0x2e788121b3705f25:0xed1add8fb06fdc8!2sAlviero+Studio+Foto!8m2!3d-7.8935471!4d112.5956251!9m1!1b1!16s%2Fg%2F11q9m93g86!3m7!1s0x2e788121b3705f25:0xed1add8fb06fdc8!8m2!3d-7.8935471!4d112.5956251!9m1!1b1!16s%2Fg%2F11q9m93g86?entry=ttu) | **087777538164** (`6287777538164`) | Hijau Pastel, Cream, Limbo, Putih Tengah, Putih Jendela |
+| **Studio 2** | Hamasa.Pict — Studio 2 (Dinoyo) | Ruko Gajayana, Jl. Simpang Gajayana No.Kav.P, Dinoyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144 | [https://maps.app.goo.gl/W4Jojd1B9TBZxWWP9](https://maps.app.goo.gl/W4Jojd1B9TBZxWWP9) | [Google Review Studio 2](https://www.google.com/maps/place/Alviero+Studio+Foto+2/@-7.9465117,112.6053447,17z/data=!3m1!4b1!4m6!3m5!1s0x2e78830048878fc5:0x90e97fc84d555935!8m2!3d-7.946517!4d112.6079196!16s%2Fg%2F11yqbx4j72?entry=ttu&g_ep=EgoyMDI2MDkyMy4wIKXMDSoASAFQAw%3D%3D) | **085168879214** (`6285168879214`) | **• Studio Foto:** 1. Hitam, 2. Putih, 3. Abu-abu, 4. Coklat Jendela, 5. Tematik Cream (Maks. 5 Orang)<br>**• SelfStudio:** 1. Abu-abu, 2. Biru, 3. Putih, 4. Tematik Cream (Maks. 5 Orang) |
 
 > ⚠️ **Sistem Logika Pemesanan & Validasi Background (Booking Validation Rules):**
 > - **A. Aturan Studio 2 (Kapasitas, Kuota Background & Bentrok Posisi):**
@@ -114,7 +114,7 @@ Daftar kategori pada grid menu studio foto dan aset fotonya di `public/images/ca
 - [`src/App.tsx`](src/App.tsx): Mengatur alur navigasi (`BranchSelectorLanding` ketika belum pilih studio, `PricelistViewer` setelah memilih studio).
 - [`src/components/BranchSelectorModal.tsx`](src/components/BranchSelectorModal.tsx): Berisi Landing Page (`BranchSelectorLanding`) dengan bar pilihan studio mewah, hero banner carousel, dan Pop-Up Modal (`BranchSelectorModal`).
 - [`src/components/PricelistViewer.tsx`](src/components/PricelistViewer.tsx): Komponen utama katalog harga, grid paket, filter kategori, switcher studio, dan preview detail paket.
-- [`src/components/Header.tsx`](src/components/Header.tsx): Bilah navigasi atas dengan logo resmi Alviero Studio dan jam operasional.
+- [`src/components/Header.tsx`](src/components/Header.tsx): Bilah navigasi atas dengan logo resmi Hamasa.Pict dan jam operasional.
 - [`src/components/BookingCalculator.tsx`](src/components/BookingCalculator.tsx): Kalkulator simulasi booking, pembayaran QRIS Nasional resmi (`/images/qris-alviero.png`), fitur unduh QRIS, salin nominal, unggah wajib bukti transfer, dan invoice WhatsApp.
 - [`src/components/PhotoStripCustomizer.tsx`](src/components/PhotoStripCustomizer.tsx): Fitur kustomisasi photo strip self studio.
 - [`src/data/pricelistData.ts`](src/data/pricelistData.ts): Sumber data paket, cabang studio, backdrop, dan opsi add-on.

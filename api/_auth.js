@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 
 export const GITHUB_REPO_OWNER = 'musthofayaamusthofa-rgb';
-export const GITHUB_REPO_NAME = process.env.GITHUB_REPO_NAME || 'alviero-studio-foto';
+export const GITHUB_REPO_NAME = process.env.GITHUB_REPO_NAME || 'Hamasa.Pict-Booking';
 export const GITHUB_BRANCH = 'main';
 
 const ALLOWED_UPLOAD_FOLDERS = new Set([
@@ -24,9 +24,9 @@ const ALLOWED_UPLOAD_FOLDERS = new Set([
 ]);
 
 const ALLOWED_ORIGIN_PATTERNS = [
-  /^https:\/\/alviero-studio-foto\.vercel\.app$/i,
-  /^https:\/\/[a-z0-9.-]*alviero[a-z0-9.-]*\.vercel\.app$/i,
-  /^https:\/\/(www\.)?alviero[a-z0-9-]*\.[a-z.]+$/i,
+  /^https:\/\/hamasa-pict-booking\.vercel\.app$/i,
+  /^https:\/\/[a-z0-9.-]*hamasa[a-z0-9.-]*\.vercel\.app$/i,
+  /^https:\/\/(www\.)?hamasa[a-z0-9-]*\.[a-z.]+$/i,
   /^http:\/\/localhost(?::\d+)?$/i,
   /^http:\/\/127\.0\.0\.1(?::\d+)?$/i
 ];
@@ -127,7 +127,7 @@ export async function getFileSha(filePath, token) {
       headers: {
         Authorization: `Bearer ${token}`,
         Accept: 'application/vnd.github+json',
-        'User-Agent': 'AlvieroStudio-VercelAdmin'
+        'User-Agent': 'HamasaPict-VercelAdmin'
       }
     });
     if (res.ok) {
@@ -160,7 +160,7 @@ export async function updateFileOnGitHub(filePath, contentStr, message, token) {
       Authorization: `Bearer ${token}`,
       Accept: 'application/vnd.github+json',
       'Content-Type': 'application/json',
-      'User-Agent': 'AlvieroStudio-VercelAdmin'
+      'User-Agent': 'HamasaPict-VercelAdmin'
     },
     body: JSON.stringify(bodyPayload)
   });
@@ -183,7 +183,7 @@ export async function updateMultipleFilesOnGitHub(files, message, token) {
     Authorization: `Bearer ${token}`,
     Accept: 'application/vnd.github+json',
     'Content-Type': 'application/json',
-    'User-Agent': 'AlvieroStudio-VercelAdmin'
+    'User-Agent': 'HamasaPict-VercelAdmin'
   };
 
   try {

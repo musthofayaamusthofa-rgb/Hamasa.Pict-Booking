@@ -27,7 +27,7 @@ export default async function handler(req, res) {
         headers: {
           Authorization: `Bearer ${token}`,
           Accept: 'application/vnd.github+json',
-          'User-Agent': 'AlvieroStudio-VercelAdmin'
+          'User-Agent': 'HamasaPict-VercelAdmin'
         }
       });
       if (userRes.ok) {

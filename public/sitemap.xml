@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://alviero-studio-foto.vercel.app/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://hamasa-pict-booking.vercel.app/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://alviero-studio-foto.vercel.app/images/og-alviero-logo.jpg</image:loc>
-      <image:title>Alviero Studio Foto &amp; Selfstudio Malang &amp; Batu</image:title>
+      <image:loc>https://hamasa-pict-booking.vercel.app/images/og-alviero-logo.jpg</image:loc>
+      <image:title>Hamasa.Pict — Pricelist &amp; Booking Online</image:title>
     </image:image>
   </url>
 </urlset>

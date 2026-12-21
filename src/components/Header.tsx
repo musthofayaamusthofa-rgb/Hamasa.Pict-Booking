@@ -74,8 +74,8 @@ export const Header: React.FC<HeaderProps> = ({
     <>
     {announcementInfo.active && announcementInfo.text && (
       <div className="lg:hidden bg-[#2A2A2A] text-amber-200 border-b border-amber-400/30 py-1.5 text-[10.5px] font-bold sticky top-0 z-40">
-        <div className="alviero-marquee-wrap w-full">
-          <div className="alviero-marquee-track">
+        <div className="hamasa-marquee-wrap w-full">
+          <div className="hamasa-marquee-track">
             {[0, 1].map((dupIdx) => (
               <div key={dupIdx} className="inline-flex items-center shrink-0" aria-hidden={dupIdx === 1}>
                 {[0, 1, 2].map((itemIdx) => (
@@ -113,8 +113,8 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
           {announcementInfo.active && announcementInfo.text && (
             <div className="hidden md:flex items-center px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/30 text-[10px] font-bold w-full max-w-md overflow-hidden">
-              <div className="alviero-marquee-wrap w-full">
-                <div className="alviero-marquee-track alviero-marquee-track-desktop">
+              <div className="hamasa-marquee-wrap w-full">
+                <div className="hamasa-marquee-track hamasa-marquee-track-desktop">
                   {[0, 1].map((dupIdx) => (
                     <div key={dupIdx} className="inline-flex items-center shrink-0" aria-hidden={dupIdx === 1}>
                       {[0, 1, 2].map((itemIdx) => (
@@ -146,7 +146,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Main Header */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
-        {/* Brand Logo (Logo Resmi Alviero Studio) */}
+        {/* Brand Logo (Logo Resmi Hamasa.Pict) */}
         <div 
           onClick={() => {
             if (onBackToLanding) {
@@ -160,7 +160,7 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <img
             src="/images/alviero-logo-official.png"
-            alt="Alviero Studio"
+            alt="Hamasa.Pict"
             className="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105"
           />
         </div>

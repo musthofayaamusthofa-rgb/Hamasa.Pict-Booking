@@ -56,7 +56,7 @@ img {
 }
 
 :root {
-  /* Alviero Studio Luxury Color Palette */
+  /* Hamasa.Pict Luxury Color Palette */
   --studio-sage: #A9BCA7;
   --studio-sage-dark: #6E856C;
   --studio-sage-light: #EBF2EA;
@@ -266,7 +266,7 @@ img {
 }
 
 /* Seamless running-text announcement marquee (iklan berjalan halus) */
-@keyframes alvieroMarquee {
+@keyframes hamasaMarquee {
   0% {
     transform: translate3d(0, 0, 0);
   }
@@ -275,7 +275,7 @@ img {
   }
 }
 
-.alviero-marquee-wrap {
+.hamasa-marquee-wrap {
   overflow: hidden;
   white-space: nowrap;
   position: relative;
@@ -283,18 +283,18 @@ img {
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20px, black calc(100% - 20px), transparent 100%);
 }
 
-.alviero-marquee-track {
+.hamasa-marquee-track {
   display: inline-flex;
   align-items: center;
   width: max-content;
   will-change: transform;
-  animation: alvieroMarquee 22s linear infinite;
+  animation: hamasaMarquee 22s linear infinite;
 }
 
-.alviero-marquee-track-desktop {
+.hamasa-marquee-track-desktop {
   animation-duration: 18s;
 }
 
-.alviero-marquee-wrap:hover .alviero-marquee-track {
+.hamasa-marquee-wrap:hover .hamasa-marquee-track {
   animation-play-state: paused;
 }

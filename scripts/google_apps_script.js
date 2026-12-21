@@ -1,6 +1,6 @@
 /**
  * =========================================================================
- * ALVIERO STUDIO — GOOGLE APPS SCRIPT FOR GOOGLE SHEETS
+ * HAMASA.PICT — GOOGLE APPS SCRIPT FOR GOOGLE SHEETS
  * Versi: 5.3 (Zero-Lost-Booking Edition — Kolom W Kritik & Saran, 2-Phase Save + upload_proof,
  *             Dynamic max_backdrops & outdoor_max_capacity, 05:00-23:30 & Custom Slots,
  *             Alternating 2-Background Rotation, Studio 1 & 2 English/ID Names)
@@ -62,7 +62,7 @@
 
 var SPREADSHEET_ID = '1Wahcv51L357M1K_JtJozY6JcKwZfJzUQW-JAnFH6sKg';
 var TIMEZONE = 'Asia/Jakarta';
-var PROOF_FOLDER_NAME = 'Bukti Pembayaran Alviero Studio';
+var PROOF_FOLDER_NAME = 'Bukti Pembayaran Hamasa.Pict';
 var OUTDOOR_MIN_LEAD_DAYS = 2;
 var QRIS_MAX_AMOUNT_IDR = 500000;
 
@@ -218,7 +218,7 @@ function handleRequest(e) {
     return jsonResponse({
       status: 'OK',
       version: '5.4',
-      message: 'Server Alviero Studio aktif'
+      message: 'Server Hamasa.Pict aktif'
     });
   } catch (error) {
     return jsonResponse({

@@ -19,15 +19,15 @@ function lazyWithRetry<T extends React.ComponentType<any>>(
     try {
       const mod = await factory();
       try {
-        sessionStorage.removeItem(`alviero_chunk_retry_${chunkKey}`);
+        sessionStorage.removeItem(`hamasapict_chunk_retry_${chunkKey}`);
       } catch {}
       return mod;
     } catch (err) {
       let alreadyRetried = false;
       try {
-        alreadyRetried = sessionStorage.getItem(`alviero_chunk_retry_${chunkKey}`) === '1';
+        alreadyRetried = sessionStorage.getItem(`hamasapict_chunk_retry_${chunkKey}`) === '1';
         if (!alreadyRetried) {
-          sessionStorage.setItem(`alviero_chunk_retry_${chunkKey}`, '1');
+          sessionStorage.setItem(`hamasapict_chunk_retry_${chunkKey}`, '1');
         }
       } catch {}
       if (!alreadyRetried && typeof window !== 'undefined') {
@@ -123,22 +123,22 @@ export default function App() {
 
   // Studio Branch Selection State
   const [selectedBranch, setSelectedBranch] = useState<StudioBranch>(() => {
-    const saved = localStorage.getItem('alviero_selected_branch');
+    const saved = localStorage.getItem('hamasapict_selected_branch');
     return (saved === 'cabang-2' ? 'cabang-2' : 'cabang-1') as StudioBranch;
   });
 
   const [isBranchModalOpen, setIsBranchModalOpen] = useState<boolean>(false);
   const [isBeautyModalOpen, setIsBeautyModalOpen] = useState<boolean>(false);
   const [selectedMuaStudio, setSelectedMuaStudio] = useState<'Studio 1' | 'Studio 2'>(() => {
-    const saved = localStorage.getItem('alviero_selected_mua_studio');
+    const saved = localStorage.getItem('hamasapict_selected_mua_studio');
     if (saved === 'Studio 2' || saved === 'Studio 1') return saved;
-    const savedBranch = localStorage.getItem('alviero_selected_branch');
+    const savedBranch = localStorage.getItem('hamasapict_selected_branch');
     return savedBranch === 'cabang-2' ? 'Studio 2' : 'Studio 1';
   });
 
   const [extraCart, setExtraCart] = useState<ExtraCartItem[]>(() => {
     try {
-      const saved = localStorage.getItem('alviero_extra_cart');
+      const saved = localStorage.getItem('hamasapict_extra_cart');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -148,7 +148,7 @@ export default function App() {
 
   const [isExtraCheckoutOpen, setIsExtraCheckoutOpen] = useState<boolean>(() => {
     try {
-      return localStorage.getItem('alviero_extra_checkout_open') === 'true';
+      return localStorage.getItem('hamasapict_extra_checkout_open') === 'true';
     } catch {
       return false;
     }
@@ -157,7 +157,7 @@ export default function App() {
   // Sync extra cart and checkout modal open state to localStorage
   useEffect(() => {
     try {
-      localStorage.setItem('alviero_extra_cart', JSON.stringify(extraCart));
+      localStorage.setItem('hamasapict_extra_cart', JSON.stringify(extraCart));
     } catch (e) {
       console.warn('Failed to save extraCart to localStorage', e);
     }
@@ -165,13 +165,13 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('alviero_extra_checkout_open', isExtraCheckoutOpen ? 'true' : 'false');
+      localStorage.setItem('hamasapict_extra_checkout_open', isExtraCheckoutOpen ? 'true' : 'false');
     } catch {}
   }, [isExtraCheckoutOpen]);
 
   useEffect(() => {
     try {
-      localStorage.setItem('alviero_selected_mua_studio', selectedMuaStudio);
+      localStorage.setItem('hamasapict_selected_mua_studio', selectedMuaStudio);
     } catch {}
   }, [selectedMuaStudio]);
 
@@ -226,7 +226,7 @@ export default function App() {
     const targetWaNumber = targetStudio === 'Studio 2' ? studio2Wa : studio1Wa;
 
     const lines: string[] = [];
-    lines.push(`Halo Admin ${targetStudio} Alviero, saya ingin memproses pesanan layanan ekstra (MUA, Kebaya, Hairdo / Cetak).`);
+    lines.push(`Halo Admin ${targetStudio} Hamasa.Pict, saya ingin memproses pesanan layanan ekstra (MUA, Kebaya, Hairdo / Cetak).`);
     if (payload.invoiceNo) {
       lines.push(`*NO. INVOICE:* *${payload.invoiceNo}*`);
     }
@@ -258,8 +258,8 @@ export default function App() {
     setIsBeautyModalOpen(false);
     // JANGAN tutup isExtraCheckoutOpen di sini agar pop-up E-Invoice (wajib unduh sebelum buka WA) tetap tampil!
     try {
-      localStorage.removeItem('alviero_extra_cart');
-      localStorage.removeItem('alviero_extra_checkout_form');
+      localStorage.removeItem('hamasapict_extra_cart');
+      localStorage.removeItem('hamasapict_extra_checkout_form');
     } catch {}
     return whatsappUrl;
   };
@@ -269,8 +269,8 @@ export default function App() {
     setSelectedMuaStudio(branch === 'cabang-2' ? 'Studio 2' : 'Studio 1');
     setInitialMenuCategory(undefined);
     setInitialCatalogTab('menu');
-    localStorage.setItem('alviero_selected_branch', branch);
-    localStorage.setItem('alviero_selected_mua_studio', branch === 'cabang-2' ? 'Studio 2' : 'Studio 1');
+    localStorage.setItem('hamasapict_selected_branch', branch);
+    localStorage.setItem('hamasapict_selected_mua_studio', branch === 'cabang-2' ? 'Studio 2' : 'Studio 1');
     setHasEnteredBranch(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -278,7 +278,7 @@ export default function App() {
   const handleSelectCategoryFromLanding = (category: string, branch?: StudioBranch) => {
     if (branch) {
       setSelectedBranch(branch);
-      localStorage.setItem('alviero_selected_branch', branch);
+      localStorage.setItem('hamasapict_selected_branch', branch);
     }
     if (category === 'bingkai-album' && branch) {
       setSelectedMuaStudio(branch === 'cabang-2' ? 'Studio 2' : 'Studio 1');
@@ -293,8 +293,8 @@ export default function App() {
     if (branch) {
       setSelectedBranch(branch);
       setSelectedMuaStudio(branch === 'cabang-2' ? 'Studio 2' : 'Studio 1');
-      localStorage.setItem('alviero_selected_branch', branch);
-      localStorage.setItem('alviero_selected_mua_studio', branch === 'cabang-2' ? 'Studio 2' : 'Studio 1');
+      localStorage.setItem('hamasapict_selected_branch', branch);
+      localStorage.setItem('hamasapict_selected_mua_studio', branch === 'cabang-2' ? 'Studio 2' : 'Studio 1');
     }
     setHasEnteredBranch(true);
     setInitialMenuCategory(undefined);
@@ -365,8 +365,8 @@ export default function App() {
     if (targetBranch) {
       setSelectedBranch(targetBranch);
       setSelectedMuaStudio(targetBranch === 'cabang-2' ? 'Studio 2' : 'Studio 1');
-      localStorage.setItem('alviero_selected_branch', targetBranch);
-      localStorage.setItem('alviero_selected_mua_studio', targetBranch === 'cabang-2' ? 'Studio 2' : 'Studio 1');
+      localStorage.setItem('hamasapict_selected_branch', targetBranch);
+      localStorage.setItem('hamasapict_selected_mua_studio', targetBranch === 'cabang-2' ? 'Studio 2' : 'Studio 1');
     }
     if (promoCode) {
       setInitialPromoCode(promoCode);
@@ -419,7 +419,7 @@ export default function App() {
             <div className="min-h-[55vh] flex items-center justify-center p-8">
               <div className="flex flex-col items-center gap-3 text-center">
                 <div className="w-8 h-8 rounded-full border-2 border-[#A9BCA7] border-t-[#3A3A3A] animate-spin" />
-                <span className="text-xs font-serif tracking-wider text-stone-500 uppercase">Memuat Alviero Studio...</span>
+                <span className="text-xs font-serif tracking-wider text-stone-500 uppercase">Memuat Hamasa.Pict...</span>
               </div>
             </div>
           }

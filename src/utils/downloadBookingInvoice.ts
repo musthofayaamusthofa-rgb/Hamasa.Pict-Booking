@@ -1,6 +1,6 @@
 /**
- * Alviero Studio — Official Luxury E-Invoice & Booking Receipt PNG Generator
- * Menggunakan HTML5 Canvas API dengan palet resmi Alviero Studio:
+ * Hamasa.Pict — Official Luxury E-Invoice & Booking Receipt PNG Generator
+ * Menggunakan HTML5 Canvas API dengan palet resmi Hamasa.Pict:
  * - Ivory (#FDFBF7), Champagne (#F2E9E4 / #E8DDD6), Dusty Sage (#A9BCA7 / #5C725A), Charcoal (#3A3A3A / #2A2A2A)
  * - Tipografi resmi: Book Antiqua (Heading) & Century Gothic (Body)
  */
@@ -286,7 +286,7 @@ export async function renderBookingInvoiceDataUrl(data: BookingInvoiceData): Pro
   ctx.fillRect(22, HEADER_H - 8, W - 44, 8);
   ctx.restore();
 
-  // Logo resmi Alviero di kiri header
+  // Logo resmi Hamasa.Pict di kiri header
   if (logoImg) {
     const logoBoxSize = 104;
     const lx = PAD + 14;
@@ -307,7 +307,7 @@ export async function renderBookingInvoiceDataUrl(data: BookingInvoiceData): Pro
 
   ctx.fillStyle = '#FFFFFF';
   ctx.font = `700 38px ${SERIF}`;
-  ctx.fillText('ALVIERO STUDIO', titleStartX, 140);
+  ctx.fillText('HAMASA.PICT', titleStartX, 140);
 
   ctx.fillStyle = '#D6D3D1';
   ctx.font = `400 19px ${SANS}`;
@@ -537,7 +537,7 @@ export async function renderBookingInvoiceDataUrl(data: BookingInvoiceData): Pro
 
   cursorY += BILLING_CARD_H + 28;
 
-  // 7. Footer Resmi Alviero Studio
+  // 7. Footer Resmi Hamasa.Pict
   drawRoundedRect(ctx, PAD, cursorY, INNER_W, FOOTER_H, 20);
   ctx.fillStyle = '#F2E9E4';
   ctx.fill();
@@ -545,7 +545,7 @@ export async function renderBookingInvoiceDataUrl(data: BookingInvoiceData): Pro
   ctx.textAlign = 'center';
   ctx.fillStyle = '#3A3A3A';
   ctx.font = `700 20px ${SERIF}`;
-  ctx.fillText('Terima kasih telah mempercayakan momen berharga Anda bersama Alviero Studio', W / 2, cursorY + 46);
+  ctx.fillText('Terima kasih telah mempercayakan momen berharga Anda bersama Hamasa.Pict', W / 2, cursorY + 46);
 
   ctx.fillStyle = '#57534E';
   ctx.font = `400 18px ${SANS}`;
@@ -554,7 +554,7 @@ export async function renderBookingInvoiceDataUrl(data: BookingInvoiceData): Pro
 
   ctx.fillStyle = '#5C725A';
   ctx.font = `700 17px ${SANS}`;
-  ctx.fillText('Alviero Studio & SelfStudio • Junrejo (Batu) & Dinoyo (Malang)', W / 2, cursorY + 138);
+  ctx.fillText('Hamasa.Pict • Professional Photography & SelfStudio', W / 2, cursorY + 138);
   ctx.textAlign = 'left';
 
   return canvas.toDataURL('image/png', 1.0);
@@ -563,7 +563,7 @@ export async function renderBookingInvoiceDataUrl(data: BookingInvoiceData): Pro
 export async function downloadBookingInvoicePng(data: BookingInvoiceData): Promise<string> {
   const dataUrl = await renderBookingInvoiceDataUrl(data);
   const safeName = String(data.customerName || 'Klien').replace(/[^a-zA-Z0-9]/g, '_').slice(0, 24) || 'Klien';
-  const fileName = `E-Invoice-Alviero-${safeName}-${data.invoiceNo}.png`;
+  const fileName = `E-Invoice-HamasaPict-${safeName}-${data.invoiceNo}.png`;
 
   try {
     const res = await fetch(dataUrl);
@@ -602,8 +602,8 @@ export interface SavedClientInvoice {
   invoiceData: BookingInvoiceData;
 }
 
-export const CLIENT_INVOICES_STORAGE_KEY = 'alviero_client_invoices_v1';
-export const CLIENT_INVOICES_UPDATED_EVENT = 'alviero:invoices-updated';
+export const CLIENT_INVOICES_STORAGE_KEY = 'hamasapict_client_invoices_v1';
+export const CLIENT_INVOICES_UPDATED_EVENT = 'hamasapict:invoices-updated';
 
 export function readClientInvoiceHistory(): SavedClientInvoice[] {
   if (typeof window === 'undefined' || !window.localStorage) return [];

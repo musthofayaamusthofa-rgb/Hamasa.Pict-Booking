@@ -1,8 +1,8 @@
-﻿@echo off
-title Alviero Studio Manager - Control Hub
+@echo off
+title Hamasa.Pict Manager - Control Hub
 color 0A
 echo ===================================================================
-echo   ALVIERO STUDIO MANAGER (PENGATUR BACKGROUND, JAM & SYNC WEB)
+echo   HAMASA.PICT MANAGER (PENGATUR BACKGROUND, JAM & SYNC WEB)
 echo ===================================================================
 echo Membuka dashboard pengatur di browser Anda...
 timeout /t 2 /nobreak >nul

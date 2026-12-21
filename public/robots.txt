@@ -4,4 +4,4 @@ Disallow: /adminsalto
 Disallow: /adminsalto/
 Disallow: /api/
 
-Sitemap: https://alviero-studio-foto.vercel.app/sitemap.xml
+Sitemap: https://hamasa-pict-booking.vercel.app/sitemap.xml

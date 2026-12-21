@@ -1,7 +1,7 @@
 import studioConfig from '../data/studioConfig.json';
 import { getStudioConfig } from './studioConfigManager';
 /**
- * Alviero Studio — Scheduling & Pricing Logic Utility
+ * Hamasa.Pict — Scheduling & Pricing Logic Utility
  * 
  * Sistem Manajemen Kapasitas Slot, Validasi Jadwal & Kalkulasi Biaya Khusus
  * Berlaku untuk Studio 1 & Studio 2 (Layanan Indoor & Outdoor).
@@ -117,7 +117,7 @@ export function getTimeSlotConfig(timeStr: string): TimeSlotConfig | undefined {
  * 2. FUNGSI UTILITAS: checkBookingAvailability
  * =============================================================================
  * Memvalidasi apakah slot masih tersedia berdasarkan:
- * 1. Validitas waktu slot dalam jadwal operasional Alviero Studio
+ * 1. Validitas waktu slot dalam jadwal operasional Hamasa.Pict
  * 2. Kesesuaian jenis layanan (contoh: jam 05:00 - 06:00 DITOLAK jika Indoor)
  * 3. Batas kapasitas slot jam (Shift Pagi: 2 klien, Shift Gabungan: 3 klien)
  * 

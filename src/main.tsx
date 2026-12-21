@@ -34,7 +34,7 @@ export class GlobalErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
 
   handleReset = () => {
     try {
-      localStorage.removeItem('alviero_expanded_service');
+      localStorage.removeItem('hamasapict_expanded_service');
     } catch {}
     window.location.href = '/';
   };
@@ -50,7 +50,7 @@ export class GlobalErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
 
             <div className="space-y-1.5">
               <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#6E856C]">
-                Alviero Studio
+                Hamasa.Pict
               </span>
               <h2 className="font-serif text-xl sm:text-2xl font-black text-[#2A2A2A]">
                 Terjadi Kendala Tampilan
@@ -96,7 +96,7 @@ export class GlobalErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
 // Global fallback untuk gambar baru yang baru saja diupload dari Dashboard Cloud (selama Vercel masih build ~30-45 detik)
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   const RAW_GH_IMG_BASE =
-    'https://raw.githubusercontent.com/musthofayaamusthofa-rgb/alviero-self-studio.-Pilih-Public-a/main/public';
+    'https://raw.githubusercontent.com/musthofayaamusthofa-rgb/Hamasa.Pict-Booking/main/public';
   document.addEventListener(
     'error',
     (event) => {

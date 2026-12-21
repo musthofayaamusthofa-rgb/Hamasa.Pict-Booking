@@ -55,7 +55,7 @@ export default async function handler(req, res) {
     const ghUrl = `https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/contents/${repoFilePath}?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
     const ghHeaders = {
       Accept: 'application/vnd.github.raw+json',
-      'User-Agent': 'AlvieroStudio-VercelImageProxy'
+      'User-Agent': 'HamasaPict-VercelImageProxy'
     };
     if (token) {
       ghHeaders.Authorization = `Bearer ${token}`;

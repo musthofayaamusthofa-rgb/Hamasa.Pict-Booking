@@ -20,7 +20,7 @@
   "branches": [
     {
       "id": "cabang-1",
-      "name": "Alviero Studio – Studio 1",
+      "name": "Hamasa.Pict – Studio 1",
       "shortName": "Studio 1 (Junrejo)",
       "tagline": "Junrejo, Kota Batu",
       "address": "Ruko Hijau, Jl. Ir. Soekarno No.2, Dadaprejo, Kec. Junrejo, Kota Batu, Jawa Timur 65233",
@@ -35,7 +35,7 @@
     },
     {
       "id": "cabang-2",
-      "name": "Alviero Studio – Studio 2",
+      "name": "Hamasa.Pict – Studio 2",
       "shortName": "Studio 2 (Dinoyo)",
       "tagline": "Dinoyo, Kota Malang",
       "address": "Ruko Gajayana, Jl. Simpang Gajayana No.Kav.P, Dinoyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144",
@@ -415,7 +415,7 @@
       "name": "Biru Self",
       "category": "solid-color",
       "hex": "#2563EB",
-      "description": "Latar biru aesthetic & fresh khas bilik foto mandiri Alviero.",
+      "description": "Latar biru aesthetic & fresh khas bilik foto mandiri Hamasa.Pict.",
       "previewImage": "/images/backgrounds/bg_biru_foto1_1793236920387_1793236921945.jpg",
       "applicableTo": [
         "self-studio"
@@ -1141,18 +1141,18 @@
   "promoSection": {
     "tag": "PROMO & INFORMASI",
     "badge": "Terbatas",
-    "title": "Promo dan Informasi Alviero Studio",
-    "subtitle": "Geser ke samping untuk melihat promo, berita terbaru, dan tim Alviero Studio:"
+    "title": "Promo dan Informasi Hamasa.Pict",
+    "subtitle": "Geser ke samping untuk melihat promo, berita terbaru, dan tim Hamasa.Pict:"
   },
   "promos": [
     {
-      "id": "team-alviero",
+      "id": "team-hamasa",
       "kind": "tim",
       "code": "TEAM",
-      "badge": "TIM ALVIERO",
-      "category": "TIM ALVIERO STUDIO",
+      "badge": "TIM HAMASA.PICT",
+      "category": "TIM HAMASA.PICT",
       "title": "Kenali Tim yang Menemani Sesi Foto Anda",
-      "shortDesc": "Tim Alviero Studio siap membantu pengarahan pose, persiapan konsep, dan kebutuhan teknis selama sesi foto.",
+      "shortDesc": "Tim Hamasa.Pict siap membantu pengarahan pose, persiapan konsep, dan kebutuhan teknis selama sesi foto.",
       "fullDesc": "Di balik setiap sesi foto ada tim yang memastikan pengalaman Anda tetap nyaman dan terarah. Fotografer, admin, dan kru studio bekerja bersama untuk membantu persiapan, pencahayaan, pose, hingga proses konfirmasi jadwal.",
       "discountHighlight": "Fotografer & Kru Studio",
       "period": "Tentang Tim Kami",
@@ -1174,7 +1174,7 @@
       "howToUse": [
         "Hubungi admin untuk konsultasi konsep.",
         "Datang sesuai jadwal reservasi.",
-        "Nikmati sesi foto dengan pendampingan tim Alviero."
+        "Nikmati sesi foto dengan pendampingan tim Hamasa.Pict."
       ],
       "active": true,
       "structureSubtitle": "Struktur Organisasi & Pembagian Peran",
@@ -1293,49 +1293,49 @@
           "id": "gal-1",
           "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto1_1792673190560_1792673190990.jpg",
           "category": "BEHIND THE SCENES",
-          "caption": "Foto Bersama Seluruh Kru Alviero Studio"
+          "caption": "Foto Bersama Seluruh Kru Hamasa.Pict"
         },
         {
           "id": "gal-2",
           "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto6_1793101520460_1793101521124.jpg",
           "category": "BEHIND THE SCENES",
-          "caption": "Foto Main Bersama Seluruh Kru Alviero Studio"
+          "caption": "Foto Main Bersama Seluruh Kru Hamasa.Pict"
         },
         {
           "id": "gal-3",
           "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto3_1796046044203_1796046044468.jpg",
           "category": "BEHIND THE SCENES",
-          "caption": "Foto Main Bersama Seluruh Kru Alviero Studio"
+          "caption": "Foto Main Bersama Seluruh Kru Hamasa.Pict"
         },
         {
           "id": "gal-4",
           "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto4_1796046056578_1796046056931.jpg",
           "category": "BEHIND THE SCENES",
-          "caption": "Foto Main Bersama Seluruh Kru Alviero Studio"
+          "caption": "Foto Main Bersama Seluruh Kru Hamasa.Pict"
         },
         {
           "id": "gal-5",
           "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto5_1796046065544_1796046065923.jpg",
           "category": "BEHIND THE SCENES",
-          "caption": "Foto Bersama Seluruh Kru Alviero Studio"
+          "caption": "Foto Bersama Seluruh Kru Hamasa.Pict"
         },
         {
           "id": "gal-6",
           "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto6_1796046076528_1796046076856.jpg",
           "category": "BEHIND THE SCENES",
-          "caption": "Foto Bukber Seluruh Kru Alviero Studio"
+          "caption": "Foto Bukber Seluruh Kru Hamasa.Pict"
         },
         {
           "id": "gal-7",
           "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto7_1796046105082_1796046105454.jpg",
           "category": "BEHIND THE SCENES",
-          "caption": "Foto Bersama Seluruh Kru Alviero Studio"
+          "caption": "Foto Bersama Seluruh Kru Hamasa.Pict"
         },
         {
           "id": "gal-8",
           "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto8_1796046114733_1796046114889.jpg",
           "category": "BEHIND THE SCENES",
-          "caption": "Foto Bersama Seluruh Kru Alviero Studio"
+          "caption": "Foto Bersama Seluruh Kru Hamasa.Pict"
         }
       ],
       "_origIndex": 0
@@ -1343,18 +1343,18 @@
   ],
   "history": {
     "header": {
-      "tag": "Dokumentasi Resmi Alviero Studio",
-      "title": "Sejarah & Perjalanan Alviero Studio"
+      "tag": "Dokumentasi Resmi Hamasa.Pict",
+      "title": "Sejarah & Perjalanan Hamasa.Pict"
     },
     "prologue": {
       "badge": "Awal Mula Pendirian",
       "title": "Dedikasi Mengabadikan Setiap Detik Berharga Tanpa Batas Rasa Kaku",
-      "paragraph1": "Alviero Studio Foto didirikan pada hari Selasa, 1 September 2020, di Kota Malang oleh Muhammad Azzam Fakhri. Berawal dari kecintaan terhadap seni visual dan visi untuk  menghadirkan layanan fotografi yang modern serta mudah diakses, Alviero Studio memulai perjalanannya sebagai ruang kreatif yang mengutamakan kenyamanan dan kualitas estetika. Di tengah berbagai dinamika sejak awal berdirinya, komitmen untuk mengabadikan setiap momen berharga dengan tulus menjadi fondasi utama yang membawa studio ini terus tumbuh dan dipercaya oleh masyarakat Malang.",
-      "paragraph2": "Seiring berkembangnya kebutuhan pelanggan, Alviero Studio terus berinovasi dengan memperluas jangkauan studionya serta menghadirkan pilihan layanan yang semakin lengkap mulai dari self-photo studio dengan beragam backdrop estetik, sesi foto indoor dan outdoor, hingga layanan pendukung seperti tata rias (MUA), hairdo/hijabdo, dan penyewaan busana. Berpegang teguh pada moto \"Perfecting Happiness in Every Moment\", Alviero Studio hingga kini tetap konsisten menjadi mitra terpercaya dalam merekam berbagai cerita spesial dari wisuda, potret keluarga, hingga dokumentasi acara dengan sentuhan visual yang elegan dan tak lekang oleh waktu."
+      "paragraph1": "Hamasa.Pict didirikan pada hari Selasa, 1 September 2020, di Kota Malang oleh Muhammad Azzam Fakhri. Berawal dari kecintaan terhadap seni visual dan visi untuk  menghadirkan layanan fotografi yang modern serta mudah diakses, Hamasa.Pict memulai perjalanannya sebagai ruang kreatif yang mengutamakan kenyamanan dan kualitas estetika. Di tengah berbagai dinamika sejak awal berdirinya, komitmen untuk mengabadikan setiap momen berharga dengan tulus menjadi fondasi utama yang membawa studio ini terus tumbuh dan dipercaya oleh masyarakat Malang.",
+      "paragraph2": "Seiring berkembangnya kebutuhan pelanggan, Hamasa.Pict terus berinovasi dengan memperluas jangkauan studionya serta menghadirkan pilihan layanan yang semakin lengkap mulai dari self-photo studio dengan beragam backdrop estetik, sesi foto indoor dan outdoor, hingga layanan pendukung seperti tata rias (MUA), hairdo/hijabdo, dan penyewaan busana. Berpegang teguh pada moto \"Perfecting Happiness in Every Moment\", Hamasa.Pict hingga kini tetap konsisten menjadi mitra terpercaya dalam merekam berbagai cerita spesial dari wisuda, potret keluarga, hingga dokumentasi acara dengan sentuhan visual yang elegan dan tak lekang oleh waktu."
     },
-    "milestonesSectionTitle": "Tonggak Perjalanan Alviero Studio",
+    "milestonesSectionTitle": "Tonggak Perjalanan Hamasa.Pict",
     "milestones": [],
-    "valuesSectionTitle": "Visi, Misi & Nilai Luhur Pelayanan Alviero Studio",
+    "valuesSectionTitle": "Visi, Misi & Nilai Luhur Pelayanan Hamasa.Pict",
     "values": [
       {
         "id": "value-1",
@@ -1379,12 +1379,12 @@
       "text": "-\"Perfecting Happiness in Every Moment\"-",
       "author": ""
     },
-    "headerTag": "Dokumentasi Resmi Alviero Studio",
-    "headerTitle": "Sejarah & Perjalanan Alviero Studio",
+    "headerTag": "Dokumentasi Resmi Hamasa.Pict",
+    "headerTitle": "Sejarah & Perjalanan Hamasa.Pict",
     "prologueBadge": "Awal Mula Pendirian",
     "prologueTitle": "Dedikasi Mengabadikan Setiap Detik Berharga Tanpa Batas Rasa Kaku",
-    "prologueP1": "Alviero Studio Foto didirikan pada hari Selasa, 1 September 2020, di Kota Malang oleh Muhammad Azzam Fakhri. Berawal dari kecintaan terhadap seni visual dan visi untuk  menghadirkan layanan fotografi yang modern serta mudah diakses, Alviero Studio memulai perjalanannya sebagai ruang kreatif yang mengutamakan kenyamanan dan kualitas estetika. Di tengah berbagai dinamika sejak awal berdirinya, komitmen untuk mengabadikan setiap momen berharga dengan tulus menjadi fondasi utama yang membawa studio ini terus tumbuh dan dipercaya oleh masyarakat Malang.",
-    "prologueP2": "Seiring berkembangnya kebutuhan pelanggan, Alviero Studio terus berinovasi dengan memperluas jangkauan studionya serta menghadirkan pilihan layanan yang semakin lengkap mulai dari self-photo studio dengan beragam backdrop estetik, sesi foto indoor dan outdoor, hingga layanan pendukung seperti tata rias (MUA), hairdo/hijabdo, dan penyewaan busana. Berpegang teguh pada moto \"Perfecting Happiness in Every Moment\", Alviero Studio hingga kini tetap konsisten menjadi mitra terpercaya dalam merekam berbagai cerita spesial dari wisuda, potret keluarga, hingga dokumentasi acara dengan sentuhan visual yang elegan dan tak lekang oleh waktu.",
+    "prologueP1": "Hamasa.Pict didirikan pada hari Selasa, 1 September 2020, di Kota Malang oleh Muhammad Azzam Fakhri. Berawal dari kecintaan terhadap seni visual dan visi untuk  menghadirkan layanan fotografi yang modern serta mudah diakses, Hamasa.Pict memulai perjalanannya sebagai ruang kreatif yang mengutamakan kenyamanan dan kualitas estetika. Di tengah berbagai dinamika sejak awal berdirinya, komitmen untuk mengabadikan setiap momen berharga dengan tulus menjadi fondasi utama yang membawa studio ini terus tumbuh dan dipercaya oleh masyarakat Malang.",
+    "prologueP2": "Seiring berkembangnya kebutuhan pelanggan, Hamasa.Pict terus berinovasi dengan memperluas jangkauan studionya serta menghadirkan pilihan layanan yang semakin lengkap mulai dari self-photo studio dengan beragam backdrop estetik, sesi foto indoor dan outdoor, hingga layanan pendukung seperti tata rias (MUA), hairdo/hijabdo, dan penyewaan busana. Berpegang teguh pada moto \"Perfecting Happiness in Every Moment\", Hamasa.Pict hingga kini tetap konsisten menjadi mitra terpercaya dalam merekam berbagai cerita spesial dari wisuda, potret keluarga, hingga dokumentasi acara dengan sentuhan visual yang elegan dan tak lekang oleh waktu.",
     "quoteText": "-\"Perfecting Happiness in Every Moment\"-",
     "quoteAuthor": ""
   },
@@ -1458,7 +1458,7 @@
   "disclaimer": {
     "tag": "Ketentuan & Tata Tertib Resmi",
     "title": "DISCLAIMER",
-    "subtitle": "Kebijakan Operasional, Ketentuan Booking & Prosedur Layanan Alviero Studio",
+    "subtitle": "Kebijakan Operasional, Ketentuan Booking & Prosedur Layanan Hamasa.Pict",
     "sections": [
       {
         "id": "sec-operasional",
@@ -1474,7 +1474,7 @@
         "title": "2. File Edit dan Pengambilan Cetak Foto",
         "items": [
           "Proses File edit maksimal 7 hari dan Cetak 5 hari (kecuali pass foto langsung jadi kilat) dihitung sejak Anda selesai memilih nomor foto di Google Drive.",
-          "Hasil cetakan foto diambil kembali di Studio Alviero. Pengiriman via kurir online (Grab / Gojek / Gosend) diperbolehkan dengan pemesanan mandiri oleh klien.",
+          "Hasil cetakan foto diambil kembali di Hamasa.Pict. Pengiriman via kurir online (Grab / Gojek / Gosend) diperbolehkan dengan pemesanan mandiri oleh klien.",
           "Batas waktu pengambilan cetakan foto maksimal 1 bulan. Di atas 1 bulan, kerusakan atau kehilangan cetakan berada di luar tanggung jawab studio.",
           "Pilihan foto yang akan diedit dan dicetak maksimal 1 bulan dari tanggal sesi foto.",
           "Retouch editing foto sebatas pembersihan background, pencahayaan, dan tone warna dasar studio."
@@ -2545,7 +2545,7 @@
         "self-extra-time"
       ],
       "note": "*Efek lampu proyektor warna artistik untuk nuansa sinematik",
-      "terms": "Follow salah satu akun Instagram kami (@alviero.selfstudio, @alvierostudiofoto, @alviero.graduation, atau @alvierowedding) — 1 akun untuk 1x booking.\nTag 3 temanmu di kolom komentar feed Instagram @alviero.selfstudio.\nShare di Instagram kamu (story/feed/reels) & tag @alviero.selfstudio, lalu like minimal 1 postingan kami.\nSimpan nomor WhatsApp Alviero Studio di kontak HP kamu.\nKonfirmasi ke admin WhatsApp setelah memenuhi syarat & ketentuan untuk klaim all file softfile Google Drive.\nBonus: Free cetak 1 lembar polaroid tambahan jika memberi rating bintang 5 dan ulasan positif di Google Maps Alviero Studio Foto!",
+      "terms": "Follow salah satu akun Instagram kami (@hamasa.pict) — 1 akun untuk 1x booking.\nTag 3 temanmu di kolom komentar feed Instagram @hamasa.pict.\nShare di Instagram kamu (story/feed/reels) & tag @hamasa.pict, lalu like minimal 1 postingan kami.\nSimpan nomor WhatsApp Hamasa.Pict di kontak HP kamu.\nKonfirmasi ke admin WhatsApp setelah memenuhi syarat & ketentuan untuk klaim all file softfile Google Drive.\nBonus: Free cetak 1 lembar polaroid tambahan jika memberi rating bintang 5 dan ulasan positif di Google Maps Hamasa.Pict!",
       "hasTerms": true,
       "imageUrl": "/images/packages/special_colour_spotlight_1791787890705.jpg",
       "imageUrls": [
@@ -2628,7 +2628,7 @@
       "price": "55K",
       "priceUnit": "per sesi (1-2 Orang)",
       "duration": "15 Menit Sesi Foto",
-      "background": "- Tag 3 temanmu di kolom komentar feed Instagram alviero.selfstudio",
+      "background": "- Tag 3 temanmu di kolom komentar feed Instagram @hamasa.pict",
       "people": "Maksimal 5 orang (Lebih dari 5 +15K/orang)",
       "edit": "Template Kolase",
       "print": "",
@@ -2680,7 +2680,7 @@
         "/images/packages/spesial_narsis_1791787912728.jpg"
       ],
       "_origIndex": 13,
-      "terms": "Follow salah satu akun Instagram kami (@alviero.selfstudio, @alvierostudiofoto, @alviero.graduation, atau @alvierowedding) — 1 akun untuk 1x booking.\nTag 3 temanmu di kolom komentar feed Instagram @alviero.selfstudio.\nShare di Instagram kamu (story/feed/reels) & tag @alviero.selfstudio, lalu like minimal 1 postingan kami.\nSimpan nomor WhatsApp Alviero Studio di kontak HP kamu.\nKonfirmasi ke admin WhatsApp setelah memenuhi syarat & ketentuan untuk klaim all file softfile Google Drive.\nFree cetak 1 lembar polaroid tambahan jika memberikan rating bintang 5 dan ulasan positif di Google Maps Alviero Studio Foto!",
+      "terms": "Follow salah satu akun Instagram kami (@hamasa.pict) — 1 akun untuk 1x booking.\nTag 3 temanmu di kolom komentar feed Instagram @hamasa.pict.\nShare di Instagram kamu (story/feed/reels) & tag @hamasa.pict, lalu like minimal 1 postingan kami.\nSimpan nomor WhatsApp Hamasa.Pict di kontak HP kamu.\nKonfirmasi ke admin WhatsApp setelah memenuhi syarat & ketentuan untuk klaim all file softfile Google Drive.\nFree cetak 1 lembar polaroid tambahan jika memberikan rating bintang 5 dan ulasan positif di Google Maps Hamasa.Pict!",
       "hasTerms": true
     },
     {
@@ -2746,7 +2746,7 @@
         "/images/packages/spesial_super_narsis_1791787926134.jpg"
       ],
       "_origIndex": 14,
-      "terms": "Follow salah satu akun Instagram kami (@alviero.selfstudio, @alvierostudiofoto, @alviero.graduation, atau @alvierowedding) — 1 akun untuk 1x booking.\nTag 3 temanmu di kolom komentar feed Instagram @alviero.selfstudio.\nShare di Instagram kamu (story/feed/reels) & tag @alviero.selfstudio, lalu like minimal 1 postingan kami.\nSimpan nomor WhatsApp Alviero Studio di kontak HP kamu.\nKonfirmasi ke admin WhatsApp setelah memenuhi syarat & ketentuan untuk klaim all file softfile Google Drive.\nFree cetak 1 lembar polaroid tambahan jika memberikan rating bintang 5 dan ulasan positif di Google Maps Alviero Studio Foto!",
+      "terms": "Follow salah satu akun Instagram kami (@hamasa.pict) — 1 akun untuk 1x booking.\nTag 3 temanmu di kolom komentar feed Instagram @hamasa.pict.\nShare di Instagram kamu (story/feed/reels) & tag @hamasa.pict, lalu like minimal 1 postingan kami.\nSimpan nomor WhatsApp Hamasa.Pict di kontak HP kamu.\nKonfirmasi ke admin WhatsApp setelah memenuhi syarat & ketentuan untuk klaim all file softfile Google Drive.\nFree cetak 1 lembar polaroid tambahan jika memberikan rating bintang 5 dan ulasan positif di Google Maps Hamasa.Pict!",
       "hasTerms": true
     },
     {
@@ -8328,7 +8328,7 @@
       "src": "/images/gallery/dscf0696_jpg_1796101737171.jpg",
       "image": "/images/gallery/dscf0696_jpg_1796101737171.jpg",
       "description": "Area tunggu santai dengan tempat duduk, stopkontak pengisi daya, dan koneksi Wi-Fi berkecepatan tinggi di Ruko Gajayana.",
-      "conceptNote": "Teman dan keluarga yang menunggu giliran dapat bersantai dengan nyaman sambil melihat katalog portofolio Alviero.",
+      "conceptNote": "Teman dan keluarga yang menunggu giliran dapat bersantai dengan nyaman sambil melihat katalog portofolio Hamasa.Pict.",
       "highlights": [
         "Tempat Duduk",
         "Free High-Speed Wi-Fi",
@@ -8388,7 +8388,7 @@
         "Sabun"
       ],
       "tags": [
-        "#StudioAlviero"
+        "#HamasaPict"
       ],
       "active": true
     }
@@ -8692,7 +8692,7 @@
                 "Pilihan Warna Elegan: Sage, Nude, Black, Maroon",
                 "Termasuk Jarik Batik Span / Rok Lilit Premium",
                 "Tersedia Ukuran Lengkap: S, M, L, XL, XXL",
-                "Fitting Langsung di Ruang Ganti Studio Alviero"
+                "Fitting Langsung di Ruang Ganti Hamasa.Pict"
               ],
               "duration": ""
             },
@@ -8752,7 +8752,7 @@
         {
           "id": "cat-1792772217326",
           "name": "Birthday",
-          "description": "Layanan Birthday Alviero Studio",
+          "description": "Layanan Birthday Hamasa.Pict",
           "subPackages": [
             {
               "id": "pkg-1792772217326",
@@ -8778,7 +8778,7 @@
         {
           "id": "cat-1796640912753",
           "name": "Engagement",
-          "description": "Layanan Engagement Alviero Studio",
+          "description": "Layanan Engagement Hamasa.Pict",
           "subPackages": [
             {
               "id": "pkg-1796640912753",
@@ -8909,7 +8909,7 @@
           "hex": "#1D2A44",
           "image": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=85",
           "tag": "Exclusive Modern",
-          "desc": "Biru navy tua berkilau payet kristal mewah. Kontras sangat tajam dan memukau di bawah pencahayaan softbox studio Alviero.",
+          "desc": "Biru navy tua berkilau payet kristal mewah. Kontras sangat tajam dan memukau di bawah pencahayaan softbox Hamasa.Pict.",
           "sizes": [
             "S",
             "M",
@@ -9322,7 +9322,7 @@
                 "Pilihan Warna Elegan: Sage, Nude, Black, Maroon",
                 "Termasuk Jarik Batik Span / Rok Lilit Premium",
                 "Tersedia Ukuran Lengkap: S, M, L, XL, XXL",
-                "Fitting Langsung di Ruang Ganti Studio Alviero"
+                "Fitting Langsung di Ruang Ganti Hamasa.Pict"
               ]
             },
             {
@@ -9369,7 +9369,7 @@
         {
           "id": "cat-1796126433737",
           "name": "Wedding",
-          "description": "Layanan Wedding Alviero Studio",
+          "description": "Layanan Wedding Hamasa.Pict",
           "subPackages": [
             {
               "id": "pkg-1796126433737",
@@ -9395,7 +9395,7 @@
         {
           "id": "cat-1796126695918",
           "name": "Graduation",
-          "description": "Layanan Graduation Alviero Studio",
+          "description": "Layanan Graduation Hamasa.Pict",
           "subPackages": [
             {
               "id": "pkg-1796126695918",
@@ -9468,7 +9468,7 @@
       "image": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=85",
       "hex": "#1D2A44",
       "tag": "Exclusive Modern",
-      "desc": "Biru navy tua berkilau payet kristal mewah. Kontras sangat tajam dan memukau di bawah pencahayaan softbox studio Alviero."
+      "desc": "Biru navy tua berkilau payet kristal mewah. Kontras sangat tajam dan memukau di bawah pencahayaan softbox Hamasa.Pict."
     },
     "Gold": {
       "name": "Gold",
@@ -11362,7 +11362,7 @@
       "active": true
     },
     "qris": {
-      "name": "QRIS Nasional Alviero Studio",
+      "name": "QRIS Nasional Hamasa.Pict",
       "imageUrl": "/images/qris-alviero.png",
       "feePercent": 0,
       "active": false
@@ -11898,7 +11898,7 @@
       "date": "2 bulan lalu",
       "package": "Paket Wisuda Studio",
       "stars": 5,
-      "text": "Hasil foto wisuda di Alviero Studio bagus banget! Fotografernya ramah, sabar ngarahin gaya buat keluarga besar, dan ruangannya dingin ber-AC. Sangat recommended!",
+      "text": "Hasil foto wisuda di Hamasa.Pict bagus banget! Fotografernya ramah, sabar ngarahin gaya buat keluarga besar, dan ruangannya dingin ber-AC. Sangat recommended!",
       "branch": "cabang-1",
       "studioBadge": "Studio 1 (Junrejo)",
       "active": true
@@ -11950,7 +11950,7 @@
       "date": "1 bulan lalu",
       "package": "Self Studio Dinoyo",
       "stars": 5,
-      "text": "Alviero Studio 2 di Dinoyo tempatnya super nyaman dan strategis di Ruko Gajayana! Konsep self photo studionya asik banget, lightingnya clean & estetik, properti lengkap.",
+      "text": "Hamasa.Pict — Studio 2 di Dinoyo tempatnya super nyaman dan strategis di Ruko Gajayana! Konsep self photo studionya asik banget, lightingnya clean & estetik, properti lengkap.",
       "branch": "cabang-2",
       "studioBadge": "Studio 2 (Dinoyo)",
       "active": true
@@ -11963,7 +11963,7 @@
       "date": "2 bulan lalu",
       "package": "Paket Wisuda & Group",
       "stars": 5,
-      "text": "Pelayanan di Alviero Studio 2 Dinoyo mantap pol! Fotografernya komunikatif dan pro ngarahin gaya buat yang kaku di depan kamera. Hasil file dan cetakan fotonya tajam, tempatnya sejuk ber-AC.",
+      "text": "Pelayanan di Hamasa.Pict — Studio 2 Dinoyo mantap pol! Fotografernya komunikatif dan pro ngarahin gaya buat yang kaku di depan kamera. Hasil file dan cetakan fotonya tajam, tempatnya sejuk ber-AC.",
       "branch": "cabang-2",
       "studioBadge": "Studio 2 (Dinoyo)",
       "active": true
@@ -11974,10 +11974,10 @@
     "navLabel": "Photo Strip",
     "mobileNavLabel": "Strip",
     "badgeText": "Interactive Photo Grid Customizer & Live Frame Generator",
-    "title": "Kustomisasi Grid & Bingkai Alviero",
-    "subtitle": "Pilih tata letak format 3R/4R, tentukan tema warna bingkai resmi Alviero Studio, posisikan foto secara utuh, dan unduh hasil PNG siap cetak!",
+    "title": "Kustomisasi Grid & Bingkai Hamasa.Pict",
+    "subtitle": "Pilih tata letak format 3R/4R, tentukan tema warna bingkai resmi Hamasa.Pict, posisikan foto secara utuh, dan unduh hasil PNG siap cetak!",
     "instructionText": "Klik \"Crop Utuh & Posisi\" pada foto untuk zoom, geser wajah, atau putar sudut foto agar pas dengan bingkai.",
-    "footerNote": "✦ Dicetak dengan kualitas lab studio beresolusi tinggi di Alviero Studio Foto!",
+    "footerNote": "✦ Dicetak dengan kualitas lab studio beresolusi tinggi di Hamasa.Pict!",
     "defaultGrid": "grid-3-4r",
     "defaultTheme": "A",
     "enableFilters": true,
@@ -12007,7 +12007,7 @@
         "name": "Grid 1 (3R)",
         "shortLabel": "1 Foto (3R)",
         "sizeLabel": "3R (8.9 x 12.7 cm)",
-        "description": "1 Foto Utuh Portrait Minimalis dengan Logo Alviero",
+        "description": "1 Foto Utuh Portrait Minimalis dengan Logo Hamasa.Pict",
         "photoCount": 1,
         "active": true
       },
@@ -12025,7 +12025,7 @@
         "name": "Grid 4 (3R)",
         "shortLabel": "4 Foto 2x2 (3R)",
         "sizeLabel": "3R (8.9 x 12.7 cm)",
-        "description": "2x2 Grid Klasik 4 Foto dengan Logo Alviero",
+        "description": "2x2 Grid Klasik 4 Foto dengan Logo Hamasa.Pict",
         "photoCount": 4,
         "active": true
       },
@@ -12047,7 +12047,7 @@
         "previewBg": "#FFFFFF",
         "previewTextColor": "#1E293B",
         "borderColor": "#E2E8F0",
-        "description": "Bingkai putih bersih minimalis elegan dengan logo Alviero",
+        "description": "Bingkai putih bersih minimalis elegan dengan logo Hamasa.Pict",
         "active": true,
         "customOverlays": {}
       },
@@ -12257,7 +12257,7 @@
   },
   "kebayaSizeChart": {
     "title": "Tabel Panduan Ukuran Kebaya",
-    "subtitle": "Standar Fitting Alviero Studio Malang",
+    "subtitle": "Standar Fitting Hamasa.Pict",
     "rows": [
       {
         "size": "S",
@@ -12299,7 +12299,7 @@
       {
         "icon": "👗",
         "title": "Free Fitting Langsung di Ruang Ganti:",
-        "text": "Anda dapat mencoba dan fitting kebaya terlebih dahulu di studio Alviero sebelum sesi foto dimulai untuk memastikan ukuran yang paling pas."
+        "text": "Anda dapat mencoba dan fitting kebaya terlebih dahulu di Hamasa.Pict sebelum sesi foto dimulai untuk memastikan ukuran yang paling pas."
       },
       {
         "icon": "✨",
@@ -12338,7 +12338,7 @@
           ],
           "cardBg": "#FFFFFF",
           "cardTextColor": "#0F172A",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "strip-3",
           "active": true
         },
@@ -12354,7 +12354,7 @@
           ],
           "cardBg": "#fdeef0",
           "cardTextColor": "#0F172A",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "strip-3",
           "active": true
         },
@@ -12370,7 +12370,7 @@
           ],
           "cardBg": "#fce5cf",
           "cardTextColor": "#0F172A",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "strip-3",
           "active": true
         },
@@ -12386,7 +12386,7 @@
           ],
           "cardBg": "#18181b",
           "cardTextColor": "#FFFFFF",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "strip-3",
           "active": true
         },
@@ -12402,7 +12402,7 @@
           ],
           "cardBg": "#111113",
           "cardTextColor": "#FFFFFF",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "strip-3",
           "active": true
         }
@@ -12430,7 +12430,7 @@
           ],
           "cardBg": "#FFFFFF",
           "cardTextColor": "#0F172A",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "polaroid-1",
           "active": true
         },
@@ -12444,7 +12444,7 @@
           ],
           "cardBg": "#f3f4fa",
           "cardTextColor": "#0F172A",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "polaroid-1",
           "active": true
         },
@@ -12458,7 +12458,7 @@
           ],
           "cardBg": "#fae8d4",
           "cardTextColor": "#0F172A",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "polaroid-1",
           "active": true
         },
@@ -12472,7 +12472,7 @@
           ],
           "cardBg": "#18181b",
           "cardTextColor": "#FFFFFF",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "polaroid-1",
           "active": true
         },
@@ -12486,7 +12486,7 @@
           ],
           "cardBg": "#111113",
           "cardTextColor": "#FFFFFF",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "polaroid-1",
           "active": true
         }
@@ -12517,7 +12517,7 @@
           ],
           "cardBg": "#FFFFFF",
           "cardTextColor": "#0F172A",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "quad-4",
           "active": true
         },
@@ -12534,7 +12534,7 @@
           ],
           "cardBg": "#f4f7ee",
           "cardTextColor": "#0F172A",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "quad-4",
           "active": true
         },
@@ -12551,7 +12551,7 @@
           ],
           "cardBg": "#fdf8ee",
           "cardTextColor": "#0F172A",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "quad-4",
           "active": true
         },
@@ -12568,7 +12568,7 @@
           ],
           "cardBg": "#18181b",
           "cardTextColor": "#FFFFFF",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "quad-4",
           "active": true
         },
@@ -12585,7 +12585,7 @@
           ],
           "cardBg": "#111113",
           "cardTextColor": "#FFFFFF",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "quad-4",
           "active": true
         }
@@ -12618,7 +12618,7 @@
           ],
           "cardBg": "#FFFFFF",
           "cardTextColor": "#0F172A",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "six-6",
           "active": true
         },
@@ -12637,7 +12637,7 @@
           ],
           "cardBg": "#f3f4fa",
           "cardTextColor": "#0F172A",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "six-6",
           "active": true
         },
@@ -12656,7 +12656,7 @@
           ],
           "cardBg": "#fce5cf",
           "cardTextColor": "#0F172A",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "six-6",
           "active": true
         },
@@ -12675,7 +12675,7 @@
           ],
           "cardBg": "#111113",
           "cardTextColor": "#FFFFFF",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "six-6",
           "active": true
         },
@@ -12694,7 +12694,7 @@
           ],
           "cardBg": "#18181b",
           "cardTextColor": "#FFFFFF",
-          "tagText": "ALVIERO STUDIO",
+          "tagText": "HAMASA.PICT",
           "layoutType": "six-6",
           "active": true
         }

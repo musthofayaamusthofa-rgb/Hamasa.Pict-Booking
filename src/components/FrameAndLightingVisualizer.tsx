@@ -267,7 +267,7 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
           <div className="relative z-10 w-full flex flex-col sm:flex-row items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800/80">
             <div className="flex items-center gap-2">
               <Eye className="w-4 h-4 text-amber-400" />
-              <span className="text-xs font-bold text-slate-200">Pratinjau Studio Alviero</span>
+              <span className="text-xs font-bold text-slate-200">Pratinjau Hamasa.Pict</span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -299,7 +299,7 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
               {/* Top Studio Brand Header inside Frame */}
               <div className="text-center border-b border-slate-200 pb-2">
                 <div className="font-black tracking-widest text-xs uppercase text-slate-900">
-                  ALVIERO
+                  HAMASA.PICT
                 </div>
                 <div className="text-[9px] font-semibold text-slate-500 tracking-wider">
                   SELF PHOTO STUDIO • {selectedBackdrop.name.toUpperCase()}
@@ -403,14 +403,14 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
                     />
                   </div>
                   <div className="text-center pt-1 font-mono text-[10px] text-slate-600 font-semibold italic">
-                    "Memories at Alviero Studio ~ {new Date().toLocaleDateString('id-ID')}"
+                    "Memories at Hamasa.Pict ~ {new Date().toLocaleDateString('id-ID')}"
                   </div>
                 </div>
               )}
 
               {/* Bottom Footer inside Strip */}
               <div className="pt-2 flex justify-between items-center text-[9px] text-slate-400 border-t border-slate-200">
-                <span>@alviero.selfstudio</span>
+                <span>@hamasa.pict</span>
                 <span className="font-bold text-slate-700">#SelfStudioVibe</span>
               </div>
             </div>

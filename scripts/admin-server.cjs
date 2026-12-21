@@ -501,7 +501,7 @@ app.get('/api/git-status', async (req, res) => {
 // 4. API: Save & Sync to Internet (Git Push)
 app.post('/api/sync-github', async (req, res) => {
   try {
-    const commitMsg = req.body.commitMessage || `Update studio config (background & slots) via Alviero Manager [${new Date().toLocaleTimeString('id-ID')}]`;
+    const commitMsg = req.body.commitMessage || `Update studio config (background & slots) via Hamasa.Pict Manager [${new Date().toLocaleTimeString('id-ID')}]`;
 
     // Step 1: git add all changes (photos, configs, data)
     const addRes = await runCmd('git add .');
@@ -589,8 +589,8 @@ app.get('*', (req, res) => {
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`\n============================================================`);
-  console.log(`✨ ALVIERO STUDIO MANAGER (CONTROL HUB) BERJALAN AKTIF!`);
+  console.log(`✨ HAMASA.PICT MANAGER (CONTROL HUB) BERJALAN AKTIF!`);
   console.log(`🌐 Akses Dashboard Admin: http://localhost:3000/adminsalto (atau http://localhost:${PORT})`);
-  console.log(`💻 Web Utama Alviero    : http://localhost:3000`);
+  console.log(`💻 Web Utama Hamasa.Pict: http://localhost:3000`);
   console.log(`============================================================\n`);
 });

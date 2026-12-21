@@ -54,14 +54,14 @@ export function formatQrisFeePercent(percent?: number): string {
 let currentConfig: any = (() => {
   if (typeof window !== 'undefined') {
     try {
-      const activeSaved = localStorage.getItem('alviero_studio_config_active');
+      const activeSaved = localStorage.getItem('hamasapict_studio_config_active');
       if (activeSaved) {
         const parsed = JSON.parse(activeSaved);
         if (parsed && typeof parsed === 'object' && parsed.backgrounds) {
           return { ...bundledConfig, ...parsed };
         }
       }
-      const draftSaved = localStorage.getItem('alviero_studio_config_draft');
+      const draftSaved = localStorage.getItem('hamasapict_studio_config_draft');
       if (draftSaved) {
         const parsedDraft = JSON.parse(draftSaved);
         if (parsedDraft && typeof parsedDraft === 'object' && parsedDraft.backgrounds) {
@@ -93,7 +93,7 @@ let broadcastChannel: BroadcastChannel | null = null;
 if (typeof window !== 'undefined') {
   try {
     if ('BroadcastChannel' in window) {
-      broadcastChannel = new BroadcastChannel('alviero_config_sync');
+      broadcastChannel = new BroadcastChannel('hamasapict_config_sync');
       broadcastChannel.onmessage = (event) => {
         if (event.data && event.data.type === 'CONFIG_UPDATED' && event.data.config) {
           currentConfig = { ...bundledConfig, ...event.data.config };
@@ -107,7 +107,7 @@ if (typeof window !== 'undefined') {
 
   // Cross-tab storage listener
   window.addEventListener('storage', (e) => {
-    if (e.key === 'alviero_studio_config_active' || e.key === 'alviero_studio_config_draft') {
+    if (e.key === 'hamasapict_studio_config_active' || e.key === 'hamasapict_studio_config_draft') {
       try {
         if (e.newValue) {
           const parsed = JSON.parse(e.newValue);
@@ -210,7 +210,7 @@ if (typeof window !== 'undefined') {
           currentConfig = { ...bundledConfig, ...latest };
           if (typeof window !== 'undefined') {
             try {
-              localStorage.setItem('alviero_studio_config_active', JSON.stringify(currentConfig));
+              localStorage.setItem('hamasapict_studio_config_active', JSON.stringify(currentConfig));
             } catch { }
           }
           notifyListeners();
@@ -300,8 +300,8 @@ export function updateActiveConfig(newConfig: any) {
 
   if (typeof window !== 'undefined') {
     try {
-      localStorage.setItem('alviero_studio_config_active', JSON.stringify(currentConfig));
-      localStorage.setItem('alviero_studio_config_draft', JSON.stringify(currentConfig));
+      localStorage.setItem('hamasapict_studio_config_active', JSON.stringify(currentConfig));
+      localStorage.setItem('hamasapict_studio_config_draft', JSON.stringify(currentConfig));
       if (broadcastChannel) {
         broadcastChannel.postMessage({ type: 'CONFIG_UPDATED', config: currentConfig });
       }
@@ -530,7 +530,7 @@ export function parsePackageBackdropCount(cp: any): number | undefined {
 }
 
 /**
- * Format angka atau string harga ke tampilan singkat khas Alviero (misal: 255000 -> "255K")
+ * Format angka atau string harga ke tampilan singkat khas Hamasa.Pict (misal: 255000 -> "255K")
  */
 export function formatPriceDisplay(val: any, fallback = ''): string {
   if (val === undefined || val === null || val === '') return fallback;
@@ -904,10 +904,10 @@ export const DEFAULT_PHOTO_STRIP_CONFIG = {
   navLabel: 'Photo Strip',
   mobileNavLabel: 'Strip',
   badgeText: 'Interactive Photo Grid Customizer & Live Frame Generator',
-  title: 'Kustomisasi Grid & Bingkai Alviero',
-  subtitle: 'Pilih tata letak format 3R/4R, tentukan tema warna bingkai resmi Alviero Studio, posisikan foto secara utuh, dan unduh hasil PNG siap cetak!',
+  title: 'Kustomisasi Grid & Bingkai Hamasa.Pict',
+  subtitle: 'Pilih tata letak format 3R/4R, tentukan tema warna bingkai resmi Hamasa.Pict, posisikan foto secara utuh, dan unduh hasil PNG siap cetak!',
   instructionText: 'Klik "Crop Utuh & Posisi" pada foto untuk zoom, geser wajah, atau putar sudut foto agar pas dengan bingkai.',
-  footerNote: '✦ Dicetak dengan kualitas lab studio beresolusi tinggi di Alviero Studio Foto!',
+  footerNote: '✦ Dicetak dengan kualitas lab studio beresolusi tinggi di Hamasa.Pict!',
   defaultGrid: 'grid-4-3r',
   defaultTheme: 'A',
   enableFilters: true,
@@ -929,7 +929,7 @@ export const DEFAULT_PHOTO_STRIP_CONFIG = {
       name: 'Grid 1 (3R)',
       shortLabel: '1 Foto (3R)',
       sizeLabel: '3R (8.9 x 12.7 cm)',
-      description: '1 Foto Utuh Portrait Minimalis dengan Logo Alviero',
+      description: '1 Foto Utuh Portrait Minimalis dengan Logo Hamasa.Pict',
       active: true
     },
     {
@@ -945,7 +945,7 @@ export const DEFAULT_PHOTO_STRIP_CONFIG = {
       name: 'Grid 4 (3R)',
       shortLabel: '4 Foto 2x2 (3R)',
       sizeLabel: '3R (8.9 x 12.7 cm)',
-      description: '2x2 Grid Klasik 4 Foto dengan Logo Alviero',
+      description: '2x2 Grid Klasik 4 Foto dengan Logo Hamasa.Pict',
       active: true
     },
     {
@@ -965,7 +965,7 @@ export const DEFAULT_PHOTO_STRIP_CONFIG = {
       previewBg: '#FFFFFF',
       previewTextColor: '#1E293B',
       borderColor: '#E2E8F0',
-      description: 'Bingkai putih bersih minimalis elegan dengan logo Alviero',
+      description: 'Bingkai putih bersih minimalis elegan dengan logo Hamasa.Pict',
       active: true,
       customOverlays: {}
     },

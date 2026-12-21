@@ -89,7 +89,7 @@ export const DisclaimerModal: React.FC<DisclaimerModalProps> = ({
         title: '2. File Edit dan Pengambilan Cetak Foto',
         items: [
           'Proses File edit maksimal 7 hari dan Cetak 5 hari (kecuali pass foto langsung jadi kilat) dihitung sejak Anda selesai memilih nomor foto di Google Drive.',
-          'Hasil cetakan foto diambil kembali di Studio Alviero. Pengiriman via kurir online (Grab / Gojek / Gosend) diperbolehkan dengan pemesanan mandiri oleh klien.',
+          'Hasil cetakan foto diambil kembali di Hamasa.Pict. Pengiriman via kurir online (Grab / Gojek / Gosend) diperbolehkan dengan pemesanan mandiri oleh klien.',
           'Batas waktu pengambilan cetakan foto maksimal 1 bulan. Di atas 1 bulan, kerusakan atau kehilangan cetakan berada di luar tanggung jawab studio.',
           'Pilihan foto yang akan diedit dan dicetak maksimal 1 bulan dari tanggal sesi foto.',
           'Retouch editing foto sebatas pembersihan background, pencahayaan, dan tone warna dasar studio.'

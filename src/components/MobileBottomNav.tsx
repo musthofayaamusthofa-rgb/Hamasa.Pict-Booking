@@ -46,7 +46,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
 
   const openWhatsApp = (branchId: string) => {
     const branch = branches.find((item: any) => item.id === branchId) || branches[0];
-    const message = `Halo Admin ${branch.name}, saya ingin bertanya mengenai jadwal dan layanan Alviero Studio.`;
+    const message = `Halo Admin ${branch.name}, saya ingin bertanya mengenai jadwal dan layanan Hamasa.Pict.`;
     window.open(`https://api.whatsapp.com/send?phone=${branch.whatsappNumber}&text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     setIsHelpOpen(false);
   };
@@ -78,7 +78,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                 className="flex min-h-[46px] items-center justify-between rounded-xl border border-[#E8DDD6] bg-white px-3.5 py-2 text-left transition-colors hover:border-[#6E856C] hover:bg-[#F2E9E4]/60 active:scale-98 cursor-pointer"
               >
                 <span>
-                  <span className="block text-xs font-serif font-bold text-[#3A3A3A]">{branch.shortName.replace('Alviero Studio — ', '')}</span>
+                  <span className="block text-xs font-serif font-bold text-[#3A3A3A]">{branch.shortName.replace(/^(Alviero Studio|Hamasa\.Pict)\s*[—–-]\s*/i, '')}</span>
                   <span className="block text-[10.5px] text-stone-500">{branch.whatsappDisplay}</span>
                 </span>
                 <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 shrink-0">

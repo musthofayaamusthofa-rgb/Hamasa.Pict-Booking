@@ -87,10 +87,10 @@ export default async function handler(req, res) {
         Authorization: `Bearer ${token}`,
         Accept: 'application/vnd.github+json',
         'Content-Type': 'application/json',
-        'User-Agent': 'AlvieroStudio-VercelAdmin'
+        'User-Agent': 'HamasaPict-VercelAdmin'
       },
       body: JSON.stringify({
-        message: `Upload image ${finalFileName} via Alviero Cloud Dashboard`,
+        message: `Upload image ${finalFileName} via Hamasa.Pict Cloud Dashboard`,
         content: base64Content,
         branch: GITHUB_BRANCH
       })

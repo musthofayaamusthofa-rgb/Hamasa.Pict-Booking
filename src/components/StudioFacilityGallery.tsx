@@ -119,7 +119,7 @@ export const SynchronizedGalleryCarousel: React.FC<SynchronizedGalleryCarouselPr
             </span>
             <div className="inline-flex items-center gap-1.5 bg-[#FAF6F0] text-[#5C725A] text-[10px] sm:text-[11px] font-mono font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full border border-[#E8DDD6]">
               {sectionIcon}
-              <span>{badgeLabel || 'Alviero Studio'}</span>
+              <span>{badgeLabel || 'Hamasa.Pict'}</span>
             </div>
           </div>
           <h3 className="text-lg sm:text-xl md:text-2xl font-serif font-black text-[#3A3A3A] tracking-wide uppercase pt-0.5 sm:pt-1 leading-snug">
@@ -308,7 +308,7 @@ export const SynchronizedGalleryCarousel: React.FC<SynchronizedGalleryCarouselPr
                 {activeItem.title}
               </h4>
               <p className="text-[11px] sm:text-xs text-[#6E856C] font-mono uppercase tracking-wider font-semibold">
-                {activeItem.badge || 'Standar Pelayanan Alviero Studio'}
+                {activeItem.badge || 'Standar Pelayanan Hamasa.Pict'}
               </p>
             </div>
 
@@ -865,7 +865,7 @@ export const StudioFacilityGallery: React.FC<StudioFacilityGalleryProps> = ({
           return {
             id: b.id,
             title: b.name,
-            subtitle: b.description || `Latar resmi ${b.name} Alviero Studio`,
+            subtitle: b.description || `Latar resmi ${b.name} Hamasa.Pict`,
             category: 'background',
             packageName: `Background ${selectedBranch === 'cabang-2' ? 'Studio 2' : 'Studio 1'}`,
             icon: '🎨',

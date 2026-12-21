@@ -3227,7 +3227,7 @@ export const PRICELIST_SHEETS: PricelistSheet[] = [
       '/images/selfstudio/sample-7.jpg'
     ],
     aspectRatio: '3:4',
-    description: 'Pricelist Selfstudio Alviero dengan sampel foto gaya bebas, kolase ekspresif, dan pilihan paket lengkap (Special, Normal, dan Spotlight).',
+    description: 'Pricelist Selfstudio Hamasa.Pict dengan sampel foto gaya bebas, kolase ekspresif, dan pilihan paket lengkap (Special, Normal, dan Spotlight).',
     relatedPackageIds: [
       'self-special-narsis',
       'self-special-super-narsis',
@@ -3316,7 +3316,7 @@ export function getSelfStudioTimeSlots(branch: string = 'cabang-1', cfg?: any): 
     .map((s: any) => s.time);
 }
 
-// Slot Jadwal untuk Studio Foto Profesional (Dikelola via studioConfig.json / Alviero Studio Manager)
+// Slot Jadwal untuk Studio Foto Profesional (Dikelola via studioConfig.json / Hamasa.Pict Manager)
 export const PRO_STUDIO_TIME_SLOTS = studioConfig.timeSlots
   .filter(s => s.active !== false && s.allowedServices?.includes('indoor'))
   .map(s => s.time);

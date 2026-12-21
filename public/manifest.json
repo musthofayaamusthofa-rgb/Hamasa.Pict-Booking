@@ -1,7 +1,7 @@
 {
-  "name": "Alviero Studio Foto & Selfstudio",
-  "short_name": "Alviero Studio",
-  "description": "Studio foto & selfstudio profesional di Malang & Batu dengan tema background estetik, pencahayaan studio pro, dan reservasi online cepat.",
+  "name": "Hamasa.Pict",
+  "short_name": "Hamasa.Pict",
+  "description": "Layanan fotografi profesional & selfstudio Hamasa.Pict dengan pilihan paket lengkap dan reservasi online cepat.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FDFBF7",

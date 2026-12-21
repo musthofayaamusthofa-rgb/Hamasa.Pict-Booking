@@ -73,7 +73,7 @@ export default async function handler(req, res) {
 
       const ghHeaders = {
         Accept: 'application/vnd.github.raw+json',
-        'User-Agent': 'AlvieroStudio-VercelAdmin',
+        'User-Agent': 'HamasaPict-VercelAdmin',
         ...(isAdminFresh ? { 'Cache-Control': 'no-cache', Pragma: 'no-cache' } : {})
       };
       if (token) {
@@ -132,7 +132,7 @@ export default async function handler(req, res) {
 
       newConfig.lastUpdated = new Date().toISOString();
       const contentStr = JSON.stringify(newConfig, null, 2);
-      const commitMsg = `Update studioConfig.json via Alviero Cloud Dashboard [${new Date().toLocaleTimeString('id-ID')}]`;
+      const commitMsg = `Update studioConfig.json via Hamasa.Pict Cloud Dashboard [${new Date().toLocaleTimeString('id-ID')}]`;
 
       await updateMultipleFilesOnGitHub(
         [

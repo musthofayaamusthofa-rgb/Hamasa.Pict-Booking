@@ -16,7 +16,7 @@ function autoStartAdminServerPlugin(): Plugin {
         }
 
         const adminScript = path.resolve(__dirname, 'scripts', 'admin-server.cjs');
-        console.log('\n[Vite] 🚀 Memastikan Admin Server Alviero (Port 3001) aktif...');
+        console.log('\n[Vite] 🚀 Memastikan Admin Server Hamasa.Pict (Port 3001) aktif...');
 
         const nodeExec = process.execPath || 'node';
         const proc = spawn(nodeExec, [adminScript], {
@@ -45,7 +45,7 @@ function autoStartAdminServerPlugin(): Plugin {
       const checkAndStart = () => {
         const req = http.get('http://127.0.0.1:3001/api/config', (res) => {
           if (res.statusCode === 200) {
-            console.log('\n[Vite] ✅ Admin Server Alviero (Port 3001) sudah aktif.');
+            console.log('\n[Vite] ✅ Admin Server Hamasa.Pict (Port 3001) sudah aktif.');
           } else {
             startAdminServer();
           }

@@ -147,7 +147,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
       <div className="w-full bg-[#FDFBF7] px-5 py-3.5 sm:px-8 flex lg:hidden flex-col items-center justify-center gap-1 border-b border-[#E8DDD6] z-30">
         <img
           src="/images/alviero-logo-official.png"
-          alt="Alviero Studio"
+          alt="Hamasa.Pict"
           className="h-8 sm:h-9 w-auto object-contain"
         />
         <p className="font-serif italic text-[10.5px] sm:text-[11px] text-[#6E856C] tracking-wide">
@@ -234,7 +234,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
       {/* 3. Hero Content Container */}
       <div className="w-full bg-[#FDFBF7] px-5 py-8 sm:py-10 md:py-12 text-center flex flex-col items-center justify-center space-y-3 sm:space-y-3.5 border-t border-[#E8DDD6]">
         <span className="text-[9.5px] sm:text-[11px] font-mono font-bold tracking-[0.22em] text-[#6E856C] uppercase bg-[#F2E9E4] px-3.5 py-1 rounded-full border border-[#E8DDD6]">
-          ALVIERO STUDIO FOTO
+          HAMASA.PICT
         </span>
 
         <h2 className="font-serif font-black text-[20px] sm:text-2xl md:text-3xl lg:text-4xl text-[#3A3A3A] leading-[1.32] sm:leading-tight tracking-wide uppercase max-w-2xl px-1">
@@ -249,17 +249,17 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
           Studio foto &amp; self-studio modern di Malang dengan tema background estetik, pencahayaan profesional, dan fasilitas lengkap.
         </p>
 
-        {/* Tombol Tentang Alviero & Sejarah Berdirinya Studio */}
+        {/* Tombol Tentang Hamasa.Pict & Sejarah Berdirinya Studio */}
         {onOpenAbout && (
           <div className="pt-2.5 sm:pt-3">
             <button
               type="button"
               onClick={onOpenAbout}
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-[#3A3A3A] hover:bg-[#2A2A2A] text-white text-xs sm:text-sm font-serif font-bold tracking-wider uppercase transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer border border-[#3A3A3A] group"
-              aria-label="Buka Sejarah Berdirinya Alviero Studio Foto"
+              aria-label="Buka Sejarah Berdirinya Hamasa.Pict"
             >
               <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A9BCA7] group-hover:rotate-12 transition-transform" />
-              <span>Tentang Alviero</span>
+              <span>Tentang Hamasa.Pict</span>
               <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A9BCA7]" />
             </button>
           </div>
@@ -273,7 +273,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
 export const BackdropHeroSlider = BackgroundHeroSlider;
 
 /**
- * Data Ulasan & Testimonial Klien Alviero Studio
+ * Data Ulasan & Testimonial Klien Hamasa.Pict
  */
 export interface ClientReview {
   id: string;
@@ -385,7 +385,7 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     date: '1 bulan lalu',
     package: 'Self Studio Dinoyo',
     stars: 5,
-    text: 'Alviero Studio 2 di Dinoyo tempatnya super nyaman dan strategis di Ruko Gajayana! Konsep self photo studionya asik banget, lightingnya clean & estetik, properti lengkap. Puas banget foto bareng teman kampus!',
+    text: 'Hamasa.Pict 2 di Dinoyo tempatnya super nyaman dan strategis di Ruko Gajayana! Konsep self photo studionya asik banget, lightingnya clean & estetik, properti lengkap. Puas banget foto bareng teman kampus!',
     branch: 'cabang-2',
     studioBadge: 'Studio 2 (Dinoyo)',
     reviewUrl: GOOGLE_MAPS_STUDIO_2_URL,
@@ -398,7 +398,7 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     date: '2 bulan lalu',
     package: 'Paket Wisuda & Group',
     stars: 5,
-    text: 'Pelayanan di Alviero Studio 2 Dinoyo mantap pol! Fotografernya komunikatif dan pro ngarahin gaya buat yang kaku di depan kamera. Hasil file dan cetakan fotonya tajam, tempatnya sejuk ber-AC.',
+    text: 'Pelayanan di Hamasa.Pict 2 Dinoyo mantap pol! Fotografernya komunikatif dan pro ngarahin gaya buat yang kaku di depan kamera. Hasil file dan cetakan fotonya tajam, tempatnya sejuk ber-AC.',
     branch: 'cabang-2',
     studioBadge: 'Studio 2 (Dinoyo)',
     reviewUrl: GOOGLE_MAPS_STUDIO_2_URL,
@@ -510,7 +510,7 @@ export const ClientReviewCarousel: React.FC = () => {
           WHAT OUR CLIENTS SAY
         </h3>
         <p className="text-[11px] font-sans text-[#666666]">
-          Ulasan jujur &amp; kepuasan dari klien Alviero Studio
+          Ulasan jujur &amp; kepuasan dari klien Hamasa.Pict
         </p>
 
         {/* Akses Langsung Ulasan Google Maps Resmi Kedua Cabang (Studio 1 & Studio 2) */}
@@ -521,7 +521,7 @@ export const ClientReviewCarousel: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col sm:flex-row sm:inline-flex items-center justify-center gap-1 sm:gap-2 px-3 sm:px-4 py-2 sm:py-1.5 rounded-2xl sm:rounded-full bg-white hover:bg-[#FAF7F2] text-[#3A3A3A] border border-[#E8DDD6] hover:border-[#3A3A3A] shadow-2xs hover:shadow-sm text-[11px] sm:text-xs font-sans transition-all group cursor-pointer"
-            title={`Buka ulasan resmi Alviero Studio 1 (Junrejo) di Google Maps (${reviewSummary.branch1Rating} Rating & ${reviewSummary.branch1ReviewCount})`}
+            title={`Buka ulasan resmi Hamasa.Pict Studio 1 (Junrejo) di Google Maps (${reviewSummary.branch1Rating} Rating & ${reviewSummary.branch1ReviewCount})`}
           >
             <div className="flex items-center gap-1.5">
               <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
@@ -548,7 +548,7 @@ export const ClientReviewCarousel: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col sm:flex-row sm:inline-flex items-center justify-center gap-1 sm:gap-2 px-3 sm:px-4 py-2 sm:py-1.5 rounded-2xl sm:rounded-full bg-white hover:bg-[#FAF7F2] text-[#3A3A3A] border border-[#E8DDD6] hover:border-[#3A3A3A] shadow-2xs hover:shadow-sm text-[11px] sm:text-xs font-sans transition-all group cursor-pointer"
-            title={`Buka ulasan resmi Alviero Studio 2 (Dinoyo) di Google Maps (${reviewSummary.branch2Rating} Rating & ${reviewSummary.branch2ReviewCount})`}
+            title={`Buka ulasan resmi Hamasa.Pict Studio 2 (Dinoyo) di Google Maps (${reviewSummary.branch2Rating} Rating & ${reviewSummary.branch2ReviewCount})`}
           >
             <div className="flex items-center gap-1.5">
               <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
@@ -738,7 +738,7 @@ export const ClientReviewCarousel: React.FC = () => {
 };
 
 /**
- * Data Galeri Background & Hasil Foto Studio Alviero
+ * Data Galeri Background & Hasil Foto Hamasa.Pict
  */
 export interface StudioRoomData {
   id: string;
@@ -875,7 +875,7 @@ export const STUDIO_ROOMS_DATA: StudioRoomData[] = [
 ];
 
 /**
- * Koleksi Hasil Foto Resmi Alviero Studio (Hasil Pemotretan Asli Klien)
+ * Koleksi Hasil Foto Resmi Hamasa.Pict (Hasil Pemotretan Asli Klien)
  */
 export const STUDIO_PHOTO_RESULTS_SHOWCASE = [
   {
@@ -1080,7 +1080,7 @@ export const StudioTourAndEducationShowcase: React.FC<{
           Galeri Hasil Foto Studio
         </h3>
         <p className="text-[11px] sm:text-sm text-stone-500 font-sans max-w-lg mx-auto">
-          Koleksi potret asli dan inspirasi pose terbaik dari sesi pemotretan klien Alviero Studio
+          Koleksi potret asli dan inspirasi pose terbaik dari sesi pemotretan klien Hamasa.Pict
         </p>
       </div>
 
@@ -1302,7 +1302,7 @@ export const StudioTourAndEducationShowcase: React.FC<{
 };
 
 /**
- * Struktur Data Promo & Kupon Alviero Studio
+ * Struktur Data Promo & Kupon Hamasa.Pict
  */
 export interface TeamMemberRole {
   id?: string;
@@ -1408,7 +1408,7 @@ export const DEFAULT_ALVIERO_TEAM_GALLERY: TeamGalleryItem[] = [
   {
     id: 'gal-1',
     url: '/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto1_1792673190560_1792673190990.jpg',
-    caption: 'Briefing & Pendampingan Konsep Sesi Foto Alviero Studio',
+    caption: 'Briefing & Pendampingan Konsep Sesi Foto Hamasa.Pict',
     category: 'Behind The Scenes'
   },
   {
@@ -1452,14 +1452,14 @@ export const STUDIO_PROMOS: StudioPromo[] = [
     category: 'WISUDA & MAHASISWA',
     title: 'Promo Spesial Wisuda: Diskon 10% All Package',
     shortDesc: 'Rayakan kelulusan bersama teman & keluarga dengan potongan 10% untuk semua paket wisuda.',
-    fullDesc: 'Dapatkan diskon istimewa 10% untuk seluruh paket Foto Wisuda Indoor (Studio) dan Wisuda Outdoor di Alviero Studio. Fasilitas lengkap mencakup ruang ganti privat, peminjaman toga wisuda, serta seluruh soft file resolusi tinggi via Google Drive.',
+    fullDesc: 'Dapatkan diskon istimewa 10% untuk seluruh paket Foto Wisuda Indoor (Studio) dan Wisuda Outdoor di Hamasa.Pict. Fasilitas lengkap mencakup ruang ganti privat, peminjaman toga wisuda, serta seluruh soft file resolusi tinggi via Google Drive.',
     discountHighlight: 'Potongan 10% Total Transaksi',
     period: 'Berlaku Setiap Hari • Kuota Terbatas',
     imageUrl: '/images/categories/graduation.jpg',
     terms: [
       'Berlaku untuk paket Graduation Indoor dan Outdoor di Studio 1 maupun Studio 2.',
       'Wajib menunjukkan Kartu Tanda Mahasiswa (KTM) aktif saat registrasi atau konfirmasi WhatsApp.',
-      'Berlaku untuk pemesanan jadwal secara online via website Alviero Studio.',
+      'Berlaku untuk pemesanan jadwal secara online via website Hamasa.Pict.',
       'Kuota voucher promo terbatas setiap harinya.',
       'Tidak dapat diuangkan atau digabungkan dengan diskon promosi sejenis lainnya.'
     ],
@@ -1498,23 +1498,23 @@ export const STUDIO_PROMOS: StudioPromo[] = [
   {
     id: 'promo-welcome',
     kind: 'promo',
-    code: 'ALVIERO',
+    code: 'HAMASAPICT',
     badge: 'POTONGAN 10K',
     category: 'SEMUA LAYANAN & SELFSTUDIO',
     title: 'Welcome Voucher: Potongan Langsung Rp 10.000',
     shortDesc: 'Klaim voucher potongan langsung Rp 10.000 untuk semua pemesanan online di website.',
-    fullDesc: 'Sebagai apresiasi untuk Anda yang melakukan reservasi online melalui website resmi Alviero Studio, nikmati potongan langsung Rp 10.000 tanpa minimal transaksi tinggi. Berlaku untuk SelfStudio, Foto Grup, Personal, hingga Sewa Studio.',
+    fullDesc: 'Sebagai apresiasi untuk Anda yang melakukan reservasi online melalui website resmi Hamasa.Pict, nikmati potongan langsung Rp 10.000 tanpa minimal transaksi tinggi. Berlaku untuk SelfStudio, Foto Grup, Personal, hingga Sewa Studio.',
     discountHighlight: 'Potongan Langsung Rp 10.000',
     period: 'Eksklusif Pemesanan Website',
     imageUrl: '/images/categories/selfphoto.jpg',
     terms: [
       'Berlaku untuk semua paket foto (SelfStudio, Studio Foto, Sewa Studio).',
-      'Khusus reservasi jadwal mandiri melalui website resmi Alviero Studio.',
+      'Khusus reservasi jadwal mandiri melalui website resmi Hamasa.Pict.',
       'Dapat digunakan 1 kali per nomor WhatsApp pelanggan.',
       'Langsung memotong nominal pembayaran DP atau pelunasan.'
     ],
     howToUse: [
-      'Salin kode kupon ALVIERO.',
+      'Salin kode kupon HAMASAPICT.',
       'Pilih paket foto yang Anda inginkan pada form booking.',
       'Voucher otomatis memotong Rp 10.000 dari total tagihan.'
     ],
@@ -1525,30 +1525,30 @@ export const STUDIO_PROMOS: StudioPromo[] = [
     kind: 'berita',
     code: 'INFO',
     badge: 'BERITA TERBARU',
-    category: 'BERITA ALVIERO',
+    category: 'BERITA HAMASA.PICT',
     title: 'Setup Lighting Baru untuk Hasil Foto Lebih Berkarakter',
-    shortDesc: 'Alviero Studio terus memperbarui peralatan lighting untuk mendukung foto portrait, wisuda, dan self studio.',
+    shortDesc: 'Hamasa.Pict terus memperbarui peralatan lighting untuk mendukung foto portrait, wisuda, dan self studio.',
     fullDesc: 'Kami sedang menghadirkan pembaruan setup lighting agar pencahayaan sesi foto semakin fleksibel. Tim studio dapat membantu menyesuaikan karakter cahaya dengan konsep dan kebutuhan setiap klien.',
     discountHighlight: 'Pembaruan Fasilitas Studio',
     period: 'Informasi Studio',
     imageUrl: '/images/categories/selfphoto.jpg',
     terms: ['Ketersediaan setup menyesuaikan jenis sesi dan paket.', 'Konsultasikan kebutuhan lighting kepada admin atau fotografer.'],
-    howToUse: ['Pilih paket dan jadwal sesi foto.', 'Sampaikan referensi konsep kepada admin.', 'Tim Alviero akan membantu menyiapkan setup yang sesuai.']
+    howToUse: ['Pilih paket dan jadwal sesi foto.', 'Sampaikan referensi konsep kepada admin.', 'Tim Hamasa.Pict akan membantu menyiapkan setup yang sesuai.']
   },
   {
-    id: 'team-alviero',
+    id: 'team-hamasa',
     kind: 'tim',
     code: 'TEAM',
-    badge: 'TIM ALVIERO',
-    category: 'TIM ALVIERO STUDIO',
+    badge: 'TIM HAMASA.PICT',
+    category: 'TIM HAMASA.PICT',
     title: 'Kenali Tim yang Menemani Sesi Foto Anda',
-    shortDesc: 'Tim Alviero Studio siap membantu pengarahan pose, persiapan konsep, dan kebutuhan teknis selama sesi foto.',
+    shortDesc: 'Tim Hamasa.Pict siap membantu pengarahan pose, persiapan konsep, dan kebutuhan teknis selama sesi foto.',
     fullDesc: 'Di balik setiap sesi foto ada tim yang memastikan pengalaman Anda tetap nyaman dan terarah. Fotografer, admin, dan kru studio bekerja bersama untuk membantu persiapan, pencahayaan, pose, hingga proses konfirmasi jadwal.',
     discountHighlight: 'Fotografer & Kru Studio',
     period: 'Tentang Tim Kami',
     imageUrl: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85',
     terms: ['Komposisi tim menyesuaikan jenis layanan dan jadwal.', 'Konsultasi konsep dapat dilakukan sebelum sesi foto.'],
-    howToUse: ['Hubungi admin untuk konsultasi konsep.', 'Datang sesuai jadwal reservasi.', 'Nikmati sesi foto dengan pendampingan tim Alviero.']
+    howToUse: ['Hubungi admin untuk konsultasi konsep.', 'Datang sesuai jadwal reservasi.', 'Nikmati sesi foto dengan pendampingan tim Hamasa.Pict.']
   }
 ];
 
@@ -1560,10 +1560,10 @@ const activePromos = sourcePromos.filter(p => (p as any).active !== false);
 const DISPLAY_STUDIO_PROMOS = activePromos.length > 0 ? activePromos : sourcePromos;
 
 /**
- * Komponen Bagian Promo Spesial Alviero Studio
+ * Komponen Bagian Promo Spesial Hamasa.Pict
  */
 /**
- * Komponen Bagian Promo Spesial Alviero Studio (Geser ke Samping / Horizontal Carousel)
+ * Komponen Bagian Promo Spesial Hamasa.Pict (Geser ke Samping / Horizontal Carousel)
  */
 export const PromoSpecialSection: React.FC<{
   selectedBranch?: StudioBranch;
@@ -1653,10 +1653,10 @@ export const PromoSpecialSection: React.FC<{
             </span>
           </div>
           <h3 className="font-serif font-black text-xl sm:text-2xl text-[#3A3A3A] uppercase tracking-wide">
-            {(studioConfig as any)?.promoSection?.title || 'Promo dan Informasi Alviero Studio'}
+            {(studioConfig as any)?.promoSection?.title || 'Promo dan Informasi Hamasa.Pict'}
           </h3>
           <p className="text-xs sm:text-sm text-stone-600 font-sans">
-            {(studioConfig as any)?.promoSection?.subtitle || 'Geser ke samping untuk melihat promo, berita terbaru, dan tim Alviero Studio:'}
+            {(studioConfig as any)?.promoSection?.subtitle || 'Geser ke samping untuk melihat promo, berita terbaru, dan tim Hamasa.Pict:'}
           </p>
         </div>
 
@@ -1875,7 +1875,7 @@ export const PromoDetailModal: React.FC<{
     rawPromoBranch === 'cabang-1' ? 'cabang-1' : (rawPromoBranch === 'cabang-2' ? 'cabang-2' : undefined);
   const effectivePromoBranch: StudioBranch = exclusivePromoBranch || selectedBranch;
   const whatsappPhone = effectivePromoBranch === 'cabang-2' ? '6285168879214' : '6287777538164';
-  const whatsappUrl = `https://wa.me/${whatsappPhone}?text=Halo%20Admin%20Alviero%20Studio,%20saya%20tertarik%20dengan%20promo:%20${encodeURIComponent(promo.title)}%20(Kode%20Promo:%20${promo.code}).%20Bagaimana%20cara%20klaimnya?`;
+  const whatsappUrl = `https://wa.me/${whatsappPhone}?text=Halo%20Admin%20Hamasa.Pict,%20saya%20tertarik%20dengan%20promo:%20${encodeURIComponent(promo.title)}%20(Kode%20Promo:%20${promo.code}).%20Bagaimana%20cara%20klaimnya?`;
 
   return (
     <div className="fixed inset-0 z-[72] bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-in fade-in duration-200">
@@ -1889,10 +1889,10 @@ export const PromoDetailModal: React.FC<{
             </div>
             <div>
               <h3 className="font-serif font-black text-sm sm:text-base text-[#3A3A3A] uppercase tracking-wide">
-                {promo.kind === 'promo' ? 'Detail Promo & Kupon' : 'Detail Informasi Alviero'}
+                {promo.kind === 'promo' ? 'Detail Promo & Kupon' : 'Detail Informasi Hamasa.Pict'}
               </h3>
               <span className="text-[10px] font-mono text-stone-500 block">
-                Alviero Studio • {promo.kind === 'promo' ? 'Penawaran Terbatas' : 'Informasi Terbaru'}
+                Hamasa.Pict • {promo.kind === 'promo' ? 'Penawaran Terbatas' : 'Informasi Terbaru'}
               </span>
             </div>
           </div>
@@ -2104,8 +2104,8 @@ export const PromoDetailModal: React.FC<{
             </p>
           </div>
 
-          {/* Tombol Aksi Tambahan untuk Detail Informasi Tim Alviero: "Struktur" & "Our Galery" */}
-          {(promo.kind === 'tim' || promo.id === 'team-alviero') && (
+          {/* Tombol Aksi Tambahan untuk Detail Informasi Tim Hamasa.Pict: "Struktur" & "Our Galery" */}
+          {(promo.kind === 'tim' || promo.id === 'team-hamasa' || promo.id === 'team-alviero') && (
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
@@ -2172,7 +2172,7 @@ export const PromoDetailModal: React.FC<{
               </div>
             </>
           ) : activeView === 'struktur' ? (
-            /* Tampilan Dinamis Struktur Tim Alviero Studio */
+            /* Tampilan Dinamis Struktur Tim Hamasa.Pict */
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8DDD6] space-y-4 sm:space-y-5 shadow-2xs animate-in fade-in duration-200 text-left">
               {/* Header Bagan Struktur */}
               <div className="flex items-center justify-between border-b border-[#E8DDD6] pb-3.5 flex-wrap gap-2">
@@ -2182,10 +2182,10 @@ export const PromoDetailModal: React.FC<{
                   </div>
                   <div>
                     <h6 className="font-serif font-black text-sm sm:text-base uppercase tracking-wider text-[#2E2E2E]">
-                      Bagan Struktur Tim Alviero
+                      Bagan Struktur Tim Hamasa.Pict
                     </h6>
                     <span className="text-[10px] sm:text-[10.5px] font-mono text-stone-500 block">
-                      {promo.structureSubtitle && promo.structureSubtitle !== 'Struktur Tim Alviero'
+                      {promo.structureSubtitle && promo.structureSubtitle !== 'Struktur Tim Hamasa.Pict' && promo.structureSubtitle !== 'Struktur Tim Alviero'
                         ? promo.structureSubtitle
                         : 'Struktur Organisasi & Tanggung Jawab Operasional Studio'}
                     </span>
@@ -2309,7 +2309,7 @@ export const PromoDetailModal: React.FC<{
                     <div className="rounded-xl border border-[#A9BCA7]/40 bg-[#EBF2EA]/60 p-3 sm:p-3.5 flex items-start gap-2.5 text-left mt-2">
                       <Sparkles className="w-4 h-4 text-[#5C725A] shrink-0 mt-0.5" />
                       <p className="text-[11px] sm:text-xs font-sans text-stone-700 leading-relaxed">
-                        <strong>Standar Pelayanan:</strong> Seluruh personil Alviero Studio telah terlatih secara profesional untuk mengarahkan gaya pose terbaik, mengatur tata lampu studio yang proporsional, dan memastikan setiap sesi foto berjalan hangat dan menyenangkan.
+                        <strong>Standar Pelayanan:</strong> Seluruh personil Hamasa.Pict telah terlatih secara profesional untuk mengarahkan gaya pose terbaik, mengatur tata lampu studio yang proporsional, dan memastikan setiap sesi foto berjalan hangat dan menyenangkan.
                       </p>
                     </div>
                   </div>
@@ -2330,7 +2330,7 @@ export const PromoDetailModal: React.FC<{
                       Our Gallery — Tim & Dokumentasi
                     </h6>
                     <span className="text-[10px] font-mono text-stone-500 block">
-                      Behind The Scenes & Suasana Studio Alviero
+                      Behind The Scenes & Suasana Hamasa.Pict
                     </span>
                   </div>
                 </div>
@@ -2360,7 +2360,7 @@ export const PromoDetailModal: React.FC<{
                     return {
                       id: 'gal-' + idx,
                       url: item,
-                      caption: idx === 0 ? 'Foto Sampul & Sesi Studio Alviero' : ('Dokumentasi Studio Alviero #' + (idx + 1)),
+                      caption: idx === 0 ? 'Foto Sampul & Sesi Hamasa.Pict' : ('Dokumentasi Hamasa.Pict #' + (idx + 1)),
                       category: idx === 0 ? 'Behind The Scenes' : 'Spot Foto'
                     };
                   }
@@ -2404,7 +2404,7 @@ export const PromoDetailModal: React.FC<{
                         >
                           <img
                             src={item.url}
-                            alt={item.caption || 'Foto Galeri Alviero'}
+                            alt={item.caption || 'Foto Galeri Hamasa.Pict'}
                             className="absolute inset-0 w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
                             onError={(e) => {
                               const target = e.currentTarget as HTMLImageElement;
@@ -2435,7 +2435,7 @@ export const PromoDetailModal: React.FC<{
                           {/* Caption Bar */}
                           <div className="relative z-10 p-2 sm:p-2.5">
                             <p className="text-[10.5px] sm:text-[11px] font-sans font-semibold text-white leading-tight line-clamp-2 drop-shadow">
-                              {item.caption || 'Dokumentasi Alviero'}
+                              {item.caption || 'Dokumentasi Hamasa.Pict'}
                             </p>
                           </div>
                         </div>
@@ -2446,7 +2446,7 @@ export const PromoDetailModal: React.FC<{
                     <div className="rounded-xl border border-[#A9BCA7]/40 bg-[#EBF2EA]/60 p-3 flex items-start gap-2.5 text-left mt-2">
                       <Sparkles className="w-4 h-4 text-[#5C725A] shrink-0 mt-0.5" />
                       <p className="text-[11px] font-sans text-stone-700 leading-relaxed">
-                        <strong>Koleksi Our Gallery:</strong> Menampilkan suasana studio, persiapan tata lampu, dan dokumentasi kru Alviero Studio. Klik pada foto untuk melihat ukuran penuh.
+                        <strong>Koleksi Our Gallery:</strong> Menampilkan suasana studio, persiapan tata lampu, dan dokumentasi kru Hamasa.Pict. Klik pada foto untuk melihat ukuran penuh.
                       </p>
                     </div>
 
@@ -2504,7 +2504,7 @@ export const PromoDetailModal: React.FC<{
                           <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl max-h-[72vh] bg-black/40 flex items-center justify-center">
                             <img
                               src={displayedGallery[lightboxIndex].url}
-                              alt={displayedGallery[lightboxIndex].caption || 'Galeri Alviero'}
+                              alt={displayedGallery[lightboxIndex].caption || 'Galeri Hamasa.Pict'}
                               className="max-h-[72vh] w-auto max-w-full object-contain rounded-2xl"
                             />
                           </div>
@@ -2522,7 +2522,7 @@ export const PromoDetailModal: React.FC<{
                               </span>
                             </div>
                             <p className="text-white font-sans text-xs sm:text-sm font-medium leading-snug">
-                              {displayedGallery[lightboxIndex].caption || 'Dokumentasi Studio Alviero'}
+                              {displayedGallery[lightboxIndex].caption || 'Dokumentasi Hamasa.Pict'}
                             </p>
                           </div>
                         </div>
@@ -2607,10 +2607,10 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
 
   const [isOpen, setIsOpen] = useState<boolean>(checkIsOpen);
   const [isStudioFotoExpanded, setIsStudioFotoExpanded] = useState<boolean>(() => {
-    return localStorage.getItem('alviero_expanded_service') === 'studio-foto';
+    return localStorage.getItem('hamasapict_expanded_service') === 'studio-foto';
   });
   const [isSelfStudioExpanded, setIsSelfStudioExpanded] = useState<boolean>(() => {
-    return localStorage.getItem('alviero_expanded_service') === 'selfstudio';
+    return localStorage.getItem('hamasapict_expanded_service') === 'selfstudio';
   });
   const [isMuaCardExpanded, setIsMuaCardExpanded] = useState<boolean>(false);
   const [isCetakCardExpanded, setIsCetakCardExpanded] = useState<boolean>(false);
@@ -2640,10 +2640,10 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
     setIsStudioFotoExpanded((prev) => {
       const next = !prev;
       if (next) {
-        localStorage.setItem('alviero_expanded_service', 'studio-foto');
+        localStorage.setItem('hamasapict_expanded_service', 'studio-foto');
         setIsSelfStudioExpanded(false);
       } else {
-        localStorage.removeItem('alviero_expanded_service');
+        localStorage.removeItem('hamasapict_expanded_service');
       }
       return next;
     });
@@ -2653,10 +2653,10 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
     setIsSelfStudioExpanded((prev) => {
       const next = !prev;
       if (next) {
-        localStorage.setItem('alviero_expanded_service', 'selfstudio');
+        localStorage.setItem('hamasapict_expanded_service', 'selfstudio');
         setIsStudioFotoExpanded(false);
       } else {
-        localStorage.removeItem('alviero_expanded_service');
+        localStorage.removeItem('hamasapict_expanded_service');
       }
       return next;
     });
@@ -2713,14 +2713,14 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
         {/* Content Area */}
         <div className="px-4 py-8 sm:p-6 md:p-8 lg:p-10 space-y-10 sm:space-y-12 bg-[#FDFBF7] flex-1">
 
-          {/* 1. Why Choose Alviero Studio? */}
+          {/* 1. Why Choose Hamasa.Pict? */}
           <div className="space-y-4">
             <div className="text-center space-y-1">
               <span className="text-[9px] sm:text-[10px] font-mono font-bold tracking-[0.22em] text-[#6E856C] uppercase">
                 STANDAR LAYANAN TERBAIK
               </span>
               <h3 className="font-serif text-sm sm:text-base font-bold tracking-[0.16em] sm:tracking-[0.18em] text-[#3A3A3A] uppercase">
-                WHY CHOOSE ALVIERO STUDIO?
+                WHY CHOOSE HAMASA.PICT?
               </h3>
             </div>
 
@@ -2930,7 +2930,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                localStorage.setItem('alviero_expanded_service', 'studio-foto');
+                                localStorage.setItem('hamasapict_expanded_service', 'studio-foto');
                                 onSelectBranch('cabang-1');
                               }}
                               className="p-2 sm:p-2.5 rounded-xl bg-[#FDFBF7] hover:bg-[#1E1E1E] text-[#3A3A3A] hover:text-white border border-[#E8DDD6] hover:border-[#1E1E1E] transition-all flex items-center justify-between gap-2 shadow-xs group/b1 cursor-pointer active:scale-98 text-left"
@@ -2957,7 +2957,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                localStorage.setItem('alviero_expanded_service', 'studio-foto');
+                                localStorage.setItem('hamasapict_expanded_service', 'studio-foto');
                                 onSelectBranch('cabang-2');
                               }}
                               className="p-2 sm:p-2.5 rounded-xl bg-[#FDFBF7] hover:bg-[#1E1E1E] text-[#3A3A3A] hover:text-white border border-[#E8DDD6] hover:border-[#1E1E1E] transition-all flex items-center justify-between gap-2 shadow-xs group/b2 cursor-pointer active:scale-98 text-left"
@@ -3044,7 +3044,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                localStorage.setItem('alviero_expanded_service', 'selfstudio');
+                                localStorage.setItem('hamasapict_expanded_service', 'selfstudio');
                                 if (onSelectCategory) {
                                   onSelectCategory('selfstudio', 'cabang-1');
                                 } else {
@@ -3075,7 +3075,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                localStorage.setItem('alviero_expanded_service', 'selfstudio');
+                                localStorage.setItem('hamasapict_expanded_service', 'selfstudio');
                                 if (onSelectCategory) {
                                   onSelectCategory('selfstudio', 'cabang-2');
                                 } else {
@@ -3166,7 +3166,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                localStorage.setItem('alviero_expanded_service', 'cetak');
+                                localStorage.setItem('hamasapict_expanded_service', 'cetak');
                                 if (onSelectCategory) {
                                   onSelectCategory('bingkai-album', 'cabang-1');
                                 } else {
@@ -3197,7 +3197,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                localStorage.setItem('alviero_expanded_service', 'cetak');
+                                localStorage.setItem('hamasapict_expanded_service', 'cetak');
                                 if (onSelectCategory) {
                                   onSelectCategory('bingkai-album', 'cabang-2');
                                 } else {
@@ -3288,7 +3288,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                localStorage.setItem('alviero_expanded_service', 'wedding');
+                                localStorage.setItem('hamasapict_expanded_service', 'wedding');
                                 if (onSelectCategory) {
                                   onSelectCategory('wedding-package', 'cabang-1');
                                 } else {
@@ -3319,7 +3319,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                localStorage.setItem('alviero_expanded_service', 'wedding');
+                                localStorage.setItem('hamasapict_expanded_service', 'wedding');
                                 if (onSelectCategory) {
                                   onSelectCategory('wedding-package', 'cabang-2');
                                 } else {
@@ -3410,7 +3410,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                localStorage.setItem('alviero_expanded_service', 'event');
+                                localStorage.setItem('hamasapict_expanded_service', 'event');
                                 if (onSelectCategory) {
                                   onSelectCategory('event-dokumentasi', 'cabang-1');
                                 } else {
@@ -3441,7 +3441,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                localStorage.setItem('alviero_expanded_service', 'event');
+                                localStorage.setItem('hamasapict_expanded_service', 'event');
                                 if (onSelectCategory) {
                                   onSelectCategory('event-dokumentasi', 'cabang-2');
                                 } else {
@@ -3532,7 +3532,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                localStorage.setItem('alviero_expanded_service', 'mua');
+                                localStorage.setItem('hamasapict_expanded_service', 'mua');
                                 onOpenBeautyModal?.('Studio 1');
                                 setIsMuaCardExpanded(false);
                               }}
@@ -3560,7 +3560,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                localStorage.setItem('alviero_expanded_service', 'mua');
+                                localStorage.setItem('hamasapict_expanded_service', 'mua');
                                 onOpenBeautyModal?.('Studio 2');
                                 setIsMuaCardExpanded(false);
                               }}
@@ -3606,7 +3606,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
             {/* Brand Logo / Text */}
             <div className="flex flex-col items-center md:items-start text-center md:text-left">
               <span className="font-serif font-black text-xl sm:text-2xl tracking-[0.25em] text-white uppercase">
-                ALVIERO STUDIO
+                HAMASA.PICT
               </span>
               <span className="text-[10px] font-mono tracking-widest text-[#A9BCA7] uppercase mt-0.5">
                 EST. MALANG • JAWA TIMUR
@@ -3628,7 +3628,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
           <div className="border-t border-white/10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-4 sm:py-5 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-stone-300">
             {/* Copyright */}
             <div className="text-center md:text-left flex items-center justify-center md:justify-start gap-2.5 flex-wrap">
-              <span>© {new Date().getFullYear()} Alviero Studio. All Rights Reserved.</span>
+              <span>© {new Date().getFullYear()} Hamasa.Pict. All Rights Reserved.</span>
             </div>
 
             {/* Status Live Pill */}
@@ -3656,7 +3656,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
             {/* Quick Text Links with Logos / Icons */}
             <div className="flex items-center gap-4 sm:gap-6 font-sans text-[11px] text-stone-300 flex-wrap justify-center">
               <a
-                href="https://instagram.com/alvierostudiofoto"
+                href="https://instagram.com/hamasa.pict"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-white transition-colors group"
@@ -3665,7 +3665,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                 <span>Instagram</span>
               </a>
               <a
-                href="https://tiktok.com/@alvierostudiofoto"
+                href="https://tiktok.com/@hamasa.pict"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-white transition-colors group"
@@ -3676,7 +3676,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                 <span>Tiktok</span>
               </a>
               <a
-                href="https://wa.me/6287777538164?text=Halo%20Admin%20Alviero%20Studio"
+                href="https://wa.me/6287777538164?text=Halo%20Admin%20Hamasa.Pict"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-white transition-colors group"
@@ -3730,7 +3730,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
         selectedBranch={selectedBranch}
       />
 
-      {/* Modal Sejarah Berdirinya Alviero Studio Foto */}
+      {/* Modal Sejarah Berdirinya Hamasa.Pict */}
       <AlvieroHistoryModal
         isOpen={isAboutModalOpen}
         onClose={() => setIsAboutModalOpen(false)}
@@ -3775,7 +3775,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
               {devNoticeModal.serviceName}
             </h3>
             <p className="text-xs font-serif font-semibold text-[#6E856C] mt-0.5">
-              Alviero Studio — {devNoticeModal.branchName}
+              Hamasa.Pict — {devNoticeModal.branchName}
             </p>
 
             {/* Message Card */}

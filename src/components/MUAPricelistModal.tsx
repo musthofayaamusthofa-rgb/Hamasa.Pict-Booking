@@ -119,7 +119,7 @@ export const KEBAYA_COLOR_CATALOG: Record<string, KebayaColorInfo> = {
     image: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=85',
     hex: '#1D2A44',
     tag: 'Exclusive Modern',
-    desc: 'Biru navy tua berkilau payet kristal mewah. Kontras sangat tajam dan memukau di bawah pencahayaan softbox studio Alviero.',
+    desc: 'Biru navy tua berkilau payet kristal mewah. Kontras sangat tajam dan memukau di bawah pencahayaan softbox studio Hamasa.Pict.',
   },
   Gold: {
     name: 'Gold',
@@ -435,7 +435,7 @@ export const MUA_VENDORS: MuaVendorDefinition[] = [
               'Pilihan Warna Elegan: Sage, Nude, Black, Maroon',
               'Termasuk Jarik Batik Span / Rok Lilit Premium',
               'Tersedia Ukuran Lengkap: S, M, L, XL, XXL',
-              'Fitting Langsung di Ruang Ganti Studio Alviero',
+              'Fitting Langsung di Ruang Ganti Hamasa.Pict',
             ],
           },
           {
@@ -1211,7 +1211,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                   PRICELIST MUA, KEBAYA, HAIRDO & HIJABDO
                 </h3>
                 <p className="text-[9px] sm:text-[10px] font-sans uppercase tracking-[0.18em] text-[#6E856C] font-semibold">
-                  Beauty & styling pilihan premium Alviero Studio
+                  Beauty & styling pilihan premium Hamasa.Pict
                 </p>
               </div>
             </div>
@@ -1986,7 +1986,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
             image: KEBAYA_PREVIEWS[activeColor] || KEBAYA_PREVIEWS.Sage,
             hex: '#8FA38D',
             tag: 'Koleksi Studio',
-            desc: 'Kebaya modern berpayet timbul anggun untuk sesi foto studio Alviero.',
+            desc: 'Kebaya modern berpayet timbul anggun untuk sesi foto studio Hamasa.Pict.',
           };
 
           const kebayaImages: string[] = (vendorKebaya?.images && vendorKebaya.images.length > 0)
@@ -2213,7 +2213,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
         {isSizeChartOpen && (() => {
           const sizeChartCfg = (studioConfig as any)?.kebayaSizeChart;
           const chartTitle = sizeChartCfg?.title || 'Tabel Panduan Ukuran Kebaya';
-          const chartSubtitle = sizeChartCfg?.subtitle || 'Standar Fitting Alviero Studio Malang';
+          const chartSubtitle = sizeChartCfg?.subtitle || 'Standar Fitting Hamasa.Pict';
           const chartRows = Array.isArray(sizeChartCfg?.rows) && sizeChartCfg.rows.length > 0
             ? sizeChartCfg.rows
             : KEBAYA_SIZE_CHART;
@@ -2223,7 +2223,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                 {
                   icon: '👗',
                   title: 'Free Fitting Langsung di Ruang Ganti:',
-                  text: 'Anda dapat mencoba dan fitting kebaya terlebih dahulu di studio Alviero sebelum sesi foto dimulai untuk memastikan ukuran yang paling pas.'
+                  text: 'Anda dapat mencoba dan fitting kebaya terlebih dahulu di Hamasa.Pict sebelum sesi foto dimulai untuk memastikan ukuran yang paling pas.'
                 },
                 {
                   icon: '✨',
