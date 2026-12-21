@@ -1,12 +1,20 @@
 import { useState, useEffect } from 'react';
 import bundledConfig from '../data/studioConfig.json';
 import { StudioBranch } from '../types';
+import {
+  DEFAULT_ALVIERO_STATIC_QRIS,
+  QRIS_DEFAULT_DP_ONLY,
+  QRIS_DEFAULT_MAX_AMOUNT
+} from './dynamicQris';
 
 export interface PaymentConfig {
   bcaAccountNumber: string;
   bcaAccountName: string;
   bcaBankName: string;
   qrisImageUrl: string;
+  qrisStaticPayload?: string;
+  qrisMaxAmount?: number;
+  qrisDpOnly?: boolean;
   bankName?: string;
   accountNumber?: string;
   accountHolder?: string;
@@ -22,6 +30,9 @@ const DEFAULT_PAYMENT_CONFIG: PaymentConfig = {
   bcaAccountName: 'Muhammad Azzam Fakhri',
   bcaBankName: 'Bank Central Asia (BCA)',
   qrisImageUrl: '/images/qris-alviero.png',
+  qrisStaticPayload: DEFAULT_ALVIERO_STATIC_QRIS,
+  qrisMaxAmount: QRIS_DEFAULT_MAX_AMOUNT,
+  qrisDpOnly: QRIS_DEFAULT_DP_ONLY,
   bankName: 'Bank Central Asia (BCA)',
   accountNumber: '0113324021',
   accountHolder: 'Muhammad Azzam Fakhri',
@@ -354,6 +365,11 @@ export function getPaymentConfig(cfg?: any): PaymentConfig {
         : (DEFAULT_PAYMENT_CONFIG.qrisFeePercent ?? 1));
   const safeQrisFeePercent = Math.min(100, Math.max(0, Math.round(Number(rawQrisFee) * 100) / 100));
 
+  const rawQrisMaxAmount = Number(p.qrisMaxAmount ?? p.qris?.maxAmount ?? DEFAULT_PAYMENT_CONFIG.qrisMaxAmount ?? 500000);
+  const safeQrisMaxAmount = Number.isFinite(rawQrisMaxAmount) && rawQrisMaxAmount > 0 ? Math.round(rawQrisMaxAmount) : 500000;
+  const safeQrisDpOnly = p.qrisDpOnly !== undefined ? Boolean(p.qrisDpOnly) : (p.qris?.dpOnly !== undefined ? Boolean(p.qris.dpOnly) : true);
+  const safeQrisStaticPayload = String(p.qrisStaticPayload || p.qris?.staticPayload || DEFAULT_PAYMENT_CONFIG.qrisStaticPayload || '').trim();
+
   return {
     ...DEFAULT_PAYMENT_CONFIG,
     ...p,
@@ -361,6 +377,9 @@ export function getPaymentConfig(cfg?: any): PaymentConfig {
     accountNumber: p.accountNumber || p.bcaAccountNumber || DEFAULT_PAYMENT_CONFIG.bcaAccountNumber,
     accountHolder: p.accountHolder || p.bcaAccountName || DEFAULT_PAYMENT_CONFIG.bcaAccountName,
     qrisFeePercent: safeQrisFeePercent,
+    qrisStaticPayload: safeQrisStaticPayload,
+    qrisMaxAmount: safeQrisMaxAmount,
+    qrisDpOnly: safeQrisDpOnly,
     bcaEnabled: safeBcaEnabled,
     qrisEnabled: safeQrisEnabled,
     dpEnabled: safeDpEnabled,

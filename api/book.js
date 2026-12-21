@@ -5,6 +5,77 @@ const DEFAULT_GOOGLE_SHEETS_SCRIPT_URL =
 
 const ALLOWED_ACTIONS = new Set(['check_slots', 'book_slot', 'upload_proof', 'extra_booking']);
 const MAX_BODY_BYTES = 2.5 * 1024 * 1024; // 2.5 MB max (covers base64 proof image)
+const QRIS_MAX_AMOUNT_IDR = 500000;
+
+/**
+ * Validasi ketat aturan QRIS di sisi server (anti-bypass DevTools/request manipulation):
+ * 1. QRIS hanya diperbolehkan untuk pembayaran DP (bukan Lunas / Full).
+ * 2. Nominal pembayaran QRIS maksimal Rp 500.000 (dan harus > 0).
+ */
+export function validateServerQrisPaymentRules(payload, action) {
+  if (!payload || (action !== 'book_slot' && action !== 'extra_booking')) {
+    return { valid: true };
+  }
+
+  const methodCode = String(payload.payment_method_code || '').trim().toLowerCase();
+  const methodText = String(payload.paymentMethod || payload.metodePembayaran || '').trim().toLowerCase();
+  const isQris = methodCode === 'qris' || methodText.includes('qris');
+  if (!isQris) {
+    return { valid: true };
+  }
+
+  const optCode = String(payload.payment_option || '').trim().toLowerCase();
+  const optText = String(payload.opsiPembayaran || payload.paymentMethod || '').trim().toLowerCase();
+  const isExplicitFull =
+    optCode === 'full' ||
+    optCode === 'lunas' ||
+    /\b(full|lunas)\b/.test(optText);
+  const isExplicitDp =
+    optCode === 'dp' ||
+    /\bdp\b/.test(optText);
+
+  if (isExplicitFull || !isExplicitDp) {
+    return {
+      valid: false,
+      code: 'QRIS_DP_ONLY',
+      message: 'Pembayaran QRIS hanya berlaku untuk opsi DP (maksimal Rp 500.000). Untuk pembayaran Lunas, silakan gunakan Transfer BCA.'
+    };
+  }
+
+  const paidAmountNum = Number(payload.paid_amount);
+  const dpNum = Number(payload.dp);
+  const totalBiayaNum = Number(payload.totalBiaya);
+  const effectiveAmounts = [];
+
+  if (Number.isFinite(paidAmountNum) && paidAmountNum > 0) {
+    effectiveAmounts.push(Math.round(paidAmountNum));
+  }
+  if (action === 'book_slot' && Number.isFinite(dpNum) && dpNum > 0) {
+    effectiveAmounts.push(Math.round(dpNum));
+  }
+  if (action === 'extra_booking' && effectiveAmounts.length === 0 && Number.isFinite(totalBiayaNum) && totalBiayaNum > 0) {
+    effectiveAmounts.push(Math.round(totalBiayaNum / 2));
+  }
+
+  if (effectiveAmounts.length === 0) {
+    return {
+      valid: false,
+      code: 'QRIS_INVALID_AMOUNT',
+      message: 'Nominal pembayaran DP QRIS tidak valid.'
+    };
+  }
+
+  const maxReportedAmount = Math.max(...effectiveAmounts);
+  if (maxReportedAmount > QRIS_MAX_AMOUNT_IDR) {
+    return {
+      valid: false,
+      code: 'QRIS_LIMIT_EXCEEDED',
+      message: `Nominal DP QRIS (Rp ${maxReportedAmount.toLocaleString('id-ID')}) melebihi batas maksimal Rp 500.000. Silakan gunakan Transfer BCA.`
+    };
+  }
+
+  return { valid: true };
+}
 
 // In-memory sliding-window rate limiter + check_slots micro-cache & coalescing per serverless instance
 const rateStore = new Map();
@@ -249,6 +320,17 @@ export default async function handler(req, res) {
       }
 
       // Validasi struktur dasar sebelum memanggil Google Apps Script (jangan tolak nomor telepon pendek saat testing admin)
+      if (action === 'book_slot' || action === 'extra_booking') {
+        const qrisCheck = validateServerQrisPaymentRules(payload, action);
+        if (!qrisCheck.valid) {
+          return res.status(400).json({
+            status: 'ERROR',
+            code: qrisCheck.code || 'QRIS_RULE_VIOLATION',
+            message: qrisCheck.message
+          });
+        }
+      }
+
       if (action === 'book_slot') {
         const dateStr = String(payload.date || '').trim();
         if (!payload.booking_id || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr) || (!payload.time && !payload.outdoor_time)) {

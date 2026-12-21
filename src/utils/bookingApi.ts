@@ -60,8 +60,9 @@ export async function fetchBookingApi(
 
   try {
     const res = await fetch(`${primaryBase}${suffix}`, buildProxyInit(init));
-    // Hormati 429 (Rate Limit anti-flood); selain itu jika proxy gagal (!res.ok), langsung failover ke Apps Script langsung!
-    if (!res.ok && res.status !== 429) {
+    // Hormati 400 (Validasi bisnis server-side seperti QRIS DP<=500K / input) & 429 (Rate Limit);
+    // hanya failover langsung ke Apps Script jika proxy mengalami gangguan 5xx/404/405.
+    if (!res.ok && res.status !== 400 && res.status !== 429) {
       return fetch(`${GOOGLE_SHEETS_SCRIPT_URL}${suffix}`, directInit);
     }
     return res;

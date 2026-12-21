@@ -7,6 +7,11 @@ import {
   evaluateBlockedByGroup34AtSlots
 } from '../config/studioRulesConfig';
 import {
+  validateQrisEligibility,
+  renderDynamicQrisPosterDataUrl,
+  QRIS_DEFAULT_MAX_AMOUNT
+} from '../utils/dynamicQris';
+import {
   useStudioConfig,
   getPaymentConfig,
   getActivePackages,
@@ -2450,6 +2455,8 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
   }, [paymentMethod, isQrisEnabled, isBcaEnabled]);
   const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
   const [copiedAccount, setCopiedAccount] = useState<boolean>(false);
+  const [dynamicQrisDataUrl, setDynamicQrisDataUrl] = useState<string>('');
+  const [isGeneratingDynamicQris, setIsGeneratingDynamicQris] = useState<boolean>(false);
 
   // QRIS & BCA Payment Proof & Nominal Copy
   const [paymentProofImage, setPaymentProofImage] = useState<string | null>(null);
@@ -3566,9 +3573,59 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
   const qrisFeePercentLabel = Number.isInteger(Math.round(qrisFeePercent * 100) / 100)
     ? String(Math.round(qrisFeePercent * 100) / 100)
     : String(Math.round(qrisFeePercent * 100) / 100);
-  const qrisFee = paymentMethod === 'qris' && qrisFeePercent > 0 ? Math.round(baseTotal * (qrisFeePercent / 100)) : 0;
+  const qrisMaxAmount = Number(paymentConfig.qrisMaxAmount ?? QRIS_DEFAULT_MAX_AMOUNT) || QRIS_DEFAULT_MAX_AMOUNT;
+  const qrisDpOnly = paymentConfig.qrisDpOnly !== false;
+  const prospectiveQrisFee = qrisFeePercent > 0 ? Math.round(baseTotal * (qrisFeePercent / 100)) : 0;
+  const prospectiveQrisTotal = baseTotal + prospectiveQrisFee;
+  const prospectiveQrisPayAmount = paymentOption === 'dp'
+    ? Math.round(prospectiveQrisTotal * 0.5)
+    : prospectiveQrisTotal;
+  const qrisEligibility = validateQrisEligibility({
+    paymentOption,
+    amount: prospectiveQrisPayAmount,
+    qrisEnabled: isQrisEnabled,
+    maxAmount: qrisMaxAmount,
+    dpOnly: qrisDpOnly
+  });
+  const isQrisSelectable = qrisEligibility.allowed;
+
+  // Otomatis alihkan ke Transfer BCA jika klien memilih Lunas atau DP > Rp 500.000
+  useEffect(() => {
+    if (paymentMethod === 'qris' && !isQrisSelectable && isBcaEnabled) {
+      setPaymentMethod('bca');
+    }
+  }, [paymentMethod, isQrisSelectable, isBcaEnabled]);
+
+  const qrisFee = paymentMethod === 'qris' && isQrisSelectable && qrisFeePercent > 0 ? Math.round(baseTotal * (qrisFeePercent / 100)) : 0;
   const grandTotal = baseTotal + qrisFee;
   const dpAmount = Math.round(grandTotal * 0.5);
+
+  // Generate QRIS Dinamis EMVCo (nominal otomatis terisi saat scan, tanpa biaya gateway)
+  useEffect(() => {
+    let cancelled = false;
+    if (paymentMethod !== 'qris' || !isQrisSelectable || dpAmount <= 0) {
+      setDynamicQrisDataUrl('');
+      return;
+    }
+    setIsGeneratingDynamicQris(true);
+    renderDynamicQrisPosterDataUrl({
+      staticPayload: paymentConfig.qrisStaticPayload,
+      amount: dpAmount,
+      referenceLabel: currentPackage?.name || 'Alviero Studio'
+    })
+      .then((res) => {
+        if (!cancelled) setDynamicQrisDataUrl(res.dataUrl);
+      })
+      .catch(() => {
+        if (!cancelled) setDynamicQrisDataUrl('');
+      })
+      .finally(() => {
+        if (!cancelled) setIsGeneratingDynamicQris(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [paymentMethod, isQrisSelectable, dpAmount, paymentConfig.qrisStaticPayload, currentPackage?.name]);
 
   const promoLookupPackages = useMemo(() => {
     const selfOpts = activeSelfStudioGroups.flatMap(group =>
@@ -3918,6 +3975,11 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       alert('⚠️ Pilih ukuran cetak dan variasi grid terlebih dahulu.');
       return;
     }
+    if (paymentMethod === 'qris' && !isQrisSelectable) {
+      alert(`⚠️ ${qrisEligibility.reason || 'QRIS hanya berlaku untuk pembayaran DP maksimal Rp 500.000. Silakan gunakan Transfer BCA.'}`);
+      if (isBcaEnabled) setPaymentMethod('bca');
+      return;
+    }
     if (!paymentProofImage) {
       alert('⚠️ Wajib unggah foto bukti transfer pembayaran (QRIS atau Transfer BCA) pada formulir sebelum mengirim booking.');
       const proofEl = document.getElementById('payment-proof-section');
@@ -4014,7 +4076,11 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       print_grid: hasFreePrint ? gridCetak : '',
       total: grandTotal,
       dp: dpAmount,
-      paymentMethod: `${paymentOption.toUpperCase()} via ${paymentMethod === 'bca' ? `Transfer BCA ${paymentConfig.bcaAccountNumber || '0113324021'}` : (qrisFeePercent > 0 ? `QRIS (Fee ${qrisFeePercentLabel}%)` : 'QRIS (Bebas Biaya)')}`,
+      payment_option: paymentOption,
+      payment_method_code: paymentMethod,
+      paid_amount: paymentOption === 'dp' ? dpAmount : grandTotal,
+      qris_dynamic: paymentMethod === 'qris' ? 'true' : 'false',
+      paymentMethod: `${paymentOption.toUpperCase()} via ${paymentMethod === 'bca' ? `Transfer BCA ${paymentConfig.bcaAccountNumber || '0113324021'}` : (qrisFeePercent > 0 ? `QRIS Dinamis (Fee ${qrisFeePercentLabel}%)` : 'QRIS Dinamis (Bebas Biaya)')}`,
       notes: notes.trim(),
       kritik_saran: kritikSaran.trim(),
       _hp: honeypotWebsite,
@@ -7031,25 +7097,36 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                     {isQrisEnabled && (
                     <button
                       type="button"
-                      onClick={() => setPaymentMethod('qris')}
-                      className={`min-h-[56px] p-3.5 rounded-2xl border text-left font-sans transition-all cursor-pointer active:scale-98 flex items-center gap-3 ${paymentMethod === 'qris'
-                        ? 'border-[#3A3A3A] bg-white ring-1 ring-[#3A3A3A] shadow-sm'
-                        : 'border-[#E8DDD6] bg-white text-stone-700 hover:bg-[#FDFBF7] shadow-2xs'
+                      disabled={!isQrisSelectable}
+                      title={!isQrisSelectable ? qrisEligibility.reason : 'QRIS Dinamis — Nominal DP otomatis terisi saat scan'}
+                      onClick={() => {
+                        if (isQrisSelectable) setPaymentMethod('qris');
+                      }}
+                      className={`min-h-[56px] p-3.5 rounded-2xl border text-left font-sans transition-all flex items-center gap-3 ${!isQrisSelectable
+                        ? 'border-stone-200 bg-stone-100/80 text-stone-400 opacity-60 cursor-not-allowed'
+                        : paymentMethod === 'qris'
+                          ? 'border-[#3A3A3A] bg-white ring-1 ring-[#3A3A3A] shadow-sm cursor-pointer active:scale-98'
+                          : 'border-[#E8DDD6] bg-white text-stone-700 hover:bg-[#FDFBF7] shadow-2xs cursor-pointer active:scale-98'
                         }`}
                     >
-                      <div className="w-9 h-9 rounded-xl bg-[#3A3A3A] text-[#A9BCA7] flex items-center justify-center shrink-0 shadow-xs">
+                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-xs ${!isQrisSelectable ? 'bg-stone-300 text-stone-500' : 'bg-[#3A3A3A] text-[#A9BCA7]'}`}>
                         <QrCode className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
-                        <div className="font-serif font-bold text-xs uppercase text-[#3A3A3A] flex items-center gap-1.5 flex-wrap">
-                          <span>QRIS Resmi</span>
-                          <span className="text-[9px] font-mono bg-[#EBF2EA] text-[#6E856C] px-1.5 py-0.2 rounded border border-[#A9BCA7]/60">Semua Bank</span>
+                        <div className={`font-serif font-bold text-xs uppercase flex items-center gap-1.5 flex-wrap ${!isQrisSelectable ? 'text-stone-500' : 'text-[#3A3A3A]'}`}>
+                          <span>QRIS Dinamis</span>
+                          <span className="text-[9px] font-mono bg-[#EBF2EA] text-[#6E856C] px-1.5 py-0.2 rounded border border-[#A9BCA7]/60">Khusus DP ≤ 500K</span>
                           {qrisFeePercent > 0 ? (
                             <span className="text-[9px] font-mono font-bold bg-amber-50 text-amber-800 px-1.5 py-0.2 rounded border border-amber-300 shadow-2xs">+{qrisFeePercentLabel}% Biaya</span>
                           ) : (
                             <span className="text-[9px] font-mono font-bold bg-emerald-50 text-emerald-700 px-1.5 py-0.2 rounded border border-emerald-200 shadow-2xs">Bebas Biaya</span>
                           )}
                         </div>
+                        {!isQrisSelectable && (
+                          <div className="text-[9.5px] font-sans text-rose-600 font-semibold mt-0.5 leading-snug">
+                            {paymentOption !== 'dp' ? 'Tidak tersedia untuk Bayar Lunas' : `Melebihi batas maks. Rp ${qrisMaxAmount.toLocaleString('id-ID')}`}
+                          </div>
+                        )}
                       </div>
                     </button>
                     )}
@@ -7075,6 +7152,12 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                     </button>
                     )}
                   </div>
+                  {isQrisEnabled && !isQrisSelectable && qrisEligibility.reason && (
+                    <div className="rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-[11px] font-sans text-amber-900 flex items-start gap-2">
+                      <span className="shrink-0">ℹ️</span>
+                      <span>{qrisEligibility.reason}</span>
+                    </div>
+                  )}
                 </div>
                 )}
 
@@ -7204,50 +7287,54 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           </div>
                           <div>
                             <h4 className="font-serif font-bold text-xs sm:text-sm text-[#3A3A3A] uppercase tracking-wide">
-                              Scan Pembayaran QRIS Resmi Alviero Studio
+                              Scan QRIS Dinamis Alviero Studio
                             </h4>
                             <p className="text-[10.5px] text-stone-500 font-sans">
-                              Mendukung BCA, Mandiri, BRI, BNI, GoPay, OVO, Dana, ShopeePay
+                              Nominal DP otomatis terisi saat di-scan • BCA, Mandiri, BRI, BNI, GoPay, OVO, Dana, ShopeePay
                             </p>
                           </div>
                         </div>
                         <span className="text-[9.5px] font-mono font-bold uppercase tracking-wider bg-[#EBF2EA] text-[#6E856C] border border-[#A9BCA7] px-2.5 py-0.5 rounded-full shadow-2xs">
-                          QRIS Nasional
+                          QRIS Dinamis • DP ≤ 500K
                         </span>
                       </div>
 
                       {/* QRIS Display & Download Button */}
                       <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center pt-1">
                         <div className="sm:col-span-5 flex flex-col items-center">
-                          <div className="w-full max-w-[210px] bg-white p-3 rounded-2xl border border-[#3A3A3A] shadow-sm flex flex-col items-center">
-                            <img
-                              src={paymentConfig.qrisImageUrl || '/images/qris-alviero.png'}
-                              alt="QRIS Resmi Alviero Studio"
-                              className="w-full h-auto object-contain rounded-lg"
-                            />
+                          <div className="w-full max-w-[230px] bg-white p-2.5 rounded-2xl border border-[#3A3A3A] shadow-sm flex flex-col items-center">
+                            {isGeneratingDynamicQris && !dynamicQrisDataUrl ? (
+                              <div className="w-full aspect-[3/4] flex items-center justify-center text-xs text-stone-500 font-sans">
+                                Membuat QRIS Dinamis...
+                              </div>
+                            ) : (
+                              <img
+                                src={dynamicQrisDataUrl || paymentConfig.qrisImageUrl || '/images/qris-alviero.png'}
+                                alt={`QRIS Dinamis Alviero Studio Rp ${dpAmount.toLocaleString('id-ID')}`}
+                                className="w-full h-auto object-contain rounded-lg"
+                              />
+                            )}
                           </div>
                           <a
-                            href={paymentConfig.qrisImageUrl || '/images/qris-alviero.png'}
-                            download="QRIS-Alviero-Studio.png"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-2.5 w-full max-w-[210px] py-2 px-3 rounded-xl bg-[#3A3A3A] hover:bg-[#2A2A2A] text-white font-serif text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95"
+                            href={dynamicQrisDataUrl || paymentConfig.qrisImageUrl || '/images/qris-alviero.png'}
+                            download={`QRIS-Dinamis-Alviero-DP-Rp${dpAmount}.png`}
+                            className="mt-2.5 w-full max-w-[230px] py-2 px-3 rounded-xl bg-[#3A3A3A] hover:bg-[#2A2A2A] text-white font-serif text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95"
                           >
                             <Download className="w-3.5 h-3.5 text-[#A9BCA7]" />
-                            <span>Unduh Kode QRIS 📥</span>
+                            <span>Unduh QRIS Dinamis 📥</span>
                           </a>
                         </div>
 
                         <div className="sm:col-span-7 space-y-2 text-xs font-sans text-stone-700 leading-relaxed">
                           <p className="font-bold text-[#3A3A3A] uppercase tracking-wide text-[11px] font-serif">
-                            Petunjuk Pembayaran QRIS:
+                            Petunjuk Pembayaran QRIS Dinamis:
                           </p>
                           <ol className="list-decimal list-inside space-y-1.5 text-[11px] text-stone-600">
-                            <li>Klik tombol <strong>"Unduh Kode QRIS 📥"</strong> di atas atau tangkap layar (screenshot).</li>
+                            <li>Klik tombol <strong>"Unduh QRIS Dinamis 📥"</strong> di atas atau langsung scan dari layar ini.</li>
                             <li>Buka aplikasi <strong>M-Banking (BCA, Mandiri, BRImo, dll)</strong> atau <strong>E-Wallet (GoPay, OVO, Dana, ShopeePay)</strong>.</li>
-                            <li>Pilih menu <strong>QRIS ➔ Scan dari Galeri</strong> ➔ pilih gambar QRIS tadi.</li>
-                            <li>Ketik nominal transfer: <strong className="text-[#3A3A3A] font-mono">Rp {(paymentOption === 'dp' ? dpAmount : grandTotal).toLocaleString('id-ID')}</strong>.</li>
-                            <li>Simpan screenshot bukti transfer dan <strong>unggah pada form di bawah</strong> untuk mengaktifkan tombol kirim.</li>
+                            <li>Pilih menu <strong>QRIS ➔ Scan / Ambil dari Galeri</strong>.</li>
+                            <li>Nominal DP <strong className="text-[#3A3A3A] font-mono">Rp {dpAmount.toLocaleString('id-ID')}</strong> akan <strong>otomatis terisi</strong> (tidak perlu ketik manual).</li>
+                            <li>Simpan screenshot bukti transfer dan <strong>unggah pada form di bawah</strong> untuk konfirmasi admin &amp; mengaktifkan tombol kirim.</li>
                           </ol>
                         </div>
                       </div>

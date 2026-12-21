@@ -64,6 +64,38 @@ var SPREADSHEET_ID = '1Wahcv51L357M1K_JtJozY6JcKwZfJzUQW-JAnFH6sKg';
 var TIMEZONE = 'Asia/Jakarta';
 var PROOF_FOLDER_NAME = 'Bukti Pembayaran Alviero Studio';
 var OUTDOOR_MIN_LEAD_DAYS = 2;
+var QRIS_MAX_AMOUNT_IDR = 500000;
+
+function validateBackendQrisRule(params, isExtra) {
+  var methodCode = String(params.payment_method_code || '').trim().toLowerCase();
+  var methodText = String(params.paymentMethod || params.metodePembayaran || '').trim().toLowerCase();
+  var isQris = methodCode === 'qris' || methodText.indexOf('qris') !== -1;
+  if (!isQris) return { valid: true };
+
+  var optCode = String(params.payment_option || '').trim().toLowerCase();
+  var optText = String(params.opsiPembayaran || params.paymentMethod || '').trim().toLowerCase();
+  var isFull = optCode === 'full' || optCode === 'lunas' || optText.indexOf('full') !== -1 || optText.indexOf('lunas') !== -1;
+  var isDp = optCode === 'dp' || optText.indexOf('dp') !== -1;
+  if (isFull || !isDp) {
+    return {
+      valid: false,
+      code: 'QRIS_DP_ONLY',
+      message: 'Pembayaran QRIS hanya berlaku untuk DP (maksimal Rp 500.000). Untuk pembayaran Lunas, silakan gunakan Transfer BCA.'
+    };
+  }
+
+  var paidAmt = Number(params.paid_amount) || 0;
+  var dpAmt = isExtra ? (Math.round((Number(params.totalBiaya) || 0) / 2)) : (Number(params.dp) || 0);
+  var effectiveAmt = Math.max(paidAmt, dpAmt);
+  if (effectiveAmt <= 0 || effectiveAmt > QRIS_MAX_AMOUNT_IDR) {
+    return {
+      valid: false,
+      code: 'QRIS_LIMIT_EXCEEDED',
+      message: 'Nominal DP QRIS melebihi batas maksimal Rp 500.000. Silakan gunakan Transfer BCA.'
+    };
+  }
+  return { valid: true };
+}
 
 function getDaysDiffYmd(targetYmd, baseYmd) {
   var tMatch = String(targetYmd || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -363,6 +395,15 @@ function handleCheckSlots(params) {
 // 1B. HANDLER: EXTRA BOOKING (MUA / KEBAYA / CETAK / LAYANAN TAMBAHAN)
 // =========================================================================
 function handleExtraBooking(params) {
+  var extraQrisCheck = validateBackendQrisRule(params, true);
+  if (!extraQrisCheck.valid) {
+    return jsonResponse({
+      status: 'ERROR',
+      code: extraQrisCheck.code,
+      message: extraQrisCheck.message
+    });
+  }
+
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) {
     return jsonResponse({
@@ -548,6 +589,15 @@ function handleBookSlot(params) {
       status: 'ERROR',
       code: 'INVALID_STUDIO_TYPE',
       message: 'Tipe studio tidak valid.'
+    });
+  }
+
+  var qrisRuleCheck = validateBackendQrisRule(params, false);
+  if (!qrisRuleCheck.valid) {
+    return jsonResponse({
+      status: 'ERROR',
+      code: qrisRuleCheck.code,
+      message: qrisRuleCheck.message
     });
   }
 

@@ -21,6 +21,14 @@ import {
   evaluateGroup34ReverseSlotAvailability,
   evaluateBlockedByGroup34AtSlots
 } from '../src/config/studioRulesConfig';
+import {
+  DEFAULT_ALVIERO_STATIC_QRIS,
+  computeCrc16Ccitt,
+  generateDynamicQrisPayload,
+  validateQrisEligibility,
+  extractQrisMerchantMeta
+} from '../src/utils/dynamicQris';
+import { validateServerQrisPaymentRules } from '../api/book.js';
 
 const slots = ['10:00', '10:30', '11:00', '11:30'];
 const outdoorSlots = generateOutdoorTimeSlots();
@@ -1252,6 +1260,65 @@ assert(
   gasSandbox.getDaysDiffYmd('2026-12-22', '2026-12-20') === 2 &&
   gasSource.includes('OUTDOOR_MIN_LEAD_TIME'),
   'Apps Script memvalidasi minimal H-2 untuk jadwal Outdoor secara akurat'
+);
+
+// Kasus 18: QRIS Dinamis Mandiri (EMVCo + CRC16) & Aturan Ketat Khusus DP <= Rp 500.000 (Frontend + Server api/book.js + Apps Script)
+const staticWithoutCrc = DEFAULT_ALVIERO_STATIC_QRIS.slice(0, -4);
+const staticExpectedCrc = DEFAULT_ALVIERO_STATIC_QRIS.slice(-4);
+assert(
+  computeCrc16Ccitt(staticWithoutCrc) === staticExpectedCrc,
+  `CRC16-CCITT cocok 100% dengan QRIS statis resmi Alviero Studio (${staticExpectedCrc})`
+);
+
+const dynQris150k = generateDynamicQrisPayload(DEFAULT_ALVIERO_STATIC_QRIS, 150000);
+assert(
+  dynQris150k.includes('010212') &&
+  dynQris150k.includes('5406150000') &&
+  computeCrc16Ccitt(dynQris150k.slice(0, -4)) === dynQris150k.slice(-4),
+  'generateDynamicQrisPayload menghasilkan QRIS Dinamis valid (Tag 01=12, Tag 54=150000, CRC16 valid)'
+);
+
+const qrisMeta = extractQrisMerchantMeta(dynQris150k);
+assert(
+  qrisMeta.merchantName === 'ALVIERO STUDIO 1' && qrisMeta.nmid === 'ID1026539313332',
+  'QRIS Dinamis mempertahankan identitas merchant resmi (ALVIERO STUDIO 1 / NMID ID1026539313332)'
+);
+
+assert(validateQrisEligibility({ paymentOption: 'dp', amount: 150000, qrisEnabled: true }).allowed === true, 'Frontend QRIS mengizinkan DP Rp 150.000');
+assert(validateQrisEligibility({ paymentOption: 'dp', amount: 500000, qrisEnabled: true }).allowed === true, 'Frontend QRIS mengizinkan DP tepat batas Rp 500.000');
+assert(validateQrisEligibility({ paymentOption: 'dp', amount: 500001, qrisEnabled: true }).code === 'QRIS_LIMIT_EXCEEDED', 'Frontend QRIS menolak DP > Rp 500.000');
+assert(validateQrisEligibility({ paymentOption: 'full', amount: 150000, qrisEnabled: true }).code === 'QRIS_DP_ONLY', 'Frontend QRIS menolak pembayaran Lunas (khusus DP)');
+
+assert(
+  validateServerQrisPaymentRules({ payment_option: 'dp', payment_method_code: 'qris', dp: 250000, paid_amount: 250000, paymentMethod: 'DP via QRIS Dinamis' }, 'book_slot').valid === true,
+  'Server api/book.js mengizinkan book_slot QRIS DP Rp 250.000'
+);
+assert(
+  validateServerQrisPaymentRules({ payment_option: 'dp', payment_method_code: 'qris', dp: 500000, paid_amount: 500000, paymentMethod: 'DP via QRIS Dinamis' }, 'book_slot').valid === true,
+  'Server api/book.js mengizinkan book_slot QRIS DP Rp 500.000'
+);
+assert(
+  validateServerQrisPaymentRules({ payment_option: 'dp', payment_method_code: 'qris', dp: 550000, paid_amount: 550000, paymentMethod: 'DP via QRIS Dinamis' }, 'book_slot').code === 'QRIS_LIMIT_EXCEEDED',
+  'Server api/book.js menolak manipulasi request book_slot QRIS DP > Rp 500.000'
+);
+assert(
+  validateServerQrisPaymentRules({ payment_option: 'full', payment_method_code: 'qris', dp: 150000, paid_amount: 300000, paymentMethod: 'FULL via QRIS Dinamis' }, 'book_slot').code === 'QRIS_DP_ONLY',
+  'Server api/book.js menolak manipulasi request book_slot QRIS Lunas (FULL)'
+);
+assert(
+  validateServerQrisPaymentRules({ payment_option: 'full', payment_method_code: 'bca', dp: 750000, paid_amount: 1500000, paymentMethod: 'FULL via Transfer BCA' }, 'book_slot').valid === true,
+  'Server api/book.js tetap mengizinkan Transfer BCA Lunas Rp 1.500.000 tanpa batas'
+);
+assert(
+  validateServerQrisPaymentRules({ payment_option: 'full', payment_method_code: 'qris', totalBiaya: 200000, paid_amount: 200000, opsiPembayaran: 'LUNAS', metodePembayaran: 'QRIS Dinamis' }, 'extra_booking').code === 'QRIS_DP_ONLY' &&
+  validateServerQrisPaymentRules({ payment_option: 'dp', payment_method_code: 'qris', totalBiaya: 1200000, paid_amount: 600000, opsiPembayaran: 'DP 50%', metodePembayaran: 'QRIS Dinamis' }, 'extra_booking').code === 'QRIS_LIMIT_EXCEEDED',
+  'Server api/book.js menegakkan aturan QRIS khusus DP <= 500K pada extra_booking'
+);
+assert(
+  gasSandbox.validateBackendQrisRule({ payment_option: 'dp', payment_method_code: 'qris', dp: 450000, paid_amount: 450000 }, false).valid === true &&
+  gasSandbox.validateBackendQrisRule({ payment_option: 'full', payment_method_code: 'qris', dp: 200000, paid_amount: 400000 }, false).code === 'QRIS_DP_ONLY' &&
+  gasSandbox.validateBackendQrisRule({ payment_option: 'dp', payment_method_code: 'qris', dp: 500001, paid_amount: 500001 }, false).code === 'QRIS_LIMIT_EXCEEDED',
+  'Apps Script menegakkan aturan server-side QRIS khusus DP <= Rp 500.000 (paritas penuh)'
 );
 
 console.log('Production booking logic tests passed.');

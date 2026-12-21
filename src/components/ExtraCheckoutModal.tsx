@@ -26,6 +26,11 @@ import {
 } from 'lucide-react';
 import { useStudioConfig, getPaymentConfig } from '../utils/studioConfigManager';
 import {
+  validateQrisEligibility,
+  renderDynamicQrisPosterDataUrl,
+  QRIS_DEFAULT_MAX_AMOUNT
+} from '../utils/dynamicQris';
+import {
   GOOGLE_SHEETS_SCRIPT_URL as GOOGLE_APPS_SCRIPT_URL,
   fetchBookingApi,
   getTodayJakartaYmd,
@@ -219,6 +224,7 @@ export const ExtraCheckoutModal: React.FC<ExtraCheckoutModalProps> = ({
   const [confirmedStudio, setConfirmedStudio] = useState<'Studio 1' | 'Studio 2' | ''>(() => savedData.confirmedStudio || '');
 
   const [copiedAccount, setCopiedAccount] = useState<boolean>(false);
+  const [dynamicQrisDataUrl, setDynamicQrisDataUrl] = useState<string>('');
   const [paymentProofImage, setPaymentProofImage] = useState<string | null>(null);
   const [paymentProofFileName, setPaymentProofFileName] = useState<string>('');
   const [honeypotWebsite, setHoneypotWebsite] = useState<string>('');
@@ -342,9 +348,50 @@ export const ExtraCheckoutModal: React.FC<ExtraCheckoutModalProps> = ({
   );
   const qrisFeePercent = Math.min(100, Math.max(0, Math.round((Number(paymentConfig.qrisFeePercent ?? 1) || 0) * 100) / 100));
   const qrisFeePercentLabel = String(qrisFeePercent);
+  const qrisMaxAmount = Number(paymentConfig.qrisMaxAmount ?? QRIS_DEFAULT_MAX_AMOUNT) || QRIS_DEFAULT_MAX_AMOUNT;
+  const qrisDpOnly = paymentConfig.qrisDpOnly !== false;
   const qrisFee = qrisFeePercent > 0 ? Math.round(subtotal * (qrisFeePercent / 100)) : 0;
-  const totalWithFee = subtotal + (paymentMethod === 'qris' ? qrisFee : 0);
+  const prospectiveQrisTotal = subtotal + qrisFee;
+  const prospectiveQrisPayAmount = Math.round(paymentType === 'dp' ? prospectiveQrisTotal / 2 : prospectiveQrisTotal);
+  const qrisEligibility = validateQrisEligibility({
+    paymentOption: paymentType,
+    amount: prospectiveQrisPayAmount,
+    qrisEnabled: isQrisEnabled,
+    maxAmount: qrisMaxAmount,
+    dpOnly: qrisDpOnly
+  });
+  const isQrisSelectable = qrisEligibility.allowed;
+
+  useEffect(() => {
+    if (paymentMethod === 'qris' && !isQrisSelectable && isBcaEnabled) {
+      setPaymentMethod('bca');
+    }
+  }, [paymentMethod, isQrisSelectable, isBcaEnabled]);
+
+  const totalWithFee = subtotal + (paymentMethod === 'qris' && isQrisSelectable ? qrisFee : 0);
   const paymentAmount = Math.round(paymentType === 'dp' ? totalWithFee / 2 : totalWithFee);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (paymentMethod !== 'qris' || !isQrisSelectable || paymentAmount <= 0) {
+      setDynamicQrisDataUrl('');
+      return;
+    }
+    renderDynamicQrisPosterDataUrl({
+      staticPayload: paymentConfig.qrisStaticPayload,
+      amount: paymentAmount,
+      referenceLabel: `Extra ${selectedStudio}`
+    })
+      .then((res) => {
+        if (!cancelled) setDynamicQrisDataUrl(res.dataUrl);
+      })
+      .catch(() => {
+        if (!cancelled) setDynamicQrisDataUrl('');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [paymentMethod, isQrisSelectable, paymentAmount, paymentConfig.qrisStaticPayload, selectedStudio]);
 
   const canSubmit =
     items.length > 0 &&
@@ -484,8 +531,11 @@ export const ExtraCheckoutModal: React.FC<ExtraCheckoutModalProps> = ({
       studio: selectedStudio,
       rincianItem,
       totalBiaya: totalWithFee,
+      paid_amount: paymentAmount,
+      payment_option: paymentType,
+      payment_method_code: paymentMethod,
       opsiPembayaran: paymentType === 'dp' ? 'DP 50%' : 'LUNAS',
-      metodePembayaran: paymentMethod === 'qris' ? 'QRIS' : `Transfer BCA ${paymentConfig.accountNumber || paymentConfig.bcaAccountNumber || '0113324021'}`,
+      metodePembayaran: paymentMethod === 'qris' ? 'QRIS Dinamis' : `Transfer BCA ${paymentConfig.accountNumber || paymentConfig.bcaAccountNumber || '0113324021'}`,
       _hp: honeypotWebsite,
       paymentProofImage: '',
       paymentProofFileName: paymentProofFileName || '',
@@ -1492,20 +1542,28 @@ Apakah slot dan layanan di atas tersedia?`
                     {isQrisEnabled && (
                     <button
                       type="button"
-                      onClick={() => setPaymentMethod('qris')}
-                      className={`flex items-center gap-2 rounded-lg border p-2 text-left transition-all cursor-pointer ${
-                        paymentMethod === 'qris'
-                          ? 'border-[#2D2D2D] bg-[#F2E9E4]/60 ring-1 ring-[#2D2D2D] shadow-2xs'
-                          : 'border-[#E8DDD6] bg-[#FDFBF7] hover:bg-[#F2E9E4]/30'
+                      disabled={!isQrisSelectable}
+                      title={!isQrisSelectable ? qrisEligibility.reason : 'QRIS Dinamis — Khusus DP maksimal Rp 500.000'}
+                      onClick={() => {
+                        if (isQrisSelectable) setPaymentMethod('qris');
+                      }}
+                      className={`flex items-center gap-2 rounded-lg border p-2 text-left transition-all ${
+                        !isQrisSelectable
+                          ? 'border-stone-200 bg-stone-100 text-stone-400 opacity-60 cursor-not-allowed'
+                          : paymentMethod === 'qris'
+                            ? 'border-[#2D2D2D] bg-[#F2E9E4]/60 ring-1 ring-[#2D2D2D] shadow-2xs cursor-pointer'
+                            : 'border-[#E8DDD6] bg-[#FDFBF7] hover:bg-[#F2E9E4]/30 cursor-pointer'
                       }`}
                     >
-                      <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#2D2D2D] text-[#A9BCA7] shrink-0">
+                      <div className={`flex h-7 w-7 items-center justify-center rounded-md shrink-0 ${!isQrisSelectable ? 'bg-stone-300 text-stone-500' : 'bg-[#2D2D2D] text-[#A9BCA7]'}`}>
                         <QrCode className="h-3.5 w-3.5" />
                       </div>
                       <div className="min-w-0">
-                        <span className="block font-serif text-[10.5px] font-bold text-[#2E2E2E]">QRIS Resmi</span>
-                        <span className="text-[8.5px] font-mono text-stone-500">
-                          {qrisFeePercent > 0 ? `+${qrisFeePercentLabel}% Biaya` : 'Bebas Biaya'}
+                        <span className="block font-serif text-[10.5px] font-bold text-[#2E2E2E]">QRIS Dinamis</span>
+                        <span className={`text-[8.5px] font-mono block ${!isQrisSelectable ? 'text-rose-600 font-bold' : 'text-stone-500'}`}>
+                          {!isQrisSelectable
+                            ? (paymentType !== 'dp' ? 'Khusus DP' : 'Maks. 500K')
+                            : (qrisFeePercent > 0 ? `DP ≤ 500K • +${qrisFeePercentLabel}%` : 'DP ≤ 500K • Bebas Biaya')}
                         </span>
                       </div>
                     </button>
@@ -1547,13 +1605,26 @@ Apakah slot dan layanan di atas tersedia?`
                 {/* QRIS / BCA details */}
                 <div className="mt-2.5">
                   {paymentMethod === 'qris' ? (
-                    <div className="flex items-center gap-3 bg-white/5 p-2 rounded-lg">
-                      <div className="h-16 w-16 bg-white rounded-md p-1 shrink-0 flex items-center justify-center">
-                        <img src={paymentConfig.qrisImageUrl || '/images/qris-alviero.png'} alt="QRIS Alviero" className="h-full w-full object-contain" />
+                    <div className="flex items-center gap-3 bg-white/5 p-2.5 rounded-lg">
+                      <div className="h-24 w-20 bg-white rounded-md p-1 shrink-0 flex items-center justify-center">
+                        <img
+                          src={dynamicQrisDataUrl || paymentConfig.qrisImageUrl || '/images/qris-alviero.png'}
+                          alt={`QRIS Dinamis Alviero Rp ${paymentAmount.toLocaleString('id-ID')}`}
+                          className="h-full w-full object-contain"
+                        />
                       </div>
-                      <div className="text-[10px] text-stone-300">
-                        <span className="font-bold text-white block">QRIS Nasional Alviero</span>
-                        <span>Scan dari BCA, Mandiri, GoPay, OVO, ShopeePay, Dana dll.</span>
+                      <div className="text-[10px] text-stone-300 space-y-1 flex-1 min-w-0">
+                        <span className="font-bold text-white block">QRIS Dinamis Alviero (Nominal Otomatis)</span>
+                        <span className="block">Nominal DP <strong className="text-[#A9BCA7]">Rp {paymentAmount.toLocaleString('id-ID')}</strong> otomatis terisi saat scan.</span>
+                        {dynamicQrisDataUrl && (
+                          <a
+                            href={dynamicQrisDataUrl}
+                            download={`QRIS-Dinamis-Alviero-DP-Rp${paymentAmount}.png`}
+                            className="inline-flex items-center gap-1 mt-1 px-2.5 py-1 rounded-md bg-[#A9BCA7] text-[#222222] font-bold text-[9.5px] hover:bg-[#b8cab6]"
+                          >
+                            <Download className="w-3 h-3" /> Unduh QRIS Dinamis
+                          </a>
+                        )}
                       </div>
                     </div>
                   ) : (
