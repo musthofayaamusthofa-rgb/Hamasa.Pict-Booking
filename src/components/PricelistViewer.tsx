@@ -97,8 +97,8 @@ const StudioFacilitySpotlightBanner: React.FC<StudioFacilitySpotlightBannerProps
         id: 'spotlight-bg',
         sectionKey: 'background',
         targetSectionId: 'section-background',
-        tabLabel: '🎨 Background',
-        sectionTag: '🎨 Background Studio',
+        tabLabel: 'Background',
+        sectionTag: 'Background Studio',
         badge: selectedBranch === 'cabang-2' ? '5 Latar Resmi & Panggung Tematik' : 'Panggung Limbo & Pilihan Warna',
         title: bgPhoto?.title ? `Background ${bgPhoto.title}` : (selectedBranch === 'cabang-2' ? 'Pilihan Background Studio 2' : 'Pilihan Background Studio 1'),
         subtitle: bgPhoto?.description || (selectedBranch === 'cabang-2'
@@ -110,8 +110,8 @@ const StudioFacilitySpotlightBanner: React.FC<StudioFacilitySpotlightBannerProps
         id: 'spotlight-fac',
         sectionKey: 'facility',
         targetSectionId: 'section-fasilitas',
-        tabLabel: '🛋️ Fasilitas',
-        sectionTag: '🛋️ Fasilitas Studio',
+        tabLabel: 'Fasilitas',
+        sectionTag: 'Fasilitas Studio',
         badge: 'Kenyamanan Standar Utama',
         title: facPhoto?.title || (selectedBranch === 'cabang-2' ? '3 Bilik Simultan & Bilik Self Studio' : 'Ruang Studio Ber-AC & Ruang Rias'),
         subtitle: facPhoto?.description || (selectedBranch === 'cabang-2'
@@ -123,8 +123,8 @@ const StudioFacilitySpotlightBanner: React.FC<StudioFacilitySpotlightBannerProps
         id: 'spotlight-eq',
         sectionKey: 'equipment',
         targetSectionId: 'section-alat',
-        tabLabel: '💡 Alat Pro',
-        sectionTag: '💡 Alat Studio Pro',
+        tabLabel: 'Alat Pro',
+        sectionTag: 'Alat Studio Pro',
         badge: 'Peralatan Studio Pro',
         title: eqPhoto?.title || (selectedBranch === 'cabang-2' ? 'Multi-Setup Lighting Godox & Remote' : 'Godox Lighting & Softbox Diffuser'),
         subtitle: eqPhoto?.description || (selectedBranch === 'cabang-2'
@@ -140,8 +140,10 @@ const StudioFacilitySpotlightBanner: React.FC<StudioFacilitySpotlightBannerProps
     setActiveSlide(0);
   }, [selectedBranch]);
 
-  // Auto-play pergantian foto setiap 4.5 detik
+  // Auto-play pergantian foto setiap 4.5 detik (menghormati prefers-reduced-motion)
   useEffect(() => {
+    const prefersReduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
     const timer = setInterval(() => {
       if (!isHovered.current) {
         setActiveSlide(prev => (prev + 1) % slides.length);
@@ -196,25 +198,24 @@ const StudioFacilitySpotlightBanner: React.FC<StudioFacilitySpotlightBannerProps
 
   return (
     <div
-      className="w-full bg-[#FAF8F5] rounded-2xl border border-[#E8DDD6] p-2 sm:p-2.5 shadow-xs space-y-2 text-left animate-in fade-in duration-300"
+      className="w-full bg-[#FAF8F5] rounded-2xl border border-[#E8DDD6] p-2 sm:p-2.5 shadow-xs space-y-2 text-left animate-fade-in"
       onMouseEnter={() => { isHovered.current = true; }}
       onMouseLeave={() => { isHovered.current = false; }}
     >
-      {/* Top Title & CTA */}
-      <div className="flex items-center justify-between px-1">
+      <div className="flex items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-1.5 min-w-0">
-          <span className="flex h-2 w-2 rounded-full bg-[#5C725A] shrink-0 animate-pulse" />
-          <span className="text-[10px] sm:text-[11px] font-serif font-bold uppercase tracking-wider text-[#3A3A3A] truncate">
-            Fasilitas &amp; Background {currentBranchInfo?.shortName || ''}
+          <span className="flex h-2 w-2 rounded-full bg-[#465B45] shrink-0" aria-hidden="true" />
+          <span className="text-xs font-serif font-bold text-[#2A2A2A] truncate">
+            Galeri {currentBranchInfo?.shortName || 'Studio'}
           </span>
         </div>
         <button
           type="button"
           onClick={() => onOpenGallery(currentSlide.targetSectionId)}
-          className="text-[10px] font-sans font-bold text-[#5C725A] hover:text-[#3F613E] flex items-center gap-0.5 shrink-0 cursor-pointer transition-colors"
+          className="text-xs font-sans font-bold text-[#465B45] hover:text-[#2A2A2A] flex items-center gap-0.5 shrink-0 transition-colors"
         >
-          <span>Lihat Semua</span>
-          <ChevronRight className="w-3 h-3" />
+          <span>Lihat semua</span>
+          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
       </div>
 
@@ -231,7 +232,9 @@ const StudioFacilitySpotlightBanner: React.FC<StudioFacilitySpotlightBannerProps
           key={currentSlide.image}
           src={currentSlide.image}
           alt={currentSlide.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500 ease-out"
+          width={800}
+          height={450}
+          className="w-full h-full object-cover motion-img-zoom"
           onError={(e) => {
             if (tryGitHubRawImageFallback(e.currentTarget, currentSlide.image)) return;
             e.currentTarget.src = '/images/backdrops/backdrop-7.jpg';
@@ -243,10 +246,10 @@ const StudioFacilitySpotlightBanner: React.FC<StudioFacilitySpotlightBannerProps
 
         {/* Top Badges (Section Tag & Slide Counter) */}
         <div className="absolute top-2 left-2 right-2 flex items-center justify-between gap-1 pointer-events-none">
-          <span className="bg-black/60 backdrop-blur-xs text-white text-[9px] sm:text-[10px] font-sans font-bold px-2 py-0.5 rounded-full border border-white/20 flex items-center gap-1 shadow-2xs">
+          <span className="bg-black/75 text-white text-[10px] font-sans font-bold px-2.5 py-0.5 rounded-full border border-white/20 flex items-center gap-1 shadow-2xs">
             {currentSlide.sectionTag}
           </span>
-          <span className="bg-[#5C725A]/90 text-white text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full shadow-2xs">
+          <span className="bg-[#465B45] text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full shadow-2xs">
             {activeSlide + 1} / {slides.length}
           </span>
         </div>
@@ -254,10 +257,10 @@ const StudioFacilitySpotlightBanner: React.FC<StudioFacilitySpotlightBannerProps
         {/* Bottom Content Overlay with Action Pill */}
         <div className="absolute bottom-2 left-2.5 right-2.5 text-white space-y-0.5 pointer-events-none">
           <div className="flex items-center justify-between gap-1.5">
-            <span className="text-[8.5px] sm:text-[9px] font-sans font-extrabold text-[#A9BCA7] uppercase tracking-wider truncate">
+            <span className="text-[9.5px] font-sans font-extrabold text-[#A9BCA7] uppercase tracking-wider truncate">
               {currentSlide.badge}
             </span>
-            <span className="shrink-0 bg-white/25 text-white text-[8.5px] sm:text-[9px] font-sans font-bold px-2 py-0.5 rounded-full border border-white/30 backdrop-blur-xs flex items-center gap-1 shadow-2xs group-hover:bg-[#5C725A] group-hover:border-[#5C725A] transition-all">
+            <span className="shrink-0 bg-black/70 text-white text-[9.5px] font-sans font-bold px-2.5 py-0.5 rounded-full border border-white/30 flex items-center gap-1 shadow-2xs group-hover:bg-[#465B45] group-hover:border-[#465B45] transition-colors">
               <span>Buka {currentSlide.tabLabel}</span>
               <ChevronRight className="w-2.5 h-2.5" />
             </span>
@@ -550,7 +553,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
     }
     if (list.length === 0) {
       list = [
-        'Follow akun Instagram resmi kami (@hamasa.pict) — 1 akun untuk 1x booking.',
+        'Follow akun Instagram resmi kami (@hamasa.pict) (1 akun untuk 1x booking).',
         'Tag 3 temanmu di kolom komentar feed Instagram @hamasa.pict.',
         'Share di Instagram kamu (story/feed/reels) & tag @hamasa.pict, lalu like minimal 1 postingan kami.',
         'Simpan nomor WhatsApp Hamasa.Pict di kontak HP kamu.',
@@ -1369,7 +1372,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
       id: 'travel-foto',
       configId: 'event-sub-travel-foto',
       name: 'Travel (Foto)',
-      fullTitle: 'Dokumentasi Travel & Trip — Paket Foto',
+      fullTitle: 'Dokumentasi Travel & Trip: Paket Foto',
       desc: 'Dokumentasi foto perjalanan wisata & gathering (4 jam, 12 jam, hingga 24 jam penuh).',
       icon: '✈️',
       img: '/images/categories/grad-outdoor.jpg',
@@ -1381,7 +1384,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
       id: 'travel-foto-video',
       configId: 'event-sub-travel-fv',
       name: 'Travel (Foto+Video)',
-      fullTitle: 'Dokumentasi Travel & Trip — Paket Foto + Video',
+      fullTitle: 'Dokumentasi Travel & Trip: Paket Foto + Video',
       desc: 'Liputan foto unlimited + Video Cinematic 3–5 menit dengan tim fotografer, videografer & asisten.',
       icon: '🎬',
       colorBg: 'bg-[#F3F3FD]',
@@ -1926,8 +1929,8 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
           id: `custom-pkg-photo-${pkg.id || pkgIdx}-${imgIdx}`,
           imageUrl: url,
           title: pkg.subtitle
-            ? `${pkg.name} (${pkg.subtitle})${urls.length > 1 ? ` — Foto ${imgIdx + 1}` : ''}`
-            : `${pkg.name}${urls.length > 1 ? ` — Foto ${imgIdx + 1}` : ' — Foto Paket'}`,
+            ? `${pkg.name} (${pkg.subtitle})${urls.length > 1 ? `: Foto ${imgIdx + 1}` : ''}`
+            : `${pkg.name}${urls.length > 1 ? `: Foto ${imgIdx + 1}` : ': Foto Paket'}`,
           packageName: pkg.name
         }));
       });
@@ -2297,175 +2300,173 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
   return (
     <div className="w-full py-3 sm:py-6 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4 sm:space-y-6">
 
-      {/* Top Segmented Navigation Tabs (Khusus Desktop) */}
-      <div className="hidden lg:flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-3.5 sm:p-4 border border-[#E8DDD6] shadow-xs">
-        <div className="flex items-center gap-3">
+      {/* Top Segmented Navigation Tabs (Desktop) */}
+      <div className="hidden lg:flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-[#E5D9D1]">
+        <div className="flex items-center gap-3.5">
           {isStandaloneNoSidebarMode && onBackToLanding ? (
             <button
               type="button"
               onClick={() => onBackToLanding()}
-              className="px-3.5 py-2 bg-[#3A3A3A] hover:bg-[#2A2A2A] text-white font-serif text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer rounded-xl shadow-xs active:scale-95 shrink-0"
+              className="min-h-[44px] px-4 py-2 bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white font-sans text-xs font-bold flex items-center gap-1.5 transition-colors rounded-xl motion-press shrink-0"
             >
-              <ChevronLeft className="w-3.5 h-3.5 stroke-[2]" />
+              <ChevronLeft className="w-4 h-4 stroke-[2]" aria-hidden="true" />
               <span>Beranda</span>
             </button>
           ) : (
-            <div className="w-9 h-9 bg-[#3A3A3A] text-[#A9BCA7] flex items-center justify-center shrink-0">
-              <Sparkles className="w-4.5 h-4.5" />
-            </div>
+            <img
+              src="/images/hamasa-icon-192.png"
+              alt=""
+              width={40}
+              height={40}
+              className="w-10 h-10 rounded-xl border border-[#E5D9D1] object-contain shrink-0"
+            />
           )}
-          <div>
-            <h2 className="font-serif font-bold text-sm sm:text-base text-[#3A3A3A] uppercase tracking-wide leading-tight">
+          <div className="text-left">
+            <h1 className="font-serif font-bold text-lg text-[#2A2A2A] leading-tight">
               {isWeddingOnlyMode
                 ? 'Pricelist Wedding & Prewedding Hamasa.Pict'
                 : isEventDocOnlyMode
                   ? 'Pricelist Event Dokumentasi Hamasa.Pict'
-                  : 'Katalog Resmi & Fasilitas Hamasa.Pict'}
-            </h2>
-            <p className="text-[11px] sm:text-xs text-stone-500 font-sans">
+                  : 'Katalog Paket & Fasilitas Hamasa.Pict'}
+            </h1>
+            <p className="text-xs text-[#57534E] font-sans mt-0.5">
               {isWeddingOnlyMode
-                ? 'Akad, Engagement, Resepsi & Prewedding Outdoor — Foto + Video Cinematic.'
+                ? 'Akad, engagement, resepsi, dan prewedding outdoor (foto dan video).'
                 : isEventDocOnlyMode
-                  ? 'Event Outdoor, Seminar, Group Outdoor, Travel & Trip hingga Company Profile.'
-                  : 'Lihat pricelist resmi atau kenali fasilitas yang tersedia di studio kami.'}
+                  ? 'Event outdoor, seminar, group outdoor, travel trip, hingga company profile.'
+                  : 'Pilih kategori paket atau lihat fasilitas dan pilihan background yang tersedia.'}
             </p>
           </div>
         </div>
 
-        {/* Tab Switcher */}
-        <div className="bg-[#FAF8F5] p-1.5 flex items-center gap-1.5 w-full sm:w-auto border border-[#E8DDD6] rounded-xl sm:rounded-2xl shadow-xs">
+        {/* Official Palette Tab Switcher */}
+        <div className="bg-[#FAF6F2] p-1 flex items-center gap-1 w-full sm:w-auto border border-[#E5D9D1] rounded-xl">
           <button
+            type="button"
             onClick={() => { setActiveTab('menu'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className={`flex-1 sm:flex-initial px-4 py-2 text-xs font-serif font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 rounded-lg sm:rounded-xl border ${isTabActive('menu')
-              ? 'bg-[#3F613E] text-white border-[#334F32] shadow-sm font-extrabold ring-2 ring-[#3F613E]/20'
-              : 'bg-[#EFF6EE] text-[#345333] border-[#CCE0CB] hover:bg-[#E2EFE1] font-bold'
-              }`}
+            className={`min-h-[44px] flex-1 sm:flex-initial px-4 py-2 text-xs font-sans font-bold transition-colors flex items-center justify-center rounded-lg motion-press ${
+              isTabActive('menu')
+                ? 'bg-[#2A2A2A] text-white'
+                : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
+            }`}
           >
-            <span>{isWeddingOnlyMode ? '💐 Paket Wedding' : isEventDocOnlyMode ? '📅 Paket Event' : '📱 Menu Pricelist'}</span>
+            <span>{isWeddingOnlyMode ? 'Paket Wedding' : isEventDocOnlyMode ? 'Paket Event' : 'Menu Pricelist'}</span>
           </button>
 
           {!isStandaloneNoSidebarMode && (
             <button
+              type="button"
               onClick={() => { setGalleryTargetSection(null); setActiveTab('gallery'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className={`flex-1 sm:flex-initial px-4 py-2 text-xs font-serif font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 rounded-lg sm:rounded-xl border ${isTabActive('gallery')
-                ? 'bg-[#2B5777] text-white border-[#21435D] shadow-sm font-extrabold ring-2 ring-[#2B5777]/20'
-                : 'bg-[#F0F5F9] text-[#224762] border-[#C8DCED] hover:bg-[#E3EFF7] font-bold'
-                }`}
+              className={`min-h-[44px] flex-1 sm:flex-initial px-4 py-2 text-xs font-sans font-bold transition-colors flex items-center justify-center rounded-lg motion-press ${
+                isTabActive('gallery')
+                  ? 'bg-[#2A2A2A] text-white'
+                  : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
+              }`}
             >
-              <span>🏢 Fasilitas &amp; Background</span>
+              <span>Fasilitas &amp; Background</span>
             </button>
           )}
 
           <button
+            type="button"
             onClick={() => { setActiveTab('guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className={`flex-1 sm:flex-initial px-4 py-2 text-xs font-serif font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 rounded-lg sm:rounded-xl border ${isTabActive('guide')
-              ? 'bg-[#A33636] text-white border-[#872929] shadow-sm font-extrabold ring-2 ring-[#A33636]/20'
-              : 'bg-[#FDF2F2] text-[#8C2B2B] border-[#F4CDCD] hover:bg-[#FCE5E5] font-bold'
-              }`}
+            className={`min-h-[44px] flex-1 sm:flex-initial px-4 py-2 text-xs font-sans font-bold transition-colors flex items-center justify-center rounded-lg motion-press ${
+              isTabActive('guide')
+                ? 'bg-[#2A2A2A] text-white'
+                : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
+            }`}
           >
-            <span>📖 Disclaimer</span>
+            <span>Ketentuan Studio</span>
           </button>
         </div>
       </div>
 
-      {/* ==================================================================== */}
-      {/* 1. BIO-LINK & MENU VIEW (Clean Studio Jakarta Aesthetic)             */}
-      {/* ==================================================================== */}
+      {/* 1. Menu & Category Catalog View */}
       {activeTab === 'menu' && (
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-8 items-start w-full">
-
-          {/* Left Column: Menu Card di Samping Kiri (Studio Foto, Wedding & Prewedding, Event Dokumentasi, atau SelfStudio) */}
-          <div className={`${isDedicatedFullView ? 'hidden md:block' : ''} md:col-span-5 lg:col-span-4 xl:col-span-4 max-w-md w-full mx-auto md:sticky md:top-20 overflow-hidden shadow-md border border-[#E8DDD6] bg-white relative rounded-2xl`}>
-            {/* Subtle Studio Ambient Header Glow */}
-            <div className="absolute top-0 left-0 right-0 h-36 bg-gradient-to-b from-[#FDFBF7] to-transparent pointer-events-none" />
-
-            {/* Menu Content */}
-            <div className="relative z-10 p-4 sm:p-6 flex flex-col items-center text-center space-y-3.5 sm:space-y-4">
-
-              {/* Tombol Navigasi Kembali ke Beranda Awal */}
+          {/* Left Column: Menu Sidebar */}
+          <div className={`${isDedicatedFullView ? 'hidden md:block' : ''} md:col-span-5 lg:col-span-4 xl:col-span-4 max-w-md w-full mx-auto md:sticky md:top-20 overflow-hidden border border-[#E5D9D1] bg-white relative rounded-2xl`}>
+            <div className="relative z-10 p-4 sm:p-5 flex flex-col items-center text-center space-y-4">
               {onBackToLanding && (
-                <div className="w-full flex items-center justify-between gap-2 pb-2.5 border-b border-[#E8DDD6]">
+                <div className="w-full flex items-center justify-between gap-2 pb-3 border-b border-[#E5D9D1]">
                   <button
+                    type="button"
                     onClick={() => onBackToLanding()}
-                    className="px-3.5 py-1.5 bg-[#3A3A3A] hover:bg-[#2A2A2A] text-white font-serif text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer border border-[#3A3A3A] shadow-xs active:scale-95"
+                    className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white font-sans text-xs font-bold flex items-center gap-1.5 transition-colors motion-press"
                   >
-                    <ChevronLeft className="w-3.5 h-3.5 stroke-[2]" />
-                    <span>Kembali ke Beranda</span>
+                    <ChevronLeft className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+                    <span>Beranda</span>
                   </button>
-                  <span className="text-[10.5px] font-serif font-bold uppercase tracking-wider text-stone-500">
+                  <span className="text-xs font-serif font-bold text-[#465B45]">
                     {currentBranchInfo.shortName}
                   </span>
                 </div>
               )}
 
-              {/* 0. Pilihan Lokasi Studio Cabang 1 vs Cabang 2 */}
-              <div
-                onClick={onOpenBranchModal}
-                className="w-full bg-[#f4f3ee] hover:bg-[#eae6dd] rounded-2xl p-2.5 sm:p-3 text-stone-900 flex items-center justify-between gap-2.5 shadow-2xs border border-stone-200/90 cursor-pointer transition-all hover:border-[#6c8c74] active:scale-98 group"
-              >
-                <div className="flex items-center gap-2.5 text-left min-w-0">
-                  <div className="w-8 h-8 rounded-xl bg-[#232d38] text-[#9fc4a8] flex items-center justify-center text-sm font-bold shrink-0 shadow-xs group-hover:scale-105 transition-transform">
-                    {currentBranchInfo.icon}
+              {/* Studio Location Switcher Row (Single native button, official palette, zero emojis) */}
+              <div className="w-full bg-[#FAF6F2] rounded-xl p-3 text-[#2A2A2A] flex items-center justify-between gap-2.5 border border-[#E5D9D1]">
+                <div className="min-w-0 text-left">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-[11px] font-sans font-semibold text-[#57534E]">Lokasi aktif:</span>
+                    <span className="text-[11px] bg-[#EDF3EC] text-[#465B45] border border-[#C6D8C4] font-bold px-2 py-0.5 rounded-md">
+                      {currentBranchInfo.badge}
+                    </span>
                   </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[9.5px] font-extrabold text-stone-500 uppercase tracking-wider">Lokasi Studio:</span>
-                      <span className="text-[9px] bg-[#eef4f0] text-[#3d6345] border border-[#c8dacd] font-bold px-1.5 py-0.2 rounded-full">
-                        {currentBranchInfo.badge}
-                      </span>
-                    </div>
-                    <div className="font-extrabold text-xs text-stone-900 truncate">
-                      {currentBranchInfo.name}
-                    </div>
+                  <div className="font-serif font-bold text-sm text-[#2A2A2A] truncate mt-0.5">
+                    {(currentBranchInfo.name || '').replace(/\s*—\s*/g, ' ')}
                   </div>
                 </div>
 
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
+                  onClick={() => {
                     if (onOpenBranchModal) onOpenBranchModal();
                   }}
-                  className="px-3 py-1 rounded-full bg-[#232d38] hover:bg-[#1a222c] text-white text-[10.5px] font-bold shrink-0 transition-colors shadow-2xs cursor-pointer"
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white text-xs font-sans font-bold shrink-0 transition-colors motion-press"
                 >
-                  Ganti Studio 🔄
+                  Ganti Studio
                 </button>
               </div>
 
-              {/* 4. Switcher Mode: Menu Pricelist vs (Fasilitas khusus Studio Foto) vs Disclaimer (Khusus HP - Elegan & Ringkas) */}
-              <div className={`w-full lg:hidden bg-[#F2E9E4]/70 p-1 rounded-2xl grid ${isStandaloneNoSidebarMode ? 'grid-cols-2' : 'grid-cols-3'} gap-1 border border-[#E8DDD6]`}>
+              {/* Mobile Mode Switcher (44px+ tap targets) */}
+              <div className={`w-full lg:hidden bg-[#F2E9E4] p-1 rounded-xl grid ${isStandaloneNoSidebarMode ? 'grid-cols-2' : 'grid-cols-3'} gap-1 border border-[#E5D9D1]`}>
                 <button
+                  type="button"
                   onClick={() => { setActiveTab('menu'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                  className={`min-h-[38px] px-2 py-1.5 rounded-xl text-[11px] font-serif font-bold transition-all flex items-center justify-center text-center cursor-pointer active:scale-95 ${isTabActive('menu')
-                    ? 'bg-[#3A3A3A] text-white shadow-xs'
-                    : 'text-[#5A5A5A] hover:text-[#3A3A3A]'
-                    }`}
+                  className={`min-h-[44px] px-2 py-2 rounded-lg text-xs font-sans font-bold transition-colors flex items-center justify-center text-center motion-press ${
+                    isTabActive('menu')
+                      ? 'bg-[#2A2A2A] text-white'
+                      : 'text-[#3A3A3A] hover:bg-white/60'
+                  }`}
                 >
                   <span>{isWeddingOnlyMode ? 'Paket Wedding' : isEventDocOnlyMode ? 'Paket Event' : 'Menu'}</span>
                 </button>
                 {!isStandaloneNoSidebarMode && (
                   <button
+                    type="button"
                     onClick={() => { setGalleryTargetSection(null); setActiveTab('gallery'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className={`min-h-[38px] px-2 py-1.5 rounded-xl text-[11px] font-serif font-bold transition-all flex items-center justify-center text-center cursor-pointer active:scale-95 ${isTabActive('gallery')
-                      ? 'bg-[#3A3A3A] text-white shadow-xs'
-                      : 'text-[#5A5A5A] hover:text-[#3A3A3A]'
-                      }`}
+                    className={`min-h-[44px] px-2 py-2 rounded-lg text-xs font-sans font-bold transition-colors flex items-center justify-center text-center motion-press ${
+                      isTabActive('gallery')
+                        ? 'bg-[#2A2A2A] text-white'
+                        : 'text-[#3A3A3A] hover:bg-white/60'
+                    }`}
                   >
                     <span>Fasilitas</span>
                   </button>
                 )}
                 <button
+                  type="button"
                   onClick={() => { setActiveTab('guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                  className={`min-h-[38px] px-2 py-1.5 rounded-xl text-[11px] font-serif font-bold transition-all flex items-center justify-center text-center cursor-pointer active:scale-95 ${isTabActive('guide')
-                    ? 'bg-[#3A3A3A] text-white shadow-xs'
-                    : 'text-[#5A5A5A] hover:text-[#3A3A3A]'
-                    }`}
+                  className={`min-h-[44px] px-2 py-2 rounded-lg text-xs font-sans font-bold transition-colors flex items-center justify-center text-center motion-press ${
+                    isTabActive('guide')
+                      ? 'bg-[#2A2A2A] text-white'
+                      : 'text-[#3A3A3A] hover:bg-white/60'
+                  }`}
                 >
-                  <span>Disclaimer</span>
+                  <span>Ketentuan</span>
                 </button>
               </div>
 
-              {/* 5. Spotlight Foto Utama Fasilitas & Background (Khusus Studio Foto & SelfStudio, tidak tampil di Wedding / Event Dokumentasi) */}
               {!isStandaloneNoSidebarMode && (
                 <StudioFacilitySpotlightBanner
                   selectedBranch={selectedBranch}
@@ -2476,25 +2477,26 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                 />
               )}
 
-              {/* Title Section (Matching Image 2: Studio Foto style) */}
-              <div className="w-full pt-1 pb-2 text-center border-b border-stone-200/60">
-                <h2 className="font-editorial text-lg sm:text-xl font-bold text-stone-900 tracking-wide">
-                  {isSelfStudioOnlyMode
+              {/* Title Section */}
+              <div className="w-full pt-1 pb-2 text-left border-b border-[#E5D9D1]">
+                <h2 className="font-serif text-lg sm:text-xl font-bold text-[#2A2A2A] leading-snug">
+                  {(isSelfStudioOnlyMode
                     ? `SelfStudio ${currentBranchInfo.name}`
                     : isWeddingOnlyMode
                       ? `Wedding & Prewedding ${currentBranchInfo.name}`
                       : isEventDocOnlyMode
                         ? `Event Dokumentasi ${currentBranchInfo.name}`
-                        : `Studio Foto ${currentBranchInfo.name}`}
+                        : `Studio Foto ${currentBranchInfo.name}`
+                  ).replace(/\s*—\s*/g, ' ')}
                 </h2>
-                <p className="text-[11px] font-sans text-stone-500 font-medium">
+                <p className="text-xs font-sans text-[#57534E] mt-0.5">
                   {isSelfStudioOnlyMode
-                    ? 'Foto Mandiri Wireless Shutter & Cetak Kolase'
+                    ? 'Foto mandiri dengan remote nirkabel dan cetak kolase'
                     : isWeddingOnlyMode
-                      ? 'Pilih sub-kategori wedding di bawah untuk melihat rincian paket & harga'
+                      ? 'Pilih sub-kategori wedding di bawah untuk melihat rincian paket dan harga'
                       : isEventDocOnlyMode
-                        ? 'Pilih sub-kategori dokumentasi di bawah untuk melihat rincian paket & harga'
-                        : 'Pilih kategori studio di bawah untuk melihat rincian paket & harga'}
+                        ? 'Pilih sub-kategori dokumentasi di bawah untuk melihat rincian paket dan harga'
+                        : 'Pilih kategori di bawah untuk melihat rincian paket dan harga'}
                 </p>
               </div>
 
@@ -2722,55 +2724,46 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                 </div>
               </div>
 
-              {/* Logo Utama & Tagline (Logo Resmi Hamasa.Pict) */}
-              <div className={`w-full pt-4 mt-1 border-t border-slate-200/80 space-y-2 flex flex-col items-center justify-center ${isSelfStudioOnlyMode ? 'hidden md:flex' : ''}`}>
+              <div className={`w-full pt-4 mt-1 border-t border-[#E5D9D1] space-y-2 flex flex-col items-center justify-center ${isSelfStudioOnlyMode ? 'hidden md:flex' : ''}`}>
                 <img
-                  src="/images/alviero-logo-official.png"
+                  src="/images/hamasa-logo-official.png"
                   alt="Hamasa.Pict"
-                  className="h-14 sm:h-16 max-w-[220px] sm:max-w-[260px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+                  width={220}
+                  height={97}
+                  className="h-14 sm:h-16 max-w-[220px] w-auto object-contain"
                   loading="lazy"
                 />
-                <p className="text-xs text-slate-500 font-serif italic tracking-wide">
-                  Perfecting Happiness in Every Moment
-                </p>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Dynamic Category Details (Side-by-Side di Desktop, Popup Modal di HP — seragam untuk Studio Foto, Wedding & Event Dokumentasi) */}
+          {/* Right Column: Dynamic Category Details (Side-by-Side di Desktop, Popup Modal di HP) */}
           <div
             className={
               isDedicatedFullView
-                ? 'w-full block md:col-span-7 lg:col-span-8 xl:col-span-8 animate-in fade-in duration-200'
+                ? 'w-full block md:col-span-7 lg:col-span-8 xl:col-span-8 animate-fade-in'
                 : isMobilePopupOpen
-                  ? 'fixed inset-0 z-50 md:static md:col-span-7 lg:col-span-8 xl:col-span-8 bg-slate-950/80 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none flex items-end md:block justify-center p-0 md:p-0 overflow-y-auto md:overflow-visible animate-in fade-in duration-200'
+                  ? 'fixed inset-0 z-50 md:static md:col-span-7 lg:col-span-8 xl:col-span-8 bg-slate-950/80 md:bg-transparent flex items-end md:block justify-center p-0 md:p-0 overflow-y-auto md:overflow-visible animate-modal-backdrop'
                   : 'hidden md:block md:col-span-7 lg:col-span-8 xl:col-span-8'
             }
           >
             <div className={`bg-white text-slate-900 w-full ${isDedicatedFullView
               ? 'rounded-2xl shadow-md border border-slate-200 overflow-hidden relative'
-              : 'max-h-[92vh] md:max-h-none rounded-t-[32px] md:rounded-2xl shadow-2xl md:shadow-md flex flex-col md:block overflow-hidden md:overflow-visible border border-slate-200 relative my-auto md:my-0 animate-in slide-in-from-bottom md:animate-none duration-300'
+              : 'max-h-[92vh] md:max-h-none rounded-t-3xl md:rounded-2xl shadow-2xl md:shadow-md flex flex-col md:block overflow-hidden md:overflow-visible border border-slate-200 relative my-auto md:my-0'
               }`}>
 
               {/* Header Khusus Tampilan Desktop & Tablet (Selalu Tampil di PC) */}
               <div className="hidden md:flex bg-[#FAF8F5] px-6 py-4 border-b border-[#E0D9CE] items-center justify-between shadow-2xs gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="text-2xl shrink-0">
-                    {isWeddingOnlyMode
-                      ? activeWeddingSubItem.icon
-                      : isEventDocOnlyMode
-                        ? activeEventDocSubItem.icon
-                        : activeMenuInfo.icon}
-                  </span>
                   <div className="min-w-0">
-                    <h3 className="font-serif font-black text-base lg:text-lg text-slate-900 uppercase tracking-wide truncate">
+                    <h3 className="font-serif font-bold text-base lg:text-lg text-slate-900 uppercase tracking-wide truncate">
                       {isWeddingOnlyMode
                         ? activeWeddingSubItem.fullTitle
                         : isEventDocOnlyMode
                           ? activeEventDocSubItem.fullTitle
                           : activeMenuInfo.title}
                     </h3>
-                    <p className="text-xs text-slate-500 font-sans truncate">
+                    <p className="text-xs text-slate-600 font-sans truncate">
                       {isWeddingOnlyMode
                         ? activeWeddingSubItem.desc
                         : isEventDocOnlyMode
@@ -2780,14 +2773,16 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-[10.5px] font-serif font-bold uppercase tracking-wider bg-white text-stone-700 px-3 py-1 border border-[#E0D9CE] rounded-full">
+                  <span className="text-[11px] font-serif font-bold uppercase tracking-wider bg-white text-stone-700 px-3 py-1 border border-[#E0D9CE] rounded-full">
                     {currentBranchInfo.shortName}
                   </span>
                   {!isDedicatedFullView && (
                     <button
+                      type="button"
                       onClick={handleClosePopup}
-                      className="p-1.5 rounded-full hover:bg-stone-200 text-stone-600 hover:text-stone-900 transition-colors cursor-pointer"
+                      className="w-10 h-10 rounded-full hover:bg-stone-200 text-stone-600 hover:text-stone-900 transition-colors cursor-pointer flex items-center justify-center"
                       title="Tutup & Kembali ke Menu"
+                      aria-label="Tutup & Kembali ke Menu"
                     >
                       <X className="w-5 h-5" />
                     </button>
@@ -2801,8 +2796,9 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                   {/* Bar Atas: Tombol Kembali & Lokasi Studio */}
                   <div className="flex items-center justify-between gap-2">
                     <button
+                      type="button"
                       onClick={() => onBackToLanding && onBackToLanding()}
-                      className="px-3 py-1.5 bg-[#2A2A2A] hover:bg-black text-[#FDFBF7] font-serif text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer rounded-lg shadow-xs active:scale-95"
+                      className="min-h-[42px] px-3 py-1.5 bg-[#2A2A2A] hover:bg-black text-[#FDFBF7] font-serif text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer rounded-xl shadow-xs motion-press"
                     >
                       <ChevronLeft className="w-3.5 h-3.5 stroke-[2]" />
                       <span>Kembali ke Beranda</span>
@@ -2810,18 +2806,18 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                     <button
                       type="button"
                       onClick={onOpenBranchModal}
-                      className="px-3 py-1.5 rounded-lg bg-white hover:bg-[#F2E9E4] text-[#3A3A3A] text-[10.5px] font-serif font-bold flex items-center gap-1.5 border border-[#E0D9CE] cursor-pointer shadow-2xs active:scale-95"
+                      className="min-h-[42px] px-3 py-1.5 rounded-xl bg-white hover:bg-[#F2E9E4] text-[#3A3A3A] text-xs font-serif font-bold flex items-center gap-1.5 border border-[#E0D9CE] cursor-pointer shadow-2xs motion-press"
                     >
                       <span>{currentBranchInfo.shortName}</span>
-                      <span className="text-[#5C725A]">🔄</span>
                     </button>
                   </div>
 
                   {/* Tab Switcher: Menu Paket vs (Fasilitas khusus SelfStudio) vs Disclaimer */}
                   <div className={`w-full bg-[#F2E9E4]/70 p-1 rounded-xl grid ${isStandaloneNoSidebarMode ? 'grid-cols-2' : 'grid-cols-3'} gap-1 border border-[#E8DDD6]`}>
                     <button
+                      type="button"
                       onClick={() => { setActiveTab('menu'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                      className={`py-2 px-2 rounded-lg text-[11px] font-serif font-bold transition-all text-center cursor-pointer ${isTabActive('menu')
+                      className={`min-h-[40px] py-2 px-2 rounded-lg text-xs font-serif font-bold transition-colors text-center cursor-pointer ${isTabActive('menu')
                         ? 'bg-[#3A3A3A] text-white shadow-xs'
                         : 'text-[#5A5A5A] hover:text-[#3A3A3A]'
                         }`}
@@ -2830,8 +2826,9 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                     </button>
                     {!isStandaloneNoSidebarMode && (
                       <button
+                        type="button"
                         onClick={() => { setGalleryTargetSection(null); setActiveTab('gallery'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                        className={`py-2 px-2 rounded-lg text-[11px] font-serif font-bold transition-all text-center cursor-pointer ${isTabActive('gallery')
+                        className={`min-h-[40px] py-2 px-2 rounded-lg text-xs font-serif font-bold transition-colors text-center cursor-pointer ${isTabActive('gallery')
                           ? 'bg-[#3A3A3A] text-white shadow-xs'
                           : 'text-[#5A5A5A] hover:text-[#3A3A3A]'
                           }`}
@@ -2840,43 +2837,36 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                       </button>
                     )}
                     <button
+                      type="button"
                       onClick={() => { setActiveTab('guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                      className={`py-2 px-2 rounded-lg text-[11px] font-serif font-bold transition-all text-center cursor-pointer ${isTabActive('guide')
+                      className={`min-h-[40px] py-2 px-2 rounded-lg text-xs font-serif font-bold transition-colors text-center cursor-pointer ${isTabActive('guide')
                         ? 'bg-[#3A3A3A] text-white shadow-xs'
                         : 'text-[#5A5A5A] hover:text-[#3A3A3A]'
                         }`}
                     >
-                      Disclaimer
+                      Ketentuan
                     </button>
                   </div>
 
                   {/* Header Editorial SelfStudio / Wedding / Event Dokumentasi */}
-                  <div className="pt-1 text-center space-y-0.5">
-                    <div className="inline-flex items-center gap-1.5 text-[9.5px] font-bold tracking-widest uppercase text-[#5C725A] bg-[#EBF2EA] px-2.5 py-0.5 rounded-full border border-[#D0E2CE]">
-                      <Sparkles className="w-3 h-3 text-[#5C725A]" />
-                      {isWeddingOnlyMode
-                        ? 'WEDDING & PREWEDDING SUITE'
-                        : isEventDocOnlyMode
-                          ? 'EVENT & TRAVEL DOCUMENTATION SUITE'
-                          : 'PRIVATE BOOTH • WIRELESS SHUTTER'}
-                    </div>
+                  <div className="pt-1 text-left space-y-0.5">
                     <h3 className="font-editorial text-lg font-bold text-stone-900 tracking-wide">
                       {isWeddingOnlyMode
-                        ? `Wedding & Prewedding — ${currentBranchInfo.shortName}`
+                        ? `Wedding & Prewedding (${currentBranchInfo.shortName})`
                         : isEventDocOnlyMode
-                          ? `Event Dokumentasi — ${currentBranchInfo.shortName}`
-                          : `SelfStudio ${currentBranchInfo.name}`}
+                          ? `Event Dokumentasi (${currentBranchInfo.shortName})`
+                          : `SelfStudio ${currentBranchInfo.name.replace(/\s*—\s*/g, ' ')}`}
                     </h3>
-                    <p className="text-[10.5px] font-sans text-stone-500 font-medium">
+                    <p className="text-xs font-sans text-stone-600 font-medium">
                       {isWeddingOnlyMode
-                        ? 'Akad, Engagement, Resepsi & Prewedding Outdoor — Foto + Video Cinematic'
+                        ? 'Akad, Engagement, Resepsi & Prewedding Outdoor (Foto & Video)'
                         : isEventDocOnlyMode
                           ? 'Event Outdoor, Seminar, Group Outdoor, Travel & Trip hingga Company Profile'
                           : 'Foto Mandiri Wireless Shutter Bebas Berekspresi & Cetak Kolase Strip'}
                     </p>
                   </div>
 
-                  {/* Tombol Switcher ke Studio Foto (Hanya untuk SelfStudio, tidak ditampilkan di Wedding / Event Dokumentasi agar fokus & bersih) */}
+                  {/* Tombol Switcher ke Studio Foto */}
                   {!isStandaloneNoSidebarMode && (
                     <button
                       type="button"
@@ -2884,14 +2874,11 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         setActiveMenuCategory('grad-indoor');
                         setIsMobilePopupOpen(false);
                       }}
-                      className="w-full py-1.5 px-3 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#3A3A3A] border border-[#E8DDD6] text-[11px] font-serif font-bold flex items-center justify-between shadow-2xs cursor-pointer active:scale-95"
+                      className="w-full min-h-[42px] py-2 px-3 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#3A3A3A] border border-[#E8DDD6] text-xs font-serif font-bold flex items-center justify-between shadow-2xs cursor-pointer motion-press"
                     >
-                      <span className="flex items-center gap-1.5">
-                        <span>📸</span>
-                        <span>Mau Foto dengan Fotografer Studio?</span>
-                      </span>
-                      <span className="text-[#6E856C] font-bold flex items-center gap-1 text-[10.5px]">
-                        Buka Studio Foto <ChevronRight className="w-3 h-3" />
+                      <span>Mau Foto dengan Fotografer Studio?</span>
+                      <span className="text-[#465B45] font-bold flex items-center gap-1 text-[11px]">
+                        Buka Studio Foto <ChevronRight className="w-3.5 h-3.5" />
                       </span>
                     </button>
                   )}
@@ -2900,7 +2887,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
               {/* Sticky Header Khusus Penggunaan HP / Mobile (Dengan Tombol Tutup [X]) */}
               {!isDedicatedFullView && (
-                <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-200 flex md:hidden items-center justify-between shadow-2xs">
+                <div className="sticky top-0 z-30 bg-white px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-200 flex md:hidden items-center justify-between shadow-2xs">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="text-base sm:text-lg">
                       {isWeddingOnlyMode
@@ -3125,30 +3112,27 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         {/* Box Syarat & Ketentuan Khusus Paket Spesial */}
                         {(selfStudioSubTab === 'special' || selfStudioSubTab === 'all') && (
                           <div className="bg-[#FAF8F5] border border-[#E8DDD6] rounded-2xl p-4 sm:p-5 space-y-3 shadow-2xs">
-                            <div className="flex items-center gap-2">
-                              <span className="text-base">📋</span>
-                              <h5 className="font-serif font-bold text-sm text-[#2A2A2A]">Syarat & Ketentuan Paket Spesial Narsis</h5>
-                            </div>
+                            <h5 className="font-serif font-bold text-sm text-[#2A2A2A]">Syarat & Ketentuan Paket Spesial Narsis</h5>
                             <ul className="space-y-2 text-xs font-century text-slate-700 leading-relaxed">
                               <li className="flex items-start gap-2">
-                                <span className="text-[#5C725A] font-bold shrink-0">•</span>
-                                <span>Follow akun Instagram resmi kami (<strong>@hamasa.pict</strong>) — <em>1 akun untuk 1x booking</em>.</span>
+                                <span className="text-[#465B45] font-bold shrink-0">•</span>
+                                <span>Follow akun Instagram resmi kami (<strong>@hamasa.pict</strong>), <em>1 akun untuk 1x booking</em>.</span>
                               </li>
                               <li className="flex items-start gap-2">
-                                <span className="text-[#5C725A] font-bold shrink-0">•</span>
+                                <span className="text-[#465B45] font-bold shrink-0">•</span>
                                 <span><strong>Tag 3 temanmu</strong> di kolom komentar feed Instagram <strong>@hamasa.pict</strong>.</span>
                               </li>
                               <li className="flex items-start gap-2">
-                                <span className="text-[#5C725A] font-bold shrink-0">•</span>
+                                <span className="text-[#465B45] font-bold shrink-0">•</span>
                                 <span>Share di Instagram kamu (story/feed/reels) & <strong>tag @hamasa.pict</strong>, lalu beri like pada minimal 1 postingan kami.</span>
                               </li>
                               <li className="flex items-start gap-2">
-                                <span className="text-[#5C725A] font-bold shrink-0">•</span>
+                                <span className="text-[#465B45] font-bold shrink-0">•</span>
                                 <span>Simpan nomor WhatsApp Hamasa.Pict di kontak HP kamu.</span>
                               </li>
                               <li className="flex items-start gap-2">
-                                <span className="text-[#5C725A] font-bold shrink-0">•</span>
-                                <span className="text-[#3D6345] font-semibold">🎁 Bonus: <strong>Free Cetak 1 Polaroid Tambahan</strong> jika memberikan <strong>Rating Bintang 5 & Ulasan Positif di Google Maps</strong> Hamasa.Pict!</span>
+                                <span className="text-[#465B45] font-bold shrink-0">•</span>
+                                <span className="text-[#2D452B] font-semibold">Bonus: <strong>Free Cetak 1 Polaroid Tambahan</strong> jika memberikan <strong>Rating Bintang 5 & Ulasan Positif di Google Maps</strong> Hamasa.Pict!</span>
                               </li>
                             </ul>
                           </div>
@@ -4387,13 +4371,13 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 </div>
 
                                 {/* Combination Pill */}
-                                <div className="bg-white/80 backdrop-blur-xs border border-[#E2D2C6] rounded-xl p-3 flex flex-wrap items-center gap-2 text-xs font-century">
+                                <div className="bg-white border border-[#E2D2C6] rounded-xl p-3 flex flex-wrap items-center gap-2 text-xs font-century">
                                   <span className="font-bold text-[#2A2A2A] flex items-center gap-1.5">
-                                    <span>🏛️</span> Sesi Indoor: {indoorText}
+                                    Sesi Indoor: {indoorText}
                                   </span>
                                   <span className="text-slate-400 font-bold">+</span>
-                                  <span className="font-bold text-[#3D6345] flex items-center gap-1.5">
-                                    <span>🌳</span> Sesi Outdoor: {outdoorText}
+                                  <span className="font-bold text-[#2D452B] flex items-center gap-1.5">
+                                    Sesi Outdoor: {outdoorText}
                                   </span>
                                 </div>
 
@@ -4934,9 +4918,11 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 <img
                                   src={item.image}
                                   alt={`Bingkai Ukuran ${item.code}`}
+                                  width={480}
+                                  height={360}
                                   className="w-full h-full object-cover"
                                 />
-                                <div className="absolute top-2.5 left-2.5 bg-black/70 backdrop-blur-xs text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                                <div className="absolute top-2.5 left-2.5 bg-black/80 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">
                                   {item.type}
                                 </div>
                                 <div className="absolute bottom-2.5 right-2.5 bg-amber-500 text-stone-950 font-black text-xs px-2.5 py-0.5 rounded-md shadow-sm">
@@ -5254,14 +5240,14 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 <img
                                   src={item.image}
                                   alt={item.name}
-                                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                  className="w-full h-full object-cover motion-img-zoom"
                                 />
-                                <div className="absolute top-2.5 left-2.5 bg-black/70 backdrop-blur-xs text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                                <div className="absolute top-2.5 left-2.5 bg-black/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5">
                                   <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: hexColor }}></span>
                                   <span>{item.name}</span>
                                 </div>
                                 {item.tag && (
-                                  <div className="absolute top-2.5 right-2.5 bg-[#FAF0E6] text-[#8A5A36] text-[10px] font-bold px-2.5 py-1 rounded-full border border-[#EAD5C3] shadow-xs">
+                                  <div className="absolute top-2.5 right-2.5 bg-[#FAF0E6] text-[#6B4E3B] text-[10px] font-bold px-2.5 py-1 rounded-full border border-[#EAD5C3] shadow-xs">
                                     {item.tag}
                                   </div>
                                 )}
@@ -5274,28 +5260,25 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 }}
                               >
                                 <div className="flex items-center justify-between relative z-10">
-                                  <span className="text-[10px] font-bold font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs border border-white/30 text-white">
+                                  <span className="text-[10px] font-bold font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-black/30 border border-white/30 text-white">
                                     {item.tag || 'Koleksi Studio'}
                                   </span>
-                                  <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-black/25 text-white/90">
+                                  <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-black/30 text-white/95">
                                     {hexColor}
                                   </span>
                                 </div>
 
                                 <div className="relative z-10 my-auto text-center py-2">
-                                  <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-xs border border-white/40 flex items-center justify-center mx-auto mb-1.5 shadow-sm text-2xl">
-                                    👗
-                                  </div>
-                                  <h4 className="font-serif font-black text-xl text-white drop-shadow-sm">
+                                  <h4 className="font-serif font-bold text-xl text-white drop-shadow-sm">
                                     Kebaya {item.name}
                                   </h4>
-                                  <span className="text-[10.5px] text-white/80 font-century">
+                                  <span className="text-[11px] text-white/90 font-century">
                                     Tersedia di Lemari Wardrobe Studio
                                   </span>
                                 </div>
 
-                                <div className="flex items-center justify-between text-[10px] text-white/90 relative z-10 pt-1 border-t border-white/20">
-                                  <span>✨ Siap Fitting di Studio</span>
+                                <div className="flex items-center justify-between text-[11px] text-white/95 relative z-10 pt-1 border-t border-white/25">
+                                  <span>Siap Fitting di Studio</span>
                                   <span className="font-bold">Ukuran S - XXL</span>
                                 </div>
                               </div>
@@ -5806,38 +5789,41 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
       {/* 2. FASILITAS STUDIO (TANPA FOTO BACKGROUND)                         */}
       {/* ==================================================================== */}
       {activeTab === 'gallery' && (
-        <div className="space-y-4 sm:space-y-6 animate-in fade-in duration-300">
+        <div className="space-y-4 sm:space-y-6 animate-fade-in">
 
-          {/* Switcher Mode: Menu Pricelist vs Fasilitas vs Panduan */}
-          <div className="w-full max-w-lg mx-auto bg-[#FAF8F5] p-1.5 flex items-stretch gap-1.5 border border-[#E8DDD6] shadow-xs rounded-xl sm:rounded-2xl">
+          {/* Mobile-only neutral tab switcher (desktop already uses top header tabs) */}
+          <div className="md:hidden w-full max-w-lg mx-auto bg-[#F2E9E4] p-1 flex items-stretch gap-1 border border-[#E8DDD6] rounded-xl">
             <button
+              type="button"
               onClick={() => { setActiveTab('menu'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className={`flex-1 min-h-[40px] px-3 py-1.5 font-serif text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center text-center leading-tight gap-1.5 cursor-pointer rounded-lg sm:rounded-xl border ${isTabActive('menu')
-                ? 'bg-[#3F613E] text-white border-[#334F32] shadow-sm font-extrabold ring-2 ring-[#3F613E]/20'
-                : 'bg-[#EFF6EE] text-[#345333] border-[#CCE0CB] hover:bg-[#E2EFE1] font-bold'
+              className={`flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('menu')
+                ? 'bg-[#2A2A2A] text-white shadow-xs'
+                : 'text-[#3A3A3A] hover:bg-white/60'
                 }`}
             >
-              <span>{isWeddingOnlyMode ? '💐 Paket Wedding' : isEventDocOnlyMode ? '📅 Paket Event' : '📱 Menu Pricelist'}</span>
+              <span>{isWeddingOnlyMode ? 'Paket Wedding' : isEventDocOnlyMode ? 'Paket Event' : 'Menu'}</span>
             </button>
             {!isStandaloneNoSidebarMode && (
               <button
+                type="button"
                 onClick={() => { setGalleryTargetSection(null); setActiveTab('gallery'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                className={`flex-1 min-h-[40px] px-3 py-1.5 font-serif text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center text-center leading-tight gap-1.5 cursor-pointer rounded-lg sm:rounded-xl border ${isTabActive('gallery')
-                  ? 'bg-[#2B5777] text-white border-[#21435D] shadow-sm font-extrabold ring-2 ring-[#2B5777]/20'
-                  : 'bg-[#F0F5F9] text-[#224762] border-[#C8DCED] hover:bg-[#E3EFF7] font-bold'
+                className={`flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('gallery')
+                  ? 'bg-[#2A2A2A] text-white shadow-xs'
+                  : 'text-[#3A3A3A] hover:bg-white/60'
                   }`}
               >
-                <span>🏢 Fasilitas &amp; Background</span>
+                <span>Fasilitas</span>
               </button>
             )}
             <button
+              type="button"
               onClick={() => { setActiveTab('guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className={`flex-1 min-h-[40px] px-3 py-1.5 font-serif text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center text-center leading-tight gap-1.5 cursor-pointer rounded-lg sm:rounded-xl border ${isTabActive('guide')
-                ? 'bg-[#A33636] text-white border-[#872929] shadow-sm font-extrabold ring-2 ring-[#A33636]/20'
-                : 'bg-[#FDF2F2] text-[#8C2B2B] border-[#F4CDCD] hover:bg-[#FCE5E5] font-bold'
+              className={`flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('guide')
+                ? 'bg-[#2A2A2A] text-white shadow-xs'
+                : 'text-[#3A3A3A] hover:bg-white/60'
                 }`}
             >
-              <span>📖 Disclaimer</span>
+              <span>Ketentuan</span>
             </button>
           </div>
 
@@ -5862,55 +5848,55 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
       {/* 3. PANDUAN: DISCLAIMER RESMI & PERTANYAAN UMUM (FAQ)                */}
       {/* ==================================================================== */}
       {activeTab === 'guide' && (
-        <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-300 max-w-5xl mx-auto w-full">
+        <div className="space-y-6 sm:space-y-8 animate-fade-in max-w-5xl mx-auto w-full">
 
-          {/* Switcher Mode: Menu Pricelist vs Fasilitas vs Panduan */}
-          <div className="w-full max-w-lg mx-auto bg-[#FAF8F5] p-1.5 flex items-stretch gap-1.5 border border-[#E8DDD6] shadow-xs rounded-xl sm:rounded-2xl">
+          {/* Mobile-only neutral tab switcher (desktop already uses top header tabs) */}
+          <div className="md:hidden w-full max-w-lg mx-auto bg-[#F2E9E4] p-1 flex items-stretch gap-1 border border-[#E8DDD6] rounded-xl">
             <button
+              type="button"
               onClick={() => { setActiveTab('menu'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className={`flex-1 min-h-[40px] px-3 py-1.5 font-serif text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center text-center leading-tight gap-1.5 cursor-pointer rounded-lg sm:rounded-xl border ${isTabActive('menu')
-                ? 'bg-[#3F613E] text-white border-[#334F32] shadow-sm font-extrabold ring-2 ring-[#3F613E]/20'
-                : 'bg-[#EFF6EE] text-[#345333] border-[#CCE0CB] hover:bg-[#E2EFE1] font-bold'
+              className={`flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('menu')
+                ? 'bg-[#2A2A2A] text-white shadow-xs'
+                : 'text-[#3A3A3A] hover:bg-white/60'
                 }`}
             >
-              <span>{isWeddingOnlyMode ? '💐 Paket Wedding' : isEventDocOnlyMode ? '📅 Paket Event' : '📱 Menu Pricelist'}</span>
+              <span>{isWeddingOnlyMode ? 'Paket Wedding' : isEventDocOnlyMode ? 'Paket Event' : 'Menu'}</span>
             </button>
             {!isStandaloneNoSidebarMode && (
               <button
+                type="button"
                 onClick={() => { setGalleryTargetSection(null); setActiveTab('gallery'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                className={`flex-1 min-h-[40px] px-3 py-1.5 font-serif text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center text-center leading-tight gap-1.5 cursor-pointer rounded-lg sm:rounded-xl border ${isTabActive('gallery')
-                  ? 'bg-[#2B5777] text-white border-[#21435D] shadow-sm font-extrabold ring-2 ring-[#2B5777]/20'
-                  : 'bg-[#F0F5F9] text-[#224762] border-[#C8DCED] hover:bg-[#E3EFF7] font-bold'
+                className={`flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('gallery')
+                  ? 'bg-[#2A2A2A] text-white shadow-xs'
+                  : 'text-[#3A3A3A] hover:bg-white/60'
                   }`}
               >
-                <span>🏢 Fasilitas &amp; Background</span>
+                <span>Fasilitas</span>
               </button>
             )}
             <button
+              type="button"
               onClick={() => { setActiveTab('guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className={`flex-1 min-h-[40px] px-3 py-1.5 font-serif text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center text-center leading-tight gap-1.5 cursor-pointer rounded-lg sm:rounded-xl border ${isTabActive('guide')
-                ? 'bg-[#A33636] text-white border-[#872929] shadow-sm font-extrabold ring-2 ring-[#A33636]/20'
-                : 'bg-[#FDF2F2] text-[#8C2B2B] border-[#F4CDCD] hover:bg-[#FCE5E5] font-bold'
+              className={`flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('guide')
+                ? 'bg-[#2A2A2A] text-white shadow-xs'
+                : 'text-[#3A3A3A] hover:bg-white/60'
                 }`}
             >
-              <span>📖 Disclaimer</span>
+              <span>Ketentuan</span>
             </button>
           </div>
 
           {/* 1. DISCLAIMER RESMI POSTER */}
-          <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-[#E8DDD6] shadow-sm space-y-6 relative overflow-hidden text-left">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-red-500 via-rose-500 to-[#3A3A3A]" />
-
+          <div className="bg-white rounded-2xl p-5 sm:p-8 border border-[#E8DDD6] shadow-xs space-y-6 relative overflow-hidden text-left">
             {/* Header Disclaimer */}
-            <div className="text-center space-y-1.5 max-w-2xl mx-auto pt-1">
-              <div className="inline-flex items-center gap-1.5 bg-rose-50 text-rose-700 text-[10px] sm:text-[11px] font-mono font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-rose-200">
-                <ShieldCheck className="w-3.5 h-3.5 text-rose-600" />
-                <span>Ketentuan & Tata Tertib Resmi</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-serif font-black text-rose-600 tracking-wider uppercase">
+            <div className="space-y-1.5 max-w-2xl pb-4 border-b border-[#E8DDD6]">
+              <p className="text-xs font-sans font-bold tracking-wider uppercase text-[#465B45]">
+                Ketentuan &amp; Tata Tertib Resmi
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#2A2A2A] tracking-tight">
                 {activeDisclaimer.title}
               </h2>
-              <p className="text-xs sm:text-sm text-stone-500 font-sans">
+              <p className="text-xs sm:text-sm text-stone-600 font-sans">
                 {activeDisclaimer.subtitle}
               </p>
             </div>
@@ -6058,17 +6044,23 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
         };
 
         return (
-          <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
-            <div className="bg-[#2A2A2A] border border-[#3A3A3A] text-white max-w-4xl w-full max-h-[94vh] overflow-hidden flex flex-col md:flex-row shadow-2xl relative my-auto text-left rounded-2xl sm:rounded-3xl">
+          <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto animate-modal-backdrop">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Detail foto ${activeModalPhoto.title}`}
+              className="bg-[#2A2A2A] border border-[#3A3A3A] text-white max-w-4xl w-full max-h-[94vh] overflow-hidden flex flex-col md:flex-row shadow-2xl relative my-auto text-left rounded-2xl animate-modal-panel"
+            >
 
               {/* Close Button */}
               <button
+                type="button"
                 onClick={() => setActiveModalPhoto(null)}
-                className="absolute top-2.5 right-2.5 z-30 w-8 h-8 rounded-lg bg-black/70 hover:bg-black text-stone-300 hover:text-white flex items-center justify-center border border-white/20 transition-colors cursor-pointer active:scale-95 shadow-md"
+                className="absolute top-2.5 right-2.5 z-30 w-11 h-11 rounded-full bg-black/80 hover:bg-black text-stone-200 hover:text-white flex items-center justify-center border border-white/25 transition-colors cursor-pointer motion-press shadow-md"
                 title="Tutup Modal"
                 aria-label="Tutup Modal"
               >
-                <X className="w-4 h-4 stroke-[2]" />
+                <X className="w-5 h-5 stroke-[2]" />
               </button>
 
               {/* Kolom Kiri: Foto Slider */}
@@ -6082,7 +6074,9 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                   <img
                     src={currentImg}
                     alt={`${activeModalPhoto.title} (${modalImageIndex + 1}/${imageList.length})`}
-                    className="w-full h-full object-contain transition-all duration-300"
+                    width={900}
+                    height={900}
+                    className="w-full h-full object-contain transition-opacity duration-200"
                   />
 
                   {/* Garis Ukur Arsitektural P × T × L di atas Foto (Hanya tampil di Foto Pertama) */}
@@ -6091,9 +6085,8 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                   )}
 
                   {/* Badge Label Paket */}
-                  <div className="absolute top-2.5 left-2.5 right-12 flex flex-wrap items-center gap-1.5 z-10 pointer-events-none">
-                    <div className="bg-black/80 backdrop-blur-xs text-[#A9BCA7] text-[9.5px] font-mono font-bold tracking-wider px-2.5 py-1 rounded-md border border-[#A9BCA7]/50 shadow-xs flex items-center gap-1 uppercase">
-                      <span>{activeModalPhoto.icon}</span>
+                  <div className="absolute top-2.5 left-2.5 right-14 flex flex-wrap items-center gap-1.5 z-10 pointer-events-none">
+                    <div className="bg-black/85 text-[#EDF3EC] text-[10px] font-mono font-bold tracking-wider px-2.5 py-1 rounded-md border border-[#A9BCA7]/50 shadow-xs flex items-center gap-1 uppercase">
                       <span>{activeModalPhoto.packageName}</span>
                     </div>
                   </div>
@@ -6104,25 +6097,27 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                       <button
                         type="button"
                         onClick={handlePrevImg}
-                        className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center border border-white/30 transition-all active:scale-90 cursor-pointer shadow-lg"
+                        aria-label="Foto Sebelumnya"
+                        className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-center border border-white/30 transition-colors motion-press cursor-pointer shadow-lg"
                         title="Foto Sebelumnya"
                       >
-                        <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2]" />
+                        <ChevronLeft className="w-5 h-5 stroke-[2]" />
                       </button>
 
                       <button
                         type="button"
                         onClick={handleNextImg}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center border border-white/30 transition-all active:scale-90 cursor-pointer shadow-lg"
+                        aria-label="Foto Selanjutnya"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-center border border-white/30 transition-colors motion-press cursor-pointer shadow-lg"
                         title="Foto Selanjutnya"
                       >
-                        <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2]" />
+                        <ChevronRight className="w-5 h-5 stroke-[2]" />
                       </button>
 
                       {/* Indikator Nomor Foto & Swipe Hint */}
-                      <div className="absolute bottom-2.5 inset-x-0 mx-auto w-fit bg-black/80 backdrop-blur-xs text-white text-[10px] font-mono font-bold tracking-wider px-3 py-1 rounded-full border border-white/20 z-10 flex items-center gap-1.5 shadow-md uppercase">
+                      <div className="absolute bottom-2.5 inset-x-0 mx-auto w-fit bg-black/85 text-white text-[10px] font-mono font-bold tracking-wider px-3 py-1 rounded-full border border-white/20 z-10 flex items-center gap-1.5 shadow-md uppercase">
                         <span className="text-[#A9BCA7]">{modalImageIndex + 1} / {imageList.length}</span>
-                        <span className="text-white/60 text-[9px]">• Geser Foto ↔️</span>
+                        <span className="text-white/75 text-[9.5px]">• Geser Foto</span>
                       </div>
                     </>
                   )}
@@ -6135,13 +6130,14 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                       <button
                         key={img + idx}
                         type="button"
+                        aria-label={`Lihat foto ${idx + 1}`}
                         onClick={() => setModalImageIndex(idx)}
-                        className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg overflow-hidden shrink-0 border transition-all cursor-pointer ${modalImageIndex === idx
-                          ? 'border-[#A9BCA7] ring-1 ring-[#A9BCA7] opacity-100 scale-105'
-                          : 'border-white/20 opacity-50 hover:opacity-80'
+                        className={`relative w-11 h-11 rounded-lg overflow-hidden shrink-0 border transition-all cursor-pointer ${modalImageIndex === idx
+                          ? 'border-[#A9BCA7] ring-1 ring-[#A9BCA7] opacity-100'
+                          : 'border-white/20 opacity-60 hover:opacity-90'
                           }`}
                       >
-                        <img src={img} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover" />
+                        <img src={img} alt={`Thumb ${idx + 1}`} width={44} height={44} className="w-full h-full object-cover" />
                       </button>
                     ))}
                   </div>
@@ -6151,8 +6147,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
               {/* Kolom Kanan: Detail Foto */}
               <div className="md:w-1/2 p-5 sm:p-7 flex flex-col justify-between space-y-4 overflow-y-auto max-h-[52vh] md:max-h-full">
                 <div className="space-y-3">
-                  <div className="inline-flex items-center gap-1.5 bg-[#3A3A3A] text-[#A9BCA7] text-[10px] sm:text-[11px] font-mono font-bold tracking-wider px-3 py-1 border border-[#5A5A5A] uppercase">
-                    <span>{activeModalPhoto.icon}</span>
+                  <div className="inline-flex items-center gap-1.5 bg-[#3A3A3A] text-[#A9BCA7] text-[10.5px] sm:text-xs font-mono font-bold tracking-wider px-3 py-1 border border-[#5A5A5A] uppercase rounded-md">
                     <span>{activeModalPhoto.packageName}</span>
                   </div>
 
@@ -6172,10 +6167,9 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                   )}
 
                   {/* Catatan Konsep Foto */}
-                  <div className="bg-[#333333] p-3.5 border border-[#444444] space-y-1 text-xs">
-                    <div className="font-serif font-bold text-[#A9BCA7] uppercase tracking-wider flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#A9BCA7]" />
-                      <span>Catatan Konsep:</span>
+                  <div className="bg-[#333333] p-3.5 rounded-xl border border-[#444444] space-y-1 text-xs">
+                    <div className="font-serif font-bold text-[#A9BCA7] uppercase tracking-wider">
+                      Catatan Konsep
                     </div>
                     <p className="text-stone-300 text-xs font-sans leading-relaxed">
                       {activeModalPhoto.conceptNote}
@@ -6187,8 +6181,9 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                 <div className="pt-3 border-t border-[#3A3A3A] flex items-center justify-between text-xs text-stone-400 font-sans">
                   <span>Hamasa.Pict © 2026</span>
                   <button
+                    type="button"
                     onClick={() => setActiveModalPhoto(null)}
-                    className="px-4 py-2 bg-[#3A3A3A] hover:bg-[#4A4A4A] text-[#A9BCA7] hover:text-white font-serif font-bold text-xs uppercase tracking-wider border border-[#5A5A5A] transition-colors cursor-pointer active:scale-95"
+                    className="min-h-[42px] px-4 py-2 rounded-xl bg-[#3A3A3A] hover:bg-[#4A4A4A] text-[#EDF3EC] hover:text-white font-serif font-bold text-xs uppercase tracking-wider border border-[#5A5A5A] transition-colors cursor-pointer motion-press"
                   >
                     Tutup Tampilan
                   </button>
@@ -6201,26 +6196,35 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
       {/* Standard Poster Modal (If clicked from Menu view) */}
       {activeModalSheet && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
-          <div className="bg-[#2A2A2A] border border-[#3A3A3A] text-white max-w-4xl w-full max-h-[94vh] overflow-hidden flex flex-col md:flex-row shadow-2xl relative my-auto text-left">
+        <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto animate-modal-backdrop">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Detail poster ${activeModalSheet.title}`}
+            className="bg-[#2A2A2A] border border-[#3A3A3A] text-white max-w-4xl w-full max-h-[94vh] overflow-hidden flex flex-col md:flex-row shadow-2xl relative my-auto text-left rounded-2xl animate-modal-panel"
+          >
             <button
+              type="button"
+              aria-label="Tutup poster"
               onClick={() => setActiveModalSheet(null)}
-              className="absolute top-2.5 right-2.5 z-30 w-8 h-8 bg-black/70 hover:bg-black text-stone-300 hover:text-white flex items-center justify-center border border-white/20 transition-colors cursor-pointer active:scale-95"
+              className="absolute top-2.5 right-2.5 z-30 w-11 h-11 rounded-full bg-black/80 hover:bg-black text-stone-200 hover:text-white flex items-center justify-center border border-white/25 transition-colors cursor-pointer motion-press"
             >
-              <X className="w-4 h-4 stroke-[2]" />
+              <X className="w-5 h-5 stroke-[2]" />
             </button>
 
             <div className="md:w-1/2 bg-black relative flex items-center justify-center overflow-hidden p-2">
               <img
                 src={activeModalSheet.imageUrl}
                 alt={activeModalSheet.title}
+                width={900}
+                height={1200}
                 className="w-full h-full object-contain border border-white/10"
               />
             </div>
 
             <div className="md:w-1/2 p-4 sm:p-6 flex flex-col justify-between space-y-3 overflow-y-auto max-h-[54vh] md:max-h-full">
               <div className="space-y-2.5">
-                <div className="inline-block bg-[#3A3A3A] text-[#A9BCA7] text-[10px] sm:text-[11px] font-mono font-bold tracking-wider px-3 py-1 border border-[#5A5A5A] uppercase">
+                <div className="inline-block bg-[#3A3A3A] text-[#A9BCA7] text-[10.5px] sm:text-xs font-mono font-bold tracking-wider px-3 py-1 border border-[#5A5A5A] uppercase rounded-md">
                   {activeModalSheet.category}
                 </div>
                 <h3 className="text-base sm:text-xl font-serif font-bold text-white uppercase tracking-wide">
@@ -6234,8 +6238,9 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
               <div className="pt-2 border-t border-[#3A3A3A] flex items-center justify-between text-xs text-stone-400 font-sans">
                 <span>Hamasa.Pict © 2026</span>
                 <button
+                  type="button"
                   onClick={() => setActiveModalSheet(null)}
-                  className="text-[#A9BCA7] hover:text-white font-serif font-bold text-xs uppercase tracking-wider cursor-pointer p-1"
+                  className="min-h-[40px] px-3 text-[#EDF3EC] hover:text-white font-serif font-bold text-xs uppercase tracking-wider cursor-pointer"
                 >
                   Tutup
                 </button>
@@ -6262,7 +6267,10 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
         return (
           <div
-            className="fixed inset-0 z-[100] bg-black/92 backdrop-blur-md flex flex-col justify-between p-3 sm:p-5 select-none animate-in fade-in duration-200"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Preview foto ${currentPhoto.title}`}
+            className="fixed inset-0 z-[100] bg-black/92 flex flex-col justify-between p-3 sm:p-5 select-none animate-modal-backdrop"
             onClick={() => setPreviewPhotoIndex(null)}
             onTouchStart={handlePreviewTouchStart}
             onTouchMove={handlePreviewTouchMove}
@@ -6274,7 +6282,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <span className="text-xs sm:text-sm font-serif font-black uppercase tracking-wider bg-white/10 px-3 py-1 rounded-full border border-white/15 text-[#A9BCA7] shrink-0">
+                <span className="text-xs sm:text-sm font-serif font-bold uppercase tracking-wider bg-white/10 px-3 py-1 rounded-full border border-white/15 text-[#A9BCA7] shrink-0">
                   {currentPhoto.packageName || activeMenuInfo.title}
                 </span>
                 <span className="text-xs sm:text-sm font-sans font-semibold text-white/90 truncate">
@@ -6284,18 +6292,18 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
               <div className="flex items-center gap-2 shrink-0">
                 {total > 1 && (
-                  <span className="text-[11px] font-mono font-bold bg-white/10 px-2.5 py-1 rounded-full text-white/75 border border-white/10">
+                  <span className="text-[11px] font-mono font-bold bg-white/10 px-2.5 py-1 rounded-full text-white/80 border border-white/10">
                     {previewPhotoIndex + 1} / {total}
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={() => setPreviewPhotoIndex(null)}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white/25 active:bg-white/35 text-white flex items-center justify-center border border-white/20 transition-all cursor-pointer shadow-lg active:scale-95"
+                  className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center border border-white/20 transition-colors cursor-pointer shadow-lg motion-press"
                   title="Tutup Preview (ESC)"
                   aria-label="Tutup Preview"
                 >
-                  <X className="w-5 h-5 stroke-[2.5]" />
+                  <X className="w-5 h-5 stroke-[2.2]" />
                 </button>
               </div>
             </div>
@@ -6307,11 +6315,11 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                 <button
                   type="button"
                   onClick={handlePrev}
-                  className="absolute left-1 sm:left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center border border-white/25 hover:border-white/50 transition-all active:scale-90 cursor-pointer shadow-2xl backdrop-blur-xs"
-                  title="Foto Sebelumnya (←)"
+                  className="absolute left-1 sm:left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-center border border-white/25 hover:border-white/50 transition-colors motion-press cursor-pointer shadow-2xl"
+                  title="Foto Sebelumnya"
                   aria-label="Foto Sebelumnya"
                 >
-                  <ChevronLeft className="w-6 h-6 stroke-[2.5]" />
+                  <ChevronLeft className="w-6 h-6 stroke-[2.2]" />
                 </button>
               )}
 
@@ -6324,10 +6332,12 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                   key={currentPhoto.id + currentPhoto.imageUrl}
                   src={currentPhoto.imageUrl}
                   alt={currentPhoto.title}
+                  width={1200}
+                  height={900}
                   onError={(e) => {
                     tryGitHubRawImageFallback(e.currentTarget, currentPhoto.imageUrl);
                   }}
-                  className="max-h-[76vh] max-w-[92vw] sm:max-w-[85vw] object-contain rounded-xl sm:rounded-2xl shadow-2xl border border-white/10 animate-in zoom-in-95 duration-200 select-none"
+                  className="max-h-[76vh] max-w-[92vw] sm:max-w-[85vw] w-auto object-contain rounded-xl sm:rounded-2xl shadow-2xl border border-white/10 animate-modal-panel select-none"
                 />
               </div>
 
@@ -6336,11 +6346,11 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="absolute right-1 sm:right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center border border-white/25 hover:border-white/50 transition-all active:scale-90 cursor-pointer shadow-2xl backdrop-blur-xs"
-                  title="Foto Selanjutnya (→)"
+                  className="absolute right-1 sm:right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-center border border-white/25 hover:border-white/50 transition-colors motion-press cursor-pointer shadow-2xl"
+                  title="Foto Selanjutnya"
                   aria-label="Foto Selanjutnya"
                 >
-                  <ChevronRight className="w-6 h-6 stroke-[2.5]" />
+                  <ChevronRight className="w-6 h-6 stroke-[2.2]" />
                 </button>
               )}
             </div>
@@ -6353,10 +6363,10 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
               <p className="text-xs sm:text-sm font-sans font-bold text-white tracking-wide">
                 {currentPhoto.title}
               </p>
-              <p className="text-[10px] sm:text-[11px] font-sans text-stone-400">
+              <p className="text-[11px] font-sans text-stone-300">
                 {total > 1
-                  ? "Gunakan tombol panah ◀ ▶ atau geser layar untuk navigasi • Klik di luar atau tekan ESC untuk menutup"
-                  : "Klik di luar atau tombol × untuk menutup"}
+                  ? "Gunakan tombol panah atau geser layar untuk navigasi • Tekan ESC untuk menutup"
+                  : "Klik di luar atau tekan ESC untuk menutup"}
               </p>
             </div>
           </div>
@@ -6366,24 +6376,26 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
       {/* MODAL INTERAKTIF: SYARAT & KETENTUAN (S&K) PAKET */}
       {activeSnkModalPkg && (
         <div
-          className="fixed inset-0 z-[110] bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto animate-in fade-in duration-200"
+          className="fixed inset-0 z-[110] bg-black/75 flex items-center justify-center p-3 sm:p-5 overflow-y-auto animate-modal-backdrop"
           onClick={() => setActiveSnkModalPkg(null)}
         >
           <div
-            className="bg-[#FDFBF7] border border-[#E8DDD6] rounded-2xl sm:rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden relative my-auto text-left animate-in zoom-in-95 duration-200"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Syarat dan ketentuan ${activeSnkModalPkg.name}`}
+            className="bg-[#FDFBF7] border border-[#E8DDD6] rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden relative my-auto text-left animate-modal-panel"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header Modal */}
             <div className="bg-[#FAF8F5] border-b border-[#E8DDD6] px-5 sm:px-7 py-4 sm:py-5 flex items-start justify-between gap-3">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF0E6] text-[#8A5A36] border border-[#EAD5C3]">
-                  <span>📋</span>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FAF0E6] text-[#6B4E3B] border border-[#EAD5C3]">
                   <span>Syarat & Ketentuan Resmi</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2A2A2A] tracking-tight">
                   {activeSnkModalPkg.name}
                 </h3>
-                <p className="text-xs text-stone-500 font-century">
+                <p className="text-xs text-stone-600 font-century">
                   {activeSnkModalPkg.subtitle || 'Ketentuan Promo & Pemesanan Studio'} • <strong className="text-[#2A2A2A]">{activeSnkModalPkg.price}</strong>
                 </p>
               </div>

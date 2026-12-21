@@ -11,6 +11,7 @@ import {
 } from '../utils/downloadPhotoStrip';
 import { playShutterSound } from '../utils/shutterSound';
 import { useStudioConfig, getActivePhotoStripConfig } from '../utils/studioConfigManager';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 const revokeBlobUrl = (url: string | null | undefined) => {
   if (url?.startsWith('blob:')) {
@@ -136,6 +137,7 @@ export const PhotoStripCustomizer: React.FC = () => {
   const [dragStart, setDragStart] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const cropCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [imgDimensions, setImgDimensions] = useState<{ w: number; h: number } | null>(null);
+  useEscapeKey(cropIndex !== null, () => setCropIndex(null));
 
   useEffect(() => {
     return () => {
@@ -343,42 +345,39 @@ export const PhotoStripCustomizer: React.FC = () => {
   }
 
   return (
-    <section className="py-4 sm:py-8 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6 sm:space-y-8 animate-in fade-in duration-300">
-      {/* Header Banner */}
-      <div className="text-center max-w-2xl mx-auto space-y-2">
-        <div className="inline-flex items-center gap-1.5 bg-[#EBF2EA] text-[#6E856C] text-[11px] sm:text-xs font-extrabold px-3 py-1 rounded-full border border-[#A9BCA7]">
-          <Sparkles className="w-3.5 h-3.5 text-[#6E856C]" />
-          <span>{stripConfig.badgeText || 'Interactive Photo Grid Customizer & Live Frame Generator'}</span>
-        </div>
-        <h2 className="text-xl sm:text-3xl font-black text-[#3A3A3A] tracking-tight">
+    <section className="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6 sm:space-y-8 animate-fade-in">
+      {/* Editorial Header (No eyebrow pill, semantic h1) */}
+      <div className="text-left max-w-3xl space-y-2 border-b border-[#E5D9D1] pb-5">
+        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#2A2A2A]">
           {stripConfig.title || 'Kustomisasi Grid & Bingkai Hamasa.Pict'}
-        </h2>
-        <p className="text-xs sm:text-sm text-stone-600 leading-relaxed px-2">
-          {stripConfig.subtitle || 'Pilih tata letak format 3R/4R, tentukan tema warna bingkai resmi Hamasa.Pict, posisikan foto secara utuh, dan unduh hasil PNG siap cetak!'}
+        </h1>
+        <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed">
+          {stripConfig.subtitle || 'Pilih tata letak format 3R/4R, tentukan tema warna bingkai Hamasa.Pict, atur posisi foto, lalu unduh hasil PNG siap cetak.'}
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         {/* Left Controls Panel */}
-        <div className="lg:col-span-6 bg-white p-4 sm:p-6 rounded-3xl border border-[#E8DDD6] shadow-sm space-y-5">
-          
-          {/* 1. UPLOAD & KELOLA FOTO UTUH */}
+        <div className="lg:col-span-6 bg-white p-4 sm:p-6 rounded-2xl border border-[#E5D9D1] space-y-5">
+          {/* 1. Upload & Manage Photos */}
           <div className="space-y-3">
-            <div className="flex justify-between items-center flex-wrap gap-1">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#3A3A3A] flex items-center gap-1.5">
-                <ImageIcon className="w-4 h-4 text-[#6E856C]" />
-                1. Upload & Kelola Foto ({currentGridDef.photoCount} Slot Foto):
+            <div className="flex justify-between items-center flex-wrap gap-2">
+              <label htmlFor="strip-multi-upload" className="text-xs font-sans font-bold text-[#2A2A2A] flex items-center gap-1.5">
+                <ImageIcon className="w-4 h-4 text-[#465B45]" aria-hidden="true" />
+                <span>1. Unggah &amp; Kelola Foto ({currentGridDef.photoCount} Slot)</span>
               </label>
               <button
+                type="button"
                 onClick={handleResetPhotos}
-                className="text-[11px] text-stone-500 hover:text-[#6E856C] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                className="min-h-[36px] px-2.5 rounded-lg text-xs text-[#465B45] hover:bg-[#F2E9E4] font-semibold flex items-center gap-1 transition-colors"
               >
-                <RefreshCw className="w-3 h-3" />
-                Reset Contoh
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Reset Contoh</span>
               </button>
             </div>
 
             <input
+              id="strip-multi-upload"
               type="file"
               ref={fileInputRef}
               onChange={handleFileUpload}
@@ -392,35 +391,36 @@ export const PhotoStripCustomizer: React.FC = () => {
               ref={singleReplaceInputRef}
               onChange={handleSingleReplace}
               accept="image/*"
+              aria-label="Ganti foto slot terpilih"
               className="hidden"
             />
 
             <button
+              type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="w-full min-h-[46px] py-3 px-4 rounded-2xl border-2 border-dashed border-[#A9BCA7] hover:border-[#6E856C] bg-[#FDFBF7] hover:bg-[#F2E9E4] text-[#3A3A3A] font-extrabold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+              className="w-full min-h-[48px] py-3 px-4 rounded-xl border-2 border-dashed border-[#A9BCA7] hover:border-[#465B45] bg-[#FDFBF7] hover:bg-[#F2E9E4] text-[#2A2A2A] font-sans font-bold text-xs transition-colors flex items-center justify-center gap-2 motion-press"
             >
-              <Upload className="w-4 h-4 text-[#6E856C]" />
-              <span>Unggah Foto Dari Galeri HP / Laptop</span>
+              <Upload className="w-4 h-4 text-[#465B45]" aria-hidden="true" />
+              <span>Unggah Foto dari Galeri HP atau Laptop</span>
             </button>
 
-            {/* Instruction Tip */}
             {stripConfig.instructionText && (
-              <div className="bg-[#FDFBF7] border border-[#E8DDD6] p-3 rounded-2xl text-[11px] text-[#3A3A3A] font-medium leading-relaxed">
-                💡 <strong>Petunjuk Posisi:</strong> {stripConfig.instructionText}
+              <div className="bg-[#FAF6F2] border border-[#E5D9D1] p-3 rounded-xl text-xs text-[#3A3A3A] leading-relaxed">
+                <strong>Petunjuk Posisi:</strong> {stripConfig.instructionText}
               </div>
             )}
 
             {/* Photo Thumbnails List */}
             <div className="space-y-2 pt-1">
-              <div className="text-[10.5px] font-bold text-stone-500 uppercase tracking-wider">
-                Kelola {currentGridDef.photoCount} Slot Foto Terpasang:
+              <div className="text-xs font-sans font-bold text-[#57534E]">
+                Kelola {currentGridDef.photoCount} slot foto terpasang:
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {userPhotos.slice(0, currentGridDef.photoCount).map((img, idx) => (
-                  <div key={idx} className="p-2.5 rounded-2xl border border-[#E8DDD6] bg-[#FDFBF7] flex items-center gap-3 shadow-2xs hover:border-[#6E856C] transition-colors">
-                    <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-stone-200 shrink-0 border border-stone-300">
-                      <img src={img} alt={`Foto slot ${idx + 1}`} className="w-full h-full object-cover" />
-                      <div className="absolute top-1 left-1 bg-[#3A3A3A] text-white font-black text-[9px] w-4 h-4 rounded-full flex items-center justify-center">
+                  <div key={idx} className="p-2.5 rounded-xl border border-[#E5D9D1] bg-[#FDFBF7] flex items-center gap-3 hover:border-[#465B45] transition-colors">
+                    <div className="relative w-14 h-14 rounded-lg overflow-hidden bg-[#F2E9E4] shrink-0 border border-[#E5D9D1]">
+                      <img src={img} alt={`Foto slot ${idx + 1}`} width={56} height={56} className="w-full h-full object-cover" />
+                      <div className="absolute top-1 left-1 bg-[#2A2A2A] text-white font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
                         {idx + 1}
                       </div>
                     </div>
@@ -428,18 +428,20 @@ export const PhotoStripCustomizer: React.FC = () => {
                     <div className="flex flex-col gap-1.5 flex-1 min-w-0">
                       {stripConfig.enableCrop !== false && (
                         <button
+                          type="button"
                           onClick={() => handleOpenCropModal(idx)}
-                          className="w-full min-h-[34px] py-1 px-2 bg-[#6E856C] hover:bg-[#5C725A] text-white font-extrabold text-[10.5px] rounded-xl transition-all flex items-center justify-center gap-1 cursor-pointer shadow-2xs active:scale-95"
+                          className="w-full min-h-[36px] py-1 px-2 bg-[#465B45] hover:bg-[#3B4E3A] text-white font-sans font-bold text-xs rounded-lg transition-colors flex items-center justify-center gap-1.5 motion-press"
                         >
-                          <Crop className="w-3.5 h-3.5 text-[#EBF2EA]" />
-                          <span>Crop Utuh & Posisi</span>
+                          <Crop className="w-3.5 h-3.5 text-[#EDF3EC]" aria-hidden="true" />
+                          <span>Atur Crop</span>
                         </button>
                       )}
                       <button
+                        type="button"
                         onClick={() => triggerSingleReplace(idx)}
-                        className="w-full min-h-[30px] py-0.5 px-2 bg-white hover:bg-stone-100 border border-[#E8DDD6] text-[#3A3A3A] font-bold text-[10px] rounded-xl transition-all flex items-center justify-center gap-1 cursor-pointer"
+                        className="w-full min-h-[36px] py-1 px-2 bg-white hover:bg-[#F2E9E4] border border-[#E5D9D1] text-[#2A2A2A] font-sans font-bold text-xs rounded-lg transition-colors flex items-center justify-center gap-1.5 motion-press"
                       >
-                        <Upload className="w-3 h-3 text-stone-500" />
+                        <Upload className="w-3.5 h-3.5 text-[#57534E]" aria-hidden="true" />
                         <span>Ganti Foto</span>
                       </button>
                     </div>
@@ -545,19 +547,20 @@ export const PhotoStripCustomizer: React.FC = () => {
           {/* 4. EFEK WARNA FOTO & STIKER */}
           {(stripConfig.enableFilters !== false || stripConfig.enableStickers !== false) && (
             <div className="space-y-3 pt-3 border-t border-[#E8DDD6]">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#3A3A3A] flex items-center gap-1.5">
-                <Wand2 className="w-4 h-4 text-[#6E856C]" />
+              <label htmlFor="strip-filter-select" className="text-xs font-extrabold uppercase tracking-wider text-[#3A3A3A] flex items-center gap-1.5">
+                <Wand2 className="w-4 h-4 text-[#465B45]" aria-hidden="true" />
                 4. Efek Warna Foto & Stiker:
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {stripConfig.enableFilters !== false && (
                   <select
+                    id="strip-filter-select"
                     value={activeFilter}
                     onChange={(e) => {
                       triggerShutter();
                       setActiveFilter(e.target.value);
                     }}
-                    className="w-full min-h-[42px] px-3 py-2 bg-[#FDFBF7] border border-[#E8DDD6] rounded-xl text-xs font-extrabold text-[#3A3A3A] focus:outline-none focus:ring-2 focus:ring-[#A9BCA7] cursor-pointer"
+                    className="w-full min-h-[44px] px-3 py-2 bg-[#FDFBF7] border border-[#E8DDD6] rounded-xl text-xs font-extrabold text-[#3A3A3A] cursor-pointer"
                   >
                     <option value="none">Normal Color (Natural)</option>
                     <option value="vivid">Vivid Contrast (Tajam)</option>
@@ -568,19 +571,21 @@ export const PhotoStripCustomizer: React.FC = () => {
                 )}
 
                 {stripConfig.enableStickers !== false && (
-                  <div className="flex items-center gap-1 bg-[#FDFBF7] border border-[#E8DDD6] p-1.5 rounded-xl justify-around text-lg min-h-[42px] flex-wrap">
+                  <div className="flex items-center gap-1 bg-[#FDFBF7] border border-[#E8DDD6] p-1.5 rounded-xl justify-around text-lg min-h-[44px] flex-wrap">
                     {(stripConfig.stickers || ['', '💖', '⭐', '✨', '🎀', '🌸', '🍀', '🔥']).map((s: string, idx: number) => (
                       <button
+                        type="button"
                         key={(s || 'none') + idx}
+                        aria-label={s ? `Pilih stiker ${s}` : 'Tanpa stiker'}
                         onClick={() => {
                           triggerShutter();
                           setSelectedSticker(s);
                         }}
-                        className={`min-w-[30px] min-h-[30px] p-0.5 rounded-lg transition-all cursor-pointer flex items-center justify-center text-sm sm:text-base ${
-                          selectedSticker === s ? 'bg-[#3A3A3A] text-white scale-110 shadow-xs' : 'hover:scale-105'
+                        className={`min-w-[34px] min-h-[34px] p-0.5 rounded-lg transition-transform cursor-pointer flex items-center justify-center text-sm sm:text-base ${
+                          selectedSticker === s ? 'bg-[#3A3A3A] text-white scale-105 shadow-xs' : 'hover:scale-105'
                         }`}
                       >
-                        {s || '🚫'}
+                        {s || 'Off'}
                       </button>
                     ))}
                   </div>
@@ -591,12 +596,13 @@ export const PhotoStripCustomizer: React.FC = () => {
 
           {/* Tester Efek Suara Shutter & Quick Download */}
           {stripConfig.enableShutterSound !== false && (
-            <div className="flex items-center justify-between text-xs text-stone-500 pt-1">
+            <div className="flex items-center justify-between text-xs text-stone-600 pt-1">
               <button
+                type="button"
                 onClick={() => triggerShutter()}
-                className="flex items-center gap-1.5 text-xs text-[#6E856C] hover:text-[#3A3A3A] font-bold cursor-pointer py-1"
+                className="flex items-center gap-1.5 min-h-[44px] text-xs text-[#465B45] hover:text-[#3A3A3A] font-bold cursor-pointer py-1"
               >
-                <Volume2 className="w-4 h-4" />
+                <Volume2 className="w-4 h-4" aria-hidden="true" />
                 <span>Tes Efek Suara Shutter Kamera</span>
               </button>
             </div>
@@ -605,20 +611,21 @@ export const PhotoStripCustomizer: React.FC = () => {
           {/* Export PNG Action Button */}
           <div className="pt-2">
             <button
+              type="button"
               onClick={handleDownloadPNG}
               disabled={isDownloading}
-              className="w-full min-h-[48px] bg-[#6E856C] hover:bg-[#5C725A] text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-2xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+              className="w-full min-h-[48px] bg-[#465B45] hover:bg-[#3B4E3A] text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer motion-press"
             >
-              <Download className="w-4 h-4 text-[#EBF2EA]" />
+              <Download className="w-4 h-4 text-[#EBF2EA]" aria-hidden="true" />
               <span>{isDownloading ? 'Mengekspor Foto Lab...' : `Download Hasil ${currentGridDef.name} (PNG)`}</span>
             </button>
           </div>
         </div>
 
         {/* Right Live Preview Panel */}
-        <div className="lg:col-span-6 bg-gradient-to-b from-stone-950 via-stone-900 to-stone-950 p-4 sm:p-8 rounded-3xl border border-stone-800 text-white flex flex-col items-center justify-center min-h-[520px] shadow-xl sticky top-24">
-          <div className="text-xs text-stone-400 font-semibold mb-3 flex items-center gap-2">
-            <Heart className="w-4 h-4 text-rose-400 fill-rose-400 animate-pulse" />
+        <div className="lg:col-span-6 bg-[#2A2A2A] p-4 sm:p-8 rounded-2xl border border-[#3A3A3A] text-white flex flex-col items-center justify-center min-h-[520px] shadow-xl sticky top-24">
+          <div className="text-xs text-[#F2E9E4]/85 font-semibold mb-3 flex items-center gap-2">
+            <Heart className="w-4 h-4 text-[#A9BCA7] fill-[#A9BCA7]" aria-hidden="true" />
             <span>Pratinjau Hasil Kustom ({currentGridDef.name} - Tema {selectedTheme})</span>
           </div>
 
@@ -655,7 +662,9 @@ export const PhotoStripCustomizer: React.FC = () => {
                 >
                   <img
                     src={photoSrc}
-                    alt={`Photo slot ${idx + 1}`}
+                    alt={`Foto slot ${idx + 1}`}
+                    width={400}
+                    height={400}
                     className={`w-full h-full object-cover transition-transform duration-300 group-hover/slot:scale-105 ${
                       activeFilter === 'grayscale' ? 'grayscale' :
                       activeFilter === 'sepia' ? 'sepia' :
@@ -667,10 +676,11 @@ export const PhotoStripCustomizer: React.FC = () => {
                   {/* Quick crop hover button */}
                   {stripConfig.enableCrop !== false && (
                     <button
+                      type="button"
                       onClick={() => handleOpenCropModal(photoIdx)}
-                      className="absolute bottom-1.5 right-1.5 bg-stone-950/85 hover:bg-stone-950 text-white font-extrabold text-[9px] px-2 py-1 rounded-md shadow-md opacity-0 group-hover/slot:opacity-100 transition-opacity flex items-center gap-1 cursor-pointer z-20"
+                      className="absolute bottom-1.5 right-1.5 bg-[#2A2A2A]/90 hover:bg-[#1A1A1A] text-white font-extrabold text-[10px] px-2.5 py-1 rounded-md shadow-md opacity-90 sm:opacity-0 sm:group-hover/slot:opacity-100 focus-visible:opacity-100 transition-opacity flex items-center gap-1 cursor-pointer z-20"
                     >
-                      <Crop className="w-2.5 h-2.5 text-amber-300" />
+                      <Crop className="w-3 h-3 text-[#A9BCA7]" aria-hidden="true" />
                       <span>Crop</span>
                     </button>
                   )}
@@ -688,16 +698,18 @@ export const PhotoStripCustomizer: React.FC = () => {
             {/* 2. Official Hamasa.Pict Frame Overlay PNG (Crisp & Pixel-Perfect) */}
             <img
               src={overlayImageUrl}
-              alt="Hamasa.Pict Frame Overlay"
+              alt="Bingkai resmi Hamasa.Pict"
+              width={600}
+              height={900}
               className="absolute inset-0 w-full h-full object-fill pointer-events-none z-10"
             />
           </div>
 
           {/* Download Success Banner */}
           {downloadSuccess && (
-            <div className="w-full max-w-sm mt-4 bg-emerald-950/90 border border-emerald-500/50 text-emerald-200 p-3 rounded-2xl text-xs font-bold flex items-center justify-between gap-2 shadow-lg animate-in fade-in">
+            <div className="w-full max-w-sm mt-4 bg-[#1F331E] border border-[#A9BCA7]/60 text-[#EDF3EC] p-3 rounded-xl text-xs font-bold flex items-center justify-between gap-2 shadow-lg animate-fade-in">
               <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                <Check className="w-4 h-4 text-[#A9BCA7] shrink-0" aria-hidden="true" />
                 <span>Foto Grid berhasil diunduh (kualitas 300 DPI)!</span>
               </div>
               {downloadedImageUrl && (
@@ -705,7 +717,7 @@ export const PhotoStripCustomizer: React.FC = () => {
                   href={downloadedImageUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg shrink-0"
+                  className="bg-[#465B45] hover:bg-[#3B4E3A] text-white text-[11px] font-extrabold px-3 py-1.5 rounded-lg shrink-0"
                 >
                   Buka
                 </a>
@@ -713,20 +725,20 @@ export const PhotoStripCustomizer: React.FC = () => {
             </div>
           )}
 
-          {/* Quick Action Button below Preview */}
           <div className="w-full max-w-xs mt-4">
             <button
+              type="button"
               onClick={handleDownloadPNG}
               disabled={isDownloading}
-              className="w-full min-h-[44px] bg-[#6E856C] hover:bg-[#5C725A] text-white font-extrabold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+              className="w-full min-h-[46px] bg-[#465B45] hover:bg-[#3B4E3A] text-white font-sans font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 motion-press"
             >
-              <Download className="w-4 h-4 text-[#EBF2EA]" />
-              <span>{isDownloading ? 'Mengekspor PNG...' : 'Download Hasil PNG'}</span>
+              <Download className="w-4 h-4 text-[#EDF3EC]" aria-hidden="true" />
+              <span>{isDownloading ? 'Mengekspor PNG...' : 'Unduh Hasil PNG'}</span>
             </button>
           </div>
 
           {stripConfig.footerNote && (
-            <p className="text-xs text-stone-400 mt-3 text-center max-w-sm leading-relaxed px-2">
+            <p className="text-xs text-[#F2E9E4]/80 mt-3 text-center max-w-sm leading-relaxed px-2">
               {stripConfig.footerNote}
             </p>
           )}
@@ -735,24 +747,35 @@ export const PhotoStripCustomizer: React.FC = () => {
 
       {/* FULL PHOTO VISIBLE MANUAL CROP MODAL */}
       {cropIndex !== null && (
-        <div className="fixed inset-0 z-50 bg-stone-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-          <div className="bg-[#2A2A2A] text-white rounded-3xl max-w-2xl w-full border border-[#3A3A3A] shadow-2xl overflow-hidden flex flex-col my-auto max-h-[96vh]">
+        <div
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-2 sm:p-4 overflow-y-auto animate-modal-backdrop"
+          onClick={() => setCropIndex(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Atur crop foto ${cropIndex + 1}`}
+            onClick={(e) => e.stopPropagation()}
+            className="bg-[#2A2A2A] text-white rounded-2xl max-w-2xl w-full border border-[#3A3A3A] shadow-2xl overflow-hidden flex flex-col my-auto max-h-[96vh] animate-modal-panel"
+          >
             {/* Modal Header */}
             <div className="p-3.5 sm:p-5 bg-[#1F1F1F] border-b border-[#3A3A3A] flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <Crop className="w-5 h-5 text-[#A9BCA7]" />
+                <Crop className="w-5 h-5 text-[#A9BCA7]" aria-hidden="true" />
                 <div>
                   <h3 className="font-extrabold text-sm sm:text-base">Crop & Posisi Foto #{cropIndex + 1}</h3>
                   {imgDimensions && (
-                    <p className="text-[10px] text-stone-400 font-mono">
+                    <p className="text-[11px] text-stone-300 font-mono">
                       Resolusi Asli: {imgDimensions.w} x {imgDimensions.h} px
                     </p>
                   )}
                 </div>
               </div>
               <button
+                type="button"
+                aria-label="Tutup editor crop"
                 onClick={() => setCropIndex(null)}
-                className="w-8 h-8 rounded-full bg-[#3A3A3A] text-stone-400 hover:text-white transition-colors cursor-pointer flex items-center justify-center"
+                className="w-11 h-11 rounded-full bg-[#3A3A3A] text-stone-300 hover:text-white transition-colors cursor-pointer flex items-center justify-center"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -760,25 +783,27 @@ export const PhotoStripCustomizer: React.FC = () => {
 
             {/* Viewport Modes Bar */}
             <div className="bg-[#1F1F1F]/80 px-3 py-2 border-b border-[#3A3A3A] flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2 shrink-0">
-              <span className="text-stone-400 font-semibold text-[11px]">Mode Tampilan Foto:</span>
+              <span className="text-stone-300 font-semibold text-xs">Mode Tampilan Foto:</span>
               <div className="grid grid-cols-2 gap-2">
                 <button
+                  type="button"
                   onClick={() => { setFitMode('contain'); setCropZoom(1); setCropPanX(0); setCropPanY(0); }}
-                  className={`min-h-[36px] px-3 py-1 rounded-xl text-[11px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
-                    fitMode === 'contain' ? 'bg-[#6E856C] text-white shadow-xs' : 'bg-[#3A3A3A] text-stone-300 hover:bg-[#4A4A4A]'
+                  className={`min-h-[44px] px-3 py-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                    fitMode === 'contain' ? 'bg-[#465B45] text-white shadow-xs' : 'bg-[#3A3A3A] text-stone-200 hover:bg-[#4A4A4A]'
                   }`}
                 >
-                  <Maximize2 className="w-3 h-3 text-[#A9BCA7]" />
+                  <Maximize2 className="w-3.5 h-3.5 text-[#A9BCA7]" aria-hidden="true" />
                   <span>Foto Utuh (Contain)</span>
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => { setFitMode('cover'); setCropZoom(1); setCropPanX(0); setCropPanY(0); }}
-                  className={`min-h-[36px] px-3 py-1 rounded-xl text-[11px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
-                    fitMode === 'cover' ? 'bg-[#6E856C] text-white shadow-xs' : 'bg-[#3A3A3A] text-stone-300 hover:bg-[#4A4A4A]'
+                  className={`min-h-[44px] px-3 py-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                    fitMode === 'cover' ? 'bg-[#465B45] text-white shadow-xs' : 'bg-[#3A3A3A] text-stone-200 hover:bg-[#4A4A4A]'
                   }`}
                 >
-                  <Crop className="w-3 h-3 text-[#A9BCA7]" />
+                  <Crop className="w-3.5 h-3.5 text-[#A9BCA7]" aria-hidden="true" />
                   <span>Penuh Frame (Cover)</span>
                 </button>
               </div>
@@ -786,14 +811,14 @@ export const PhotoStripCustomizer: React.FC = () => {
 
             {/* Canvas Interactive Viewport */}
             <div className="p-3 sm:p-5 flex flex-col items-center justify-center bg-[#181818] relative overflow-hidden flex-1 min-h-[260px]">
-              <div className="text-[10px] sm:text-[11px] text-[#A9BCA7] mb-2 flex items-center gap-1.5 font-bold bg-[#2A2A2A]/90 px-3 py-1 rounded-full border border-[#A9BCA7]/30 shadow-md">
-                <Move className="w-3.5 h-3.5 text-[#A9BCA7] animate-bounce" />
+              <div className="text-[11px] text-[#EBF2EA] mb-2 flex items-center gap-1.5 font-bold bg-[#2A2A2A] px-3 py-1 rounded-full border border-[#A9BCA7]/40 shadow-md">
+                <Move className="w-3.5 h-3.5 text-[#A9BCA7]" aria-hidden="true" />
                 <span>Geser (Drag) foto untuk atur fokus wajah</span>
               </div>
 
               {/* Crop Frame Box */}
               <div 
-                className="relative overflow-hidden rounded-2xl border-4 border-[#6E856C] shadow-2xl cursor-grab active:cursor-grabbing bg-stone-950 flex items-center justify-center touch-none my-auto"
+                className="relative overflow-hidden rounded-2xl border-4 border-[#465B45] shadow-2xl cursor-grab active:cursor-grabbing bg-stone-950 flex items-center justify-center touch-none my-auto"
                 onMouseDown={(e) => handleStartDrag(e.clientX, e.clientY)}
                 onMouseMove={(e) => handleMoveDrag(e.clientX, e.clientY)}
                 onMouseUp={handleEndDrag}

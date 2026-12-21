@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Camera, Sparkles, MapPin, MessageCircle, Home } from 'lucide-react';
+import { Camera, Layers, MapPin, MessageCircle, Home, Pause, Play } from 'lucide-react';
 import { StudioBranch } from '../types';
 import { STUDIO_BRANCHES } from '../data/pricelistData';
 import { useStudioConfig, getActiveAnnouncement, getActivePhotoStripConfig } from '../utils/studioConfigManager';
@@ -19,18 +19,17 @@ export const Header: React.FC<HeaderProps> = ({
   setActiveTab,
   selectedBranch = 'cabang-1',
   onOpenBranchModal,
-  onOpenBooking,
   onBackToLanding,
   onNavigateToPricelist,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMarqueePaused, setIsMarqueePaused] = useState(false);
   const studioConfig = useStudioConfig();
   const branches: any[] = (studioConfig?.branches && Array.isArray(studioConfig.branches)) ? studioConfig.branches : STUDIO_BRANCHES;
   const currentBranchInfo = branches.find((b: any) => b.id === selectedBranch) || branches[0];
   const announcementInfo = useMemo(() => getActiveAnnouncement(studioConfig), [studioConfig]);
   const stripConfig = useMemo(() => getActivePhotoStripConfig(studioConfig), [studioConfig]);
 
-  // Check studio open status dynamically (08:00 - 21:00 WIB)
   const checkIsOpen = (): boolean => {
     try {
       const formatter = new Intl.DateTimeFormat('en-US', {
@@ -52,16 +51,12 @@ export const Header: React.FC<HeaderProps> = ({
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 20);
     };
 
     const interval = setInterval(() => {
       setIsOpen(checkIsOpen());
-    }, 15000); // Check status every 15s
+    }, 15000);
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
@@ -70,175 +65,189 @@ export const Header: React.FC<HeaderProps> = ({
     };
   }, []);
 
+  const handleGoHome = () => {
+    if (onBackToLanding) {
+      onBackToLanding();
+    } else {
+      setActiveTab('katalog');
+    }
+  };
+
   return (
     <>
-    {announcementInfo.active && announcementInfo.text && (
-      <div className="lg:hidden bg-[#2A2A2A] text-amber-200 border-b border-amber-400/30 py-1.5 text-[10.5px] font-bold sticky top-0 z-40">
-        <div className="hamasa-marquee-wrap w-full">
-          <div className="hamasa-marquee-track">
-            {[0, 1].map((dupIdx) => (
-              <div key={dupIdx} className="inline-flex items-center shrink-0" aria-hidden={dupIdx === 1}>
-                {[0, 1, 2].map((itemIdx) => (
-                  <span key={itemIdx} className="inline-flex items-center gap-1.5 pr-10 tracking-wide">
-                    <Sparkles className="w-3 h-3 text-amber-300 shrink-0 animate-pulse" />
-                    <span>{announcementInfo.text}</span>
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    )}
-    <header className={`hidden lg:block sticky top-0 z-40 transition-all duration-300 ${
-      isScrolled 
-        ? 'bg-[#FDFBF7]/95 backdrop-blur-md border-b border-[#E8DDD6] shadow-xs' 
-        : 'bg-[#FDFBF7] border-b border-[#E8DDD6]'
-    }`}>
-      {/* Top Banner Notice (Sharp & Luxurious Charcoal) */}
-      <div className="bg-[#2A2A2A] text-[#F2E9E4] text-[11px] py-1.5 px-4 sm:px-8 border-b border-white/10">
-        <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-          <div className="flex items-center gap-2 font-medium">
-            {isOpen ? (
-              <>
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#A9BCA7] animate-pulse shadow-sm shadow-[#A9BCA7]/50"></span>
-                <span className="text-[#A9BCA7] font-bold uppercase tracking-wider text-[10px]">Studio Buka Hari Ini • 08:00 - 21:00 WIB</span>
-              </>
-            ) : (
-              <>
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse shadow-sm shadow-rose-400/50"></span>
-                <span className="text-rose-300 font-bold uppercase tracking-wider text-[10px]">Studio Tutup • Buka Jam 08:00 - 21:00 WIB</span>
-              </>
-            )}
-          </div>
-          {announcementInfo.active && announcementInfo.text && (
-            <div className="hidden md:flex items-center px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/30 text-[10px] font-bold w-full max-w-md overflow-hidden">
-              <div className="hamasa-marquee-wrap w-full">
-                <div className="hamasa-marquee-track hamasa-marquee-track-desktop">
-                  {[0, 1].map((dupIdx) => (
-                    <div key={dupIdx} className="inline-flex items-center shrink-0" aria-hidden={dupIdx === 1}>
-                      {[0, 1, 2].map((itemIdx) => (
-                        <span key={itemIdx} className="inline-flex items-center gap-1.5 pr-8 tracking-wide">
-                          <Sparkles className="w-3 h-3 text-amber-300 shrink-0 animate-pulse" />
-                          <span>{announcementInfo.text}</span>
-                        </span>
-                      ))}
-                    </div>
+      {announcementInfo.active && announcementInfo.text && (
+        <div className="lg:hidden bg-[#2A2A2A] text-[#F2E9E4] border-b border-white/10 py-1.5 px-3 text-xs font-semibold sticky top-0 z-40 flex items-center gap-2">
+          <div className={`hamasa-marquee-wrap flex-1 ${isMarqueePaused ? 'hamasa-marquee-paused' : ''}`}>
+            <div className="hamasa-marquee-track">
+              {[0, 1].map((dupIdx) => (
+                <div key={dupIdx} className="inline-flex items-center shrink-0" aria-hidden={dupIdx === 1}>
+                  {[0, 1, 2].map((itemIdx) => (
+                    <span key={itemIdx} className="inline-flex items-center gap-2 pr-10 tracking-wide">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#A9BCA7] shrink-0" aria-hidden="true" />
+                      <span>{announcementInfo.text}</span>
+                    </span>
                   ))}
                 </div>
-              </div>
+              ))}
             </div>
-          )}
-          <div className="flex items-center gap-4 text-[#F2E9E4]/90 text-[10.5px]">
-            <a 
-              href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')}?text=Halo%20Admin%20${encodeURIComponent(currentBranchInfo.name)},%20saya%20mau%20tanya%20jadwal%20slot%20kosong`}
-              target="_blank" 
-              rel="noreferrer"
-              className="hover:text-white flex items-center gap-1.5 transition-colors font-semibold uppercase tracking-wider"
-            >
-              <MessageCircle className="w-3.5 h-3.5 text-[#A9BCA7]" />
-              <span>Admin WA ({currentBranchInfo.badge}): +62 {currentBranchInfo.whatsappDisplay?.replace(/^0/, '') || (selectedBranch === 'cabang-2' ? '851-6887-9214' : '877-7753-8164')}</span>
-            </a>
-            
           </div>
-        </div>
-      </div>
-
-      {/* Main Header */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
-        {/* Brand Logo (Logo Resmi Hamasa.Pict) */}
-        <div 
-          onClick={() => {
-            if (onBackToLanding) {
-              onBackToLanding();
-            } else {
-              setActiveTab('katalog');
-            }
-          }} 
-          className="flex items-center gap-3 cursor-pointer group"
-          title="Klik untuk kembali ke Halaman Awal"
-        >
-          <img
-            src="/images/alviero-logo-official.png"
-            alt="Hamasa.Pict"
-            className="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105"
-          />
-        </div>
-
-        {/* Desktop Navigation Tabs */}
-        <nav className="hidden lg:flex items-center gap-1 bg-[#FDFBF7] p-1 border border-[#E8DDD6] shadow-2xs">
-          {/* Tombol Beranda Utama (Ikon Rumah) */}
           <button
             type="button"
-            onClick={() => {
-              if (onBackToLanding) {
-                onBackToLanding();
-              } else {
-                setActiveTab('katalog');
-              }
-            }}
-            className="w-8 h-7.5 flex items-center justify-center cursor-pointer text-[#6E856C] hover:text-[#3A3A3A] hover:bg-[#F2E9E4] transition-colors border-r border-[#E8DDD6]/80 mr-0.5 group"
-            title="Kembali ke Beranda Awal"
-            aria-label="Kembali ke Beranda Awal"
+            onClick={() => setIsMarqueePaused((p) => !p)}
+            aria-label={isMarqueePaused ? 'Lanjutkan teks pengumuman' : 'Jeda teks pengumuman'}
+            className="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-[#F2E9E4] flex items-center justify-center shrink-0 transition-colors"
           >
-            <Home className="w-4 h-4 stroke-[1.8] text-[#6E856C] group-hover:text-[#3A3A3A] transition-transform group-hover:scale-110" />
+            {isMarqueePaused ? <Play className="w-3.5 h-3.5" aria-hidden="true" /> : <Pause className="w-3.5 h-3.5" aria-hidden="true" />}
           </button>
+        </div>
+      )}
 
-          <button
-            onClick={onNavigateToPricelist || (() => setActiveTab('katalog'))}
-            className={`px-4 py-1.5 text-xs transition-all flex items-center gap-1.5 cursor-pointer font-serif uppercase tracking-wider ${
-              activeTab === 'katalog' || activeTab === 'pricelist-sheets'
-                ? 'bg-[#3A3A3A] text-white shadow-xs font-bold'
-                : 'text-[#5A5A5A] hover:text-[#3A3A3A] hover:bg-[#F2E9E4] font-semibold'
-            }`}
-          >
-            <Camera className={`w-3.5 h-3.5 stroke-[1.8] ${activeTab === 'katalog' || activeTab === 'pricelist-sheets' ? 'text-[#A9BCA7]' : 'text-[#6E856C]'}`} />
-            Pricelist
-          </button>
+      <header
+        className={`hidden lg:block sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-200 ${
+          isScrolled
+            ? 'bg-[#FDFBF7]/95 backdrop-blur-md border-b border-[#E5D9D1] shadow-xs'
+            : 'bg-[#FDFBF7] border-b border-[#E5D9D1]'
+        }`}
+      >
+        {/* Top operational info bar */}
+        <div className="bg-[#2A2A2A] text-[#F2E9E4] text-xs py-1.5 px-6 sm:px-8 border-b border-white/10">
+          <div className="max-w-[1440px] mx-auto flex justify-between items-center gap-4">
+            <div className="flex items-center gap-2 font-medium">
+              <span
+                className={`inline-block w-2 h-2 rounded-full shrink-0 ${isOpen ? 'bg-[#A9BCA7]' : 'bg-rose-400'}`}
+                aria-hidden="true"
+              />
+              <span className={`font-semibold text-[11px] tracking-wide ${isOpen ? 'text-[#A9BCA7]' : 'text-rose-200'}`}>
+                {isOpen ? 'Studio buka hari ini, 08:00 - 21:00 WIB' : 'Studio tutup (buka 08:00 - 21:00 WIB)'}
+              </span>
+            </div>
 
-          {stripConfig.active !== false && (
-            <button
-              onClick={() => setActiveTab('strip-builder')}
-              className={`px-4 py-1.5 text-xs transition-all flex items-center gap-1.5 cursor-pointer font-serif uppercase tracking-wider ${
-                activeTab === 'strip-builder'
-                  ? 'bg-[#3A3A3A] text-white shadow-xs font-bold'
-                  : 'text-[#5A5A5A] hover:text-[#3A3A3A] hover:bg-[#F2E9E4] font-semibold'
-              }`}
+            {announcementInfo.active && announcementInfo.text && (
+              <div className="hidden md:flex items-center gap-2 px-3 py-0.5 rounded-lg bg-white/8 text-[#F2E9E4] border border-white/15 text-[11px] font-semibold w-full max-w-md overflow-hidden">
+                <div className={`hamasa-marquee-wrap flex-1 ${isMarqueePaused ? 'hamasa-marquee-paused' : ''}`}>
+                  <div className="hamasa-marquee-track hamasa-marquee-track-desktop">
+                    {[0, 1].map((dupIdx) => (
+                      <div key={dupIdx} className="inline-flex items-center shrink-0" aria-hidden={dupIdx === 1}>
+                        {[0, 1, 2].map((itemIdx) => (
+                          <span key={itemIdx} className="inline-flex items-center gap-2 pr-8">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#A9BCA7] shrink-0" aria-hidden="true" />
+                            <span>{announcementInfo.text}</span>
+                          </span>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsMarqueePaused((p) => !p)}
+                  aria-label={isMarqueePaused ? 'Lanjutkan teks pengumuman' : 'Jeda teks pengumuman'}
+                  className="p-1 rounded hover:bg-white/15 text-[#A9BCA7] shrink-0 transition-colors"
+                >
+                  {isMarqueePaused ? <Play className="w-3 h-3" aria-hidden="true" /> : <Pause className="w-3 h-3" aria-hidden="true" />}
+                </button>
+              </div>
+            )}
+
+            <a
+              href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')}?text=Halo%20Admin%20${encodeURIComponent(currentBranchInfo.name)},%20saya%20mau%20tanya%20jadwal%20slot%20kosong`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#F2E9E4] hover:text-white flex items-center gap-1.5 transition-colors font-semibold text-[11px]"
             >
-              <Sparkles className={`w-3.5 h-3.5 stroke-[1.8] ${activeTab === 'strip-builder' ? 'text-[#A9BCA7]' : 'text-[#6E856C]'}`} />
-              {stripConfig.navLabel || 'Photo Strip'}
-            </button>
-          )}
+              <MessageCircle className="w-3.5 h-3.5 text-[#A9BCA7]" aria-hidden="true" />
+              <span>Admin WA ({currentBranchInfo.badge}): +62 {currentBranchInfo.whatsappDisplay?.replace(/^0/, '') || (selectedBranch === 'cabang-2' ? '851-6887-9214' : '877-7753-8164')}</span>
+            </a>
+          </div>
+        </div>
 
+        {/* Main Header */}
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-4">
           <button
-            onClick={() => setActiveTab('rules')}
-            className={`px-4 py-1.5 text-xs transition-all flex items-center gap-1.5 cursor-pointer font-serif uppercase tracking-wider ${
-              activeTab === 'rules'
-                ? 'bg-[#3A3A3A] text-white shadow-xs font-bold'
-                : 'text-[#5A5A5A] hover:text-[#3A3A3A] hover:bg-[#F2E9E4] font-semibold'
-            }`}
+            type="button"
+            onClick={handleGoHome}
+            className="flex items-center gap-3 rounded-lg px-1 py-1 transition-opacity hover:opacity-85 motion-press"
+            aria-label="Hamasa.Pict, kembali ke beranda"
           >
-            <MapPin className={`w-3.5 h-3.5 stroke-[1.8] ${activeTab === 'rules' ? 'text-[#A9BCA7]' : 'text-[#6E856C]'}`} />
-            Lokasi
+            <img
+              src="/images/hamasa-logo-official.png"
+              alt="Hamasa.Pict"
+              width={172}
+              height={76}
+              className="h-9 w-auto object-contain"
+            />
           </button>
-        </nav>
 
-        {/* Branch Switcher */}
-        <div className="flex items-center gap-2.5">
-          {onOpenBranchModal && (
+          {/* Desktop Navigation Tabs */}
+          <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-1 bg-[#FAF6F2] p-1 rounded-xl border border-[#E5D9D1]">
             <button
               type="button"
-              onClick={onOpenBranchModal}
-              className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-[#F2E9E4] text-[#3A3A3A] font-bold text-xs border border-[#E8DDD6] hover:border-[#3A3A3A] transition-all cursor-pointer shadow-2xs uppercase tracking-wider"
+              onClick={handleGoHome}
+              className="min-h-[38px] w-9 flex items-center justify-center rounded-lg text-[#465B45] hover:text-[#2A2A2A] hover:bg-[#F2E9E4] transition-colors motion-press"
+              title="Beranda"
+              aria-label="Kembali ke beranda"
             >
-              <MapPin className="w-3.5 h-3.5 text-[#6E856C] stroke-[1.8]" />
-              <span>{currentBranchInfo.shortName}</span>
-              <span className="text-[10px] text-[#6E856C] font-black underline underline-offset-2 ml-0.5">Ganti</span>
+              <Home className="w-4 h-4 stroke-[1.8]" aria-hidden="true" />
             </button>
-          )}
+
+            <button
+              type="button"
+              onClick={onNavigateToPricelist || (() => setActiveTab('katalog'))}
+              className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs transition-colors flex items-center gap-1.5 font-sans font-bold tracking-wide motion-press ${
+                activeTab === 'katalog' || activeTab === 'pricelist-sheets'
+                  ? 'bg-[#2A2A2A] text-white'
+                  : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
+              }`}
+            >
+              <Camera className={`w-3.5 h-3.5 stroke-[1.8] ${activeTab === 'katalog' || activeTab === 'pricelist-sheets' ? 'text-[#A9BCA7]' : 'text-[#465B45]'}`} aria-hidden="true" />
+              <span>Pricelist</span>
+            </button>
+
+            {stripConfig.active !== false && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('strip-builder')}
+                className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs transition-colors flex items-center gap-1.5 font-sans font-bold tracking-wide motion-press ${
+                  activeTab === 'strip-builder'
+                    ? 'bg-[#2A2A2A] text-white'
+                    : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
+                }`}
+              >
+                <Layers className={`w-3.5 h-3.5 stroke-[1.8] ${activeTab === 'strip-builder' ? 'text-[#A9BCA7]' : 'text-[#465B45]'}`} aria-hidden="true" />
+                <span>{stripConfig.navLabel || 'Photo Strip'}</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('rules')}
+              className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs transition-colors flex items-center gap-1.5 font-sans font-bold tracking-wide motion-press ${
+                activeTab === 'rules'
+                  ? 'bg-[#2A2A2A] text-white'
+                  : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
+              }`}
+            >
+              <MapPin className={`w-3.5 h-3.5 stroke-[1.8] ${activeTab === 'rules' ? 'text-[#A9BCA7]' : 'text-[#465B45]'}`} aria-hidden="true" />
+              <span>Lokasi</span>
+            </button>
+          </nav>
+
+          {/* Branch Switcher */}
+          <div className="flex items-center gap-2.5">
+            {onOpenBranchModal && (
+              <button
+                type="button"
+                onClick={onOpenBranchModal}
+                className="min-h-[42px] flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-[#F2E9E4] text-[#2A2A2A] font-sans font-bold text-xs border border-[#E5D9D1] hover:border-[#3A3A3A] transition-colors motion-press"
+              >
+                <MapPin className="w-3.5 h-3.5 text-[#465B45] stroke-[1.9]" aria-hidden="true" />
+                <span>{currentBranchInfo.shortName}</span>
+                <span className="text-[11px] text-[#465B45] font-bold underline underline-offset-2 ml-0.5">Ganti</span>
+              </button>
+            )}
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
     </>
   );
 };

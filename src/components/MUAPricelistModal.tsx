@@ -23,6 +23,7 @@ import {
   Minus,
   Plus
 } from 'lucide-react';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 // =========================================================================
 // 1. DATA STRUCTURE (3-LEVEL HIERARCHY)
@@ -1008,6 +1009,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
     ? ((studioConfig as any).muaVendors as MuaVendorDefinition[])
     : MUA_VENDORS;
   const activeKebayaCatalogData = ((studioConfig as any)?.kebayaColorCatalog as Record<string, KebayaColorInfo>) || KEBAYA_COLOR_CATALOG;
+  useEscapeKey(isOpen, onClose);
   // Step 1: Active Popup Vendor (store vendor id or name so live renames keep popup open)
   const [activePopupVendor, setActivePopupVendor] = useState<string | null>(null);
 
@@ -1195,33 +1197,34 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/65 p-0 backdrop-blur-sm sm:p-4 animate-in fade-in duration-200">
-      <div className="flex max-h-[94vh] w-full max-w-[min(94vw,980px)] flex-col overflow-hidden rounded-t-[28px] border border-[#E7E0D9] bg-[#F7F4F1] shadow-2xl sm:rounded-[24px]">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-0 sm:p-4 animate-modal-backdrop">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Pricelist MUA, Kebaya, Hairdo dan Hijabdo"
+        className="flex max-h-[94vh] w-full max-w-[min(94vw,980px)] flex-col overflow-hidden rounded-t-3xl border border-[#E7E0D9] bg-[#FDFBF7] shadow-2xl sm:rounded-2xl animate-modal-panel"
+      >
         {/* ========================================================================= */}
         {/* HEADER UTAMA */}
         {/* ========================================================================= */}
         <div className="sticky top-0 z-20 shrink-0 border-b border-[#E8DDD6] bg-[#FDFBF7] px-4 py-3 sm:px-6 sm:py-4">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E8DDD6] bg-[#F2E9E4] text-[#5C725A] shadow-2xs">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="truncate font-serif text-sm sm:text-base md:text-lg font-black uppercase tracking-wide text-[#2E2E2E]">
-                  PRICELIST MUA, KEBAYA, HAIRDO & HIJABDO
-                </h3>
-                <p className="text-[9px] sm:text-[10px] font-sans uppercase tracking-[0.18em] text-[#6E856C] font-semibold">
-                  Beauty & styling pilihan premium Hamasa.Pict
-                </p>
-              </div>
+            <div className="min-w-0">
+              <h3 className="truncate font-serif text-sm sm:text-base md:text-lg font-bold uppercase tracking-wide text-[#2E2E2E]">
+                PRICELIST MUA, KEBAYA, HAIRDO & HIJABDO
+              </h3>
+              <p className="text-[10.5px] font-sans uppercase tracking-[0.14em] text-[#465B45] font-semibold mt-0.5">
+                Layanan rias & busana pilihan Hamasa.Pict
+              </p>
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#2D2D2D] px-3.5 py-1.5 text-[9px] sm:text-[10px] font-serif font-bold uppercase tracking-[0.16em] text-white shadow-sm transition-all hover:bg-[#1a1a1a] hover:scale-105 active:scale-95"
+              aria-label="Tutup pricelist MUA dan Kebaya"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#2D2D2D] px-4 py-1.5 text-[11px] font-serif font-bold uppercase tracking-[0.14em] text-white shadow-sm transition-colors hover:bg-[#1a1a1a] motion-press"
             >
-              <span className="text-base leading-none">×</span>
+              <X className="w-4 h-4" />
               <span>Tutup</span>
             </button>
           </div>
@@ -1235,15 +1238,15 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
           <section className="px-4 pb-3 pt-4 sm:px-6 sm:pb-4 sm:pt-5 border-b border-[#EAE2DC]/60">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#6E856C]">
+                <p className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#465B45]">
                   Hasil Makeup & Styling
                 </p>
-                <h4 className="mt-1 font-serif text-xl sm:text-2xl font-black leading-tight tracking-tight text-[#2E2E2E]">
-                  Inspirasi MUA, KEBAYA, HAIRDO & HIJABDO
+                <h4 className="mt-1 font-serif text-xl sm:text-2xl font-bold leading-tight tracking-tight text-[#2E2E2E]">
+                  Inspirasi MUA, Kebaya, Hairdo & Hijabdo
                 </h4>
               </div>
-              <span className="text-[10px] font-sans text-stone-500 bg-white/70 px-2.5 py-1 rounded-full border border-[#E8DDD6]">
-                Geser ke samping →
+              <span className="text-[11px] font-sans text-stone-600 bg-white px-2.5 py-1 rounded-full border border-[#E8DDD6]">
+                Geser ke samping
               </span>
             </div>
 
@@ -1253,20 +1256,22 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                   key={vendor.id}
                   type="button"
                   onClick={() => handleOpenVendorPopup(vendor.id || vendor.name)}
-                  className="group relative min-w-[200px] sm:min-w-[230px] snap-start overflow-hidden rounded-[20px] border border-[#E2D9D3] bg-white shadow-xs text-left transition-all duration-300 hover:scale-[1.02] hover:shadow-md"
+                  className="group relative min-w-[200px] sm:min-w-[230px] snap-start overflow-hidden rounded-2xl border border-[#E2D9D3] bg-white shadow-xs text-left motion-card"
                 >
                   <div className="relative h-[260px] sm:h-[300px] overflow-hidden">
                     <img
                       src={vendor.coverImage}
                       alt={vendor.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      width={320}
+                      height={420}
+                      className="w-full h-full object-cover motion-img-zoom"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-3">
-                      <span className="inline-block rounded-full bg-white/90 px-2.5 py-0.5 text-[9px] font-mono font-bold uppercase tracking-[0.14em] text-[#2E2E2E]">
+                      <span className="inline-block rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase tracking-[0.12em] text-[#2E2E2E]">
                         {vendor.name}
                       </span>
-                      <p className="text-[10px] text-stone-200 line-clamp-1 mt-1 font-sans">
+                      <p className="text-[11px] text-stone-200 line-clamp-1 mt-1 font-sans">
                         {vendor.tagline}
                       </p>
                     </div>
@@ -1278,17 +1283,17 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
 
           {/* B. GRID 4 TOMBOL VENDOR */}
           <section className="px-4 py-4 sm:px-6 sm:py-5">
-            <div className="rounded-[22px] border border-[#E8DDD6] bg-[#F4EFEA] p-4 sm:p-5">
+            <div className="rounded-2xl border border-[#E8DDD6] bg-[#F4EFEA] p-4 sm:p-5">
               <div className="mb-3.5 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-[#6E856C]">
+                  <p className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#465B45]">
                     Pricelist Detail
                   </p>
-                  <h5 className="font-serif text-lg sm:text-xl font-black uppercase text-[#2E2E2E] mt-1">
+                  <h5 className="font-serif text-lg sm:text-xl font-bold uppercase text-[#2E2E2E] mt-1">
                     Vendor & Layanan
                   </h5>
                 </div>
-                <span className="rounded-full bg-white border border-[#EAE0D8] px-3 py-1 text-[10px] font-mono font-bold uppercase tracking-[0.12em] text-[#2E2E2E]">
+                <span className="rounded-full bg-white border border-[#EAE0D8] px-3 py-1 text-[10.5px] font-mono font-bold uppercase tracking-[0.1em] text-[#2E2E2E]">
                   {activeVendorsData.length} vendor
                 </span>
               </div>
@@ -1300,12 +1305,12 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                     key={vendor.id}
                     type="button"
                     onClick={() => handleOpenVendorPopup(vendor.id || vendor.name)}
-                    className="group flex min-h-24 sm:min-h-28 flex-col items-center justify-center rounded-xl border border-[#D8CEC7] bg-[#F7F4F1] p-3 text-center shadow-xs transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[#5C725A] hover:bg-white hover:shadow-md sm:rounded-2xl sm:p-6 active:scale-[0.98]"
+                    className="group flex min-h-24 sm:min-h-28 flex-col items-center justify-center rounded-xl border border-[#D8CEC7] bg-[#FDFBF7] p-3 text-center shadow-xs motion-card hover:border-[#465B45] hover:bg-white sm:rounded-2xl sm:p-6"
                   >
-                    <div className="font-serif text-lg sm:text-xl font-black uppercase leading-tight tracking-wide text-[#2E2E2E] group-hover:text-[#1d1d1d]">
+                    <div className="font-serif text-lg sm:text-xl font-bold uppercase leading-tight tracking-wide text-[#2E2E2E] group-hover:text-[#1d1d1d]">
                       {vendor.name}
                     </div>
-                    <span className="text-[10px] font-mono font-semibold text-[#6E856C] mt-1">
+                    <span className="text-[11px] font-mono font-semibold text-[#465B45] mt-1">
                       {(vendor.categories || []).length} Kategori Layanan
                     </span>
                   </button>
@@ -1322,25 +1327,29 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex w-full items-center justify-center gap-2 rounded-full border border-[#3A3A3A] bg-[#222222] px-4 py-2.5 text-xs font-serif font-black uppercase tracking-[0.12em] text-white shadow-md transition-all hover:bg-[#161616] hover:scale-[1.005] active:scale-[0.99] sm:gap-3 sm:px-5 sm:py-3 sm:text-sm"
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#3A3A3A] bg-[#222222] px-4 py-2.5 text-xs font-serif font-bold uppercase tracking-[0.12em] text-white shadow-md transition-colors hover:bg-[#161616] motion-press sm:gap-3 sm:px-5 sm:py-3 sm:text-sm"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Tutup & Kembali ke Beranda</span>
           </button>
         </div>
 
         {/* ========================================================================= */}
-        {/* POPUP DETAIL VENDOR (SESUAI SCREENSHOT PENGGUNA) */}
-        {/* DILENGKAPI ACCORDION BUKA-TUTUP SUB-PAKET DI SETIAP LAYANAN */}
+        {/* POPUP DETAIL VENDOR */}
         {/* ========================================================================= */}
         {currentPopupVendor && (
-          <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-xs animate-in fade-in duration-150">
-            <div className="relative flex max-h-[92vh] w-full max-w-lg flex-col rounded-2xl border border-[#E8DDD6] bg-white shadow-2xl overflow-hidden">
-              {/* Tombol Tutup X Popup (Melayang di pojok kanan atas, tetap terlihat saat scroll) */}
+          <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-3 sm:p-4 animate-modal-backdrop">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Detail vendor ${currentPopupVendor.name}`}
+              className="relative flex max-h-[92vh] w-full max-w-lg flex-col rounded-2xl border border-[#E8DDD6] bg-white shadow-2xl overflow-hidden animate-modal-panel"
+            >
+              {/* Tombol Tutup X Popup */}
               <button
                 type="button"
                 onClick={() => setActivePopupVendor(null)}
-                className="absolute right-3.5 top-3.5 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 backdrop-blur-md text-[#2E2E2E] border border-[#E8DDD6] hover:bg-[#F2E9E4] shadow-md transition-all active:scale-95 cursor-pointer"
+                className="absolute right-3 top-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#2E2E2E] border border-[#E8DDD6] hover:bg-[#F2E9E4] shadow-md transition-colors motion-press cursor-pointer"
                 aria-label="Tutup popup"
               >
                 <X className="h-4 w-4" />
@@ -1362,17 +1371,19 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                           images: currentPopupVendor.portfolioImages || []
                         });
                       }}
-                      className="group relative h-full w-auto shrink-0 snap-center rounded-xl overflow-hidden border border-[#E8DDD6] shadow-xs cursor-pointer transition-all hover:scale-[1.03] hover:border-[#5C725A] hover:shadow-md active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#5C725A]"
+                      className="group relative h-full w-auto shrink-0 snap-center rounded-xl overflow-hidden border border-[#E8DDD6] shadow-xs cursor-pointer transition-all hover:border-[#465B45] hover:shadow-md"
                       title="Klik untuk melihat foto lebih besar"
                     >
                       <img
                         src={image}
                         alt={`Portofolio ${currentPopupVendor.name} ${index + 1}`}
-                        className="h-full w-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                        width={240}
+                        height={240}
+                        className="h-full w-auto object-cover motion-img-zoom"
                       />
                       <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <span className="rounded-full bg-black/65 backdrop-blur-xs px-2 py-1 text-white shadow-md flex items-center gap-1 text-[9.5px] font-mono font-bold">
-                          <Eye className="w-3.5 h-3.5 text-[#A9BCA7]" />
+                        <span className="rounded-full bg-black/80 px-2.5 py-1 text-white shadow-md flex items-center gap-1 text-[10px] font-mono font-bold">
+                          <Eye className="w-3.5 h-3.5 text-[#A9BCA7]" aria-hidden="true" />
                           <span>Lihat Foto</span>
                         </span>
                       </div>
@@ -1508,8 +1519,8 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                                       />
                                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                                       <div className="absolute bottom-2 left-2 right-2 flex items-center justify-center pointer-events-none">
-                                        <span className="bg-[#2A2A2A]/85 backdrop-blur-xs text-white border border-white/20 px-2.5 py-0.5 rounded-full text-[9px] font-mono font-bold flex items-center gap-1 shadow-sm">
-                                          <Camera className="w-3 h-3 text-[#A9BCA7]" />
+                                        <span className="bg-[#2A2A2A]/90 text-white border border-white/20 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold flex items-center gap-1 shadow-sm">
+                                          <Camera className="w-3 h-3 text-[#A9BCA7]" aria-hidden="true" />
                                           <span>Hasil Portofolio {category.name}</span>
                                         </span>
                                       </div>
@@ -1521,11 +1532,11 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                               return (
                                 <div className="mb-3.5">
                                   <div className="flex items-center justify-between mb-1.5">
-                                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5C725A] flex items-center gap-1">
-                                      <Camera className="w-3 h-3" />
+                                    <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#465B45] flex items-center gap-1">
+                                      <Camera className="w-3 h-3" aria-hidden="true" />
                                       <span>Portofolio Hasil Rias {category.name} ({categoryImages.length} Foto)</span>
                                     </span>
-                                    <span className="text-[9px] text-stone-500 font-sans">Geser untuk melihat semua foto</span>
+                                    <span className="text-[10px] text-stone-600 font-sans">Geser untuk melihat semua foto</span>
                                   </div>
                                   <div className="h-36 sm:h-44 flex snap-x gap-2.5 overflow-x-auto pb-1.5 no-scrollbar">
                                     {categoryImages.map((image, catImgIdx) => (
@@ -1539,18 +1550,20 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                                             images: categoryImages
                                           });
                                         }}
-                                        className="group relative h-full w-auto shrink-0 snap-center rounded-xl overflow-hidden border border-[#E8DDD6] shadow-xs cursor-pointer transition-all hover:scale-[1.03] hover:border-[#5C725A] hover:shadow-md active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#5C725A]"
+                                        className="group relative h-full w-auto shrink-0 snap-center rounded-xl overflow-hidden border border-[#E8DDD6] shadow-xs cursor-pointer transition-all hover:border-[#465B45] hover:shadow-md"
                                         title="Klik untuk melihat foto lebih besar"
                                       >
                                         <img
                                           src={image}
                                           alt={`Portofolio ${category.name} ${catImgIdx + 1}`}
-                                          className="h-full w-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                                          width={240}
+                                          height={240}
+                                          className="h-full w-auto object-cover motion-img-zoom"
                                           loading="lazy"
                                         />
                                         <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                          <span className="rounded-full bg-black/65 backdrop-blur-xs px-2 py-1 text-white shadow-md flex items-center gap-1 text-[9px] font-mono font-bold">
-                                            <Eye className="w-3 h-3 text-[#A9BCA7]" />
+                                          <span className="rounded-full bg-black/80 px-2.5 py-1 text-white shadow-md flex items-center gap-1 text-[10px] font-mono font-bold">
+                                            <Eye className="w-3 h-3 text-[#A9BCA7]" aria-hidden="true" />
                                             <span>Lihat Foto</span>
                                           </span>
                                         </div>
@@ -1999,28 +2012,31 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
 
           return (
             <div
-              className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-sm animate-in fade-in duration-200"
+              className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-3 sm:p-4 animate-modal-backdrop"
               onClick={() => setPreviewKebayaModal(null)}
               role="presentation"
             >
               <div
-                className="relative flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-[#E8DDD6] bg-[#FDFBF7] shadow-2xl"
+                role="dialog"
+                aria-modal="true"
+                aria-label={`Preview kebaya warna ${colorInfo.name}`}
+                className="relative flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-[#E8DDD6] bg-[#FDFBF7] shadow-2xl animate-modal-panel"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Header Modal */}
                 <div className="flex items-center justify-between border-b border-[#E8DDD6] bg-[#FAF7F2] px-4 py-3">
                   <div className="min-w-0 pr-2">
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-[0.16em] text-[#5C725A] block">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#465B45] block">
                       Koleksi Kebaya {previewKebayaModal.vendorName || currentPopupVendor?.name || 'Studio'}
                     </span>
-                    <h5 className="truncate font-serif text-base font-black text-[#2E2E2E]">
+                    <h5 className="truncate font-serif text-base font-bold text-[#2E2E2E]">
                       Kebaya Warna: {colorInfo.name}
                     </h5>
                   </div>
                   <button
                     type="button"
                     onClick={() => setPreviewKebayaModal(null)}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EAE1DA] text-[#2E2E2E] hover:bg-[#DBD0C7] transition-colors"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#EAE1DA] text-[#2E2E2E] hover:bg-[#DBD0C7] transition-colors"
                     aria-label="Tutup preview"
                   >
                     <X className="h-4 w-4" />
@@ -2034,10 +2050,12 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                     <img
                       src={activePhotoUrl}
                       alt={`Contoh baju kebaya warna ${colorInfo.name} foto #${previewKebayaPhotoIdx + 1}`}
-                      className="h-72 sm:h-80 w-full object-cover object-top transition-all duration-300"
+                      width={600}
+                      height={750}
+                      className="h-72 sm:h-80 w-full object-cover object-top transition-opacity duration-200"
                     />
                     {/* Tag Badge */}
-                    <div className="absolute top-2.5 left-2.5 rounded-full bg-black/70 backdrop-blur-md px-2.5 py-1 text-[10px] font-mono font-bold text-white shadow-sm flex items-center gap-1.5">
+                    <div className="absolute top-2.5 left-2.5 rounded-full bg-black/80 px-2.5 py-1 text-[10px] font-mono font-bold text-white shadow-sm flex items-center gap-1.5">
                       <span
                         className="h-2 w-2 rounded-full"
                         style={{ backgroundColor: colorInfo.hex }}
@@ -2046,7 +2064,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                     </div>
 
                     {kebayaImages.length > 1 && (
-                      <div className="absolute bottom-2.5 right-2.5 rounded-full bg-black/60 backdrop-blur-md px-2.5 py-0.5 text-[9.5px] font-mono font-bold text-white shadow-xs">
+                      <div className="absolute bottom-2.5 right-2.5 rounded-full bg-black/80 px-2.5 py-0.5 text-[10px] font-mono font-bold text-white shadow-xs">
                         Foto {previewKebayaPhotoIdx + 1} / {kebayaImages.length}
                       </div>
                     )}
@@ -2059,7 +2077,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#2E2E2E]">
                           Pilihan Sudut / Contoh Foto ({kebayaImages.length}):
                         </span>
-                        <span className="text-[9px] font-sans text-stone-500">
+                        <span className="text-[10px] font-sans text-stone-600">
                           Klik foto untuk melihat
                         </span>
                       </div>
@@ -2072,20 +2090,22 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                               key={imgIdx}
                               type="button"
                               onClick={() => setPreviewKebayaPhotoIdx(imgIdx)}
-                              className={`group relative flex flex-col items-center gap-1 shrink-0 rounded-lg p-1 border-2 transition-all cursor-pointer ${
+                              className={`group relative flex flex-col items-center gap-1 shrink-0 rounded-lg p-1 border-2 transition-colors cursor-pointer ${
                                 isCurrent
-                                  ? 'border-[#5C725A] bg-[#EFF6EE] ring-1.5 ring-[#5C725A]'
-                                  : 'border-[#E2D8CF] bg-stone-50 hover:border-[#5C725A]/60'
+                                  ? 'border-[#465B45] bg-[#EFF6EE] ring-1 ring-[#465B45]'
+                                  : 'border-[#E2D8CF] bg-stone-50 hover:border-[#465B45]/60'
                               }`}
                             >
                               <div className="h-12 w-12 overflow-hidden rounded-md bg-stone-200">
                                 <img
                                   src={imgUrl}
                                   alt={`Contoh ${imgIdx + 1}`}
+                                  width={48}
+                                  height={48}
                                   className="h-full w-full object-cover"
                                 />
                               </div>
-                              <span className={`text-[8.5px] font-mono font-bold ${isCurrent ? 'text-[#14532D]' : 'text-stone-500'}`}>
+                              <span className={`text-[9.5px] font-mono font-bold ${isCurrent ? 'text-[#2D452B]' : 'text-stone-600'}`}>
                                 {slotLabel}
                               </span>
                             </button>
@@ -2098,15 +2118,15 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                   {/* Deskripsi & Karakter Warna */}
                   <div className="rounded-xl border border-[#E8DDD6] bg-white p-3 space-y-1.5 shadow-2xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-serif text-sm font-black text-[#2E2E2E]">
+                      <span className="font-serif text-sm font-bold text-[#2E2E2E]">
                         {previewKebayaModal.pkgName}
                       </span>
                       <button
                         type="button"
                         onClick={() => setIsSizeChartOpen(true)}
-                        className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#5C725A] cursor-pointer hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[#465B45] cursor-pointer hover:underline"
                       >
-                        <Ruler className="w-3 h-3" />
+                        <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Lihat Ukuran</span>
                       </button>
                     </div>
@@ -2115,15 +2135,15 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                     </p>
                     {vendorKebaya?.stock && (
                       <div className="pt-2 border-t border-[#EDE5DE]">
-                        <span className="text-[10px] font-mono font-bold text-[#2E2E2E] block mb-1">
+                        <span className="text-[10.5px] font-mono font-bold text-[#2E2E2E] block mb-1">
                           Ketersediaan Stok Ukuran:
                         </span>
                         <div className="flex flex-wrap gap-1">
                           {Object.entries(vendorKebaya.stock).map(([sz, qty]) => (
                             <span
                               key={sz}
-                              className={`px-2 py-0.5 rounded text-[9.5px] font-mono font-bold ${
-                                Number(qty) > 0 ? 'bg-[#5C725A]/15 text-[#5C725A] border border-[#5C725A]/30' : 'bg-stone-100 text-stone-400 line-through border border-stone-200'
+                              className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
+                                Number(qty) > 0 ? 'bg-[#EBF2EA] text-[#2D452B] border border-[#A9BCA7]/60' : 'bg-stone-100 text-stone-500 line-through border border-stone-200'
                               }`}
                             >
                               {sz}: {Number(qty) > 0 ? `${qty} pcs` : 'Habis'}
@@ -2137,7 +2157,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                   {/* Switcher Cepat Warna Lainnya */}
                   {previewKebayaModal.availableColors.length > 1 && (
                     <div>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#2E2E2E] block mb-2">
+                      <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#2E2E2E] block mb-2">
                         Pilih Warna Lain untuk Dilihat:
                       </span>
                       <div className="flex flex-wrap gap-2">
@@ -2158,16 +2178,18 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                                 );
                                 handleSelectKebayaColor(previewKebayaModal.pkgId, colorName);
                               }}
-                              className={`flex items-center gap-1.5 rounded-lg border p-1 text-xs font-sans font-semibold transition-all cursor-pointer ${
+                              className={`flex min-h-[38px] items-center gap-1.5 rounded-lg border p-1 text-xs font-sans font-semibold transition-colors cursor-pointer ${
                                 isActive
-                                  ? 'border-[#5C725A] bg-[#EFF6EE] ring-1.5 ring-[#5C725A] text-[#2E2E2E]'
-                                  : 'border-[#E2D8CF] bg-white text-stone-600 hover:border-[#5C725A]/60'
+                                  ? 'border-[#465B45] bg-[#EFF6EE] ring-1 ring-[#465B45] text-[#2E2E2E]'
+                                  : 'border-[#E2D8CF] bg-white text-stone-700 hover:border-[#465B45]/60'
                               }`}
                             >
                               <div className="h-6 w-6 overflow-hidden rounded border border-[#D9CEBF]">
                                 <img
                                   src={itemImg}
                                   alt={colorName}
+                                  width={24}
+                                  height={24}
                                   className="h-full w-full object-cover"
                                 />
                               </div>
@@ -2185,9 +2207,9 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsSizeChartOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#DCD3CB] bg-white px-3 py-2 text-[10px] font-mono font-bold text-[#2E2E2E] hover:bg-[#F2E9E4] transition-colors cursor-pointer"
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#DCD3CB] bg-white px-3.5 py-2 text-[11px] font-mono font-bold text-[#2E2E2E] hover:bg-[#F2E9E4] transition-colors cursor-pointer"
                   >
-                    <Ruler className="w-3.5 h-3.5 text-[#5C725A]" />
+                    <Ruler className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
                     <span>Tabel Ukuran</span>
                   </button>
 
@@ -2197,9 +2219,9 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                       handleSelectKebayaColor(previewKebayaModal.pkgId, activeColor);
                       setPreviewKebayaModal(null);
                     }}
-                    className="flex-1 rounded-full bg-[#5C725A] px-4 py-2 text-center text-xs font-serif font-black uppercase tracking-wider text-white shadow-xs hover:bg-[#4E624C] transition-colors cursor-pointer"
+                    className="flex-1 min-h-[42px] rounded-xl bg-[#465B45] px-4 py-2 text-center text-xs font-serif font-bold uppercase tracking-wider text-white shadow-xs hover:bg-[#3B4E3A] transition-colors motion-press cursor-pointer"
                   >
-                    Gunakan Warna {activeColor} ✓
+                    Gunakan Warna {activeColor}
                   </button>
                 </div>
               </div>
@@ -2221,17 +2243,14 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
             ? sizeChartCfg.infoItems
             : [
                 {
-                  icon: '👗',
                   title: 'Free Fitting Langsung di Ruang Ganti:',
                   text: 'Anda dapat mencoba dan fitting kebaya terlebih dahulu di Hamasa.Pict sebelum sesi foto dimulai untuk memastikan ukuran yang paling pas.'
                 },
                 {
-                  icon: '✨',
                   title: 'Karet Pinggang Fleksibel:',
                   text: 'Rok jarik batik menggunakan karet pinggang dan model span lilit modern sehingga fleksibel menyesuaikan bentuk tubuh.'
                 },
                 {
-                  icon: '🧕',
                   title: 'Kelengkapan Paket:',
                   text: 'Sudah termasuk manset dalaman / kemben serta inner jilbab dengan warna yang senada.'
                 }
@@ -2239,25 +2258,28 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
 
           return (
             <div
-              className="fixed inset-0 z-[95] flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-sm animate-in fade-in duration-200"
+              className="fixed inset-0 z-[95] flex items-center justify-center bg-black/80 p-3 sm:p-4 animate-modal-backdrop"
               onClick={() => setIsSizeChartOpen(false)}
               role="presentation"
             >
               <div
-                className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[#E8DDD6] bg-[#FDFBF7] shadow-2xl"
+                role="dialog"
+                aria-modal="true"
+                aria-label={chartTitle}
+                className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[#E8DDD6] bg-[#FDFBF7] shadow-2xl animate-modal-panel"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Header Modal */}
                 <div className="flex items-center justify-between border-b border-[#E8DDD6] bg-[#FAF7F2] px-4 py-3 sm:px-5 sm:py-3.5">
                   <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E8DDD6] bg-[#F2E9E4] text-[#5C725A]">
-                      <Ruler className="w-4 h-4" />
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E8DDD6] bg-[#F2E9E4] text-[#465B45]">
+                      <Ruler className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <div>
-                      <h5 className="font-serif text-base font-black uppercase text-[#2E2E2E]">
+                      <h5 className="font-serif text-base font-bold uppercase text-[#2E2E2E]">
                         {chartTitle}
                       </h5>
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#6E856C]">
+                      <span className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#465B45]">
                         {chartSubtitle}
                       </span>
                     </div>
@@ -2265,7 +2287,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsSizeChartOpen(false)}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EAE1DA] text-[#2E2E2E] hover:bg-[#DBD0C7] transition-colors cursor-pointer"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#EAE1DA] text-[#2E2E2E] hover:bg-[#DBD0C7] transition-colors cursor-pointer"
                     aria-label="Tutup tabel ukuran"
                   >
                     <X className="h-4 w-4" />
@@ -2278,7 +2300,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                   <div className="overflow-x-auto rounded-xl border border-[#E8DDD6] bg-white shadow-2xs">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="border-b border-[#E8DDD6] bg-[#FAF7F2] text-[10px] font-mono font-bold uppercase text-[#5C725A]">
+                        <tr className="border-b border-[#E8DDD6] bg-[#FAF7F2] text-[10.5px] font-mono font-bold uppercase text-[#465B45]">
                           <th className="py-2.5 px-3">Size</th>
                           <th className="py-2.5 px-3">Lingkar Dada (LD)</th>
                           <th className="py-2.5 px-3">Pinggang</th>
@@ -2289,7 +2311,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                       <tbody className="divide-y divide-[#F2ECE7] font-sans">
                         {chartRows.map((row: any) => (
                           <tr key={row.size} className="hover:bg-[#FAF8F5] transition-colors">
-                            <td className="py-2.5 px-3 font-mono font-black text-[#2E2E2E]">
+                            <td className="py-2.5 px-3 font-mono font-bold text-[#2E2E2E]">
                               <span className="inline-block rounded-md bg-[#2E2E2E] px-2 py-0.5 text-white text-[11px]">
                                 {row.size}
                               </span>
@@ -2297,7 +2319,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                             <td className="py-2.5 px-3 font-medium text-stone-700">{row.ld || row.bust}</td>
                             <td className="py-2.5 px-3 text-stone-600">{row.waist}</td>
                             <td className="py-2.5 px-3 text-stone-600">{row.length}</td>
-                            <td className="py-2.5 px-3 font-mono font-bold text-[#5C725A]">{row.weight}</td>
+                            <td className="py-2.5 px-3 font-mono font-bold text-[#465B45]">{row.weight}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -2308,7 +2330,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                   <div className="space-y-2 rounded-xl border border-[#E8DDD6] bg-[#FAF7F2] p-3.5 text-xs text-stone-700">
                     {infoItems.map((item: any, idx: number) => (
                       <div key={idx} className="flex items-start gap-2">
-                        <span className="text-base shrink-0">{item.icon || '✨'}</span>
+                        <Check className="w-4 h-4 text-[#465B45] shrink-0 mt-0.5" aria-hidden="true" />
                         <p>
                           <strong className="text-[#2E2E2E]">{item.title} </strong>
                           {item.text}
@@ -2323,7 +2345,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsSizeChartOpen(false)}
-                    className="rounded-full bg-[#2E2E2E] px-5 py-2 text-xs font-serif font-black uppercase tracking-wider text-white hover:bg-black transition-colors cursor-pointer"
+                    className="min-h-[42px] rounded-xl bg-[#2E2E2E] px-5 py-2 text-xs font-serif font-bold uppercase tracking-wider text-white hover:bg-black transition-colors cursor-pointer"
                   >
                     Tutup Panduan Ukuran
                   </button>
@@ -2336,18 +2358,21 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
         {/* Lightbox Preview Foto Portofolio Vendor & Kategori */}
         {previewPortfolioImg && (
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-2 sm:p-6 backdrop-blur-md animate-in fade-in duration-200"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Preview foto portofolio"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/92 p-2 sm:p-6 animate-modal-backdrop"
             onClick={() => setPreviewPortfolioImg(null)}
           >
             <div
-              className="relative max-w-3xl max-h-[92vh] flex flex-col items-center justify-center"
+              className="relative max-w-3xl max-h-[92vh] flex flex-col items-center justify-center animate-modal-panel"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Tombol Tutup X */}
               <button
                 type="button"
                 onClick={() => setPreviewPortfolioImg(null)}
-                className="absolute top-2 right-2 sm:-top-11 sm:right-0 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 hover:bg-black/90 text-white border border-white/20 transition-all cursor-pointer shadow-lg"
+                className="absolute top-2 right-2 sm:-top-12 sm:right-0 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/80 hover:bg-black text-white border border-white/25 transition-colors cursor-pointer shadow-lg"
                 aria-label="Tutup preview"
               >
                 <X className="w-5 h-5" />
@@ -2358,6 +2383,8 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                 <img
                   src={previewPortfolioImg}
                   alt="Preview Portofolio"
+                  width={900}
+                  height={1100}
                   className="max-h-[82vh] sm:max-h-[86vh] max-w-full w-auto object-contain select-none"
                 />
 
@@ -2385,7 +2412,7 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                       <button
                         type="button"
                         onClick={handlePrev}
-                        className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-black/60 hover:bg-black/90 text-white border border-white/20 transition-all cursor-pointer shadow-md active:scale-95"
+                        className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-black/80 hover:bg-black text-white border border-white/25 transition-colors cursor-pointer shadow-md motion-press"
                         aria-label="Foto sebelumnya"
                       >
                         <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -2393,14 +2420,14 @@ export const MUAPricelistModal: React.FC<MUAPricelistModalProps> = ({
                       <button
                         type="button"
                         onClick={handleNext}
-                        className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-black/60 hover:bg-black/90 text-white border border-white/20 transition-all cursor-pointer shadow-md active:scale-95"
+                        className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-black/80 hover:bg-black text-white border border-white/25 transition-colors cursor-pointer shadow-md motion-press"
                         aria-label="Foto selanjutnya"
                       >
                         <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
                       </button>
 
                       {/* Badge info foto */}
-                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/75 backdrop-blur-xs border border-white/20 px-3.5 py-1 text-[10px] font-mono font-bold text-white shadow-md flex items-center gap-1.5 pointer-events-none">
+                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/85 border border-white/20 px-3.5 py-1 text-[10.5px] font-mono font-bold text-white shadow-md flex items-center gap-1.5 pointer-events-none">
                         <span>{titleLabel}</span>
                         <span>•</span>
                         <span>{currentIndex + 1} / {imagesList.length}</span>

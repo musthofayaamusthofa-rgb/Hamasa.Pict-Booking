@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
+import { Receipt, ShoppingBag } from 'lucide-react';
 import { Header } from './components/Header';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { BranchSelectorModal, BranchSelectorLanding } from './components/BranchSelectorModal';
@@ -400,7 +401,7 @@ export default function App() {
   useMobileBackButton(activeTab !== 'katalog', () => setActiveTab('katalog'), 'main-tab');
 
   return (
-    <div className="min-h-screen bg-[#EFE8DD] text-[#2D2A26] font-libre flex flex-col selection:bg-[#8DA4B8] selection:text-white pb-20 md:pb-0">
+    <div className="min-h-screen bg-[#FDFBF7] text-[#3A3A3A] font-sans flex flex-col selection:bg-[#465B45] selection:text-white pb-20 md:pb-0">
       {/* Top Header */}
       <Header
         activeTab={activeTab}
@@ -416,17 +417,16 @@ export default function App() {
       <main className="flex-1 pb-2 sm:pb-8">
         <Suspense
           fallback={
-            <div className="min-h-[55vh] flex items-center justify-center p-8">
+            <div className="min-h-[55vh] flex items-center justify-center p-8" role="status" aria-live="polite">
               <div className="flex flex-col items-center gap-3 text-center">
-                <div className="w-8 h-8 rounded-full border-2 border-[#A9BCA7] border-t-[#3A3A3A] animate-spin" />
-                <span className="text-xs font-serif tracking-wider text-stone-500 uppercase">Memuat Hamasa.Pict...</span>
+                <div className="w-8 h-8 rounded-full border-2 border-[#A9BCA7] border-t-[#2A2A2A] animate-spin" aria-hidden="true" />
+                <span className="text-xs font-sans font-semibold text-[#57534E]">Memuat halaman Hamasa.Pict...</span>
               </div>
             </div>
           }
         >
         {(activeTab === 'katalog' || activeTab === 'pricelist-sheets') && (
           !hasEnteredBranch ? (
-            /* Gambar 1: Halaman Utama Pilih Lokasi Studio & Layanan Khusus */
             <BranchSelectorLanding
               selectedBranch={selectedBranch}
               onSelectBranch={handleSelectBranch}
@@ -442,7 +442,6 @@ export default function App() {
               }}
             />
           ) : (
-            /* Gambar 2: Menu Pricelist & Bio-Link Cabang Terpilih */
             <PricelistViewer
               selectedBranch={selectedBranch}
               initialTab={initialCatalogTab}
@@ -489,15 +488,14 @@ export default function App() {
         onOpenExtraCheckout={() => setIsExtraCheckoutOpen(true)}
       />
 
-      {/* Lazy-Loaded Modals (masing-masing punya Suspense terisolasi & overlay loading agar transisi selalu mulus) */}
       {/* Disclaimer Agreement Modal */}
       {isDisclaimerModalOpen && (
         <Suspense
           fallback={
-            <div className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-              <div className="bg-white rounded-2xl px-6 py-4 border border-[#E8DDD6] shadow-xl flex items-center gap-3">
-                <div className="w-5 h-5 rounded-full border-2 border-[#A9BCA7] border-t-[#3A3A3A] animate-spin" />
-                <span className="text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider">Membuka Ketentuan...</span>
+            <div className="fixed inset-0 z-[60] bg-black/55 flex items-center justify-center p-4" role="status" aria-live="polite">
+              <div className="bg-white rounded-2xl px-6 py-4 border border-[#E5D9D1] shadow-xl flex items-center gap-3">
+                <div className="w-5 h-5 rounded-full border-2 border-[#A9BCA7] border-t-[#2A2A2A] animate-spin" aria-hidden="true" />
+                <span className="text-xs font-sans font-bold text-[#2A2A2A]">Membuka ketentuan studio...</span>
               </div>
             </div>
           }
@@ -517,12 +515,12 @@ export default function App() {
       {isBookingOpen && (
         <Suspense
           fallback={
-            <div className="fixed inset-0 z-[65] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="bg-white rounded-2xl px-6 py-5 border border-[#E8DDD6] shadow-2xl flex items-center gap-3.5">
-                <div className="w-6 h-6 rounded-full border-2 border-[#A9BCA7] border-t-[#3A3A3A] animate-spin shrink-0" />
+            <div className="fixed inset-0 z-[65] bg-black/65 flex items-center justify-center p-4" role="status" aria-live="polite">
+              <div className="bg-white rounded-2xl px-6 py-5 border border-[#E5D9D1] shadow-2xl flex items-center gap-3.5">
+                <div className="w-6 h-6 rounded-full border-2 border-[#A9BCA7] border-t-[#2A2A2A] animate-spin shrink-0" aria-hidden="true" />
                 <div>
-                  <div className="text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider">Membuka Form Reservasi...</div>
-                  <div className="text-[11px] font-sans text-stone-500">Menyiapkan jadwal &amp; kalkulator booking</div>
+                  <div className="text-xs font-serif font-bold text-[#2A2A2A]">Membuka form reservasi...</div>
+                  <div className="text-xs font-sans text-[#57534E]">Menyiapkan jadwal &amp; kalkulator booking</div>
                 </div>
               </div>
             </div>
@@ -545,7 +543,7 @@ export default function App() {
         </Suspense>
       )}
 
-      {/* Branch Selector Modal (Popup inside Booking Calculator or Header) */}
+      {/* Branch Selector Modal */}
       <BranchSelectorModal
         isOpen={isBranchModalOpen}
         selectedBranch={selectedBranch}
@@ -595,19 +593,17 @@ export default function App() {
         </Suspense>
       )}
 
-      {/* Tombol Akses Cepat E-Invoice Tersimpan (otomatis muncul jika perangkat memiliki riwayat booking, tahan refresh) */}
+      {/* Quick Access Saved E-Invoice */}
       {savedInvoiceCount > 0 && !isBookingOpen && !isExtraCheckoutOpen && !isBeautyModalOpen && !isInvoiceHistoryOpen && (
         <button
           type="button"
           onClick={() => setIsInvoiceHistoryOpen(true)}
-          className="fixed bottom-[76px] left-3 md:bottom-5 md:left-5 z-[84] inline-flex items-center gap-2 rounded-full bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white border border-[#A9BCA7]/50 px-3.5 py-2.5 shadow-[0_14px_32px_rgba(0,0,0,0.28)] transition-all active:scale-95 cursor-pointer"
-          aria-label="Lihat E-Invoice Booking Saya"
+          className="fixed bottom-[78px] left-3 md:bottom-5 md:left-5 z-[84] inline-flex min-h-[44px] items-center gap-2.5 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white border border-[#A9BCA7]/40 px-3.5 py-2.5 shadow-lg motion-press"
+          aria-label={`Lihat E-Invoice booking tersimpan (${savedInvoiceCount})`}
         >
-          <span className="w-6 h-6 rounded-full bg-[#A9BCA7]/20 text-[#A9BCA7] flex items-center justify-center text-xs shrink-0">
-            🧾
-          </span>
-          <span className="text-[11px] font-serif font-bold tracking-wide whitespace-nowrap">
-            E-Invoice Saya ({savedInvoiceCount})
+          <Receipt className="w-4 h-4 text-[#A9BCA7] shrink-0" aria-hidden="true" />
+          <span className="text-xs font-sans font-bold whitespace-nowrap">
+            E-Invoice ({savedInvoiceCount})
           </span>
         </button>
       )}
@@ -616,14 +612,12 @@ export default function App() {
         <button
           type="button"
           onClick={() => setIsExtraCheckoutOpen(true)}
-          className="hidden md:flex fixed bottom-5 right-5 z-[85] items-center gap-3 rounded-full bg-[#2D2D2D] px-4 py-3 text-white shadow-[0_18px_40px_rgba(0,0,0,0.26)] transition hover:bg-[#1e1e1e]"
-          aria-label="Lihat keranjang tambahan"
+          className="hidden md:flex fixed bottom-5 right-5 z-[85] min-h-[46px] items-center gap-2.5 rounded-xl bg-[#2A2A2A] px-4 py-2.5 text-white border border-[#A9BCA7]/40 shadow-lg hover:bg-[#1E1E1E] motion-press"
+          aria-label={`Lihat keranjang tambahan (${extraCartCount} item)`}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[#A9BCA7]">
-            🛒
-          </span>
-          <span className="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.18em]">
-            {extraCartCount} item
+          <ShoppingBag className="w-4 h-4 text-[#A9BCA7] shrink-0" aria-hidden="true" />
+          <span className="text-xs font-sans font-bold">
+            Keranjang ({extraCartCount})
           </span>
         </button>
       )}

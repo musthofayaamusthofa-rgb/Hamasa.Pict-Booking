@@ -3,7 +3,7 @@ img {
 }
 
 /* ============================================================
- * LOCAL FONTS: Century Gothic & Book Antiqua (from D:\FONT)
+ * LOCAL FONTS: Century Gothic & Book Antiqua
  * ============================================================ */
 @font-face {
   font-family: 'Century Gothic';
@@ -56,40 +56,50 @@ img {
 }
 
 :root {
-  /* Hamasa.Pict Luxury Color Palette */
+  /* Official 4-Color Palette (Dusty Sage, Champagne, Ivory, Charcoal) + WCAG AA Accessible Shades */
   --studio-sage: #A9BCA7;
-  --studio-sage-dark: #6E856C;
-  --studio-sage-light: #EBF2EA;
-  --studio-sage-subtle: #F2F7F1;
-  
+  --studio-sage-dark: #465B45;
+  --studio-sage-hover: #3B4E3A;
+  --studio-sage-light: #EDF3EC;
+  --studio-sage-subtle: #F4F8F3;
+
   --studio-champagne: #F2E9E4;
   --studio-champagne-dark: #DFCFC5;
-  --studio-champagne-border: #E8DDD6;
-  
+  --studio-champagne-border: #E5D9D1;
+
   --studio-ivory: #FDFBF7;
   --studio-ivory-card: #FFFFFF;
-  --studio-ivory-subtle: #F6F3EC;
-  
+  --studio-ivory-subtle: #F7F3EC;
+
   --studio-charcoal: #3A3A3A;
   --studio-charcoal-dark: #2A2A2A;
   --studio-charcoal-deep: #1E1E1E;
-  --studio-charcoal-muted: #666666;
-  --studio-charcoal-subtle: #888888;
+  --studio-charcoal-muted: #57534E;
+  --studio-charcoal-subtle: #66625E;
 
   --studio-primary: #A9BCA7;
-  --studio-primary-dark: #6E856C;
-  --studio-primary-light: #EBF2EA;
+  --studio-primary-dark: #465B45;
+  --studio-primary-light: #EDF3EC;
   --studio-secondary: #F2E9E4;
   --studio-secondary-dark: #DFCFC5;
   --studio-secondary-light: #FAF6F3;
   --studio-dark: #3A3A3A;
   --studio-body: #3A3A3A;
-  --studio-subtle: #666666;
+  --studio-subtle: #57534E;
   --studio-bg: #FDFBF7;
   --studio-bg-card: #FFFFFF;
-  --studio-border: #E8DDD6;
+  --studio-border: #E5D9D1;
 
-  /* Typography: Century Gothic (Sans & Body) & Book Antiqua (Serif & Headings) */
+  /* Motion Design System (Emil Kowalski Philosophy: GPU-composited, ease-out, responsive) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 130ms;
+  --dur-ui: 200ms;
+  --dur-modal: 280ms;
+  --dur-reveal: 520ms;
+
+  /* Typography */
   --font-century:   'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
   --font-sans:      'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
   --font-body:      'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
@@ -105,9 +115,6 @@ img {
   --font-libre:     'Book Antiqua', Palatino, 'Palatino Linotype', Georgia, serif;
 }
 
-/* ============================================================
- * FONT UTILITY OVERRIDES (Book Antiqua for Headings/Serif, Century Gothic for Body/Sans)
- * ============================================================ */
 .font-antiqua,
 .font-heading,
 .font-serif,
@@ -126,20 +133,6 @@ img {
   font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif !important;
 }
 
-.gold-gradient-text {
-  background: linear-gradient(135deg, #6E856C 0%, #A9BCA7 50%, #3A3A3A 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.glass-card-luxury {
-  background: rgba(253, 251, 247, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(232, 221, 214, 0.9);
-  box-shadow: 0 10px 30px -5px rgba(58, 58, 58, 0.05);
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -153,11 +146,11 @@ img {
   body {
     font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
     background-color: var(--studio-bg);
+    color: var(--studio-body);
     line-height: 1.6;
     overflow-x: clip;
   }
 
-  /* Book Antiqua Editorial Luxury Headings */
   h1,
   h2,
   h3,
@@ -166,10 +159,44 @@ img {
   h6 {
     font-family: 'Book Antiqua', Palatino, 'Palatino Linotype', Georgia, serif;
     color: var(--studio-dark);
-    letter-spacing: 0.02em;
+    letter-spacing: 0.015em;
   }
 
-  /* Transparent track & auto-hiding thumb */
+  /* Accessible interaction affordances (R-39) */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']),
+  [role='switch']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  /* High-contrast keyboard focus indicator across all controls (R-32) */
+  a[href]:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--studio-sage-dark) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Auto-hiding subtle scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -182,18 +209,18 @@ img {
   ::-webkit-scrollbar-thumb {
     background: transparent;
     border-radius: 9999px;
-    transition: background-color 0.3s ease, opacity 0.3s ease;
+    transition: background-color 0.3s var(--ease-out);
   }
 
   html.is-scrolling ::-webkit-scrollbar-thumb,
   body.is-scrolling ::-webkit-scrollbar-thumb,
   .is-scrolling::-webkit-scrollbar-thumb,
   *:hover::-webkit-scrollbar-thumb {
-    background: rgba(169, 188, 167, 0.6);
+    background: rgba(169, 188, 167, 0.65);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(110, 133, 108, 0.9) !important;
+    background: rgba(70, 91, 69, 0.9) !important;
   }
 
   html,
@@ -201,14 +228,13 @@ img {
   * {
     scrollbar-width: thin;
     scrollbar-color: transparent transparent;
-    transition: scrollbar-color 0.3s ease;
   }
 
   html.is-scrolling,
   body.is-scrolling,
   *.is-scrolling,
   *:hover {
-    scrollbar-color: rgba(169, 188, 167, 0.6) transparent;
+    scrollbar-color: rgba(169, 188, 167, 0.65) transparent;
   }
 }
 
@@ -222,42 +248,119 @@ img {
   scrollbar-width: none !important;
 }
 
-/* Edge fade mask for horizontal scrollable areas */
 .scroll-mask-x {
   mask-image: linear-gradient(to right, transparent 0%, black 16px, black calc(100% - 16px), transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 16px, black calc(100% - 16px), transparent 100%);
 }
 
-/* Glass header with transparent dynamic scroll effect */
-.glass-header {
-  background: rgba(253, 251, 247, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* Editorial Motion Primitives (GPU-composited transform & opacity only) */
+.motion-reveal {
+  transition-property: transform, opacity;
+  transition-duration: var(--dur-reveal);
+  transition-timing-function: var(--ease-out);
 }
 
-.glass-header-scrolled {
-  background: rgba(253, 251, 247, 0.98);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 4px 20px -2px rgba(58, 58, 58, 0.06);
+.motion-reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
 }
 
-/* Custom animation keyframes */
+.motion-reveal-hidden-md {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+.motion-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.motion-press {
+  transition-property: transform, background-color, border-color, color, box-shadow;
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease-out);
+}
+
+.motion-press:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.motion-card {
+  transition-property: transform, border-color, box-shadow, background-color;
+  transition-duration: var(--dur-ui);
+  transition-timing-function: var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-card:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .motion-img-zoom {
+    transition: transform 520ms var(--ease-out);
+  }
+
+  .group:hover .motion-img-zoom {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroSlideIn {
+  from {
+    opacity: 0.35;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translate3d(0, 6px, 0);
   }
-
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
+.animate-modal-panel {
+  animation: modalPanelIn var(--dur-modal) var(--ease-out) both;
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropIn 200ms var(--ease-out) both;
+}
+
+.animate-hero-slide {
+  animation: heroSlideIn 580ms var(--ease-out) both;
+}
+
 .animate-fade-in {
-  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 240ms var(--ease-out) both;
 }
 
 /* Safe area bottom padding for modern mobile devices */
@@ -265,7 +368,7 @@ img {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
-/* Seamless running-text announcement marquee (iklan berjalan halus) */
+/* Running-text announcement marquee with pause control */
 @keyframes hamasaMarquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -287,14 +390,46 @@ img {
   display: inline-flex;
   align-items: center;
   width: max-content;
-  will-change: transform;
-  animation: hamasaMarquee 22s linear infinite;
+  animation: hamasaMarquee 26s linear infinite;
 }
 
 .hamasa-marquee-track-desktop {
-  animation-duration: 18s;
+  animation-duration: 22s;
 }
 
-.hamasa-marquee-wrap:hover .hamasa-marquee-track {
+.hamasa-marquee-wrap:hover .hamasa-marquee-track,
+.hamasa-marquee-paused .hamasa-marquee-track {
   animation-play-state: paused;
+}
+
+/* Respect user motion preferences globally (R-39 & Emil Kowalski animate skill) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .motion-reveal,
+  .motion-reveal-hidden,
+  .motion-reveal-hidden-md {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: opacity 150ms ease !important;
+  }
+
+  .motion-card:hover,
+  .motion-press:active,
+  .group:hover .motion-img-zoom {
+    transform: none !important;
+  }
+
+  .animate-modal-panel,
+  .animate-hero-slide,
+  .animate-fade-in {
+    animation-name: modalBackdropIn !important;
+    animation-duration: 150ms !important;
+  }
+
+  .hamasa-marquee-track {
+    animation: none !important;
+  }
 }

@@ -34,6 +34,7 @@ import {
 } from '../utils/studioConfigManager';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { StudioBranch } from '../types';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 import {
   PACKAGES,
   BACKDROPS,
@@ -2230,8 +2231,8 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
   const activeSelfStudioGroups = useMemo(() => getActiveSelfStudioSubPackages(studioConfig, SELF_STUDIO_SUB_PACKAGES), [studioConfig]);
   const activeAddOnsList = useMemo(() => getActiveAddOns(studioConfig, ADD_ONS), [studioConfig]);
 
-  // Integrasi tombol Back fisik / Swipe Back HP (Native PWA Experience)
   useMobileBackButton(isOpen, onClose, 'booking-modal');
+  useEscapeKey(isOpen, onClose);
 
   const [step, setStep] = useState<number>(1);
   const modalBodyRef = useRef<HTMLDivElement>(null);
@@ -3878,7 +3879,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
     }
 
     if (hasOutdoorSession && isOutdoorLeadTimeViolated) {
-      alert(`⚠️ Booking jadwal Outdoor tidak bisa dadakan — wajib minimal 2 hari sebelum hari H (H-2), mulai ${formatIndonesianDate(minOutdoorBookingDate)}.`);
+      alert(`Booking jadwal Outdoor tidak bisa dadakan, wajib minimal 2 hari sebelum hari H (H-2), mulai ${formatIndonesianDate(minOutdoorBookingDate)}.`);
       setBookingDate(minOutdoorBookingDate);
       goToStep(1);
       return;
@@ -3909,7 +3910,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
         const bdAvail = getBackdropAvailability(bdId);
         if (!bdAvail.isAvailable) {
           const bdName = availableBackdrops.find(b => b.id === bdId)?.name || BACKDROPS.find(b => b.id === bdId)?.name || 'Background';
-          alert(`⚠️ ${bdName} tidak tersedia: ${bdAvail.reason || 'bentrok dengan jadwal studio.'}`);
+          alert(`${bdName} tidak tersedia: ${bdAvail.reason || 'bentrok dengan jadwal studio.'}`);
           goToStep(1);
           return;
         }
@@ -3917,7 +3918,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
     }
 
     if (!customerName.trim()) {
-      alert('⚠️ Mohon masukkan Nama Pemesan terlebih dahulu.');
+      alert('Mohon masukkan Nama Pemesan terlebih dahulu.');
       return;
     }
 
@@ -3927,20 +3928,20 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       if (!finalPromoCheck.valid) {
         setAppliedPromo(null);
         setPromoError(finalPromoCheck.error || `Kode promo '${appliedPromo.code}' tidak berlaku untuk jadwal/paket ini.`);
-        alert(`⚠️ ${finalPromoCheck.error || `Kode promo '${appliedPromo.code}' tidak berlaku untuk jadwal/paket ini.`}`);
+        alert(`${finalPromoCheck.error || `Kode promo '${appliedPromo.code}' tidak berlaku untuk jadwal/paket ini.`}`);
         return;
       }
     }
     if (!customerPhone.trim()) {
-      alert('⚠️ Mohon masukkan Nomor WhatsApp aktif terlebih dahulu.');
+      alert('Mohon masukkan Nomor WhatsApp aktif terlebih dahulu.');
       return;
     }
     if (allowSocialUpload === null) {
-      alert('⚠️ Mohon pilih izin publikasi foto terlebih dahulu.');
+      alert('Mohon pilih izin publikasi foto terlebih dahulu.');
       return;
     }
     if (hasOutdoorSession && isOutdoorLeadTimeViolated) {
-      alert(`⚠️ Booking jadwal Outdoor tidak bisa dadakan — wajib minimal 2 hari sebelum hari H (H-2), mulai ${formatIndonesianDate(minOutdoorBookingDate)}.`);
+      alert(`Booking jadwal Outdoor tidak bisa dadakan, wajib minimal 2 hari sebelum hari H (H-2), mulai ${formatIndonesianDate(minOutdoorBookingDate)}.`);
       setBookingDate(minOutdoorBookingDate);
       goToStep(1);
       return;
@@ -4400,31 +4401,37 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
   return (
     <>
-      <div className="fixed inset-0 z-[65] bg-black/80 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4 md:p-6 overflow-y-auto animate-in fade-in duration-200">
-        <div className="bg-[#FDFBF7] max-w-3xl w-full border-x-0 sm:border sm:border-[#E8DDD6] rounded-none sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-screen sm:max-h-[94vh] my-auto relative text-left">
+      <div className="fixed inset-0 z-[65] bg-black/80 flex items-center justify-center p-0 sm:p-4 md:p-6 overflow-y-auto animate-modal-backdrop">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Formulir reservasi jadwal Hamasa.Pict"
+          className="bg-[#FDFBF7] max-w-3xl w-full border-x-0 sm:border sm:border-[#E8DDD6] rounded-none sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-screen sm:max-h-[94vh] my-auto relative text-left animate-modal-panel"
+        >
 
           {/* Modal Header */}
           <div className="bg-[#2A2A2A] text-white px-4 py-3.5 sm:p-5 flex items-center justify-between shrink-0 border-b border-[#3A3A3A]">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#3A3A3A] border border-[#5A5A5A] flex items-center justify-center text-[#A9BCA7] shrink-0 shadow-xs">
-                <Calculator className="w-4.5 h-4.5 sm:w-5 sm:h-5 stroke-[1.8]" />
+                <Calculator className="w-4.5 h-4.5 sm:w-5 sm:h-5 stroke-[1.8]" aria-hidden="true" />
               </div>
               <div className="min-w-0">
                 <h3 className="font-serif font-bold text-sm sm:text-base md:text-lg text-white uppercase tracking-wider leading-tight truncate">
                   RESERVASI JADWAL
                 </h3>
-                <p className="text-[10.5px] sm:text-xs text-stone-300 font-sans tracking-wide truncate">
+                <p className="text-[11px] sm:text-xs text-stone-300 font-sans tracking-wide truncate">
                   <span className="sm:hidden">Konfirmasi Otomatis via WhatsApp</span>
                   <span className="hidden sm:inline">Hamasa.Pict • Konfirmasi Cepat &amp; Otomatis via WhatsApp</span>
                 </p>
               </div>
             </div>
             <button
+              type="button"
               onClick={onClose}
-              aria-label="Close modal"
-              className="w-9 h-9 rounded-xl bg-[#3A3A3A] hover:bg-[#4A4A4A] text-stone-300 hover:text-white flex items-center justify-center border border-[#5A5A5A] transition-colors cursor-pointer shrink-0"
+              aria-label="Tutup formulir reservasi"
+              className="w-11 h-11 rounded-xl bg-[#3A3A3A] hover:bg-[#4A4A4A] text-stone-200 hover:text-white flex items-center justify-center border border-[#5A5A5A] transition-colors cursor-pointer shrink-0"
             >
-              <X className="w-4.5 h-4.5 stroke-[2]" />
+              <X className="w-5 h-5 stroke-[2]" />
             </button>
           </div>
 
@@ -4432,41 +4439,44 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
           <div className="bg-white border-b border-[#E8DDD6] px-3 py-2.5 sm:px-6 sm:py-3 text-[11px] sm:text-xs font-serif uppercase tracking-wider shrink-0">
             <div className="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-2 w-full">
               <button
+                type="button"
                 onClick={() => goToStep(1)}
-                className={`px-2 py-2 sm:px-3.5 sm:py-1.5 rounded-xl sm:rounded-full flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-all border ${step === 1
+                className={`min-h-[40px] px-2 py-2 sm:px-3.5 sm:py-1.5 rounded-xl sm:rounded-full flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors border ${step === 1
                   ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-xs font-bold'
-                  : 'bg-[#FAF8F5] sm:bg-white text-stone-600 border-[#E8DDD6] hover:border-[#3A3A3A]'
+                  : 'bg-[#FAF8F5] sm:bg-white text-stone-700 border-[#E8DDD6] hover:border-[#3A3A3A]'
                   }`}
               >
-                <span className={`text-[10.5px] sm:text-[11px] font-bold ${step === 1 ? 'text-[#A9BCA7]' : 'text-stone-500'}`}>1.</span>
+                <span className={`text-[11px] font-bold ${step === 1 ? 'text-[#A9BCA7]' : 'text-stone-500'}`}>1.</span>
                 <span className="sm:hidden truncate">Paket</span>
                 <span className="hidden sm:inline">Paket &amp; Jadwal</span>
               </button>
 
-              <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-stone-400 shrink-0" />
+              <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-stone-400 shrink-0" aria-hidden="true" />
 
               <button
+                type="button"
                 onClick={() => goToStepSafely(2)}
-                className={`px-2 py-2 sm:px-3.5 sm:py-1.5 rounded-xl sm:rounded-full flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-all border ${step === 2
+                className={`min-h-[40px] px-2 py-2 sm:px-3.5 sm:py-1.5 rounded-xl sm:rounded-full flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors border ${step === 2
                   ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-xs font-bold'
-                  : 'bg-[#FAF8F5] sm:bg-white text-stone-600 border-[#E8DDD6] hover:border-[#3A3A3A]'
+                  : 'bg-[#FAF8F5] sm:bg-white text-stone-700 border-[#E8DDD6] hover:border-[#3A3A3A]'
                   }`}
               >
-                <span className={`text-[10.5px] sm:text-[11px] font-bold ${step === 2 ? 'text-[#A9BCA7]' : 'text-stone-500'}`}>2.</span>
+                <span className={`text-[11px] font-bold ${step === 2 ? 'text-[#A9BCA7]' : 'text-stone-500'}`}>2.</span>
                 <span className="sm:hidden truncate">Add-Ons</span>
                 <span className="hidden sm:inline">Add-Ons &amp; Diskon</span>
               </button>
 
-              <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-stone-400 shrink-0" />
+              <ChevronRight className="hidden sm:block w-3.5 h-3.5 text-stone-400 shrink-0" aria-hidden="true" />
 
               <button
+                type="button"
                 onClick={() => goToStepSafely(3)}
-                className={`px-2 py-2 sm:px-3.5 sm:py-1.5 rounded-xl sm:rounded-full flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-all border ${step === 3
+                className={`min-h-[40px] px-2 py-2 sm:px-3.5 sm:py-1.5 rounded-xl sm:rounded-full flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors border ${step === 3
                   ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-xs font-bold'
-                  : 'bg-[#FAF8F5] sm:bg-white text-stone-600 border-[#E8DDD6] hover:border-[#3A3A3A]'
+                  : 'bg-[#FAF8F5] sm:bg-white text-stone-700 border-[#E8DDD6] hover:border-[#3A3A3A]'
                   }`}
               >
-                <span className={`text-[10.5px] sm:text-[11px] font-bold ${step === 3 ? 'text-[#A9BCA7]' : 'text-stone-500'}`}>3.</span>
+                <span className={`text-[11px] font-bold ${step === 3 ? 'text-[#A9BCA7]' : 'text-stone-500'}`}>3.</span>
                 <span className="sm:hidden truncate">Bayar</span>
                 <span className="hidden sm:inline">Data &amp; Pembayaran</span>
               </button>
@@ -4484,14 +4494,14 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                 <div className="bg-white border border-[#E8DDD6] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 shadow-sm">
                   <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FDFBF7] border border-[#E8DDD6] text-[#3A3A3A] flex items-center justify-center shrink-0 shadow-2xs">
-                      <MapPin className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#6E856C] stroke-[1.8]" />
+                      <MapPin className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#465B45] stroke-[1.8]" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[9px] sm:text-[9.5px] font-serif font-bold text-stone-500 uppercase tracking-widest">
+                      <div className="text-[10px] font-serif font-bold text-stone-600 uppercase tracking-widest">
                         LOKASI STUDIO AKTIF:
                       </div>
                       <div className="text-xs sm:text-sm font-serif font-bold text-[#3A3A3A] truncate">
-                        {currentBranchInfo.name}
+                        {(currentBranchInfo.name || '').replace(/\s*—\s*/g, ' ')}
                       </div>
                     </div>
                   </div>
@@ -4504,7 +4514,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                         onClick={() => {
                           if (onSelectBranch) onSelectBranch(b.id);
                         }}
-                        className={`px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl text-[10px] sm:text-[11px] font-serif font-bold uppercase tracking-wider transition-all cursor-pointer border text-center flex items-center justify-center truncate ${selectedBranch === b.id
+                        className={`min-h-[40px] px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl text-[11px] font-serif font-bold uppercase tracking-wider transition-colors cursor-pointer border text-center flex items-center justify-center truncate ${selectedBranch === b.id
                           ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-xs'
                           : 'bg-[#F2E9E4]/60 text-stone-700 border-[#E8DDD6] hover:border-[#3A3A3A]'
                           }`}
@@ -4517,12 +4527,13 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
                 {/* 1. Pilih Paket Utama */}
                 <div>
-                  <label className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider mb-2">
+                  <label htmlFor="booking-selfstudio-cat" className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider mb-2">
                     1. PILIH PAKET {isSelfStudio ? 'SELFSTUDIO' : isWeddingPackage ? 'WEDDING & PREWEDDING' : isEventDocPackage ? 'EVENT DOKUMENTASI' : 'STUDIO FOTO'}:
                   </label>
                   {isSelfStudio ? (
                     <div className="space-y-2.5">
                       <select
+                        id="booking-selfstudio-cat"
                         value={selfStudioCategory}
                         onChange={(e) => {
                           const nextCategory = activeSelfStudioGroups.find(group => group.category === e.target.value) || activeSelfStudioGroups[0] || SELF_STUDIO_SUB_PACKAGES[0];
@@ -4531,7 +4542,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           setSelfStudioSubPackage(nextOption.id);
                           setSelectedPackageId(nextOption.id);
                         }}
-                        className="w-full min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs font-semibold text-[#3A3A3A] bg-white focus:outline-none focus:border-[#3A3A3A] transition-colors"
+                        className="w-full min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs font-semibold text-[#3A3A3A] bg-white transition-colors"
                       >
                         {activeSelfStudioGroups.map(group => (
                           <option key={group.category} value={group.category}>{group.category}</option>
@@ -4549,16 +4560,16 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                                 setSelfStudioSubPackage(option.id);
                                 setSelectedPackageId(option.id);
                               }}
-                              className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${isSelected
+                              className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${isSelected
                                 ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-xs ring-1 ring-[#3A3A3A]'
-                                : 'bg-white text-[#3A3A3A] border-[#E8DDD6] hover:border-[#6E856C]'
+                                : 'bg-white text-[#3A3A3A] border-[#E8DDD6] hover:border-[#465B45]'
                                 }`}
                             >
                               <div className="flex items-start justify-between gap-2">
                                 <span className="font-serif font-bold text-xs uppercase tracking-wide">{option.name}</span>
                                 {isSelected && <Check className="w-3.5 h-3.5 text-[#A9BCA7] shrink-0" />}
                               </div>
-                              <div className={`mt-1 text-[11px] ${isSelected ? 'text-[#A9BCA7]' : 'text-stone-500'}`}>
+                              <div className={`mt-1 text-[11px] ${isSelected ? 'text-[#A9BCA7]' : 'text-stone-600'}`}>
                                 {option.durationMinutes} menit | Rp {option.price.toLocaleString('id-ID')}
                               </div>
                             </button>
@@ -4578,7 +4589,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                       >
                         {filteredPackages.map((pkg) => (
                           <option key={pkg.id} value={pkg.id}>
-                            {pkg.name} — Rp {pkg.price.toLocaleString('id-ID')} ({pkg.durationMinutes} Min)
+                            {pkg.name} | Rp {pkg.price.toLocaleString('id-ID')} ({pkg.durationMinutes} Min)
                           </option>
                         ))}
                       </select>
@@ -4610,7 +4621,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                               >
                                 {currentPackagePastelTheme.categoryLabel}
                               </span>
-                              <span className="text-[11px] font-medium text-stone-500 font-century">
+                              <span className="text-[11px] font-medium text-stone-600 font-century">
                                 {formatDurationLabel(currentPackage.durationMinutes)}{(isWeddingPackage || isEventDocPackage) ? ' • Tim Profesional' : ` • ${currentPackage.includedPeople} Orang`}
                               </span>
                             </div>
@@ -4622,7 +4633,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
                         <div className="flex items-center gap-2.5 shrink-0">
                           <div className="text-right">
-                            <span className="text-[10px] uppercase font-bold text-stone-400 block font-century">Biaya</span>
+                            <span className="text-[10px] uppercase font-bold text-stone-500 block font-century">Biaya</span>
                             <span className="font-serif font-bold text-sm sm:text-base text-[#3A3A3A]">
                               Rp {currentPackage.price.toLocaleString('id-ID')}
                             </span>
@@ -4639,26 +4650,28 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
                       {/* Popover Dropdown with Category Tabs & Pastel Cards */}
                       {isPackageDropdownOpen && (
-                        <div className="absolute top-[calc(100%+8px)] left-0 right-0 z-50 bg-[#FCFAF7] border border-[#E8DDD6] rounded-2xl shadow-2xl p-3 sm:p-4 space-y-3 max-h-[460px] flex flex-col animate-in fade-in slide-in-from-top-2 duration-150">
+                        <div className="absolute top-[calc(100%+8px)] left-0 right-0 z-50 bg-[#FCFAF7] border border-[#E8DDD6] rounded-2xl shadow-2xl p-3 sm:p-4 space-y-3 max-h-[460px] flex flex-col animate-fade-in">
                           {/* Search & Category Filter Header */}
                           <div className="space-y-2 shrink-0">
                             {/* Search Input */}
                             <div className="relative">
-                              <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                              <Search className="w-4 h-4 text-stone-500 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
                               <input
                                 type="text"
+                                aria-label="Cari nama paket"
                                 value={packageSearchQuery}
                                 onChange={(e) => setPackageSearchQuery(e.target.value)}
                                 placeholder="Cari nama paket (misal: Family, Scholar, Group)..."
-                                className="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white border border-[#E8DDD6] text-[#3A3A3A] placeholder:text-stone-400 focus:outline-none focus:border-[#3A3A3A] transition-colors"
+                                className="w-full min-h-[42px] pl-9 pr-9 py-2 rounded-xl text-xs bg-white border border-[#E8DDD6] text-[#3A3A3A] placeholder:text-stone-500 transition-colors"
                               />
                               {packageSearchQuery && (
                                 <button
                                   type="button"
+                                  aria-label="Hapus pencarian paket"
                                   onClick={() => setPackageSearchQuery('')}
-                                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 p-0.5"
+                                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-stone-500 hover:text-stone-800"
                                 >
-                                  <X className="w-3.5 h-3.5" />
+                                  <X className="w-4 h-4" />
                                 </button>
                               )}
                             </div>
@@ -4964,32 +4977,32 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
-                        <label className="text-[10.5px] font-serif font-bold text-stone-500 uppercase tracking-wider">
+                        <label htmlFor="booking-custom-date" className="text-[11px] font-serif font-bold text-stone-600 uppercase tracking-wider">
                           Atau Cari Tanggal Lain:
                         </label>
                         <input
+                          id="booking-custom-date"
                           type="date"
                           min={effectiveMinBookingDate}
                           value={bookingDate}
                           onChange={(e) => {
                             const val = e.target.value;
                             if (hasOutdoorSession && val && val < minOutdoorBookingDate) {
-                              alert(`⚠️ Jadwal Outdoor tidak bisa dibooking dadakan. Minimal 2 hari sebelum hari H (H-2), mulai ${formatIndonesianDate(minOutdoorBookingDate)}.`);
+                              alert(`Jadwal Outdoor tidak bisa dibooking dadakan. Minimal 2 hari sebelum hari H (H-2), mulai ${formatIndonesianDate(minOutdoorBookingDate)}.`);
                               setBookingDate(minOutdoorBookingDate);
                               return;
                             }
                             setBookingDate(val);
                           }}
-                          className="px-2.5 py-1 rounded-lg border border-[#E8DDD6] text-xs text-[#3A3A3A] font-semibold focus:outline-none focus:border-[#3A3A3A] bg-white cursor-pointer"
+                          className="min-h-[38px] px-2.5 py-1 rounded-lg border border-[#E8DDD6] text-xs text-[#3A3A3A] font-semibold bg-white cursor-pointer"
                         />
                       </div>
                     </div>
 
                     {hasOutdoorSession && (
-                      <div className="pt-2 border-t border-[#F2E9E4] flex items-center gap-2 text-[11px] font-sans text-[#5C725A] bg-[#EBF2EA]/70 border border-[#A9BCA7]/50 rounded-xl px-3 py-2">
-                        <span className="shrink-0">📅</span>
+                      <div className="pt-2 border-t border-[#F2E9E4] flex items-center gap-2 text-xs font-sans text-[#2D452B] bg-[#EBF2EA]/80 border border-[#A9BCA7]/60 rounded-xl px-3 py-2">
                         <span>
-                          <strong>Ketentuan Sesi Outdoor:</strong> Reservasi wajib dilakukan minimal <strong>H-2 (2 hari sebelum hari H)</strong> — tersedia mulai <strong>{formatIndonesianDate(minOutdoorBookingDate)}</strong>.
+                          <strong>Ketentuan Sesi Outdoor:</strong> Reservasi wajib dilakukan minimal <strong>H-2 (2 hari sebelum hari H)</strong>, tersedia mulai <strong>{formatIndonesianDate(minOutdoorBookingDate)}</strong>.
                         </span>
                       </div>
                     )}
@@ -4997,25 +5010,23 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
                   {/* Banner Pengumuman Jadwal Khusus Tanggal Tertentu / Studio Tutup */}
                   {isBookingDateClosed ? (
-                    <div className="p-4 bg-rose-50 border-2 border-rose-300 rounded-2xl flex items-start gap-3 text-xs font-sans shadow-xs animate-in fade-in duration-200">
-                      <span className="text-xl shrink-0 leading-none mt-0.5">🚫</span>
+                    <div className="p-4 bg-rose-50 border-2 border-rose-300 rounded-2xl flex items-start gap-3 text-xs font-sans shadow-xs animate-fade-in">
                       <div className="space-y-1 flex-1">
                         <p className="font-serif font-bold text-rose-900 uppercase tracking-wider text-xs sm:text-sm">
                           Studio Tutup / Libur pada {formatIndonesianDate(bookingDate)}
                         </p>
-                        <p className="text-rose-800 text-[11.5px] leading-relaxed">
+                        <p className="text-rose-800 text-xs leading-relaxed">
                           {activeDateOverride?.note || 'Mohon maaf, seluruh jadwal sesi foto pada tanggal ini sedang ditutup.'} Silakan pilih tanggal lain yang tersedia di atas.
                         </p>
                       </div>
                     </div>
                   ) : activeDateOverride?.mode === 'custom_slots' ? (
-                    <div className="p-3.5 bg-amber-50/90 border border-amber-300 rounded-2xl flex items-start gap-2.5 text-xs font-sans shadow-2xs animate-in fade-in duration-200">
-                      <span className="text-base shrink-0 leading-none mt-0.5">📅</span>
+                    <div className="p-3.5 bg-amber-50 border border-amber-300 rounded-2xl flex items-start gap-2.5 text-xs font-sans shadow-2xs animate-fade-in">
                       <div className="space-y-0.5 flex-1">
-                        <p className="font-serif font-bold text-amber-950 uppercase tracking-wider text-[11px]">
-                          Jadwal Khusus — {formatIndonesianDate(bookingDate)}
+                        <p className="font-serif font-bold text-amber-950 uppercase tracking-wider text-xs">
+                          Jadwal Khusus: {formatIndonesianDate(bookingDate)}
                         </p>
-                        <p className="text-amber-900 text-[11px] leading-snug">
+                        <p className="text-amber-900 text-xs leading-snug">
                           {activeDateOverride.note || 'Pada tanggal ini berlaku penyesuaian jam operasional khusus dari studio. Slot yang tampil di bawah sudah sesuai ketersediaan terbaru.'}
                         </p>
                       </div>
@@ -5249,11 +5260,11 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                               : isEventDocPackage
                                 ? 'Masukkan Lokasi Event / Destinasi (Contoh: Hotel / Cafe / Villa Batu / Bromo / Malang)'
                                 : 'Masukkan Lokasi Foto Outdoor (Contoh: Taman Kampus X)'}
-                            className={`w-full min-h-[44px] rounded-xl border bg-white px-3 py-2.5 text-xs focus:outline-none ${isWeddingPackage
-                              ? 'border-[#EBD6CE] text-[#3A3A3A] placeholder:text-[#A86452]/60 focus:border-[#A86452]'
+                            className={`w-full min-h-[44px] rounded-xl border bg-white px-3 py-2.5 text-xs ${isWeddingPackage
+                              ? 'border-[#EBD6CE] text-[#3A3A3A] placeholder:text-[#A86452]/70 focus:border-[#A86452]'
                               : isEventDocPackage
-                                ? 'border-[#CFE0CD] text-[#2D452B] placeholder:text-[#5C725A]/60 focus:border-[#5C725A]'
-                                : 'border-emerald-200 text-emerald-950 placeholder:text-emerald-700/60 focus:border-emerald-700'}`}
+                                ? 'border-[#CFE0CD] text-[#2D452B] placeholder:text-[#465B45]/70 focus:border-[#465B45]'
+                                : 'border-emerald-200 text-emerald-950 placeholder:text-emerald-700/70 focus:border-emerald-700'}`}
                           />
                         </div>
                         <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-1.5">
@@ -5457,22 +5468,23 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
                       {/* Kolom Input untuk Isi Sendiri */}
                       {passFotoBgOption === 'custom' && (
-                        <div className="mt-3 p-3.5 bg-white border border-[#E8DDD6] rounded-2xl shadow-xs space-y-2 animate-in fade-in slide-in-from-top-1 duration-200">
-                          <label className="block text-[11px] font-serif font-bold text-[#3A3A3A] uppercase tracking-wider">
+                        <div className="mt-3 p-3.5 bg-white border border-[#E8DDD6] rounded-2xl shadow-xs space-y-2 animate-fade-in">
+                          <label htmlFor="booking-passfoto-color" className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider">
                             Tuliskan Warna Background Cetak yang Diinginkan:
                           </label>
                           <div className="relative">
                             <input
+                              id="booking-passfoto-color"
                               type="text"
                               value={passFotoCustomColor}
                               onChange={(e) => setPassFotoCustomColor(e.target.value)}
                               placeholder="Contoh: Kuning, Abu-abu, Hijau Tosca, Pastel Peach, dll..."
-                              className="w-full min-h-[42px] px-3.5 py-2 rounded-xl border border-[#D8CDC5] text-xs font-medium text-[#3A3A3A] bg-[#FDFBF7] focus:bg-white focus:outline-none focus:border-[#3A3A3A] focus:ring-1 focus:ring-[#3A3A3A] transition-all"
+                              className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#D8CDC5] text-xs font-medium text-[#3A3A3A] bg-[#FDFBF7] focus:bg-white transition-colors"
                               autoFocus
                             />
                           </div>
-                          <p className="text-[10.5px] font-sans text-stone-500 leading-tight">
-                            💡 Warna akan disesuaikan dan diterapkan oleh tim editor saat proses editing dan cetak fisik pass foto.
+                          <p className="text-[11px] font-sans text-stone-600 leading-tight">
+                            Warna akan disesuaikan dan diterapkan oleh tim editor saat proses editing dan cetak fisik pass foto.
                           </p>
                         </div>
                       )}
@@ -5694,15 +5706,15 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                                   />
                                 )}
                                 {isSelected && maxBackdrops > 1 ? (
-                                  <span className="relative z-10 bg-black/65 w-full h-full flex items-center justify-center font-bold text-white text-xs backdrop-blur-2xs">
+                                  <span className="relative z-10 bg-black/75 w-full h-full flex items-center justify-center font-bold text-white text-xs">
                                     {selectionIndex + 1}
                                   </span>
                                 ) : isSelected ? (
-                                  <span className="relative z-10 bg-black/45 w-full h-full flex items-center justify-center text-white backdrop-blur-2xs">
+                                  <span className="relative z-10 bg-black/60 w-full h-full flex items-center justify-center text-white">
                                     <Check className="w-4 h-4 stroke-[3]" />
                                   </span>
                                 ) : (
-                                  <span className="absolute inset-0 bg-black/0 hover:bg-black/20 transition-colors flex items-center justify-center opacity-0 hover:opacity-100">
+                                  <span className="absolute inset-0 bg-black/0 hover:bg-black/25 transition-colors flex items-center justify-center opacity-0 hover:opacity-100">
                                     <ZoomIn className="w-3.5 h-3.5 text-white drop-shadow" />
                                   </span>
                                 )}
@@ -5713,31 +5725,31 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                                     {backdrop.name}
                                   </span>
                                   {(backdrop.id.includes('cream') || backdrop.name.toLowerCase().includes('cream')) && (
-                                    <span className="text-[8.5px] font-sans font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.2 rounded-full">
+                                    <span className="text-[9px] font-sans font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.2 rounded-full">
                                       Maks. 5 Orang
                                     </span>
                                   )}
                                   {isSelected && maxBackdrops > 1 && (
-                                    <span className="text-[9px] font-bold bg-[#3A3A3A] text-white px-2 py-0.2 rounded-full">
+                                    <span className="text-[9.5px] font-bold bg-[#3A3A3A] text-white px-2 py-0.2 rounded-full">
                                       Background {selectionIndex + 1}
                                     </span>
                                   )}
                                   {isAvailable && availability.isSharedRotation && (
-                                    <span className="text-[8.5px] font-bold bg-[#EBF2EA] text-[#3A5A38] px-2 py-0.2 rounded-full border border-[#CDE0CB]">
-                                      🔄 Bisa Bergantian
+                                    <span className="text-[9px] font-bold bg-[#EBF2EA] text-[#2D452B] px-2 py-0.2 rounded-full border border-[#CDE0CB]">
+                                      Bisa Bergantian
                                     </span>
                                   )}
                                   {!isAvailable && !isSelected && (
-                                    <span className="text-[8.5px] font-bold bg-rose-100 text-rose-700 px-2 py-0.2 rounded-full border border-rose-200">
+                                    <span className="text-[9px] font-bold bg-rose-100 text-rose-700 px-2 py-0.2 rounded-full border border-rose-200">
                                       Tidak Tersedia
                                     </span>
                                   )}
                                 </div>
-                                <div className="text-[10.5px] text-stone-500 truncate mt-0.5">
+                                <div className="text-[11px] text-stone-600 truncate mt-0.5">
                                   {!isAvailable && !isSelected ? (
-                                    <span className="text-rose-600 font-medium">{availability.reason}</span>
+                                    <span className="text-rose-700 font-medium">{availability.reason}</span>
                                   ) : availability.isSharedRotation && availability.sharedNote ? (
-                                    <span className="text-[#4F6D4D] font-medium">{availability.sharedNote}</span>
+                                    <span className="text-[#465B45] font-medium">{availability.sharedNote}</span>
                                   ) : (
                                     backdrop.description
                                   )}
@@ -5752,7 +5764,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                                     setIsBackdropImageZoomed(false);
                                     setActiveBackdropDetail(backdrop);
                                   }}
-                                  className="min-h-[28px] rounded-lg border border-[#E8DDD6] bg-white px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-stone-600 hover:border-[#6E856C] hover:text-[#3A3A3A] cursor-pointer"
+                                  className="min-h-[34px] rounded-lg border border-[#E8DDD6] bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-stone-700 hover:border-[#465B45] hover:text-[#3A3A3A] cursor-pointer"
                                 >
                                   Detail
                                 </button>
@@ -5769,8 +5781,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
                       {/* Info Studio 2: Tematik Cream Maksimal 5 Orang */}
                       {selectedBranch === 'cabang-2' && selectedBackdropIds.some(id => id.includes('cream')) && (
-                        <div className="mt-2.5 p-3 bg-amber-50/90 border border-amber-300/80 rounded-2xl text-amber-900 text-[11px] font-sans flex items-center gap-2 animate-fadeIn shadow-2xs">
-                          <span className="font-bold text-amber-700 text-xs shrink-0">⚠️</span>
+                        <div className="mt-2.5 p-3 bg-amber-50 border border-amber-300 rounded-xl text-amber-950 text-xs font-sans flex items-center gap-2 animate-fade-in shadow-2xs">
                           <span>
                             <strong>Pemberitahuan Khusus Tematik Cream:</strong> Background <em>Tematik Cream (Studio 2)</em> memiliki batasan kapasitas panggung maksimal <strong>5 orang</strong>.
                           </span>
@@ -5779,9 +5790,9 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
                       {/* Helper notice for 2 backdrops */}
                       {maxBackdrops > 1 && (
-                        <div className={`mt-2.5 p-3.5 border rounded-2xl text-xs font-sans flex items-center justify-between gap-2 transition-all shadow-2xs ${selectedBackdropIds.length >= maxBackdrops
-                          ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                          : 'bg-amber-50 border-amber-300 text-amber-900'
+                        <div className={`mt-2.5 p-3.5 border rounded-xl text-xs font-sans flex items-center justify-between gap-2 transition-colors shadow-2xs ${selectedBackdropIds.length >= maxBackdrops
+                          ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+                          : 'bg-amber-50 border-amber-300 text-amber-950'
                           }`}>
                           <span className="font-medium flex items-center gap-2">
                             {selectedBackdropIds.length >= maxBackdrops ? (
@@ -5790,12 +5801,9 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                                 <span><strong>{maxBackdrops} Background Lengkap:</strong> {backdropDisplayName}</span>
                               </>
                             ) : (
-                              <>
-                                <span className="text-amber-700 text-sm shrink-0">⚠️</span>
-                                <span>
-                                  <strong>Wajib Pilih {maxBackdrops} Background ({selectedBackdropIds.length}/{maxBackdrops}):</strong> Silakan klik {maxBackdrops - selectedBackdropIds.length} background lagi di atas untuk mengaktifkan tombol <strong>Lanjut</strong>.
-                                </span>
-                              </>
+                              <span>
+                                <strong>Wajib Pilih {maxBackdrops} Background ({selectedBackdropIds.length}/{maxBackdrops}):</strong> Silakan klik {maxBackdrops - selectedBackdropIds.length} background lagi di atas untuk mengaktifkan tombol <strong>Lanjut</strong>.
+                              </span>
                             )}
                           </span>
                         </div>
@@ -5813,7 +5821,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
                   return (
                     <div
-                      className="fixed inset-0 z-[75] flex items-center justify-center bg-black/65 backdrop-blur-xs p-4 animate-fadeIn"
+                      className="fixed inset-0 z-[75] flex items-center justify-center bg-black/75 p-4 animate-modal-backdrop"
                       role="dialog"
                       aria-modal="true"
                       aria-label={`Detail ${activeBackdropDetail.name}`}
@@ -5823,7 +5831,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                       }}
                     >
                       <div
-                        className="w-full max-w-lg overflow-hidden rounded-3xl bg-[#FDFBF7] shadow-2xl border border-stone-200/80 transition-all text-left"
+                        className="w-full max-w-lg overflow-hidden rounded-2xl bg-[#FDFBF7] shadow-2xl border border-stone-200 transition-all text-left animate-modal-panel"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {/* Photo Container - Clear, Full Contrast, No Multiply Blend */}
@@ -5832,7 +5840,9 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                             <img
                               src={currentPhoto}
                               alt={activeBackdropDetail.name}
-                              className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-102"
+                              width={800}
+                              height={500}
+                              className="h-full w-full object-cover object-center motion-img-zoom"
                               loading="eager"
                             />
                           ) : (
@@ -5840,9 +5850,8 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                               className="h-full w-full flex flex-col items-center justify-center text-white p-6"
                               style={{ backgroundColor: activeBackdropDetail.hex }}
                             >
-                              <span className="text-3xl mb-2">🎨</span>
                               <span className="font-serif font-bold text-lg">{activeBackdropDetail.name}</span>
-                              <span className="text-xs text-white/80 mt-1">Latar Warna Solid</span>
+                              <span className="text-xs text-white/85 mt-1">Latar Warna Solid</span>
                             </div>
                           )}
 
@@ -5855,10 +5864,10 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                             />
                           )}
 
-                          {/* Top Quick Controls (Tanpa lapisan gelap menutupi foto) */}
-                          <div className="absolute inset-x-0 top-0 p-3.5 bg-gradient-to-b from-black/25 to-transparent flex items-start justify-between gap-2 pointer-events-auto z-20">
+                          {/* Top Quick Controls */}
+                          <div className="absolute inset-x-0 top-0 p-3 bg-gradient-to-b from-black/35 to-transparent flex items-start justify-between gap-2 pointer-events-auto z-20">
                             <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md text-white text-[10px] font-sans font-semibold tracking-wide border border-white/20">
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/80 text-white text-[10.5px] font-sans font-semibold tracking-wide border border-white/20">
                                 <span
                                   className="w-2.5 h-2.5 rounded-full border border-white/50 shrink-0"
                                   style={{ backgroundColor: activeBackdropDetail.hex }}
@@ -5871,13 +5880,14 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setShowBackdropDimGuides((prev) => !prev)}
-                                  className={`h-8 px-2.5 rounded-full flex items-center gap-1 text-[10px] font-bold transition-all cursor-pointer backdrop-blur-md border ${showBackdropDimGuides
-                                    ? 'bg-[#2D452B]/85 text-[#EBF2EA] border-[#A9BCA7]/60'
-                                    : 'bg-black/50 text-stone-300 border-white/20 hover:bg-black/75 hover:text-white'
+                                  className={`h-10 px-3 rounded-full flex items-center gap-1 text-[11px] font-bold transition-colors cursor-pointer border ${showBackdropDimGuides
+                                    ? 'bg-[#2D452B] text-[#EBF2EA] border-[#A9BCA7]/70'
+                                    : 'bg-black/75 text-stone-200 border-white/25 hover:bg-black hover:text-white'
                                     }`}
                                   title={showBackdropDimGuides ? 'Sembunyikan garis ukuran' : 'Tampilkan garis ukuran'}
+                                  aria-label={showBackdropDimGuides ? 'Sembunyikan garis ukuran' : 'Tampilkan garis ukuran'}
                                 >
-                                  <Ruler className="w-3.5 h-3.5 text-[#A9BCA7]" />
+                                  <Ruler className="w-3.5 h-3.5 text-[#A9BCA7]" aria-hidden="true" />
                                   <span className="hidden sm:inline">Ukuran</span>
                                 </button>
                               )}
@@ -5885,7 +5895,8 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setIsBackdropImageZoomed(true)}
-                                  className="w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-md border border-white/20"
+                                  aria-label="Perbesar foto background"
+                                  className="w-10 h-10 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center transition-colors cursor-pointer border border-white/25"
                                   title="Perbesar Foto (Fullscreen)"
                                 >
                                   <ZoomIn className="w-4 h-4" />
@@ -5893,11 +5904,12 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                               )}
                               <button
                                 type="button"
+                                aria-label="Tutup detail background"
                                 onClick={() => {
                                   setActiveBackdropDetail(null);
                                   setIsBackdropImageZoomed(false);
                                 }}
-                                className="w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-md border border-white/20"
+                                className="w-10 h-10 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center transition-colors cursor-pointer border border-white/25"
                                 title="Tutup"
                               >
                                 <X className="w-4 h-4" />
@@ -5914,10 +5926,10 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                                   e.stopPropagation();
                                   setActiveBackdropImgIndex((prev) => (prev > 0 ? prev - 1 : backdropPhotos.length - 1));
                                 }}
-                                className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm border border-white/20 shadow-md"
+                                className="absolute left-2.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-center transition-colors cursor-pointer border border-white/25 shadow-md"
                                 aria-label="Foto sebelumnya"
                               >
-                                <ChevronLeft className="w-4 h-4" />
+                                <ChevronLeft className="w-5 h-5" />
                               </button>
                               <button
                                 type="button"
@@ -5925,10 +5937,10 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                                   e.stopPropagation();
                                   setActiveBackdropImgIndex((prev) => (prev < backdropPhotos.length - 1 ? prev + 1 : 0));
                                 }}
-                                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm border border-white/20 shadow-md"
+                                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-center transition-colors cursor-pointer border border-white/25 shadow-md"
                                 aria-label="Foto berikutnya"
                               >
-                                <ChevronRight className="w-4 h-4" />
+                                <ChevronRight className="w-5 h-5" />
                               </button>
                               <div className="absolute bottom-2.5 inset-x-0 flex items-center justify-center gap-1.5 pointer-events-none">
                                 {backdropPhotos.map((_, idx) => (
@@ -5939,9 +5951,9 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                                       e.stopPropagation();
                                       setActiveBackdropImgIndex(idx);
                                     }}
-                                    className={`pointer-events-auto h-1.5 rounded-full transition-all cursor-pointer ${idx === activeBackdropImgIndex
+                                    className={`pointer-events-auto h-2 rounded-full transition-all cursor-pointer ${idx === activeBackdropImgIndex
                                       ? 'w-5 bg-white shadow-xs'
-                                      : 'w-1.5 bg-white/50 hover:bg-white/80'
+                                      : 'w-2 bg-white/60 hover:bg-white/90'
                                       }`}
                                     aria-label={`Lihat foto ${idx + 1}`}
                                   />
@@ -5956,9 +5968,9 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2">
-                                <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#6E856C]">Detail Background Studio</p>
+                                <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#465B45]">Detail Background Studio</p>
                                 {activeBackdropDetail.id.includes('cream') && (
-                                  <span className="text-[9px] font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full">
+                                  <span className="text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full">
                                     Maks. 5 Orang
                                   </span>
                                 )}
@@ -5967,11 +5979,11 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                             </div>
                             <div className="flex flex-col items-center gap-1 shrink-0">
                               <span
-                                className="h-9 w-9 rounded-2xl border-2 border-white shadow-md ring-1 ring-black/10"
+                                className="h-9 w-9 rounded-xl border-2 border-white shadow-md ring-1 ring-black/10"
                                 style={{ backgroundColor: activeBackdropDetail.hex }}
                                 title={`Warna: ${activeBackdropDetail.hex}`}
                               />
-                              <span className="text-[9px] font-mono text-stone-400 uppercase">{activeBackdropDetail.hex}</span>
+                              <span className="text-[10px] font-mono text-stone-600 uppercase">{activeBackdropDetail.hex}</span>
                             </div>
                           </div>
 
@@ -5983,24 +5995,24 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                             <DimensionSpecCard dimensions={activeBackdropDetail} theme="light" />
                           )}
 
-                          <div className="grid grid-cols-2 gap-2.5 text-[11px]">
-                            <div className="rounded-2xl border border-[#E8DDD6] bg-white p-3 shadow-2xs">
-                              <span className="block font-bold uppercase tracking-wider text-stone-400 text-[9.5px]">Kategori</span>
+                          <div className="grid grid-cols-2 gap-2.5 text-xs">
+                            <div className="rounded-xl border border-[#E8DDD6] bg-white p-3 shadow-2xs">
+                              <span className="block font-bold uppercase tracking-wider text-stone-600 text-[10px]">Kategori</span>
                               <span className="mt-1 block font-semibold text-[#3A3A3A] capitalize">
                                 {activeBackdropDetail.category.replace('-', ' ')}
                               </span>
                             </div>
-                            <div className="rounded-2xl border border-[#E8DDD6] bg-white p-3 shadow-2xs">
-                              <span className="block font-bold uppercase tracking-wider text-stone-400 text-[9.5px]">Status Pemilihan</span>
+                            <div className="rounded-xl border border-[#E8DDD6] bg-white p-3 shadow-2xs">
+                              <span className="block font-bold uppercase tracking-wider text-stone-600 text-[10px]">Status Pemilihan</span>
                               <span className="mt-1 flex items-center gap-1.5 font-semibold">
                                 {selectedBackdropIds.includes(activeBackdropDetail.id) ? (
-                                  <span className="inline-flex items-center gap-1 text-[#6E856C]">
+                                  <span className="inline-flex items-center gap-1 text-[#465B45]">
                                     <Check className="w-3.5 h-3.5 stroke-[3]" /> Sedang Dipilih
                                   </span>
                                 ) : isAvailable ? (
-                                  <span className="text-emerald-700">✓ Bisa Dipilih</span>
+                                  <span className="text-emerald-800">Bisa Dipilih</span>
                                 ) : (
-                                  <span className="text-rose-600">✕ Tidak Tersedia</span>
+                                  <span className="text-rose-700">Tidak Tersedia</span>
                                 )}
                               </span>
                             </div>
@@ -6013,7 +6025,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                                 setActiveBackdropDetail(null);
                                 setIsBackdropImageZoomed(false);
                               }}
-                              className="min-h-[44px] flex-1 rounded-2xl border border-[#E8DDD6] bg-white text-xs font-bold uppercase tracking-wide text-stone-700 hover:bg-[#F2E9E4] transition-colors cursor-pointer"
+                              className="min-h-[44px] flex-1 rounded-xl border border-[#E8DDD6] bg-white text-xs font-bold uppercase tracking-wide text-stone-700 hover:bg-[#F2E9E4] transition-colors cursor-pointer"
                             >
                               Tutup
                             </button>
@@ -6025,7 +6037,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                                 setActiveBackdropDetail(null);
                                 setIsBackdropImageZoomed(false);
                               }}
-                              className="min-h-[44px] flex-1 rounded-2xl bg-[#3A3A3A] text-xs font-bold uppercase tracking-wide text-white hover:bg-[#2A2A2A] transition-colors disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer shadow-sm"
+                              className="min-h-[44px] flex-1 rounded-xl bg-[#3A3A3A] text-xs font-bold uppercase tracking-wide text-white hover:bg-[#2A2A2A] transition-colors disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer shadow-sm motion-press"
                             >
                               {selectedBackdropIds.includes(activeBackdropDetail.id) ? 'Batal Pilih' : 'Pilih Background'}
                             </button>
@@ -6036,7 +6048,10 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                       {/* Lightbox Zoom Fullscreen */}
                       {isBackdropImageZoomed && currentPhoto && (
                         <div
-                          className="fixed inset-0 z-[85] bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-4 animate-fadeIn"
+                          role="dialog"
+                          aria-modal="true"
+                          aria-label={`Zoom penuh ${activeBackdropDetail.name}`}
+                          className="fixed inset-0 z-[85] bg-black/92 flex flex-col items-center justify-center p-4 animate-modal-backdrop"
                           onClick={(e) => {
                             e.stopPropagation();
                             setIsBackdropImageZoomed(false);
@@ -6045,7 +6060,8 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           <button
                             type="button"
                             onClick={() => setIsBackdropImageZoomed(false)}
-                            className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-all border border-white/20"
+                            aria-label="Tutup Zoom"
+                            className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition-colors border border-white/25"
                             title="Tutup Zoom"
                           >
                             <X className="w-5 h-5" />
@@ -6281,14 +6297,15 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="text-[11px] font-bold text-stone-600 block mb-1">Ukuran Cetak Gratis:</label>
+                        <label htmlFor="booking-free-print-size" className="text-[11px] font-bold text-stone-600 block mb-1">Ukuran Cetak Gratis:</label>
                         <select
+                          id="booking-free-print-size"
                           value={ukuranCetak}
                           onChange={(e) => {
                             const val = e.target.value as keyof typeof PRINT_OPTIONS;
                             setUkuranCetak(val);
                           }}
-                          className="w-full min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs font-semibold text-[#3A3A3A] bg-white focus:outline-none focus:border-[#3A3A3A] transition-colors"
+                          className="w-full min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs font-semibold text-[#3A3A3A] bg-white transition-colors"
                         >
                           <option value="">Pilih ukuran cetak</option>
                           {(Object.keys(PRINT_OPTIONS) as Array<keyof typeof PRINT_OPTIONS>).map(size => (
@@ -6300,10 +6317,10 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                       </div>
 
                       <div>
-                        <label className="text-[11px] font-bold text-stone-600 block mb-1">Layout Grid Terpilih:</label>
+                        <span className="text-[11px] font-bold text-stone-600 block mb-1">Layout Grid Terpilih:</span>
                         <div className="min-h-[44px] p-2.5 px-3 rounded-xl border border-[#CDE0CB] bg-[#F2F7F1] flex items-center justify-between text-xs text-[#2D452B] font-semibold">
                           <span className="truncate">
-                            {currentVariant ? `${currentVariant.code} — ${currentVariant.title}` : currentSeries.categoryLabel}
+                            {currentVariant ? `${currentVariant.code}: ${currentVariant.title}` : currentSeries.categoryLabel}
                           </span>
                           <span className="text-[10px] font-bold bg-[#3D6345] text-white px-2 py-0.5 rounded-full ml-1 shrink-0">
                             {ukuranCetak || ((selectedGridSeriesId === 'grid-3' || selectedGridSeriesId === 'grid-6') ? '4R' : '3R')}
@@ -6669,7 +6686,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                             handleApplyPromo();
                           }
                         }}
-                        className="flex-1 min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs font-mono font-bold uppercase focus:outline-none focus:border-[#3A3A3A] bg-white placeholder:normal-case placeholder:font-sans placeholder:font-normal placeholder:text-stone-400"
+                        className="flex-1 min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs font-mono font-bold uppercase bg-white placeholder:normal-case placeholder:font-sans placeholder:font-normal placeholder:text-stone-500"
                       />
                       {appliedPromo ? (
                         <button
@@ -6760,52 +6777,55 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                 {/* Data Pemesan: Nama & WhatsApp */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase mb-1.5 flex items-center gap-1.5">
-                      <User className="w-3.5 h-3.5 text-[#6E856C]" />
+                    <label htmlFor="booking-customer-name" className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase mb-1.5 flex items-center gap-1.5">
+                      <User className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
                       Nama Pemesan:
                     </label>
                     <input
+                      id="booking-customer-name"
                       type="text"
                       placeholder="Contoh: Anisa Putri"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      className="w-full min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs text-[#3A3A3A] focus:outline-none focus:border-[#3A3A3A] bg-white"
+                      className="w-full min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs text-[#3A3A3A] bg-white"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase mb-1.5 flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-[#6E856C]" />
+                    <label htmlFor="booking-customer-phone" className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase mb-1.5 flex items-center gap-1.5">
+                      <Phone className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
                       No. WhatsApp Aktif:
                     </label>
                     <input
+                      id="booking-customer-phone"
                       type="tel"
                       placeholder="Contoh: 081234567890"
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
-                      className="w-full min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs text-[#3A3A3A] focus:outline-none focus:border-[#3A3A3A] bg-white"
+                      className="w-full min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs text-[#3A3A3A] bg-white"
                     />
                   </div>
                 </div>
 
                 {/* Slot Nama Universitas (Hanya muncul jika klien membooking paket graduation: indoor & outdoor) */}
                 {isGraduationPackage && (
-                  <div className="pt-0.5 animate-in fade-in slide-in-from-top-2 duration-200">
-                    <label className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase mb-1.5 flex items-center justify-between">
+                  <div className="pt-0.5 animate-fade-in">
+                    <label htmlFor="booking-university-name" className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase mb-1.5 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
-                        <GraduationCap className="w-3.5 h-3.5 text-[#6E856C]" />
+                        <GraduationCap className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
                         NAMA UNIVERSITAS / KAMPUS:
                       </span>
-                      <span className="text-[10.5px] text-[#6E856C] font-serif font-bold tracking-wide">
-                        🎓 Paket Graduation
+                      <span className="text-[11px] text-[#465B45] font-serif font-bold tracking-wide">
+                        Paket Graduation
                       </span>
                     </label>
                     <input
+                      id="booking-university-name"
                       type="text"
                       placeholder="Contoh: Universitas Brawijaya (UB) / UM / UMM / Polinema / UIN"
                       value={universityName}
                       onChange={(e) => setUniversityName(e.target.value)}
-                      className="w-full min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs text-[#3A3A3A] focus:outline-none focus:border-[#3A3A3A] bg-white shadow-2xs"
+                      className="w-full min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs text-[#3A3A3A] bg-white shadow-2xs"
                     />
                   </div>
                 )}
@@ -6814,23 +6834,23 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                 <div className="pt-2 border-t border-[#E8DDD6] space-y-3">
                   {/* 1. Izin Publikasi Instagram */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider flex items-center justify-between">
+                    <div className="text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
-                        <Instagram className="w-3.5 h-3.5 text-[#6E856C]" />
+                        <Instagram className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
                         IZIN PUBLIKASI FOTO KE INSTAGRAM STUDIO: <span className="text-rose-600">*</span>
                       </span>
-                      <span className="text-[10px] font-sans text-stone-500 font-normal">
+                      <span className="text-[11px] font-sans text-stone-600 font-normal">
                         Wajib pilih salah satu
                       </span>
-                    </label>
+                    </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                       <button
                         type="button"
                         onClick={() => setAllowSocialUpload(true)}
-                        className={`min-h-[50px] p-3 rounded-2xl border text-left font-sans transition-all cursor-pointer active:scale-98 flex items-center gap-3 ${allowSocialUpload
+                        className={`min-h-[50px] p-3 rounded-xl border text-left font-sans transition-colors cursor-pointer flex items-center gap-3 ${allowSocialUpload
                           ? 'border-[#3A3A3A] bg-white ring-1 ring-[#3A3A3A] shadow-sm'
-                          : 'border-[#E8DDD6] bg-white text-stone-600 hover:bg-[#FDFBF7] shadow-2xs'
+                          : 'border-[#E8DDD6] bg-white text-stone-700 hover:bg-[#FDFBF7] shadow-2xs'
                           }`}
                       >
                         <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${allowSocialUpload ? 'bg-[#3A3A3A] text-white shadow-2xs' : 'border border-stone-300 text-transparent'
@@ -6839,16 +6859,16 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                         </div>
                         <div className="min-w-0">
                           <div className="font-serif font-bold text-xs text-[#3A3A3A]">Boleh Di-upload</div>
-                          <div className="text-[10px] text-stone-500 truncate">Bersedia diposting di feeds / story studio</div>
+                          <div className="text-[11px] text-stone-600 truncate">Bersedia diposting di feeds / story studio</div>
                         </div>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => setAllowSocialUpload(false)}
-                        className={`min-h-[50px] p-3 rounded-2xl border text-left font-sans transition-all cursor-pointer active:scale-98 flex items-center gap-3 ${allowSocialUpload === false
+                        className={`min-h-[50px] p-3 rounded-xl border text-left font-sans transition-colors cursor-pointer flex items-center gap-3 ${allowSocialUpload === false
                           ? 'border-[#3A3A3A] bg-white ring-1 ring-[#3A3A3A] shadow-sm'
-                          : 'border-[#E8DDD6] bg-white text-stone-600 hover:bg-[#FDFBF7] shadow-2xs'
+                          : 'border-[#E8DDD6] bg-white text-stone-700 hover:bg-[#FDFBF7] shadow-2xs'
                           }`}
                       >
                         <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${allowSocialUpload === false ? 'bg-[#3A3A3A] text-white shadow-2xs' : 'border border-stone-300 text-transparent'
@@ -6857,7 +6877,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                         </div>
                         <div className="min-w-0">
                           <div className="font-serif font-bold text-xs text-[#3A3A3A]">Jangan Di-upload (Privat)</div>
-                          <div className="text-[10px] text-stone-500 truncate">Foto privat hanya untuk arsip pribadi klien</div>
+                          <div className="text-[11px] text-stone-600 truncate">Foto privat hanya untuk arsip pribadi klien</div>
                         </div>
                       </button>
                     </div>
@@ -6865,29 +6885,30 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
                   {/* 2. Slot Input Username Instagram */}
                   <div id="social-username-section" className="space-y-1.5 scroll-mt-6">
-                    <label className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase flex items-center justify-between">
+                    <label htmlFor="booking-social-username" className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
-                        <span className="text-[#6E856C] font-mono font-bold text-sm">@</span>
+                        <span className="text-[#465B45] font-mono font-bold text-sm">@</span>
                         USERNAME AKUN INSTAGRAM: {allowSocialUpload === true ? (
                           <span className="text-rose-600">*</span>
                         ) : (
-                          <span className="text-stone-400 font-normal lowercase">(opsional jika privat)</span>
+                          <span className="text-stone-500 font-normal lowercase">(opsional jika privat)</span>
                         )}
                       </span>
-                      <span className="text-[10px] text-stone-500 font-sans font-normal">
+                      <span className="text-[11px] text-stone-600 font-sans font-normal">
                         {allowSocialUpload === true ? '(Wajib diisi)' : '(Boleh dikosongkan jika privat)'}
                       </span>
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 font-mono text-xs font-bold pointer-events-none">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500 font-mono text-xs font-bold pointer-events-none">
                         @
                       </span>
                       <input
+                        id="booking-social-username"
                         type="text"
                         placeholder="nama_akun_instagram_kamu"
                         value={socialUsername.replace(/^@/, '')}
                         onChange={(e) => setSocialUsername(e.target.value.replace(/^@/, ''))}
-                        className="w-full min-h-[44px] pl-8 pr-3 py-2.5 rounded-xl border border-[#E8DDD6] text-xs text-[#3A3A3A] focus:outline-none focus:border-[#3A3A3A] bg-white shadow-2xs"
+                        className="w-full min-h-[44px] pl-8 pr-3 py-2.5 rounded-xl border border-[#E8DDD6] text-xs text-[#3A3A3A] bg-white shadow-2xs"
                         required
                       />
                     </div>
@@ -6895,10 +6916,11 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
                   {/* 3. Catatan Khusus (Opsional) */}
                   <div className="space-y-1.5 pt-1">
-                    <label className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wide">
+                    <label htmlFor="booking-notes" className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wide">
                       CATATAN KHUSUS (OPSIONAL):
                     </label>
                     <input
+                      id="booking-notes"
                       type="text"
                       placeholder={isWeddingPackage
                         ? 'Misal: Lokasi akad & resepsi berbeda / request jadwal Free Foto Studio / jam standby tim'
@@ -6907,34 +6929,35 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           : 'Misal: Perayaan ulang tahun / minta disiapkan properti toga wisuda'}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
-                      className="w-full min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs text-[#3A3A3A] focus:outline-none focus:border-[#3A3A3A] bg-white shadow-2xs"
+                      className="w-full min-h-[44px] p-3 rounded-xl border border-[#E8DDD6] text-xs text-[#3A3A3A] bg-white shadow-2xs"
                     />
                   </div>
 
                   {/* 4. Kritik & Saran (Opsional) */}
                   <div className="space-y-1.5 pt-1">
-                    <label className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wide">
+                    <label htmlFor="booking-kritik-saran" className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wide">
                       KRITIK &amp; SARAN (OPSIONAL):
                     </label>
                     <textarea
+                      id="booking-kritik-saran"
                       rows={2}
                       placeholder="Sampaikan kritik, masukan, atau saran untuk pelayanan & website Hamasa.Pict..."
                       value={kritikSaran}
                       onChange={(e) => setKritikSaran(e.target.value)}
-                      className="w-full min-h-[52px] p-3 rounded-xl border border-[#E8DDD6] text-xs text-[#3A3A3A] focus:outline-none focus:border-[#3A3A3A] bg-white shadow-2xs resize-y"
+                      className="w-full min-h-[52px] p-3 rounded-xl border border-[#E8DDD6] text-xs text-[#3A3A3A] bg-white shadow-2xs resize-y"
                     />
                   </div>
                 </div>
 
                 {/* Slot Kode Promo & Voucher Diskon */}
                 <div className="pt-2 border-t border-[#E8DDD6] space-y-2">
-                  <label className="text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider flex items-center justify-between">
+                  <label htmlFor="booking-promo-code" className="text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
-                      <Tag className="w-3.5 h-3.5 text-[#6E856C]" />
+                      <Tag className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
                       KODE PROMO / VOUCHER DISKON:
                     </span>
                     {appliedPromo && (
-                      <span className="text-[10px] font-serif font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 px-2 py-0.5 rounded-full shadow-2xs">
+                      <span className="text-[11px] font-serif font-bold text-emerald-900 bg-emerald-50 border border-emerald-300 px-2.5 py-0.5 rounded-full shadow-2xs">
                         Hemat Rp {discountValue.toLocaleString('id-ID')}
                       </span>
                     )}
@@ -6943,6 +6966,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                   <div className="flex gap-2">
                     <div className="relative flex-1">
                       <input
+                        id="booking-promo-code"
                         type="text"
                         placeholder="Masukkan kode promo"
                         value={promoCodeInput}
@@ -6956,10 +6980,10 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                             handleApplyPromo();
                           }
                         }}
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#E8DDD6] text-xs font-mono font-bold uppercase text-[#3A3A3A] focus:outline-none focus:border-[#3A3A3A] bg-white shadow-2xs placeholder:normal-case placeholder:font-sans placeholder:font-normal placeholder:text-stone-400"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#E8DDD6] text-xs font-mono font-bold uppercase text-[#3A3A3A] bg-white shadow-2xs placeholder:normal-case placeholder:font-sans placeholder:font-normal placeholder:text-stone-500"
                       />
                       {appliedPromo && (
-                        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-emerald-700 flex items-center gap-1 pointer-events-none">
+                        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-emerald-800 flex items-center gap-1 pointer-events-none">
                           <Check className="w-3.5 h-3.5" />
                           Terpasang
                         </span>
@@ -6974,7 +6998,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           setPromoCodeInput('');
                           setPromoError('');
                         }}
-                        className="min-h-[44px] px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-serif font-bold uppercase tracking-wider transition-colors cursor-pointer active:scale-95 shrink-0 shadow-2xs"
+                        className="min-h-[44px] px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-serif font-bold uppercase tracking-wider transition-colors cursor-pointer shrink-0 shadow-2xs"
                       >
                         Hapus
                       </button>
@@ -6982,7 +7006,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                       <button
                         type="button"
                         onClick={handleApplyPromo}
-                        className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#3A3A3A] hover:bg-[#2A2A2A] text-white border border-[#3A3A3A] text-xs font-serif font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-95 shrink-0 shadow-xs"
+                        className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#3A3A3A] hover:bg-[#2A2A2A] text-white border border-[#3A3A3A] text-xs font-serif font-bold uppercase tracking-wider transition-colors cursor-pointer shrink-0 shadow-xs motion-press"
                       >
                         Gunakan
                       </button>
@@ -6990,13 +7014,13 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                   </div>
 
                   {promoError && (
-                    <p className="text-[11px] text-rose-600 font-sans font-medium flex items-center gap-1 animate-in fade-in duration-200">
-                      <span>❌</span> {promoError}
+                    <p className="text-xs text-rose-700 font-sans font-medium flex items-center gap-1 animate-fade-in">
+                      {promoError}
                     </p>
                   )}
 
                   {appliedPromo && (
-                    <div className="p-2.5 bg-emerald-50/90 border border-emerald-200 rounded-xl text-xs font-sans text-emerald-900 flex items-center justify-between shadow-2xs animate-in fade-in duration-200">
+                    <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-sans text-emerald-950 flex items-center justify-between shadow-2xs animate-fade-in">
                       <span className="flex items-center gap-1.5 font-medium">
                         <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                         Kupon <strong className="font-mono">{appliedPromo.code}</strong> aktif: Potongan{' '}
@@ -7004,7 +7028,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           {appliedPromo.discountPercent ? `${appliedPromo.discountPercent}%` : `Rp ${appliedPromo.discountAmount?.toLocaleString('id-ID')}`}
                         </strong>
                       </span>
-                      <span className="font-mono font-bold text-emerald-800">
+                      <span className="font-mono font-bold text-emerald-900">
                         -Rp {discountValue.toLocaleString('id-ID')}
                       </span>
                     </div>
@@ -7014,17 +7038,17 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                 {/* OPSI PEMBAYARAN: BAYAR DP 50% vs BAYAR LUNAS */}
                 {(isDpEnabled || isFullPaymentEnabled) && (
                 <div className="pt-2 border-t border-[#E8DDD6] space-y-2">
-                  <label className="text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider flex items-center gap-1.5">
-                    <CreditCard className="w-3.5 h-3.5 text-[#6E856C]" />
+                  <div className="text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider flex items-center gap-1.5">
+                    <CreditCard className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
                     OPSI PEMBAYARAN BOOKING:
-                  </label>
+                  </div>
                   <div className={`grid grid-cols-1 ${isDpEnabled && isFullPaymentEnabled ? 'sm:grid-cols-2' : ''} gap-2 sm:gap-3 text-xs`}>
                     {/* Opsi 1: Bayar DP 50% */}
                     {isDpEnabled && (
                     <button
                       type="button"
                       onClick={() => setPaymentOption('dp')}
-                      className={`min-h-[46px] sm:min-h-[50px] px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl border text-left font-sans transition-all cursor-pointer active:scale-98 flex items-center justify-between gap-2 ${paymentOption === 'dp'
+                      className={`min-h-[48px] sm:min-h-[52px] px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border text-left font-sans transition-colors cursor-pointer flex items-center justify-between gap-2 ${paymentOption === 'dp'
                         ? 'border-[#3A3A3A] bg-white ring-2 ring-[#3A3A3A] shadow-sm'
                         : 'border-[#E8DDD6] bg-white hover:bg-[#FDFBF7] shadow-2xs'
                         }`}
@@ -7034,15 +7058,15 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           <span className="font-serif font-bold text-xs uppercase text-[#3A3A3A]">
                             Bayar DP 50%
                           </span>
-                          <span className="text-[9.5px] font-mono font-bold bg-[#EBF2EA] text-[#6E856C] px-2 py-0.5 rounded-full border border-[#A9BCA7]">
+                          <span className="text-[10px] font-mono font-bold bg-[#EBF2EA] text-[#465B45] px-2 py-0.5 rounded-full border border-[#A9BCA7]">
                             DP
                           </span>
                         </div>
-                        <div className="text-[11px] font-mono font-bold text-[#6E856C] mt-0.5">
+                        <div className="text-xs font-mono font-bold text-[#465B45] mt-0.5">
                           Rp {dpAmount.toLocaleString('id-ID')}
                         </div>
                       </div>
-                      <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-xs font-bold transition-all ${paymentOption === 'dp'
+                      <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-xs font-bold transition-colors ${paymentOption === 'dp'
                         ? 'bg-[#3A3A3A] text-white shadow-2xs'
                         : 'border border-stone-300 text-transparent'
                         }`}>
@@ -7056,7 +7080,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                     <button
                       type="button"
                       onClick={() => setPaymentOption('full')}
-                      className={`min-h-[46px] sm:min-h-[50px] px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl border text-left font-sans transition-all cursor-pointer active:scale-98 flex items-center justify-between gap-2 ${paymentOption === 'full'
+                      className={`min-h-[48px] sm:min-h-[52px] px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border text-left font-sans transition-colors cursor-pointer flex items-center justify-between gap-2 ${paymentOption === 'full'
                         ? 'border-[#3A3A3A] bg-white ring-2 ring-[#3A3A3A] shadow-sm'
                         : 'border-[#E8DDD6] bg-white hover:bg-[#FDFBF7] shadow-2xs'
                         }`}
@@ -7066,15 +7090,15 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           <span className="font-serif font-bold text-xs uppercase text-[#3A3A3A]">
                             Bayar Lunas
                           </span>
-                          <span className="text-[9.5px] font-mono font-bold bg-[#F2E9E4] text-stone-700 px-2 py-0.5 rounded-full border border-[#E8DDD6]">
+                          <span className="text-[10px] font-mono font-bold bg-[#F2E9E4] text-stone-700 px-2 py-0.5 rounded-full border border-[#E8DDD6]">
                             100%
                           </span>
                         </div>
-                        <div className="text-[11px] font-mono font-bold text-[#3A3A3A] mt-0.5">
+                        <div className="text-xs font-mono font-bold text-[#3A3A3A] mt-0.5">
                           Rp {grandTotal.toLocaleString('id-ID')}
                         </div>
                       </div>
-                      <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-xs font-bold transition-all ${paymentOption === 'full'
+                      <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-xs font-bold transition-colors ${paymentOption === 'full'
                         ? 'bg-[#3A3A3A] text-white shadow-2xs'
                         : 'border border-stone-300 text-transparent'
                         }`}>
@@ -7089,24 +7113,24 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                 {/* PILIH METODE PEMBAYARAN: QRIS vs TRANSFER BCA */}
                 {(isQrisEnabled || isBcaEnabled) && (
                 <div className="pt-2 border-t border-[#E8DDD6] space-y-2">
-                  <label className="text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider flex items-center gap-1.5">
-                    <CreditCard className="w-3.5 h-3.5 text-[#6E856C]" />
+                  <div className="text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider flex items-center gap-1.5">
+                    <CreditCard className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
                     PILIH METODE PEMBAYARAN:
-                  </label>
+                  </div>
                   <div className={`grid grid-cols-1 ${isQrisEnabled && isBcaEnabled ? 'sm:grid-cols-2' : ''} gap-3 text-xs`}>
                     {isQrisEnabled && (
                     <button
                       type="button"
                       disabled={!isQrisSelectable}
-                      title={!isQrisSelectable ? qrisEligibility.reason : 'QRIS Dinamis — Nominal DP otomatis terisi saat scan'}
+                      title={!isQrisSelectable ? qrisEligibility.reason : 'QRIS Dinamis: Nominal DP otomatis terisi saat scan'}
                       onClick={() => {
                         if (isQrisSelectable) setPaymentMethod('qris');
                       }}
-                      className={`min-h-[56px] p-3.5 rounded-2xl border text-left font-sans transition-all flex items-center gap-3 ${!isQrisSelectable
-                        ? 'border-stone-200 bg-stone-100/80 text-stone-400 opacity-60 cursor-not-allowed'
+                      className={`min-h-[56px] p-3.5 rounded-xl border text-left font-sans transition-colors flex items-center gap-3 ${!isQrisSelectable
+                        ? 'border-stone-200 bg-stone-100/80 text-stone-500 opacity-60 cursor-not-allowed'
                         : paymentMethod === 'qris'
-                          ? 'border-[#3A3A3A] bg-white ring-1 ring-[#3A3A3A] shadow-sm cursor-pointer active:scale-98'
-                          : 'border-[#E8DDD6] bg-white text-stone-700 hover:bg-[#FDFBF7] shadow-2xs cursor-pointer active:scale-98'
+                          ? 'border-[#3A3A3A] bg-white ring-1 ring-[#3A3A3A] shadow-sm cursor-pointer'
+                          : 'border-[#E8DDD6] bg-white text-stone-700 hover:bg-[#FDFBF7] shadow-2xs cursor-pointer'
                         }`}
                     >
                       <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-xs ${!isQrisSelectable ? 'bg-stone-300 text-stone-500' : 'bg-[#3A3A3A] text-[#A9BCA7]'}`}>
@@ -7115,15 +7139,15 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                       <div className="min-w-0">
                         <div className={`font-serif font-bold text-xs uppercase flex items-center gap-1.5 flex-wrap ${!isQrisSelectable ? 'text-stone-500' : 'text-[#3A3A3A]'}`}>
                           <span>QRIS Dinamis</span>
-                          <span className="text-[9px] font-mono bg-[#EBF2EA] text-[#6E856C] px-1.5 py-0.2 rounded border border-[#A9BCA7]/60">Khusus DP ≤ 500K</span>
+                          <span className="text-[10px] font-mono bg-[#EBF2EA] text-[#465B45] px-1.5 py-0.5 rounded border border-[#A9BCA7]/60">Khusus DP ≤ 500K</span>
                           {qrisFeePercent > 0 ? (
-                            <span className="text-[9px] font-mono font-bold bg-amber-50 text-amber-800 px-1.5 py-0.2 rounded border border-amber-300 shadow-2xs">+{qrisFeePercentLabel}% Biaya</span>
+                            <span className="text-[10px] font-mono font-bold bg-amber-50 text-amber-900 px-1.5 py-0.5 rounded border border-amber-300 shadow-2xs">+{qrisFeePercentLabel}% Biaya</span>
                           ) : (
-                            <span className="text-[9px] font-mono font-bold bg-emerald-50 text-emerald-700 px-1.5 py-0.2 rounded border border-emerald-200 shadow-2xs">Bebas Biaya</span>
+                            <span className="text-[10px] font-mono font-bold bg-emerald-50 text-emerald-800 px-1.5 py-0.5 rounded border border-emerald-200 shadow-2xs">Bebas Biaya</span>
                           )}
                         </div>
                         {!isQrisSelectable && (
-                          <div className="text-[9.5px] font-sans text-rose-600 font-semibold mt-0.5 leading-snug">
+                          <div className="text-[10px] font-sans text-rose-700 font-semibold mt-0.5 leading-snug">
                             {paymentOption !== 'dp' ? 'Tidak tersedia untuk Bayar Lunas' : `Melebihi batas maks. Rp ${qrisMaxAmount.toLocaleString('id-ID')}`}
                           </div>
                         )}
@@ -7135,7 +7159,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                     <button
                       type="button"
                       onClick={() => setPaymentMethod('bca')}
-                      className={`min-h-[56px] p-3.5 rounded-2xl border text-left font-sans transition-all cursor-pointer active:scale-98 flex items-center gap-3 ${paymentMethod === 'bca'
+                      className={`min-h-[56px] p-3.5 rounded-xl border text-left font-sans transition-colors cursor-pointer flex items-center gap-3 ${paymentMethod === 'bca'
                         ? 'border-[#3A3A3A] bg-white ring-1 ring-[#3A3A3A] shadow-sm'
                         : 'border-[#E8DDD6] bg-white text-stone-700 hover:bg-[#FDFBF7] shadow-2xs'
                         }`}
@@ -7146,15 +7170,14 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                       <div className="min-w-0">
                         <div className="font-serif font-bold text-xs uppercase text-[#3A3A3A] flex items-center gap-1.5">
                           <span>Transfer Bank BCA</span>
-                          <span className="text-[9px] font-mono bg-[#E8EEF5] text-[#005EAA] px-1.5 py-0.2 rounded border border-[#B8D1EA]">No. Rekening</span>
+                          <span className="text-[10px] font-mono bg-[#E8EEF5] text-[#005EAA] px-1.5 py-0.5 rounded border border-[#B8D1EA]">No. Rekening</span>
                         </div>
                       </div>
                     </button>
                     )}
                   </div>
                   {isQrisEnabled && !isQrisSelectable && qrisEligibility.reason && (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-[11px] font-sans text-amber-900 flex items-start gap-2">
-                      <span className="shrink-0">ℹ️</span>
+                    <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-sans text-amber-950 flex items-start gap-2">
                       <span>{qrisEligibility.reason}</span>
                     </div>
                   )}
@@ -7704,77 +7727,82 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       {/* MODAL KONFIRMASI E-INVOICE, UNDUH PNG & TOMBOL LANGSUNG WHATSAPP (ANTI POPUP BLOCKER HP/iOS/IG) */}
       {waReadyOverlay && (
         <div
-          className="fixed inset-0 z-[110] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-[110] bg-black/75 flex items-center justify-center p-4 animate-modal-backdrop"
         >
-          <div className="relative max-w-md w-full max-h-[92vh] overflow-y-auto bg-[#FDFBF7] rounded-3xl shadow-2xl border border-[#E8DDD6] p-5 sm:p-6 space-y-4 text-center animate-in zoom-in-95 duration-200">
-            <div className={`w-14 h-14 mx-auto rounded-full flex items-center justify-center text-2xl shadow-sm border ${waReadyOverlay.sheetSaved
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Konfirmasi E-Invoice dan WhatsApp"
+            className="relative max-w-md w-full max-h-[92vh] overflow-y-auto bg-[#FDFBF7] rounded-2xl shadow-2xl border border-[#E8DDD6] p-5 sm:p-6 space-y-4 text-center animate-modal-panel"
+          >
+            <div className={`w-12 h-12 mx-auto rounded-full flex items-center justify-center shadow-sm border ${waReadyOverlay.sheetSaved
               ? 'bg-[#EBF2EA] text-[#2D452B] border-[#CDE0CB]'
               : 'bg-amber-50 text-amber-800 border-amber-200'
               }`}>
-              {waReadyOverlay.sheetSaved ? '✅' : '⏳'}
+              {waReadyOverlay.sheetSaved ? <Check className="w-6 h-6" /> : <Clock className="w-6 h-6" />}
             </div>
 
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F2E9E4] border border-[#E8DDD6] text-[10px] font-mono font-bold text-[#5C725A] tracking-wider uppercase">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F2E9E4] border border-[#E8DDD6] text-[10px] font-mono font-bold text-[#465B45] tracking-wider uppercase">
                 E-INVOICE • {waReadyOverlay.invoiceData.invoiceNo}
               </div>
               <h3 className="font-serif font-bold text-lg text-[#2A2A2A]">
                 {waReadyOverlay.sheetSaved
-                  ? 'Jadwal Berhasil Tersimpan!'
+                  ? 'Jadwal Berhasil Tersimpan'
                   : 'Melanjutkan Konfirmasi WhatsApp'}
               </h3>
               <p className="text-xs text-stone-600 font-century leading-relaxed">
                 {waReadyOverlay.sheetSaved
                   ? 'Data reservasi Anda sudah masuk ke sistem jadwal Hamasa.Pict. Wajib unduh E-Invoice resmi terlebih dahulu untuk membuka tombol konfirmasi WhatsApp Admin.'
-                  : 'Koneksi sedang kurang stabil — data jadwal Anda otomatis antre kirim ulang di latar belakang. Wajib unduh E-Invoice terlebih dahulu untuk membuka tombol WhatsApp Admin.'}
+                  : 'Koneksi sedang kurang stabil. Data jadwal Anda otomatis antre kirim ulang di latar belakang. Wajib unduh E-Invoice terlebih dahulu untuk membuka tombol WhatsApp Admin.'}
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-[#E8DDD6] p-3.5 text-left text-xs space-y-1.5 font-century">
+            <div className="bg-white rounded-xl border border-[#E8DDD6] p-3.5 text-left text-xs space-y-1.5 font-century">
               <div className="flex justify-between gap-2">
-                <span className="text-stone-500">Pemesan:</span>
+                <span className="text-stone-600">Pemesan:</span>
                 <span className="font-bold text-[#3A3A3A] text-right">{waReadyOverlay.customerName}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-stone-500">Paket:</span>
+                <span className="text-stone-600">Paket:</span>
                 <span className="font-bold text-[#3A3A3A] text-right">{waReadyOverlay.packageName}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-stone-500">Jadwal:</span>
+                <span className="text-stone-600">Jadwal:</span>
                 <span className="font-bold text-[#3A3A3A] text-right">{waReadyOverlay.scheduleText}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-stone-500">Studio:</span>
+                <span className="text-stone-600">Studio:</span>
                 <span className="font-bold text-[#3A3A3A] text-right">{waReadyOverlay.studioName}</span>
               </div>
               <div className="pt-1.5 border-t border-stone-100 flex justify-between gap-2">
-                <span className="text-stone-500">Total Tagihan:</span>
+                <span className="text-stone-600">Total Tagihan:</span>
                 <span className="font-bold text-[#2A2A2A] text-right">
                   Rp {waReadyOverlay.invoiceData.grandTotal.toLocaleString('id-ID')}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-stone-500">
+                <span className="text-stone-600">
                   {waReadyOverlay.invoiceData.paymentOption === 'dp' ? 'Nominal DP 50%:' : 'Dibayar (Lunas):'}
                 </span>
-                <span className="font-extrabold text-[#5C725A] text-right">
+                <span className="font-extrabold text-[#465B45] text-right">
                   Rp {waReadyOverlay.invoiceData.paidAmount.toLocaleString('id-ID')}
                 </span>
               </div>
               {waReadyOverlay.sheetSaved && (
                 <div className="pt-2 border-t border-stone-100 flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-stone-500">Bukti Transfer:</span>
+                  <span className="text-xs font-semibold text-stone-600">Bukti Transfer:</span>
                   {waReadyOverlay.proofUploaded ? (
                     <span className="text-xs sm:text-sm font-extrabold text-[#2D452B] bg-[#EEF4EE] border border-[#A9BCA7] px-2.5 py-1 rounded-lg">
-                      ✓ Terunggah ke Drive
+                      Terunggah ke Drive
                     </span>
                   ) : waReadyOverlay.proofUploading ? (
                     <span className="text-xs sm:text-sm font-bold text-amber-800">
-                      ⏳ Mengunggah di latar...
+                      Mengunggah di latar...
                     </span>
                   ) : (
-                    <span className="text-sm sm:text-base font-extrabold text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1 rounded-xl shadow-2xs tracking-tight">
-                      ✓ Lampirkan di chat WA
+                    <span className="text-xs sm:text-sm font-extrabold text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1 rounded-lg shadow-2xs tracking-tight">
+                      Lampirkan di chat WA
                     </span>
                   )}
                 </div>
@@ -7797,7 +7825,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                     setIsDownloadingInvoice(false);
                   }
                 }}
-                className={`w-full py-3 px-5 rounded-2xl font-serif font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95 cursor-pointer border ${invoiceDownloaded
+                className={`w-full min-h-[46px] py-3 px-5 rounded-xl font-serif font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-colors motion-press cursor-pointer border ${invoiceDownloaded
                   ? 'bg-[#EEF4EE] text-[#2D452B] border-[#A9BCA7] hover:bg-[#E2EDE1]'
                   : 'bg-[#3A3A3A] hover:bg-[#2A2A2A] text-white border-[#3A3A3A]'
                   } disabled:opacity-60`}
@@ -7809,12 +7837,12 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                   </>
                 ) : invoiceDownloaded ? (
                   <>
-                    <Check className="w-4.5 h-4.5 text-[#2D452B] shrink-0" />
-                    <span>E-Invoice Terunduh (Klik untuk Unduh Ulang)</span>
+                    <Check className="w-4 h-4 text-[#2D452B] shrink-0" />
+                    <span>E-Invoice Terunduh (Unduh Ulang)</span>
                   </>
                 ) : (
                   <>
-                    <Download className="w-4.5 h-4.5 text-[#A9BCA7] shrink-0" />
+                    <Download className="w-4 h-4 text-[#A9BCA7] shrink-0" />
                     <span>Unduh E-Invoice Resmi (PNG)</span>
                   </>
                 )}
@@ -7824,10 +7852,10 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                   href={waReadyOverlay.waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-serif font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 animate-in fade-in duration-200"
+                  className="w-full min-h-[46px] py-3.5 px-5 rounded-xl bg-[#157A3D] hover:bg-[#116432] text-white font-serif font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-colors motion-press animate-fade-in"
                 >
                   <WhatsAppIcon className="w-5 h-5 fill-white shrink-0" />
-                  <span>Buka WhatsApp Admin Sekarang →</span>
+                  <span>Buka WhatsApp Admin Sekarang</span>
                 </a>
               ) : (
                 <div className="space-y-1.5">
@@ -7836,23 +7864,23 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                     disabled
                     aria-disabled="true"
                     title="Unduh E-Invoice terlebih dahulu untuk membuka WhatsApp"
-                    className="w-full py-3.5 px-5 rounded-2xl bg-stone-200 text-stone-400 border border-stone-300 font-serif font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-not-allowed select-none"
+                    className="w-full min-h-[46px] py-3.5 px-5 rounded-xl bg-stone-200 text-stone-500 border border-stone-300 font-serif font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-not-allowed select-none"
                   >
                     <Lock className="w-4 h-4 shrink-0" />
-                    <span>Buka WhatsApp Admin Sekarang →</span>
+                    <span>Buka WhatsApp Admin Sekarang</span>
                   </button>
-                  <p className="text-[11px] font-century font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 leading-snug">
-                    🔒 Silakan tekan tombol <strong>Unduh E-Invoice Resmi (PNG)</strong> di atas terlebih dahulu agar tombol WhatsApp terbuka.
+                  <p className="text-xs font-century font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 leading-snug">
+                    Silakan tekan tombol <strong>Unduh E-Invoice Resmi (PNG)</strong> di atas terlebih dahulu agar tombol WhatsApp terbuka.
                   </p>
                 </div>
               )}
-              <p className="text-[11px] font-century font-semibold text-[#5C725A] bg-[#EEF4EE] border border-[#CDE0CB] rounded-xl px-3 py-2 leading-snug">
-                ✓ E-Invoice otomatis tersimpan di HP ini. Anda tetap bisa membukanya kembali kapan saja lewat tombol <strong>🧾 E-Invoice Saya</strong> meski halaman di-refresh.
+              <p className="text-xs font-century font-semibold text-[#465B45] bg-[#EEF4EE] border border-[#CDE0CB] rounded-xl px-3 py-2 leading-snug">
+                E-Invoice otomatis tersimpan di perangkat ini dan dapat dibuka kembali lewat tombol <strong>E-Invoice Saya</strong>.
               </p>
               <button
                 type="button"
                 onClick={() => setWaReadyOverlay(null)}
-                className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#F2E9E4] text-stone-600 border border-[#E8DDD6] font-century font-bold text-xs cursor-pointer transition-colors"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-white hover:bg-[#F2E9E4] text-stone-700 border border-[#E8DDD6] font-century font-bold text-xs cursor-pointer transition-colors"
               >
                 Tutup Jendela Ini
               </button>
@@ -7864,22 +7892,25 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       {/* MODAL LIGHTBOX CONTOH HASIL CETAK GRID SELF STUDIO */}
       {activeGridPreviewItem && (
         <div
-          className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
+          className="fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-3 sm:p-6 animate-modal-backdrop"
           onClick={() => setActiveGridPreviewItem(null)}
         >
           <div
-            className="relative max-w-xl w-full bg-white rounded-3xl shadow-2xl border border-[#E8DDD6] overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Contoh hasil cetak ${activeGridPreviewItem.code}`}
+            className="relative max-w-xl w-full bg-white rounded-2xl shadow-2xl border border-[#E8DDD6] overflow-hidden flex flex-col max-h-[92vh] animate-modal-panel"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
             <div className="p-4 sm:p-5 border-b border-[#E8DDD6] bg-[#FAF8F5] flex items-center justify-between shrink-0">
               <div className="pr-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider bg-[#EBF2EA] text-[#2D452B] border border-[#CDE0CB] px-2.5 py-0.5 rounded-full font-serif">
+                  <span className="text-[10.5px] font-bold uppercase tracking-wider bg-[#EBF2EA] text-[#2D452B] border border-[#CDE0CB] px-2.5 py-0.5 rounded-full font-serif">
                     {activeGridPreviewItem.seriesTitle || 'Self Studio Print'}
                   </span>
                   {activeGridPreviewItem.formatBadge && (
-                    <span className="text-[10px] text-stone-500 font-century hidden sm:inline">
+                    <span className="text-[11px] text-stone-600 font-century hidden sm:inline">
                       {activeGridPreviewItem.formatBadge}
                     </span>
                   )}
@@ -7888,13 +7919,14 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                   <span>Contoh Hasil Cetak: {activeGridPreviewItem.code}</span>
                 </h3>
                 {activeGridPreviewItem.title && (
-                  <p className="text-xs text-stone-500 font-century mt-0.5">{activeGridPreviewItem.title}</p>
+                  <p className="text-xs text-stone-600 font-century mt-0.5">{activeGridPreviewItem.title}</p>
                 )}
               </div>
               <button
                 type="button"
+                aria-label="Tutup Preview"
                 onClick={() => setActiveGridPreviewItem(null)}
-                className="w-9 h-9 rounded-full bg-white border border-[#E8DDD6] text-stone-500 hover:text-stone-900 flex items-center justify-center cursor-pointer transition-colors shadow-2xs hover:bg-[#F2E9E4] shrink-0"
+                className="w-11 h-11 rounded-full bg-white border border-[#E8DDD6] text-stone-600 hover:text-stone-900 flex items-center justify-center cursor-pointer transition-colors shadow-2xs hover:bg-[#F2E9E4] shrink-0"
                 title="Tutup Preview"
               >
                 <X className="w-5 h-5" />
@@ -7908,9 +7940,11 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                   <img
                     src={activeGridPreviewItem.previewImage}
                     alt={activeGridPreviewItem.code || 'Contoh Hasil Cetak'}
+                    width={600}
+                    height={800}
                     className="max-h-[58vh] sm:max-h-[64vh] w-auto max-w-full object-contain rounded-xl shadow-2xl bg-white p-2 border border-white/20 transition-transform duration-300"
                   />
-                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-xs text-white text-[11px] font-century px-3 py-1 rounded-full pointer-events-none opacity-90">
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/80 text-white text-[11px] font-century px-3 py-1 rounded-full pointer-events-none">
                     Resolusi Cetak Foto Asli
                   </div>
                 </div>
@@ -7918,7 +7952,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                 <div className="text-center p-8 bg-white/10 rounded-2xl text-white space-y-2">
                   <ImageIcon className="w-12 h-12 mx-auto text-white/50" />
                   <p className="text-sm font-serif">Foto Pratinjau Belum Tersedia</p>
-                  <p className="text-xs text-white/70">Silakan unggah foto preview untuk {activeGridPreviewItem.code} di Dashboard Admin.</p>
+                  <p className="text-xs text-white/75">Silakan unggah foto preview untuk {activeGridPreviewItem.code} di Dashboard Admin.</p>
                 </div>
               )}
             </div>
@@ -7926,7 +7960,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
             {/* Footer Aksi */}
             <div className="p-4 sm:p-5 bg-white border-t border-[#E8DDD6] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
               <div className="text-xs text-stone-600 font-century text-center sm:text-left">
-                <span className="font-bold text-[#3A3A3A]">✨ Kualitas Cetak Hamasa.Pict:</span> Warna jernih, kertas foto premium, cetak instan siap bawa pulang.
+                <span className="font-bold text-[#3A3A3A]">Kualitas Cetak Hamasa.Pict:</span> Warna jernih, kertas foto premium, cetak instan siap bawa pulang.
               </div>
               <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
                 <button

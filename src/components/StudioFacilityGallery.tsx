@@ -178,7 +178,9 @@ export const SynchronizedGalleryCarousel: React.FC<SynchronizedGalleryCarouselPr
               key={activeItem.id}
               src={activeItem.imageUrl || (activeItem as any).src || (activeItem as any).image}
               alt={activeItem.title}
-              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 animate-in fade-in zoom-in-95 duration-300"
+              width={1200}
+              height={900}
+              className="w-full h-full object-cover motion-img-zoom animate-fade-in"
               loading="lazy"
             />
 
@@ -195,8 +197,7 @@ export const SynchronizedGalleryCarousel: React.FC<SynchronizedGalleryCarouselPr
 
             {/* Category / Package Badge Top Left */}
             <div className="absolute top-2.5 sm:top-3.5 left-2.5 sm:left-3.5 right-36 sm:right-56 flex flex-wrap items-center gap-1.5 sm:gap-2 z-20 pointer-events-none">
-              <div className="bg-black/75 backdrop-blur-md text-[#A9BCA7] text-[9.5px] sm:text-[10.5px] font-mono font-bold tracking-wider px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[#A9BCA7]/40 flex items-center gap-1.5 shadow-sm uppercase">
-                <span className="text-xs sm:text-sm">{activeItem.icon}</span>
+              <div className="bg-black/80 text-[#EDF3EC] text-[10px] sm:text-[11px] font-mono font-bold tracking-wider px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[#A9BCA7]/50 flex items-center gap-1.5 shadow-sm uppercase">
                 <span className="truncate">{activeItem.packageName}</span>
               </div>
             </div>
@@ -212,70 +213,74 @@ export const SynchronizedGalleryCarousel: React.FC<SynchronizedGalleryCarouselPr
                   }}
                   aria-label="Tampilkan atau sembunyikan garis ukuran pada foto"
                   title={showDimensionGuides ? 'Sembunyikan garis ukuran pada foto' : 'Tampilkan garis ukuran pada foto'}
-                  className={`px-2.5 py-1 sm:py-1.5 rounded-full backdrop-blur-md text-[10px] sm:text-[11px] font-bold border flex items-center gap-1 transition-all cursor-pointer shadow-xs active:scale-95 ${
+                  className={`min-h-[38px] px-3 py-1.5 rounded-full text-[11px] font-bold border flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs motion-press ${
                     showDimensionGuides
-                      ? 'bg-[#2D452B]/85 text-[#EBF2EA] border-[#A9BCA7]/60 hover:bg-[#2D452B]'
-                      : 'bg-black/65 text-stone-300 border-white/25 hover:bg-black/85 hover:text-white'
+                      ? 'bg-[#2D452B] text-[#EBF2EA] border-[#A9BCA7]/70 hover:bg-[#3A5638]'
+                      : 'bg-black/75 text-stone-200 border-white/25 hover:bg-black/90 hover:text-white'
                   }`}
                 >
-                  <Ruler className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#A9BCA7]" />
+                  <Ruler className="w-3.5 h-3.5 text-[#A9BCA7]" aria-hidden="true" />
                   <span className="hidden sm:inline">{showDimensionGuides ? 'Garis Ukuran' : 'Ukuran'}</span>
                 </button>
               )}
               <button
+                type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   if (onPhotoZoom) onPhotoZoom(activeItem);
                 }}
                 aria-label="Lihat Foto HD Penuh"
-                className="px-2.5 py-1 sm:py-1.5 rounded-full bg-black/70 hover:bg-black/90 backdrop-blur-md text-white text-[10px] sm:text-[11px] font-bold border border-white/30 flex items-center gap-1 transition-all cursor-pointer shadow-xs active:scale-95"
+                className="min-h-[38px] px-3 py-1.5 rounded-full bg-black/80 hover:bg-black text-white text-[11px] font-bold border border-white/30 flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs motion-press"
               >
-                <ZoomIn className="w-3.5 h-3.5 text-[#A9BCA7]" />
+                <ZoomIn className="w-3.5 h-3.5 text-[#A9BCA7]" aria-hidden="true" />
                 <span className="hidden sm:inline">Perbesar HD</span>
               </button>
             </div>
 
             {/* Floating Navigation Arrows Inside Viewport (Overlay On Image for Mobile & Desktop) */}
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 handlePrev();
               }}
               aria-label="Foto Sebelumnya"
-              className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md flex items-center justify-center border border-white/20 transition-all opacity-90 hover:opacity-100 hover:scale-105 active:scale-90 z-20 cursor-pointer"
+              className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center border border-white/25 transition-colors z-20 cursor-pointer motion-press"
             >
-              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
+              <ChevronLeft className="w-5 h-5 stroke-[2.2]" />
             </button>
 
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 handleNext();
               }}
               aria-label="Foto Selanjutnya"
-              className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md flex items-center justify-center border border-white/20 transition-all opacity-90 hover:opacity-100 hover:scale-105 active:scale-90 z-20 cursor-pointer"
+              className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center border border-white/25 transition-colors z-20 cursor-pointer motion-press"
             >
-              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
+              <ChevronRight className="w-5 h-5 stroke-[2.2]" />
             </button>
 
             {/* Bottom Caption Pill & Dots Overlay for Mobile */}
             <div className="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3 right-2.5 sm:right-3 flex items-center justify-between text-white text-xs z-10 pointer-events-none">
-              <span className="bg-black/60 backdrop-blur-sm px-2 py-0.5 sm:py-1 rounded-md text-[10px] sm:text-[11px] font-mono text-stone-200">
+              <span className="bg-black/75 px-2.5 py-1 rounded-md text-[10.5px] sm:text-[11px] font-mono text-stone-100">
                 Geser (swipe) foto
               </span>
 
-              <div className="flex items-center gap-1 pointer-events-auto">
+              <div className="flex items-center gap-1.5 pointer-events-auto">
                 {items.map((_, i) => (
                   <button
+                    type="button"
                     key={i}
                     onClick={(e) => {
                       e.stopPropagation();
                       setActiveIndex(i);
                     }}
                     aria-label={`Ke slide ${i + 1}`}
-                    className={`h-1.5 transition-all rounded-full cursor-pointer ${i === safeIndex
-                        ? 'w-4 sm:w-5 bg-[#A9BCA7]'
-                        : 'w-1.5 bg-white/50 hover:bg-white/80'
+                    className={`h-2 transition-all rounded-full cursor-pointer ${i === safeIndex
+                        ? 'w-5 bg-[#A9BCA7]'
+                        : 'w-2 bg-white/60 hover:bg-white/90'
                       }`}
                   />
                 ))}
@@ -285,13 +290,12 @@ export const SynchronizedGalleryCarousel: React.FC<SynchronizedGalleryCarouselPr
         </div>
 
         {/* RIGHT COLUMN: Synchronized Text & Specification Details */}
-        <div className="lg:col-span-5 flex flex-col justify-between bg-[#FAF8F5] rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 lg:p-6 border border-[#E8DDD6] space-y-3 sm:space-y-4">
+        <div className="lg:col-span-5 flex flex-col justify-between bg-[#FAF8F5] rounded-2xl p-3.5 sm:p-5 lg:p-6 border border-[#E8DDD6] space-y-3 sm:space-y-4">
 
           <div className="space-y-2.5 sm:space-y-3.5">
             {/* Badge & Item Counter */}
             <div className="flex items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-serif font-bold text-[#5C725A] bg-[#EFF6EE] px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-[#CCE0CB]">
-                <span>{activeItem.icon}</span>
+              <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-serif font-bold text-[#465B45] bg-[#EFF6EE] px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-[#CCE0CB]">
                 <span>{activeItem.subtitle}</span>
               </div>
               <span className="text-[10px] sm:text-[11px] font-mono font-bold text-stone-400">

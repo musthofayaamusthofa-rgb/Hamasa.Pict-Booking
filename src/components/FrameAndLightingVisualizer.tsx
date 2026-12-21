@@ -59,31 +59,27 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
   return (
     <section className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6 sm:space-y-8">
       {/* Title */}
-      <div className="text-center max-w-2xl mx-auto space-y-2">
-        <div className="inline-flex items-center gap-1.5 bg-[#EBF2EA] text-[#6E856C] text-xs font-bold px-3 py-1 rounded-full border border-[#A9BCA7]">
-          <Sliders className="w-3.5 h-3.5 text-[#6E856C]" />
-          <span>Interactive Studio Preview Simulator</span>
-        </div>
-        <h2 className="text-2xl sm:text-4xl font-black text-[#3A3A3A] tracking-tight font-serif">
+      <div className="max-w-2xl space-y-1.5">
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#3A3A3A] tracking-tight font-serif">
           Simulator Spotlight & Frame Grid
         </h2>
         <p className="text-xs sm:text-sm text-stone-600">
-          Uji coba kombinasi efek cahaya sorot (spotlight) dan pilihan desain bingkai photo strip sebelum kamu memesan.
+          Uji coba kombinasi efek cahaya sorot (spotlight) dan pilihan desain bingkai photo strip sebelum memesan.
         </p>
       </div>
 
       {/* Main Visualizer Playground */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         {/* Left Control Panel (Options) */}
-        <div className="lg:col-span-5 space-y-5 bg-white p-5 sm:p-6 rounded-3xl border border-[#E8DDD6] shadow-xs">
+        <div className="lg:col-span-5 space-y-5 bg-white p-5 sm:p-6 rounded-2xl border border-[#E8DDD6] shadow-xs">
           {/* 1. Select Lighting Backdrop */}
           <div className="space-y-3">
             <div className="flex justify-between items-center">
               <label className="text-xs font-bold uppercase tracking-wider text-[#3A3A3A] flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#6E856C]" />
+                <Sliders className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
                 1. Pilih Pencahayaan & Background:
               </label>
-              <span className="text-[11px] font-semibold text-[#6E856C] bg-[#EBF2EA] border border-[#A9BCA7] px-2 py-0.5 rounded-md">
+              <span className="text-[11px] font-semibold text-[#465B45] bg-[#EBF2EA] border border-[#A9BCA7] px-2 py-0.5 rounded-md">
                 {selectedBackdrop.name}
               </span>
             </div>
@@ -91,16 +87,17 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
             <div className="grid grid-cols-1 gap-2">
               {BACKGROUNDS.filter(b => b.applicableTo?.includes('self-studio')).map((bd) => (
                 <button
+                  type="button"
                   key={bd.id}
                   onClick={() => setSelectedBackdrop(bd)}
-                  className={`p-2.5 rounded-2xl border text-left transition-all flex items-center gap-3 cursor-pointer ${
+                  className={`p-2.5 rounded-xl border text-left transition-colors flex items-center gap-3 cursor-pointer ${
                     selectedBackdrop.id === bd.id
-                      ? 'border-[#6E856C] bg-[#EBF2EA] ring-2 ring-[#A9BCA7]/30 shadow-xs'
+                      ? 'border-[#465B45] bg-[#EBF2EA] ring-1 ring-[#465B45]/30 shadow-xs'
                       : 'border-[#E8DDD6] hover:bg-[#FDFBF7]'
                   }`}
                 >
                   <div 
-                    className="w-8 h-8 rounded-xl border border-black/10 shrink-0 shadow-inner flex items-center justify-center"
+                    className="w-8 h-8 rounded-lg border border-black/10 shrink-0 shadow-inner flex items-center justify-center"
                     style={{
                       background: bd.secondaryHex 
                         ? `linear-gradient(135deg, ${bd.hex}, ${bd.secondaryHex})`
@@ -113,7 +110,7 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="font-bold text-xs text-[#3A3A3A] truncate">{bd.name}</div>
-                    <div className="text-[10px] text-stone-500 truncate">{bd.description}</div>
+                    <div className="text-[11px] text-stone-600 truncate">{bd.description}</div>
                   </div>
                 </button>
               ))}
@@ -129,9 +126,10 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
                 type="range"
                 min="40"
                 max="100"
+                aria-label="Ukuran lingkaran spotlight"
                 value={spotlightRadius}
                 onChange={(e) => setSpotlightRadius(Number(e.target.value))}
-                className="w-full accent-[#6E856C] h-1.5 bg-[#E8DDD6] rounded-lg cursor-pointer"
+                className="w-full accent-[#465B45] h-1.5 bg-[#E8DDD6] rounded-lg cursor-pointer"
               />
             </div>
           </div>
@@ -140,10 +138,10 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
           <div className="space-y-3 pt-2 border-t border-[#E8DDD6]">
             <div className="flex justify-between items-center">
               <label className="text-xs font-bold uppercase tracking-wider text-[#3A3A3A] flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-[#6E856C]" />
+                <Layers className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
                 2. Pilih Grid & Template Cetak:
               </label>
-              <span className="text-[11px] font-semibold text-[#6E856C] bg-[#EBF2EA] border border-[#A9BCA7] px-2 py-0.5 rounded-md">
+              <span className="text-[11px] font-semibold text-[#465B45] bg-[#EBF2EA] border border-[#A9BCA7] px-2 py-0.5 rounded-md">
                 {selectedFrame.name}
               </span>
             </div>
@@ -151,16 +149,17 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
             <div className="grid grid-cols-2 gap-2">
               {FRAME_TEMPLATES.map((ft) => (
                 <button
+                  type="button"
                   key={ft.id}
                   onClick={() => setSelectedFrame(ft)}
-                  className={`p-2.5 rounded-2xl border text-left transition-all flex flex-col justify-between gap-1 cursor-pointer ${
+                  className={`p-2.5 rounded-xl border text-left transition-colors flex flex-col justify-between gap-1 cursor-pointer ${
                     selectedFrame.id === ft.id
-                      ? 'border-[#3A3A3A] bg-[#3A3A3A] text-white ring-2 ring-[#A9BCA7]/40 shadow-xs'
+                      ? 'border-[#3A3A3A] bg-[#3A3A3A] text-white shadow-xs'
                       : 'border-[#E8DDD6] hover:bg-[#FDFBF7] text-[#3A3A3A]'
                   }`}
                 >
                   <div className={`font-bold text-xs ${selectedFrame.id === ft.id ? 'text-white' : 'text-[#3A3A3A]'}`}>{ft.name}</div>
-                  <div className={`text-[10px] ${selectedFrame.id === ft.id ? 'text-stone-300' : 'text-stone-500'}`}>{ft.description}</div>
+                  <div className={`text-[11px] ${selectedFrame.id === ft.id ? 'text-stone-300' : 'text-stone-600'}`}>{ft.description}</div>
                 </button>
               ))}
             </div>
@@ -169,7 +168,7 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
           {/* 3. Filter & Props Options */}
           <div className="space-y-3 pt-2 border-t border-[#E8DDD6]">
             <label className="text-xs font-bold uppercase tracking-wider text-[#3A3A3A] flex items-center gap-1.5">
-              <Wand2 className="w-3.5 h-3.5 text-[#6E856C]" />
+              <Wand2 className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
               3. Tambah Filter & Aksesoris Foto:
             </label>
             
@@ -177,14 +176,15 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
               {[
                 { id: 'none', label: 'Normal' },
-                { id: 'vivid', label: '✨ Vivid' },
-                { id: 'sepia', label: '📜 Warm' },
-                { id: 'grayscale', label: '🖤 B&W' }
+                { id: 'vivid', label: 'Vivid' },
+                { id: 'sepia', label: 'Warm' },
+                { id: 'grayscale', label: 'B&W' }
               ].map(f => (
                 <button
+                  type="button"
                   key={f.id}
                   onClick={() => setActiveFilter(f.id)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 transition-colors ${
+                  className={`min-h-[38px] px-3 py-1 rounded-lg text-xs font-bold shrink-0 transition-colors ${
                     activeFilter === f.id ? 'bg-[#3A3A3A] text-white' : 'bg-[#FDFBF7] border border-[#E8DDD6] text-[#3A3A3A]'
                   }`}
                 >
@@ -197,15 +197,16 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
             <div className="grid grid-cols-4 gap-1.5 text-[11px] font-bold">
               {[
                 { id: 'none', label: 'Tanpa Properti' },
-                { id: 'glasses', label: '🕶️ Kacamata' },
-                { id: 'crown', label: '👑 Mahkota' },
-                { id: 'grad', label: '🎓 Toga' }
+                { id: 'glasses', label: 'Kacamata' },
+                { id: 'crown', label: 'Mahkota' },
+                { id: 'grad', label: 'Toga' }
               ].map(p => (
                 <button
+                  type="button"
                   key={p.id}
                   onClick={() => setSelectedProp(p.id)}
-                  className={`p-1.5 rounded-xl border text-center transition-all ${
-                    selectedProp === p.id ? 'border-[#6E856C] bg-[#EBF2EA] text-[#6E856C]' : 'border-[#E8DDD6] text-stone-600 hover:bg-[#FDFBF7]'
+                  className={`min-h-[38px] p-1.5 rounded-xl border text-center transition-colors ${
+                    selectedProp === p.id ? 'border-[#465B45] bg-[#EBF2EA] text-[#465B45]' : 'border-[#E8DDD6] text-stone-700 hover:bg-[#FDFBF7]'
                   }`}
                 >
                   {p.label}
@@ -222,11 +223,13 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
             <div className="flex items-center gap-2">
               {frameColors.map((fc) => (
                 <button
+                  type="button"
                   key={fc.hex}
                   onClick={() => setFrameBgColor(fc.hex)}
+                  aria-label={`Pilih warna kertas ${fc.name}`}
                   title={fc.name}
-                  className={`w-8 h-8 rounded-full border border-stone-300 shadow-xs transition-transform cursor-pointer ${
-                    frameBgColor === fc.hex ? 'ring-2 ring-[#6E856C] scale-110' : 'hover:scale-105'
+                  className={`w-9 h-9 rounded-full border border-stone-300 shadow-xs transition-transform cursor-pointer ${
+                    frameBgColor === fc.hex ? 'ring-2 ring-[#465B45] scale-110' : 'hover:scale-105'
                   }`}
                   style={{ backgroundColor: fc.hex }}
                 />
@@ -237,20 +240,21 @@ export const FrameAndLightingVisualizer: React.FC<FrameAndLightingVisualizerProp
           {/* Action CTA */}
           <div className="pt-3">
             <button
+              type="button"
               onClick={() => onSelectOptionForBooking(selectedBackdrop.id, selectedFrame.id)}
-              className="w-full bg-[#6E856C] hover:bg-[#5C725A] text-white font-bold text-xs py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+              className="w-full min-h-[46px] bg-[#465B45] hover:bg-[#3B4E3A] text-white font-bold text-xs py-3 px-4 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer motion-press"
             >
               <span>Gunakan Kombinasi Ini & Booking</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
         {/* Right Live Preview Canvas */}
-        <div className="lg:col-span-7 bg-[#2A2A2A] rounded-3xl p-5 sm:p-8 border border-[#3A3A3A] text-white flex flex-col items-center justify-center min-h-[520px] relative shadow-2xl overflow-hidden">
+        <div className="lg:col-span-7 bg-[#2A2A2A] rounded-2xl p-5 sm:p-8 border border-[#3A3A3A] text-white flex flex-col items-center justify-center min-h-[520px] relative shadow-2xl overflow-hidden">
           {/* Camera Flash Screen Effect */}
           {isFlashing && (
-            <div className="absolute inset-0 bg-white z-50 animate-pulse pointer-events-none" />
+            <div className="absolute inset-0 bg-white/90 z-50 transition-opacity duration-200 pointer-events-none" />
           )}
 
           {/* Backdrop Glow Effect Simulation */}

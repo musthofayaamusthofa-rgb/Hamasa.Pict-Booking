@@ -40,6 +40,7 @@ import {
   downloadBookingInvoicePng,
   saveClientInvoiceToHistory,
 } from '../utils/downloadBookingInvoice';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 const EXTRA_PENDING_QUEUE_KEY = 'hamasapict_pending_extra_bookings_v1';
 
@@ -159,6 +160,7 @@ export const ExtraCheckoutModal: React.FC<ExtraCheckoutModalProps> = ({
   const studioConfig = useStudioConfig();
   const paymentConfig = useMemo(() => getPaymentConfig(studioConfig), [studioConfig]);
   const savedData = useMemo(() => getSavedFormData(), [isOpen]);
+  useEscapeKey(isOpen, onClose);
 
   const [step, setStep] = useState<1 | 2 | 3>(() => savedData.step || 1);
   const [selectedStudio, setSelectedStudio] = useState<'Studio 1' | 'Studio 2'>(() => {
@@ -880,79 +882,84 @@ Apakah slot dan layanan di atas tersedia?`
 
   if (extraWaReadyOverlay) {
     return (
-      <div className="fixed inset-0 z-[110] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-        <div className="relative max-w-md w-full max-h-[92vh] overflow-y-auto bg-[#FDFBF7] rounded-3xl shadow-2xl border border-[#E8DDD6] p-5 sm:p-6 space-y-4 text-center animate-in zoom-in-95 duration-200">
+      <div className="fixed inset-0 z-[110] bg-black/75 flex items-center justify-center p-4 animate-modal-backdrop">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Status pesanan dan unduh E-Invoice"
+          className="relative max-w-md w-full max-h-[92vh] overflow-y-auto bg-[#FDFBF7] rounded-2xl shadow-2xl border border-[#E8DDD6] p-5 sm:p-6 space-y-4 text-center animate-modal-panel"
+        >
           <div
-            className={`w-14 h-14 mx-auto rounded-full flex items-center justify-center text-2xl shadow-sm border ${
+            className={`w-12 h-12 mx-auto rounded-full flex items-center justify-center shadow-sm border ${
               extraWaReadyOverlay.sheetSaved
                 ? 'bg-[#EBF2EA] text-[#2D452B] border-[#CDE0CB]'
                 : 'bg-amber-50 text-amber-800 border-amber-200'
             }`}
           >
-            {extraWaReadyOverlay.sheetSaved ? '✅' : '⏳'}
+            {extraWaReadyOverlay.sheetSaved ? <Check className="w-6 h-6" /> : <Clock3 className="w-6 h-6" />}
           </div>
 
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F2E9E4] border border-[#E8DDD6] text-[10px] font-mono font-bold text-[#5C725A] tracking-wider uppercase">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F2E9E4] border border-[#E8DDD6] text-[10px] font-mono font-bold text-[#465B45] tracking-wider uppercase">
               E-INVOICE • {extraWaReadyOverlay.invoiceData.invoiceNo}
             </div>
             <h3 className="font-serif font-bold text-lg text-[#2A2A2A]">
               {extraWaReadyOverlay.sheetSaved
-                ? 'Pesanan Berhasil Tersimpan!'
+                ? 'Pesanan Berhasil Tersimpan'
                 : 'Melanjutkan Konfirmasi WhatsApp'}
             </h3>
             <p className="text-xs text-stone-600 font-century leading-relaxed">
               {extraWaReadyOverlay.sheetSaved
                 ? 'Data pesanan Anda sudah masuk ke sistem jadwal Hamasa.Pict. Wajib unduh E-Invoice resmi terlebih dahulu untuk membuka tombol konfirmasi WhatsApp Admin.'
-                : 'Koneksi sedang kurang stabil — data pesanan Anda otomatis antre kirim ulang di latar belakang. Wajib unduh E-Invoice terlebih dahulu untuk membuka tombol WhatsApp Admin.'}
+                : 'Koneksi sedang kurang stabil. Data pesanan Anda otomatis antre kirim ulang di latar belakang. Wajib unduh E-Invoice terlebih dahulu untuk membuka tombol WhatsApp Admin.'}
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl border border-[#E8DDD6] p-3.5 text-left text-xs space-y-1.5 font-century">
+          <div className="bg-white rounded-xl border border-[#E8DDD6] p-3.5 text-left text-xs space-y-1.5 font-century">
             <div className="flex justify-between gap-2">
-              <span className="text-stone-500">Pemesan:</span>
+              <span className="text-stone-600">Pemesan:</span>
               <span className="font-bold text-[#3A3A3A] text-right">{extraWaReadyOverlay.customerName}</span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-stone-500">Layanan:</span>
+              <span className="text-stone-600">Layanan:</span>
               <span className="font-bold text-[#3A3A3A] text-right">{extraWaReadyOverlay.packageName}</span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-stone-500">Jadwal:</span>
+              <span className="text-stone-600">Jadwal:</span>
               <span className="font-bold text-[#3A3A3A] text-right">{extraWaReadyOverlay.scheduleText}</span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-stone-500">Studio:</span>
+              <span className="text-stone-600">Studio:</span>
               <span className="font-bold text-[#3A3A3A] text-right">{extraWaReadyOverlay.studioName}</span>
             </div>
             <div className="pt-1.5 border-t border-stone-100 flex justify-between gap-2">
-              <span className="text-stone-500">Total Tagihan:</span>
+              <span className="text-stone-600">Total Tagihan:</span>
               <span className="font-bold text-[#2A2A2A] text-right">
                 Rp {extraWaReadyOverlay.invoiceData.grandTotal.toLocaleString('id-ID')}
               </span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-stone-500">
+              <span className="text-stone-600">
                 {extraWaReadyOverlay.invoiceData.paymentOption === 'dp' ? 'Nominal DP 50%:' : 'Dibayar (Lunas):'}
               </span>
-              <span className="font-extrabold text-[#5C725A] text-right">
+              <span className="font-extrabold text-[#465B45] text-right">
                 Rp {extraWaReadyOverlay.invoiceData.paidAmount.toLocaleString('id-ID')}
               </span>
             </div>
             {extraWaReadyOverlay.sheetSaved && (
               <div className="pt-2 border-t border-stone-100 flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-stone-500">Bukti Transfer:</span>
+                <span className="text-xs font-semibold text-stone-600">Bukti Transfer:</span>
                 {extraWaReadyOverlay.proofUploaded ? (
                   <span className="text-xs sm:text-sm font-extrabold text-[#2D452B] bg-[#EEF4EE] border border-[#A9BCA7] px-2.5 py-1 rounded-lg">
-                    ✓ Terunggah ke Drive
+                    Terunggah ke Drive
                   </span>
                 ) : extraWaReadyOverlay.proofUploading ? (
                   <span className="text-xs sm:text-sm font-bold text-amber-800">
-                    ⏳ Mengunggah di latar...
+                    Mengunggah di latar...
                   </span>
                 ) : (
-                  <span className="text-sm sm:text-base font-extrabold text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1 rounded-xl shadow-2xs tracking-tight">
-                    ✓ Lampirkan di chat WA
+                  <span className="text-xs sm:text-sm font-extrabold text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1 rounded-lg shadow-2xs tracking-tight">
+                    Lampirkan di chat WA
                   </span>
                 )}
               </div>
@@ -975,7 +982,7 @@ Apakah slot dan layanan di atas tersedia?`
                   setIsDownloadingInvoice(false);
                 }
               }}
-              className={`w-full py-3 px-5 rounded-2xl font-serif font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95 cursor-pointer border ${
+              className={`w-full min-h-[46px] py-3 px-5 rounded-xl font-serif font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer border motion-press ${
                 invoiceDownloaded
                   ? 'bg-[#EEF4EE] text-[#2D452B] border-[#A9BCA7] hover:bg-[#E2EDE1]'
                   : 'bg-[#3A3A3A] hover:bg-[#2A2A2A] text-white border-[#3A3A3A]'
@@ -988,12 +995,12 @@ Apakah slot dan layanan di atas tersedia?`
                 </>
               ) : invoiceDownloaded ? (
                 <>
-                  <Check className="w-4.5 h-4.5 text-[#2D452B] shrink-0" />
-                  <span>E-Invoice Terunduh (Klik untuk Unduh Ulang)</span>
+                  <Check className="w-4 h-4 text-[#2D452B] shrink-0" />
+                  <span>E-Invoice Terunduh (Unduh Ulang)</span>
                 </>
               ) : (
                 <>
-                  <Download className="w-4.5 h-4.5 text-[#A9BCA7] shrink-0" />
+                  <Download className="w-4 h-4 text-[#A9BCA7] shrink-0" />
                   <span>Unduh E-Invoice Resmi (PNG)</span>
                 </>
               )}
@@ -1004,12 +1011,12 @@ Apakah slot dan layanan di atas tersedia?`
                 href={extraWaReadyOverlay.waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-serif font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 animate-in fade-in duration-200"
+                className="w-full min-h-[46px] py-3.5 px-5 rounded-xl bg-[#157A3D] hover:bg-[#116432] text-white font-serif font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-colors motion-press animate-fade-in"
               >
-                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white shrink-0" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                 </svg>
-                <span>Buka WhatsApp Admin Sekarang →</span>
+                <span>Buka WhatsApp Admin Sekarang</span>
               </a>
             ) : (
               <div className="space-y-1.5">
@@ -1018,19 +1025,19 @@ Apakah slot dan layanan di atas tersedia?`
                   disabled
                   aria-disabled="true"
                   title="Unduh E-Invoice terlebih dahulu untuk membuka WhatsApp"
-                  className="w-full py-3.5 px-5 rounded-2xl bg-stone-200 text-stone-400 border border-stone-300 font-serif font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-not-allowed select-none"
+                  className="w-full min-h-[46px] py-3.5 px-5 rounded-xl bg-stone-200 text-stone-500 border border-stone-300 font-serif font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-not-allowed select-none"
                 >
                   <Lock className="w-4 h-4 shrink-0" />
-                  <span>Buka WhatsApp Admin Sekarang →</span>
+                  <span>Buka WhatsApp Admin Sekarang</span>
                 </button>
-                <p className="text-[11px] font-century font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 leading-snug">
-                  🔒 Silakan tekan tombol <strong>Unduh E-Invoice Resmi (PNG)</strong> di atas terlebih dahulu agar tombol WhatsApp terbuka.
+                <p className="text-xs font-century font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 leading-snug">
+                  Silakan tekan tombol <strong>Unduh E-Invoice Resmi (PNG)</strong> di atas terlebih dahulu agar tombol WhatsApp terbuka.
                 </p>
               </div>
             )}
 
-            <p className="text-[11px] font-century font-semibold text-[#5C725A] bg-[#EEF4EE] border border-[#CDE0CB] rounded-xl px-3 py-2 leading-snug">
-              ✓ E-Invoice otomatis tersimpan di HP ini. Anda tetap bisa membukanya kembali kapan saja lewat tombol <strong>🧾 E-Invoice Saya</strong> meski halaman di-refresh.
+            <p className="text-xs font-century font-semibold text-[#465B45] bg-[#EEF4EE] border border-[#CDE0CB] rounded-xl px-3 py-2 leading-snug">
+              E-Invoice otomatis tersimpan di perangkat ini dan dapat dibuka kembali lewat tombol <strong>E-Invoice Saya</strong>.
             </p>
             <button
               type="button"
@@ -1046,7 +1053,7 @@ Apakah slot dan layanan di atas tersedia?`
                 } catch {}
                 onClose();
               }}
-              className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#F2E9E4] text-stone-600 border border-[#E8DDD6] font-century font-bold text-xs cursor-pointer transition-colors"
+              className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-white hover:bg-[#F2E9E4] text-stone-700 border border-[#E8DDD6] font-century font-bold text-xs cursor-pointer transition-colors"
             >
               Tutup Jendela Ini
             </button>
@@ -1063,19 +1070,24 @@ Apakah slot dan layanan di atas tersedia?`
   ];
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/65 p-2 sm:p-4 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="flex max-h-[92vh] sm:max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[#292929] bg-[#F7F3EE] shadow-2xl">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-2 sm:p-4 animate-modal-backdrop">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Keranjang layanan tambahan"
+        className="flex max-h-[92vh] sm:max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[#292929] bg-[#FDFBF7] shadow-2xl animate-modal-panel"
+      >
         {/* Header Modal */}
         <div className="flex items-center justify-between gap-3 bg-[#1C1C1C] px-3.5 py-2.5 sm:px-4 sm:py-3 text-white shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-white/10 text-[#A9BCA7] shrink-0">
-              <ShoppingBag className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-[#A9BCA7] shrink-0">
+              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             </div>
             <div className="min-w-0">
               <h3 className="font-serif text-xs sm:text-sm font-bold uppercase tracking-wider text-white truncate">
                 Keranjang Layanan
               </h3>
-              <p className="text-[9.5px] font-sans text-stone-400">
+              <p className="text-[11px] font-sans text-stone-300">
                 Rias MUA, Busana & Cetak
               </p>
             </div>
@@ -1084,10 +1096,10 @@ Apakah slot dan layanan di atas tersedia?`
           <button
             type="button"
             onClick={onClose}
-            className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-stone-300 hover:text-white hover:bg-white/20 transition-colors cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-stone-200 hover:text-white hover:bg-white/20 transition-colors cursor-pointer"
             aria-label="Tutup checkout"
           >
-            <X className="h-3.5 w-3.5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
@@ -1108,17 +1120,17 @@ Apakah slot dan layanan di atas tersedia?`
                     }
                     setStep(item.id as 1 | 2 | 3);
                   }}
-                  className={`flex items-center justify-center gap-1.5 py-1.5 px-1 rounded-lg text-[10px] sm:text-xs font-serif font-bold uppercase tracking-wide transition-all ${
+                  className={`flex min-h-[40px] items-center justify-center gap-1.5 py-1.5 px-1 rounded-lg text-[11px] sm:text-xs font-serif font-bold uppercase tracking-wide transition-colors ${
                     isActive
                       ? 'bg-[#2D2D2D] text-white shadow-xs'
                       : isDone
-                        ? 'bg-white/70 text-[#3E5D44] hover:bg-white'
-                        : 'text-stone-500 hover:text-stone-800'
+                        ? 'bg-white/80 text-[#2D452B] hover:bg-white'
+                        : 'text-stone-600 hover:text-stone-900'
                   } cursor-pointer`}
                 >
                   <span
-                    className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-mono font-bold shrink-0 ${
-                      isActive ? 'bg-[#A9BCA7] text-[#1E1E1E]' : isDone ? 'bg-[#3E5D44] text-white' : 'bg-stone-300 text-stone-600'
+                    className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-mono font-bold shrink-0 ${
+                      isActive ? 'bg-[#A9BCA7] text-[#1E1E1E]' : isDone ? 'bg-[#2D452B] text-white' : 'bg-stone-300 text-stone-700'
                     }`}
                   >
                     {isDone ? '✓' : item.id}
@@ -1140,13 +1152,13 @@ Apakah slot dan layanan di atas tersedia?`
                   <span className="font-serif text-xs font-bold uppercase tracking-wider text-[#2E2E2E]">
                     Daftar Item Terpilih
                   </span>
-                  <span className="rounded-full border border-[#E8DDD6] bg-[#F2E9E4] px-2 py-0.5 text-[9px] font-mono font-bold uppercase text-[#2E2E2E]">
+                  <span className="rounded-full border border-[#E8DDD6] bg-[#F2E9E4] px-2 py-0.5 text-[10px] font-mono font-bold uppercase text-[#2E2E2E]">
                     {items.length} item
                   </span>
                 </div>
 
                 {items.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-[#D9CFC7] bg-[#FDFBF7] p-6 text-center text-xs text-stone-500">
+                  <div className="rounded-xl border border-dashed border-[#D9CFC7] bg-[#FDFBF7] p-6 text-center text-xs text-stone-600">
                     Keranjang masih kosong. Silakan pilih layanan terlebih dahulu.
                   </div>
                 ) : (
@@ -1159,11 +1171,11 @@ Apakah slot dan layanan di atas tersedia?`
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="rounded bg-[#2D2D2D] px-1.5 py-0.5 text-[8.5px] font-mono font-bold uppercase text-white">
+                              <span className="rounded bg-[#2D2D2D] px-1.5 py-0.5 text-[9.5px] font-mono font-bold uppercase text-white">
                                 {item.category}
                               </span>
                               {item.vendor && (
-                                <span className="text-[9.5px] font-bold uppercase text-[#6E856C]">
+                                <span className="text-[10px] font-bold uppercase text-[#465B45]">
                                   {item.vendor}
                                 </span>
                               )}
@@ -1175,10 +1187,11 @@ Apakah slot dan layanan di atas tersedia?`
                           <button
                             type="button"
                             onClick={() => onRemoveItem(item.id)}
-                            className="text-stone-400 hover:text-rose-600 transition-colors p-1"
+                            aria-label={`Hapus ${item.itemName}`}
+                            className="w-9 h-9 flex items-center justify-center rounded-lg text-stone-500 hover:text-rose-700 hover:bg-rose-50 transition-colors"
                             title="Hapus item"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
 
@@ -1187,20 +1200,22 @@ Apakah slot dan layanan di atas tersedia?`
                           <div className="flex items-center gap-1.5 rounded-lg border border-[#E8DDD6] bg-white p-0.5 shadow-2xs">
                             <button
                               type="button"
+                              aria-label={`Kurangi jumlah ${item.itemName}`}
                               onClick={() => onUpdateQty(item.id, Math.max(item.qty - 1, 1))}
-                              className="flex h-6 w-6 items-center justify-center rounded hover:bg-[#F2E9E4] text-stone-600 cursor-pointer"
+                              className="flex h-8 w-8 items-center justify-center rounded hover:bg-[#F2E9E4] text-stone-700 cursor-pointer"
                             >
-                              <Minus className="h-3 w-3" />
+                              <Minus className="h-3.5 w-3.5" />
                             </button>
                             <span className="min-w-6 text-center font-mono text-xs font-bold text-[#2E2E2E]">
                               {item.qty}
                             </span>
                             <button
                               type="button"
+                              aria-label={`Tambah jumlah ${item.itemName}`}
                               onClick={() => onUpdateQty(item.id, item.qty + 1)}
-                              className="flex h-6 w-6 items-center justify-center rounded bg-[#2D2D2D] text-white hover:bg-black cursor-pointer"
+                              className="flex h-8 w-8 items-center justify-center rounded bg-[#2D2D2D] text-white hover:bg-black cursor-pointer"
                             >
-                              <Plus className="h-3 w-3" />
+                              <Plus className="h-3.5 w-3.5" />
                             </button>
                           </div>
 
@@ -1222,7 +1237,7 @@ Apakah slot dan layanan di atas tersedia?`
               <div className="rounded-xl border border-[#E8DDD6] bg-white p-3.5 sm:p-4 shadow-2xs space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-[#2E2E2E]">
-                    <CalendarDays className="h-4 w-4 text-[#6E856C]" />
+                    <CalendarDays className="h-4 w-4 text-[#465B45]" aria-hidden="true" />
                     <h4 className="font-serif text-xs sm:text-sm font-bold uppercase tracking-wider">
                       Waktu, Studio & Lokasi
                     </h4>
@@ -1231,7 +1246,7 @@ Apakah slot dan layanan di atas tersedia?`
 
                 {/* Studio Hamasa.Pict Tujuan */}
                 <div>
-                  <label className="mb-1.5 block text-[9.5px] font-mono font-bold uppercase tracking-wider text-stone-600">
+                  <label className="mb-1.5 block text-[10px] font-mono font-bold uppercase tracking-wider text-stone-600">
                     Pilih Studio Hamasa.Pict Tujuan
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -1245,10 +1260,10 @@ Apakah slot dan layanan di atas tersedia?`
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-serif text-[11px] font-bold text-[#2E2E2E]">Studio 1 (Junrejo)</span>
-                        {selectedStudio === 'Studio 1' && <span className="text-[10px] text-[#3E5D44] font-bold">✓</span>}
+                        <span className="font-serif text-xs font-bold text-[#2E2E2E]">Studio 1 (Junrejo)</span>
+                        {selectedStudio === 'Studio 1' && <span className="text-[10px] text-[#2D452B] font-bold">✓</span>}
                       </div>
-                      <span className="text-[8.5px] text-stone-500 font-mono block mt-0.5">WA: 0877-7753-8164</span>
+                      <span className="text-[10px] text-stone-600 font-mono block mt-0.5">WA: 0877-7753-8164</span>
                     </button>
 
                     <button
@@ -1261,10 +1276,10 @@ Apakah slot dan layanan di atas tersedia?`
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-serif text-[11px] font-bold text-[#2E2E2E]">Studio 2 (Dinoyo)</span>
-                        {selectedStudio === 'Studio 2' && <span className="text-[10px] text-[#3E5D44] font-bold">✓</span>}
+                        <span className="font-serif text-xs font-bold text-[#2E2E2E]">Studio 2 (Dinoyo)</span>
+                        {selectedStudio === 'Studio 2' && <span className="text-[10px] text-[#2D452B] font-bold">✓</span>}
                       </div>
-                      <span className="text-[8.5px] text-stone-500 font-mono block mt-0.5">WA: 0851-6887-9214</span>
+                      <span className="text-[10px] text-stone-600 font-mono block mt-0.5">WA: 0851-6887-9214</span>
                     </button>
                   </div>
                 </div>
@@ -1272,92 +1287,92 @@ Apakah slot dan layanan di atas tersedia?`
                 {/* Pilih Tanggal & Jam */}
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-[9.5px] font-mono font-bold uppercase tracking-wider text-stone-600">
+                    <label htmlFor="extra-checkout-date" className="mb-1 block text-[10px] font-mono font-bold uppercase tracking-wider text-stone-600">
                       Pilih Tanggal
                     </label>
                     <input
+                      id="extra-checkout-date"
                       type="date"
                       value={selectedDate}
                       onChange={(e) => setSelectedDate(e.target.value)}
-                      className="w-full min-h-[38px] rounded-lg border border-[#E8DDD6] bg-[#FDFBF7] px-2.5 text-xs text-[#2E2E2E] focus:border-[#2D2D2D] focus:outline-none"
+                      className="w-full min-h-[44px] rounded-lg border border-[#E8DDD6] bg-[#FDFBF7] px-2.5 text-xs text-[#2E2E2E]"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[9.5px] font-mono font-bold uppercase tracking-wider text-stone-600">
+                    <label htmlFor="extra-checkout-time" className="mb-1 block text-[10px] font-mono font-bold uppercase tracking-wider text-stone-600">
                       Pilih Jam
                     </label>
                     <div className="relative">
-                      <Clock3 className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6E856C]" />
+                      <Clock3 className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#465B45]" aria-hidden="true" />
                       <input
+                        id="extra-checkout-time"
                         type="time"
                         value={selectedTime}
                         onChange={(e) => setSelectedTime(e.target.value)}
-                        className="w-full min-h-[38px] rounded-lg border border-[#E8DDD6] bg-[#FDFBF7] pl-8 pr-2.5 text-xs text-[#2E2E2E] focus:border-[#2D2D2D] focus:outline-none"
+                        className="w-full min-h-[44px] rounded-lg border border-[#E8DDD6] bg-[#FDFBF7] pl-8 pr-2.5 text-xs text-[#2E2E2E]"
                       />
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <p className="text-[9.5px] font-bold text-amber-800 bg-amber-50/80 border border-amber-200/80 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
-                    <span>⚠️</span> Jam Make Up disarankan minimal 1 jam sebelum jadwal sesi foto.
+                  <p className="text-[11px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                    Jam Make Up disarankan minimal 1 jam sebelum jadwal sesi foto.
                   </p>
                 </div>
 
                 <div>
-                  <label className="mb-1 flex items-center gap-1.5 text-[9.5px] font-mono font-bold uppercase tracking-wider text-stone-600">
-                    <MapPin className="h-3 w-3 text-[#6E856C]" />
+                  <label htmlFor="extra-checkout-note" className="mb-1 flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-stone-600">
+                    <MapPin className="h-3 w-3 text-[#465B45]" aria-hidden="true" />
                     Lokasi / Catatan Layanan
                   </label>
                   <textarea
+                    id="extra-checkout-note"
                     rows={2}
                     value={pickupNote}
                     onChange={(e) => setPickupNote(e.target.value)}
                     placeholder="Contoh: Rias di studio / di rumah klien / alamat venue"
-                    className="w-full rounded-lg border border-[#E8DDD6] bg-[#FDFBF7] px-2.5 py-2 text-xs text-[#2E2E2E] placeholder:text-stone-400 focus:border-[#2D2D2D] focus:outline-none resize-none"
+                    className="w-full rounded-lg border border-[#E8DDD6] bg-[#FDFBF7] px-2.5 py-2 text-xs text-[#2E2E2E] placeholder:text-stone-500 resize-none"
                   />
                 </div>
 
                 {/* WA Schedule Confirmation Block */}
                 <div className="pt-1">
                   {!isScheduleConfirmed ? (
-                    <div className="rounded-xl border border-amber-300 bg-amber-50/90 p-3 space-y-2">
-                      <div className="flex items-start gap-2">
-                        <span className="text-sm shrink-0">⚠️</span>
-                        <div>
-                          <p className="font-serif text-xs font-bold text-amber-950 uppercase tracking-wide">
-                            Wajib Konfirmasi Jadwal ke WA Admin
-                          </p>
-                          <p className="text-[10px] text-amber-800 leading-relaxed mt-0.5">
-                            Sebelum melakukan pembayaran, pastikan jadwal dan ketersediaan layanan telah dikonfirmasi ke WhatsApp Admin <strong>{selectedStudio}</strong>.
-                          </p>
-                        </div>
+                    <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 space-y-2">
+                      <div>
+                        <p className="font-serif text-xs font-bold text-amber-950 uppercase tracking-wide">
+                          Wajib Konfirmasi Jadwal ke WA Admin
+                        </p>
+                        <p className="text-[11px] text-amber-900 leading-relaxed mt-0.5">
+                          Sebelum melakukan pembayaran, pastikan jadwal dan ketersediaan layanan telah dikonfirmasi ke WhatsApp Admin <strong>{selectedStudio}</strong>.
+                        </p>
                       </div>
                       <button
                         type="button"
                         onClick={handleScheduleConfirmation}
-                        className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white py-2.5 px-3 text-xs font-serif font-bold uppercase tracking-wider shadow-xs transition active:scale-[0.98] cursor-pointer"
+                        className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-[#157A3D] hover:bg-[#116432] text-white py-2.5 px-3 text-xs font-serif font-bold uppercase tracking-wider shadow-xs transition-colors motion-press cursor-pointer"
                       >
-                        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 shrink-0">
+                        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 shrink-0" aria-hidden="true">
                           <path d="M16 2C8.268 2 2 8.268 2 16c0 2.478.672 4.8 1.84 6.796L2 30l7.41-1.814A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2Z" fill="white"/>
-                          <path d="M22.5 19.5c-.3-.15-1.77-.873-2.044-.972-.274-.1-.474-.15-.673.15-.2.3-.773.972-.947 1.173-.174.2-.348.225-.648.075-.3-.15-1.267-.467-2.413-1.49-.892-.796-1.494-1.779-1.669-2.079-.174-.3-.018-.462.131-.61.134-.134.3-.35.45-.524.15-.174.2-.3.3-.5.1-.2.05-.374-.025-.524-.075-.15-.673-1.622-.922-2.22-.243-.583-.49-.504-.673-.513l-.574-.01c-.2 0-.524.075-.8.374-.274.3-1.047 1.023-1.047 2.495 0 1.472 1.072 2.895 1.222 3.095.15.2 2.11 3.22 5.11 4.514.714.308 1.272.492 1.707.63.717.228 1.37.196 1.886.119.575-.086 1.77-.724 2.02-1.423.248-.7.248-1.298.173-1.423-.074-.124-.274-.2-.574-.35Z" fill="#25D366"/>
+                          <path d="M22.5 19.5c-.3-.15-1.77-.873-2.044-.972-.274-.1-.474-.15-.673.15-.2.3-.773.972-.947 1.173-.174.2-.348.225-.648.075-.3-.15-1.267-.467-2.413-1.49-.892-.796-1.494-1.779-1.669-2.079-.174-.3-.018-.462.131-.61.134-.134.3-.35.45-.524.15-.174.2-.3.3-.5.1-.2.05-.374-.025-.524-.075-.15-.673-1.622-.922-2.22-.243-.583-.49-.504-.673-.513l-.574-.01c-.2 0-.524.075-.8.374-.274.3-1.047 1.023-1.047 2.495 0 1.472 1.072 2.895 1.222 3.095.15.2 2.11 3.22 5.11 4.514.714.308 1.272.492 1.707.63.717.228 1.37.196 1.886.119.575-.086 1.77-.724 2.02-1.423.248-.7.248-1.298.173-1.423-.074-.124-.274-.2-.574-.35Z" fill="#157A3D"/>
                         </svg>
                         <span>Konfirmasi Jadwal via WA ({selectedStudio})</span>
                       </button>
                     </div>
                   ) : (
-                    <div className="rounded-xl border border-emerald-300 bg-emerald-50/90 p-3 space-y-1.5">
+                    <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0">
-                          <div className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold shrink-0">
+                          <div className="w-5 h-5 rounded-full bg-emerald-700 text-white flex items-center justify-center text-[10px] font-bold shrink-0">
                             ✓
                           </div>
                           <div className="min-w-0">
                             <p className="font-serif text-xs font-bold text-emerald-950 uppercase tracking-wide truncate">
                               Jadwal Dikonfirmasi ke WA Admin
                             </p>
-                            <p className="text-[9.5px] text-emerald-700 font-mono truncate">
+                            <p className="text-[10px] text-emerald-800 font-mono truncate">
                               Admin {selectedStudio} ({selectedStudio === 'Studio 2' ? '0851-6887-9214' : '0877-7753-8164'})
                             </p>
                           </div>
@@ -1365,12 +1380,12 @@ Apakah slot dan layanan di atas tersedia?`
                         <button
                           type="button"
                           onClick={handleScheduleConfirmation}
-                          className="text-[9.5px] font-bold text-emerald-800 hover:text-emerald-950 underline shrink-0 cursor-pointer"
+                          className="text-[11px] font-bold text-emerald-900 hover:text-emerald-950 underline shrink-0 cursor-pointer"
                         >
                           Buka Ulang WA
                         </button>
                       </div>
-                      <p className="text-[9px] text-emerald-800 font-sans">
+                      <p className="text-[11px] text-emerald-900 font-sans">
                         Ketersediaan telah dicek. Anda sekarang dapat melanjutkan ke tahap pembayaran.
                       </p>
                     </div>
@@ -1384,16 +1399,16 @@ Apakah slot dan layanan di atas tersedia?`
           {step === 3 && (
             <div className="space-y-3">
               {/* Studio & Jadwal Summary Pill */}
-              <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/80 px-3 py-2 text-[10.5px]">
+              <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-bold text-white">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-700 text-[10px] font-bold text-white">
                     ✓
                   </span>
                   <div>
                     <span className="font-bold text-emerald-950 font-serif">
                       {selectedStudio === 'Studio 2' ? 'Studio 2 (Dinoyo)' : 'Studio 1 (Junrejo)'}
                     </span>
-                    <span className="text-emerald-700 font-mono block text-[9.5px]">
+                    <span className="text-emerald-800 font-mono block text-[10px]">
                       {selectedDate} • {selectedTime} WIB
                     </span>
                   </div>
@@ -1401,7 +1416,7 @@ Apakah slot dan layanan di atas tersedia?`
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="text-[9.5px] font-bold text-emerald-800 underline hover:text-emerald-950 cursor-pointer"
+                  className="text-[11px] font-bold text-emerald-900 underline hover:text-emerald-950 cursor-pointer"
                 >
                   Ubah Jadwal
                 </button>
@@ -1410,7 +1425,7 @@ Apakah slot dan layanan di atas tersedia?`
               {/* Form Data Pemesan */}
               <div className="rounded-xl border border-[#E8DDD6] bg-white p-3 sm:p-3.5 shadow-2xs">
                 <div className="mb-2.5 flex items-center gap-1.5 text-[#2E2E2E]">
-                  <User className="h-3.5 w-3.5 text-[#6E856C]" />
+                  <User className="h-3.5 w-3.5 text-[#465B45]" aria-hidden="true" />
                   <h4 className="font-serif text-xs font-bold uppercase tracking-wider">
                     Data Pemesan
                   </h4>
@@ -1434,47 +1449,50 @@ Apakah slot dan layanan di atas tersedia?`
                   />
                 </div>
 
-                <div className="grid gap-2 sm:grid-cols-2">
+                <div className="grid gap-2.5 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-[9px] font-mono font-bold uppercase text-stone-600">
+                    <label htmlFor="extra-customer-name" className="mb-1 block text-[10px] font-mono font-bold uppercase text-stone-600">
                       Nama Lengkap *
                     </label>
                     <input
+                      id="extra-customer-name"
                       type="text"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Contoh: Anisa Putri"
-                      className="w-full min-h-[38px] rounded-lg border border-[#E8DDD6] bg-[#FDFBF7] px-2.5 text-xs text-[#2E2E2E] focus:border-[#2D2D2D] focus:outline-none"
+                      className="w-full min-h-[44px] rounded-lg border border-[#E8DDD6] bg-[#FDFBF7] px-2.5 text-xs text-[#2E2E2E]"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[9px] font-mono font-bold uppercase text-stone-600">
+                    <label htmlFor="extra-customer-phone" className="mb-1 block text-[10px] font-mono font-bold uppercase text-stone-600">
                       No. WhatsApp *
                     </label>
                     <div className="relative">
-                      <Smartphone className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6E856C]" />
+                      <Smartphone className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#465B45]" aria-hidden="true" />
                       <input
+                        id="extra-customer-phone"
                         type="tel"
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(e.target.value)}
                         placeholder="0812xxxxxxxx"
-                        className="w-full min-h-[38px] rounded-lg border border-[#E8DDD6] bg-[#FDFBF7] pl-8 pr-2.5 text-xs text-[#2E2E2E] focus:border-[#2D2D2D] focus:outline-none"
+                        className="w-full min-h-[44px] rounded-lg border border-[#E8DDD6] bg-[#FDFBF7] pl-8 pr-2.5 text-xs text-[#2E2E2E]"
                       />
                     </div>
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="mb-1 flex items-center gap-1 text-[9px] font-mono font-bold uppercase text-stone-600">
-                      <Instagram className="h-3 w-3 text-[#6E856C]" />
+                    <label htmlFor="extra-customer-ig" className="mb-1 flex items-center gap-1 text-[10px] font-mono font-bold uppercase text-stone-600">
+                      <Instagram className="h-3 w-3 text-[#465B45]" aria-hidden="true" />
                       Instagram (Opsional)
                     </label>
                     <input
+                      id="extra-customer-ig"
                       type="text"
                       value={customerInstagram}
                       onChange={(e) => setCustomerInstagram(e.target.value)}
                       placeholder="@username"
-                      className="w-full min-h-[38px] rounded-lg border border-[#E8DDD6] bg-[#FDFBF7] px-2.5 text-xs text-[#2E2E2E] focus:border-[#2D2D2D] focus:outline-none"
+                      className="w-full min-h-[44px] rounded-lg border border-[#E8DDD6] bg-[#FDFBF7] px-2.5 text-xs text-[#2E2E2E]"
                     />
                   </div>
                 </div>
@@ -1482,8 +1500,8 @@ Apakah slot dan layanan di atas tersedia?`
                 {/* Pilihan Skema Pembayaran (DP 50% vs Lunas 100%) */}
                 {(isDpEnabled || isFullPaymentEnabled) && (
                 <div className="mt-3 border-t border-[#E8DDD6]/70 pt-2.5">
-                  <label className="mb-1.5 flex items-center gap-1 text-[9px] font-mono font-bold uppercase text-stone-600">
-                    <CreditCard className="h-3 w-3 text-[#6E856C]" />
+                  <label className="mb-1.5 flex items-center gap-1 text-[10px] font-mono font-bold uppercase text-stone-600">
+                    <CreditCard className="h-3 w-3 text-[#465B45]" aria-hidden="true" />
                     Opsi Pembayaran
                   </label>
                   <div className={`grid ${isDpEnabled && isFullPaymentEnabled ? 'grid-cols-2' : 'grid-cols-1'} gap-2`}>
@@ -1491,19 +1509,19 @@ Apakah slot dan layanan di atas tersedia?`
                     <button
                       type="button"
                       onClick={() => setPaymentType('dp')}
-                      className={`flex items-center justify-between gap-2 rounded-lg border p-2 text-left transition-all cursor-pointer ${
+                      className={`flex items-center justify-between gap-2 rounded-lg border p-2.5 text-left transition-colors cursor-pointer ${
                         paymentType === 'dp'
                           ? 'border-[#2D2D2D] bg-[#F2E9E4]/60 ring-1 ring-[#2D2D2D] shadow-2xs'
                           : 'border-[#E8DDD6] bg-[#FDFBF7] hover:bg-[#F2E9E4]/30'
                       }`}
                     >
                       <div className="min-w-0">
-                        <span className="block font-serif text-[10.5px] font-bold text-[#2E2E2E]">Bayar DP 50%</span>
-                        <span className="text-[9px] font-mono font-bold text-[#5C725A]">
+                        <span className="block font-serif text-xs font-bold text-[#2E2E2E]">Bayar DP 50%</span>
+                        <span className="text-[10px] font-mono font-bold text-[#465B45]">
                           Rp {Math.round(totalWithFee / 2).toLocaleString('id-ID')}
                         </span>
                       </div>
-                      <span className="text-[8.5px] font-mono font-bold bg-[#EBF2EA] text-[#5C725A] px-1.5 py-0.5 rounded border border-[#A9BCA7]">DP</span>
+                      <span className="text-[9.5px] font-mono font-bold bg-[#EBF2EA] text-[#465B45] px-1.5 py-0.5 rounded border border-[#A9BCA7]">DP</span>
                     </button>
                     )}
 
@@ -1511,19 +1529,19 @@ Apakah slot dan layanan di atas tersedia?`
                     <button
                       type="button"
                       onClick={() => setPaymentType('full')}
-                      className={`flex items-center justify-between gap-2 rounded-lg border p-2 text-left transition-all cursor-pointer ${
+                      className={`flex items-center justify-between gap-2 rounded-lg border p-2.5 text-left transition-colors cursor-pointer ${
                         paymentType === 'full'
                           ? 'border-[#2D2D2D] bg-[#F2E9E4]/60 ring-1 ring-[#2D2D2D] shadow-2xs'
                           : 'border-[#E8DDD6] bg-[#FDFBF7] hover:bg-[#F2E9E4]/30'
                       }`}
                     >
                       <div className="min-w-0">
-                        <span className="block font-serif text-[10.5px] font-bold text-[#2E2E2E]">Bayar Lunas</span>
-                        <span className="text-[9px] font-mono font-bold text-[#2E2E2E]">
+                        <span className="block font-serif text-xs font-bold text-[#2E2E2E]">Bayar Lunas</span>
+                        <span className="text-[10px] font-mono font-bold text-[#2E2E2E]">
                           Rp {Math.round(totalWithFee).toLocaleString('id-ID')}
                         </span>
                       </div>
-                      <span className="text-[8.5px] font-mono font-bold bg-[#F2E9E4] text-stone-700 px-1.5 py-0.5 rounded border border-[#E8DDD6]">100%</span>
+                      <span className="text-[9.5px] font-mono font-bold bg-[#F2E9E4] text-stone-700 px-1.5 py-0.5 rounded border border-[#E8DDD6]">100%</span>
                     </button>
                     )}
                   </div>
@@ -1533,8 +1551,8 @@ Apakah slot dan layanan di atas tersedia?`
                 {/* Pilihan Metode Bayar */}
                 {(isQrisEnabled || isBcaEnabled) && (
                 <div className="mt-3 border-t border-[#E8DDD6]/70 pt-2.5">
-                  <label className="mb-1.5 flex items-center gap-1 text-[9px] font-mono font-bold uppercase text-stone-600">
-                    <CreditCard className="h-3 w-3 text-[#6E856C]" />
+                  <label className="mb-1.5 flex items-center gap-1 text-[10px] font-mono font-bold uppercase text-stone-600">
+                    <CreditCard className="h-3 w-3 text-[#465B45]" aria-hidden="true" />
                     Metode Pembayaran
                   </label>
 
@@ -1543,7 +1561,7 @@ Apakah slot dan layanan di atas tersedia?`
                     <button
                       type="button"
                       disabled={!isQrisSelectable}
-                      title={!isQrisSelectable ? qrisEligibility.reason : 'QRIS Dinamis — Khusus DP maksimal Rp 500.000'}
+                      title={!isQrisSelectable ? qrisEligibility.reason : 'QRIS Dinamis: Khusus DP maksimal Rp 500.000'}
                       onClick={() => {
                         if (isQrisSelectable) setPaymentMethod('qris');
                       }}

@@ -42,27 +42,27 @@ export class GlobalErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#FDFBF7] text-[#3A3A3A] flex flex-col items-center justify-center p-4 selection:bg-[#A9BCA7] selection:text-white">
-          <div className="w-full max-w-md bg-white border border-[#E8DDD6] rounded-3xl p-6 sm:p-8 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08)] text-center space-y-5 animate-in fade-in duration-300">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-[#F2E9E4] border border-[#E8DDD6] text-[#5C725A] flex items-center justify-center text-2xl shadow-2xs">
-              ✨
-            </div>
-
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#6E856C]">
-                Hamasa.Pict
-              </span>
-              <h2 className="font-serif text-xl sm:text-2xl font-black text-[#2A2A2A]">
+        <div className="min-h-screen bg-[#FDFBF7] text-[#3A3A3A] font-sans flex flex-col items-center justify-center p-4 selection:bg-[#465B45] selection:text-white">
+          <div className="w-full max-w-md bg-white border border-[#E5D9D1] rounded-2xl p-6 sm:p-8 shadow-sm text-center space-y-5 animate-modal-panel">
+            <div className="space-y-2">
+              <img
+                src="/images/hamasa-logo-official.png"
+                alt="Hamasa.Pict"
+                width={140}
+                height={62}
+                className="h-9 w-auto mx-auto object-contain"
+              />
+              <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#2A2A2A]">
                 Terjadi Kendala Tampilan
-              </h2>
-              <p className="text-xs font-century text-stone-500 leading-relaxed">
-                Halaman mengalami kesalahan teknis saat memproses interaksi. Seluruh data tetap aman.
+              </h1>
+              <p className="text-sm text-[#57534E] leading-relaxed">
+                Halaman mengalami kesalahan teknis saat memproses interaksi. Data reservasi Anda tetap aman.
               </p>
             </div>
 
             {this.state.error && (
-              <div className="bg-[#FAF8F5] border border-[#E8DDD6] rounded-xl p-3 text-left">
-                <p className="text-[10px] font-mono text-rose-700 font-bold break-all">
+              <div className="bg-[#FAF6F2] border border-[#E5D9D1] rounded-xl p-3 text-left">
+                <p className="text-xs text-[#991B1B] font-semibold break-all">
                   {this.state.error.message || String(this.state.error)}
                 </p>
               </div>
@@ -72,14 +72,14 @@ export class GlobalErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="flex-1 px-4 py-2.5 rounded-full bg-[#2A2A2A] text-white hover:bg-black font-century font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-xs active:scale-95"
+                className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#2A2A2A] text-white hover:bg-[#1E1E1E] font-sans font-bold text-xs tracking-wide motion-press"
               >
                 Muat Ulang
               </button>
               <button
                 type="button"
                 onClick={this.handleReset}
-                className="flex-1 px-4 py-2.5 rounded-full bg-[#F2E9E4] text-[#3A3A3A] hover:bg-[#E8DDD6] border border-[#E8DDD6] font-century font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-xs active:scale-95"
+                className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F2E9E4] text-[#3A3A3A] hover:bg-[#E5D9D1] border border-[#E5D9D1] font-sans font-bold text-xs tracking-wide motion-press"
               >
                 Kembali ke Awal
               </button>

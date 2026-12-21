@@ -94,7 +94,7 @@ export const DimensionPhotoOverlay: React.FC<DimensionPhotoOverlayProps> = ({
   if (!parsed.hasAnyAxis) {
     return (
       <div className="absolute inset-x-10 bottom-10 z-10 pointer-events-none flex items-center justify-center">
-        <div className="bg-black/65 backdrop-blur-md text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-full border border-[#A9BCA7]/60 flex items-center gap-1.5 shadow-md">
+        <div className="bg-black/80 text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-full border border-[#A9BCA7]/60 flex items-center gap-1.5 shadow-md">
           <Ruler className="w-3 h-3 text-[#A9BCA7]" />
           <span>{parsed.formatted}</span>
         </div>
@@ -104,7 +104,7 @@ export const DimensionPhotoOverlay: React.FC<DimensionPhotoOverlayProps> = ({
 
   return (
     <div
-      className="absolute inset-0 z-10 pointer-events-none select-none overflow-hidden animate-in fade-in duration-300"
+      className="absolute inset-0 z-10 pointer-events-none select-none overflow-hidden animate-fade-in"
       aria-hidden="true"
     >
       {/* Frame Area Pengukuran (Aman dari tombol navigasi kiri/kanan, badge atas, dan dots bawah) */}
@@ -121,7 +121,7 @@ export const DimensionPhotoOverlay: React.FC<DimensionPhotoOverlayProps> = ({
         <span className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-[#A9BCA7]/80" />
         <span className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-[#A9BCA7]/80" />
 
-        {/* 1. GARIS VERTIKAL TINGGI (T) — Samping Sebelah Kiri (Presisi di tepi frame, label di 1/3 atas bebas dari panah <) */}
+        {/* 1. GARIS VERTIKAL TINGGI (T): Samping Sebelah Kiri */}
         {parsed.t && (
           <div className="absolute left-0 top-1 bottom-1 -translate-x-1/2 flex flex-col items-center">
             {/* Top Tick + Arrow */}
@@ -134,7 +134,7 @@ export const DimensionPhotoOverlay: React.FC<DimensionPhotoOverlayProps> = ({
             <div className="w-[1.5px] flex-[0.35] bg-white/95 shadow-[0_0_4px_rgba(0,0,0,0.85)] ring-[0.5px] ring-black/25" />
 
             {/* Floating Label T */}
-            <div className="my-1 px-2 py-0.5 rounded-full bg-black/80 backdrop-blur-md border border-[#A9BCA7]/80 shadow-lg flex items-center gap-1 whitespace-nowrap">
+            <div className="my-1 px-2 py-0.5 rounded-full bg-black/85 border border-[#A9BCA7]/80 shadow-lg flex items-center gap-1 whitespace-nowrap">
               <span className="text-[8.5px] sm:text-[9.5px] font-mono font-black text-[#A9BCA7]">T</span>
               <span className="text-[9px] sm:text-[10.5px] font-mono font-bold text-white">
                 {parsed.t} {parsed.unit}
@@ -152,7 +152,7 @@ export const DimensionPhotoOverlay: React.FC<DimensionPhotoOverlayProps> = ({
           </div>
         )}
 
-        {/* 2. GARIS HORIZONTAL PANJANG (P) — Sisi Bawah */}
+        {/* 2. GARIS HORIZONTAL PANJANG (P): Sisi Bawah */}
         {parsed.p && (
           <div className="absolute bottom-0 left-1 right-1 translate-y-1/2 flex items-center justify-between">
             {/* Left Tick + Arrow */}
@@ -165,7 +165,7 @@ export const DimensionPhotoOverlay: React.FC<DimensionPhotoOverlayProps> = ({
             <div className="h-[1.5px] flex-1 bg-white/95 shadow-[0_0_4px_rgba(0,0,0,0.85)] ring-[0.5px] ring-black/25" />
 
             {/* Floating Label P */}
-            <div className="mx-1.5 px-2.5 py-0.5 rounded-full bg-black/80 backdrop-blur-md border border-[#A9BCA7]/80 shadow-lg flex items-center gap-1 whitespace-nowrap">
+            <div className="mx-1.5 px-2.5 py-0.5 rounded-full bg-black/85 border border-[#A9BCA7]/80 shadow-lg flex items-center gap-1 whitespace-nowrap">
               <span className="text-[8.5px] sm:text-[9.5px] font-mono font-black text-[#A9BCA7]">P</span>
               <span className="text-[9px] sm:text-[10.5px] font-mono font-bold text-white">
                 {parsed.p} {parsed.unit}
@@ -183,7 +183,7 @@ export const DimensionPhotoOverlay: React.FC<DimensionPhotoOverlayProps> = ({
           </div>
         )}
 
-        {/* 3. GARIS LEBAR / KEDALAMAN RUANG (L) — Samping Pinggir Luar Kanan dengan Kemiringan Perspektif Halus (~20°) */}
+        {/* 3. GARIS LEBAR / KEDALAMAN RUANG (L): Samping Pinggir Luar Kanan */}
         {parsed.l && (
           <div className="absolute -right-4 sm:-right-7 bottom-0 w-16 h-24 sm:w-20 sm:h-32 md:w-22 md:h-36 flex items-center justify-center">
             <svg
@@ -238,7 +238,7 @@ export const DimensionPhotoOverlay: React.FC<DimensionPhotoOverlayProps> = ({
             </svg>
 
             {/* Floating Label L tepat di tengah garis miring di pinggir kanan */}
-            <div className="absolute left-[58%] top-[51%] -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-black/85 backdrop-blur-md border border-[#A9BCA7]/85 shadow-lg flex items-center gap-1 whitespace-nowrap">
+            <div className="absolute left-[58%] top-[51%] -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-black/90 border border-[#A9BCA7]/85 shadow-lg flex items-center gap-1 whitespace-nowrap">
               <span className="text-[8.5px] sm:text-[9.5px] font-mono font-black text-[#A9BCA7]">L</span>
               <span className="text-[9px] sm:text-[10.5px] font-mono font-bold text-white">
                 {parsed.l} {parsed.unit}

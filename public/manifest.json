@@ -1,7 +1,7 @@
 {
   "name": "Hamasa.Pict",
   "short_name": "Hamasa.Pict",
-  "description": "Layanan fotografi profesional & selfstudio Hamasa.Pict dengan pilihan paket lengkap dan reservasi online cepat.",
+  "description": "Layanan fotografi studio dan self-studio Hamasa.Pict dengan pilihan paket lengkap dan reservasi online.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FDFBF7",
@@ -9,13 +9,13 @@
   "lang": "id",
   "icons": [
     {
-      "src": "/images/alviero-logo-official.png",
+      "src": "/images/hamasa-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/alviero-logo-official.png",
+      "src": "/images/hamasa-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

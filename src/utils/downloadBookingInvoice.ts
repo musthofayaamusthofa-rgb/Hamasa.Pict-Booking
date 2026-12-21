@@ -142,7 +142,7 @@ export async function renderBookingInvoiceDataUrl(data: BookingInvoiceData): Pro
     }
   } catch { }
 
-  const logoImg = await loadImageSafe('/images/alviero-logo-official.png');
+  const logoImg = await loadImageSafe('/images/hamasa-logo-official.png');
 
   const W = 1080;
   const PAD = 56;
