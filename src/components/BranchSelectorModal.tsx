@@ -294,7 +294,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
           <div className="flex items-start justify-between gap-4">
             <div className="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FBF9F5]/88 backdrop-blur-md border border-white/60 text-[11px] font-sans font-bold tracking-[0.16em] uppercase text-[#262422] shadow-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-[#8A7B6A]" aria-hidden="true" />
-              <span>Hamasa.Pict • Photography &amp; Studio</span>
+              <span>Hamasa.Pict • Freelance Photography</span>
             </div>
 
             <AnimatePresence mode="wait" initial={false}>
@@ -386,7 +386,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
                 <MapPin className="w-4 h-4 text-[#8A7B6A] shrink-0" aria-hidden="true" />
                 <div>
                   <div className="font-serif font-bold text-xs sm:text-sm text-[#262422] leading-tight">Hamasa.Pict</div>
-                  <div className="text-[10.5px] font-sans text-[#7D7164]">Info &amp; Lokasi</div>
+                  <div className="text-[10.5px] font-sans text-[#7D7164]">Info &amp; Ketentuan</div>
                 </div>
               </button>
 
@@ -2952,9 +2952,9 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
       expanded: isStudioFotoExpanded,
       toggle: toggleStudioFoto,
       icon: Camera,
-      title: 'Studio Foto',
+      title: 'Paket Foto',
       tag: 'Fotografer',
-      desc: 'Graduation, Group, Family, Personal, Maternity, Couple',
+      desc: 'Wisuda, Outdoor, Group, Family, Personal, Maternity, Couple',
       surface: 'bg-[#FDFBF7]',
       onPickStudio1: () => {
         localStorage.setItem('hamasapict_expanded_service', 'studio-foto');
@@ -3015,7 +3015,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
       icon: HeartHandshake,
       title: 'Wedding & Prewedding',
       tag: 'Foto & Video',
-      desc: 'Prewedding studio atau outdoor, lamaran, akad, dan resepsi',
+      desc: 'Prewedding outdoor, lamaran, akad, hingga dokumentasi resepsi',
       surface: 'bg-[#F2E9E4]',
       onPickStudio1: () => {
         localStorage.setItem('hamasapict_expanded_service', 'wedding');
@@ -3109,8 +3109,8 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
               </span>
             </div>
 
-            {/* 5-Column Direct Service Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#EAE3D8]">
+            {/* Dynamic-Column Direct Service Strip */}
+            <div className={`grid grid-cols-2 ${serviceItems.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : serviceItems.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-3 lg:grid-cols-5'} divide-y sm:divide-y-0 sm:divide-x divide-[#EAE3D8]`}>
               {serviceItems.map((item, idx) => {
                 const IconComponent = item.icon;
                 return (
@@ -3169,12 +3169,12 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
             {
               title: 'Seluruh File Asli via Google Drive',
               description:
-                'Semua foto hasil sesi dibagikan di hari yang sama (maksimal H+1 saat studio padat) tanpa biaya tambahan per file.'
+                'Semua foto hasil sesi dibagikan di hari yang sama (maksimal H+1 saat jadwal padat) tanpa biaya tambahan per file.'
             },
             {
-              title: 'Arahan Gaya atau Foto Mandiri',
+              title: 'Fotografer Profesional & Arahan Pose',
               description:
-                'Fotografer membantu arahan pose pada paket studio, atau kendalikan sendiri shutter nirkabel di sesi SelfStudio.'
+                'Sesi foto on-location maupun outdoor didampingi fotografer berpengalaman dengan arahan pose yang santai dan natural.'
             },
             {
               title: 'Reschedule Bebas Biaya',
@@ -3414,7 +3414,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                   onClick={() => (onNavigateToLocation ? onNavigateToLocation() : setIsModalOpen(true))}
                   className="hover:text-white transition-colors"
                 >
-                  Lokasi &amp; Info
+                  Info &amp; Ketentuan
                 </button>
               </li>
             </ul>
@@ -3485,7 +3485,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
         <div className="border-t border-white/[0.08]">
           <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-sans text-[#A69E94]">
             <span>© {new Date().getFullYear()} Hamasa.Pict. Seluruh hak cipta dilindungi.</span>
-            <span>Photography • Self-Studio • Creative Visuals</span>
+            <span>Freelance Photography • Wedding &amp; Event • Creative Visuals</span>
           </div>
         </div>
       </footer>

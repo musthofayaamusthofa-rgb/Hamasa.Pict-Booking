@@ -71,8 +71,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           >
             <div className="mb-3 flex items-center justify-between gap-2">
               <div>
-                <p className="text-xs font-serif font-bold text-white">Hubungi Admin Studio</p>
-                <p className="text-[11px] text-[#C9BAAC]">Pilih lokasi studio yang ingin dituju</p>
+                <p className="text-xs font-serif font-bold text-white">Hubungi Admin Hamasa.Pict</p>
+                <p className="text-[11px] text-[#C9BAAC]">Konsultasi jadwal &amp; paket via WhatsApp</p>
               </div>
               <button
                 type="button"
@@ -225,7 +225,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             />
           )}
           <MapPin className={`w-4 h-4 mb-1 stroke-[1.9] ${isRulesActive ? 'text-[#DFD5C7]' : 'text-[#8A7B6A]'}`} aria-hidden="true" />
-          <span className="text-[11px] leading-none">Lokasi</span>
+          <span className="text-[11px] leading-none">Info</span>
         </motion.button>
       </div>
     </nav>

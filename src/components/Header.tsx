@@ -291,7 +291,7 @@ export const Header: React.FC<HeaderProps> = ({
                 />
               )}
               <MapPin className={`w-3.5 h-3.5 stroke-[1.9] ${isRulesActive ? 'text-[#DFD5C7]' : 'text-[#8A7B6A]'}`} aria-hidden="true" />
-              <span>Lokasi</span>
+              <span>Info &amp; Ketentuan</span>
             </motion.button>
           </nav>
 

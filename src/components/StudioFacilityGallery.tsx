@@ -941,104 +941,31 @@ export const StudioFacilityGallery: React.FC<StudioFacilityGalleryProps> = ({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4">
           <div className="space-y-1.5 text-left">
             <h2 className="text-[17px] sm:text-2xl lg:text-3xl font-serif font-bold text-[#2A2A2A] leading-snug">
-              Fasilitas &amp; Background {branchBadgeLabel}
+              Peralatan &amp; Gear Fotografi Hamasa.Pict
             </h2>
             <p className="text-[12px] sm:text-sm text-[#57534E] font-sans max-w-2xl leading-[1.58]">
-              Jelajahi kenyamanan fasilitas ruangan, perlengkapan studio profesional, serta aneka pilihan background foto resmi yang siap mendukung sesi pemotretan Anda.
+              Daftar perlengkapan kamera, lensa, dan tata cahaya profesional yang kami gunakan untuk memastikan hasil foto tajam, natural, dan konsisten di setiap sesi pemotretan.
             </p>
           </div>
 
-          {/* Quick Stats Pill (Proportional 3-column Grid on Mobile) */}
-          <div className="w-full md:w-auto grid grid-cols-3 divide-x divide-[#E8DDD6] bg-[#FAF8F5] p-2 sm:p-2.5 rounded-2xl border border-[#E8DDD6] text-center shrink-0">
-            <div className="px-2 sm:px-3">
-              <span className="block text-sm sm:text-base font-serif font-bold text-[#2A2A2A]">
-                {dynamicFacilities.length}
-              </span>
-              <span className="text-[10.5px] sm:text-[11px] font-sans font-semibold text-[#57534E]">Fasilitas</span>
-            </div>
-            <div className="px-2 sm:px-3">
-              <span className="block text-sm sm:text-base font-serif font-bold text-[#2A2A2A]">
-                {dynamicEquipment.length}
-              </span>
-              <span className="text-[10.5px] sm:text-[11px] font-sans font-semibold text-[#57534E]">Alat Studio</span>
-            </div>
-            <div className="px-2 sm:px-3">
-              <span className="block text-sm sm:text-base font-serif font-bold text-[#465B45]">
-                {dynamicBackgrounds.length}
-              </span>
-              <span className="text-[10.5px] sm:text-[11px] font-sans font-semibold text-[#57534E]">Background</span>
-            </div>
+          <div className="bg-[#FAF8F5] px-4 py-2.5 rounded-2xl border border-[#E8DDD6] text-center shrink-0">
+            <span className="block text-sm sm:text-base font-serif font-bold text-[#2A2A2A]">
+              {dynamicEquipment.length}
+            </span>
+            <span className="text-[10.5px] sm:text-[11px] font-sans font-semibold text-[#57534E]">Gear Profesional</span>
           </div>
-        </div>
-
-        {/* Quick Jump Anchors Bar (Clean wrap on mobile so nothing clips) */}
-        <div className="pt-2.5 border-t border-[#E8DDD6]/80 flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <span className="text-[11px] sm:text-xs font-sans font-bold text-[#57534E] mr-1">
-            Lompat ke:
-          </span>
-          <button
-            type="button"
-            onClick={() => scrollToSection('section-fasilitas')}
-            className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#2A2A2A] text-[#3A3A3A] hover:text-white border border-[#E8DDD6] text-[11.5px] sm:text-xs font-sans font-bold transition-colors flex items-center gap-1.5 motion-press"
-          >
-            <span>1. Fasilitas</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollToSection('section-alat')}
-            className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#2A2A2A] text-[#3A3A3A] hover:text-white border border-[#E8DDD6] text-[11.5px] sm:text-xs font-sans font-bold transition-colors flex items-center gap-1.5 motion-press"
-          >
-            <span>2. Alat Studio</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollToSection('section-background')}
-            className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#2A2A2A] text-[#3A3A3A] hover:text-white border border-[#E8DDD6] text-[11.5px] sm:text-xs font-sans font-bold transition-colors flex items-center gap-1.5 motion-press"
-          >
-            <span>3. Background ({branchBadgeLabel})</span>
-          </button>
         </div>
       </div>
 
-      {/* ================================================================== */}
-      {/* SECTION 1: FASILITAS STUDIO                                        */}
-      {/* ================================================================== */}
-      <SynchronizedGalleryCarousel
-        sectionId="section-fasilitas"
-        sectionNumber="1"
-        sectionTitle="Fasilitas Kenyamanan Studio"
-        sectionSubtitle="Dukungan ruangan ber-AC, ruang rias privat, area tunggu keluarga, dan kebersihan yang dirawat maksimal demi kenyamanan sesi Anda."
-        sectionIcon={<Armchair className="w-3.5 h-3.5 text-[#5C725A]" aria-hidden="true" />}
-        badgeLabel="Section 1 · Fasilitas Ruangan"
-        items={dynamicFacilities}
-        onPhotoZoom={handlePhotoZoomWrapper}
-      />
-
-      {/* ================================================================== */}
-      {/* SECTION 2: ALAT STUDIO (Professional Studio Gear)                  */}
-      {/* ================================================================== */}
+      {/* SECTION: PERALATAN FOTOGRAFI PROFESIONAL */}
       <SynchronizedGalleryCarousel
         sectionId="section-alat"
-        sectionNumber="2"
-        sectionTitle="Alat &amp; Perlengkapan Studio Profesional"
-        sectionSubtitle="Setup lighting flash studio Godox, diffuser softbox, kamera mirrorless beresolusi tinggi, serta layar monitor review langsung."
+        sectionNumber="1"
+        sectionTitle="Alat &amp; Perlengkapan Fotografi Profesional"
+        sectionSubtitle="Kamera mirrorless beresolusi tinggi, lensa potret profesional, lighting flash portable, serta perlengkapan pendukung liputan on-location."
         sectionIcon={<Lightbulb className="w-3.5 h-3.5 text-[#5C725A]" />}
-        badgeLabel="Section 2 · Peralatan Studio"
+        badgeLabel="Peralatan Fotografi"
         items={dynamicEquipment}
-        onPhotoZoom={handlePhotoZoomWrapper}
-      />
-
-      {/* ================================================================== */}
-      {/* SECTION 3: BACKGROUND STUDIO (Dinamis Sesuai Cabang Aktif)          */}
-      {/* ================================================================== */}
-      <SynchronizedGalleryCarousel
-        sectionId="section-background"
-        sectionNumber="3"
-        sectionTitle={`Pilihan Background ${branchBadgeLabel}`}
-        sectionSubtitle={`Daftar latar resmi yang aktif dan dapat dipilih untuk pemotretan di ${currentBranchName}. Setiap latar memiliki karakter visual dan suasana khas.`}
-        sectionIcon={<Layers className="w-3.5 h-3.5 text-[#5C725A]" />}
-        badgeLabel={`Section 3 · Background ${branchBadgeLabel}`}
-        items={dynamicBackgrounds}
         onPhotoZoom={handlePhotoZoomWrapper}
       />
     </div>

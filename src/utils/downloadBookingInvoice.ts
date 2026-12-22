@@ -176,7 +176,7 @@ export async function renderBookingInvoiceDataUrl(data: BookingInvoiceData): Pro
     sessionRows.push({ label: 'Jadwal Outdoor', value: data.outdoorScheduleText });
   }
   if (data.outdoorLocation) {
-    sessionRows.push({ label: 'Lokasi Outdoor', value: data.outdoorLocation });
+    sessionRows.push({ label: 'Lokasi Pemotretan', value: data.outdoorLocation });
   }
   if (data.frameText && data.frameText !== '-') {
     sessionRows.push({ label: 'Frame / Layout', value: data.frameText });
@@ -339,7 +339,7 @@ export async function renderBookingInvoiceDataUrl(data: BookingInvoiceData): Pro
   ctx.fillStyle = '#2D452B';
   ctx.font = `700 22px ${SANS}`;
   ctx.fillText(
-    isExtraServiceInvoice ? '✓  PESANAN TERDAFTAR DI SISTEM STUDIO' : '✓  JADWAL TERDAFTAR DI SISTEM STUDIO',
+    isExtraServiceInvoice ? '✓  PESANAN TERDAFTAR DI SISTEM HAMASA.PICT' : '✓  JADWAL TERDAFTAR DI SISTEM HAMASA.PICT',
     PAD + 26,
     cursorY + 45
   );

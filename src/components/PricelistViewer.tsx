@@ -1219,7 +1219,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
   const photoStudioGridItems = useMemo(() => {
     const raw = getActiveCategories(studioConfig, defaultPhotoStudioGridItems);
-    return raw.filter((c: any) => c && c.id !== 'selfstudio' && c.id !== 'self-studio' && c.id !== 'selfphoto');
+    return raw.filter((c: any) => c && c.id !== 'selfstudio' && c.id !== 'self-studio' && c.id !== 'selfphoto' && c.id !== 'sewa-studio');
   }, [studioConfig]);
 
   const selfStudioGridItem = useMemo(() => {
@@ -2327,14 +2327,14 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                 ? 'Pricelist Wedding & Prewedding Hamasa.Pict'
                 : isEventDocOnlyMode
                   ? 'Pricelist Event Dokumentasi Hamasa.Pict'
-                  : 'Katalog Paket & Fasilitas Hamasa.Pict'}
+                  : 'Katalog Paket Fotografi Hamasa.Pict'}
             </h1>
             <p className="text-xs text-[#57534E] font-sans mt-0.5">
               {isWeddingOnlyMode
                 ? 'Akad, engagement, resepsi, dan prewedding outdoor (foto dan video).'
                 : isEventDocOnlyMode
                   ? 'Event outdoor, seminar, group outdoor, travel trip, hingga company profile.'
-                  : 'Pilih kategori paket atau lihat fasilitas dan pilihan background yang tersedia.'}
+                  : 'Pilih kategori paket fotografi atau lihat perlengkapan kamera & ketentuan booking.'}
             </p>
           </div>
         </div>
@@ -2363,7 +2363,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                   : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
               }`}
             >
-              <span>Fasilitas &amp; Background</span>
+              <span>Peralatan &amp; Gear</span>
             </button>
           )}
 
@@ -2376,7 +2376,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                 : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
             }`}
           >
-            <span>Ketentuan Studio</span>
+            <span>Ketentuan Booking</span>
           </button>
         </div>
       </div>
@@ -2453,7 +2453,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         : 'text-[#3A3A3A] hover:bg-white/60'
                     }`}
                   >
-                    <span>Fasilitas</span>
+                    <span>Peralatan</span>
                   </button>
                 )}
                 <button
@@ -2469,50 +2469,34 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                 </button>
               </div>
 
-              {!isStandaloneNoSidebarMode && (
-                <StudioFacilitySpotlightBanner
-                  selectedBranch={selectedBranch}
-                  currentBranchInfo={currentBranchInfo}
-                  branchBackgroundPhotos={branchBackgroundPhotos}
-                  branchFacilityPhotos={branchFacilityPhotos}
-                  onOpenGallery={handleOpenGallerySection}
-                />
-              )}
-
               {/* Title Section */}
               <div className="w-full pt-1 pb-2 text-left border-b border-[#E5D9D1]">
                 <h2 className="font-serif text-lg sm:text-xl font-bold text-[#2A2A2A] leading-snug">
-                  {(isSelfStudioOnlyMode
-                    ? `SelfStudio ${currentBranchInfo.name}`
-                    : isWeddingOnlyMode
-                      ? `Wedding & Prewedding ${currentBranchInfo.name}`
-                      : isEventDocOnlyMode
-                        ? `Event Dokumentasi ${currentBranchInfo.name}`
-                        : `Studio Foto ${currentBranchInfo.name}`
+                  {(isWeddingOnlyMode
+                    ? `Wedding & Prewedding ${currentBranchInfo.name}`
+                    : isEventDocOnlyMode
+                      ? `Event Dokumentasi ${currentBranchInfo.name}`
+                      : `Paket Foto ${currentBranchInfo.name}`
                   ).replace(/\s*—\s*/g, ' ')}
                 </h2>
                 <p className="text-xs font-sans text-[#57534E] mt-0.5">
-                  {isSelfStudioOnlyMode
-                    ? 'Foto mandiri dengan remote nirkabel dan cetak kolase'
-                    : isWeddingOnlyMode
-                      ? 'Pilih sub-kategori wedding di bawah untuk melihat rincian paket dan harga'
-                      : isEventDocOnlyMode
-                        ? 'Pilih sub-kategori dokumentasi di bawah untuk melihat rincian paket dan harga'
-                        : 'Pilih kategori di bawah untuk melihat rincian paket dan harga'}
+                  {isWeddingOnlyMode
+                    ? 'Pilih sub-kategori wedding di bawah untuk melihat rincian paket dan harga'
+                    : isEventDocOnlyMode
+                      ? 'Pilih sub-kategori dokumentasi di bawah untuk melihat rincian paket dan harga'
+                      : 'Pilih kategori di bawah untuk melihat rincian paket dan harga'}
                 </p>
               </div>
 
-              {/* 1. Category Grid: Wedding (4 Sub-Kategori) / Event Dokumentasi (5 Sub-Kategori) / SelfStudio / Photo Studio (12 Kategori) */}
+              {/* 1. Category Grid: Wedding / Event Dokumentasi / Paket Foto */}
               <div className="w-full text-left space-y-2.5 pt-1">
                 <div className="flex items-center justify-between">
                   <h3 className="font-editorial text-xs sm:text-sm font-bold text-stone-900 uppercase tracking-wider">
-                    {isSelfStudioOnlyMode
-                      ? 'SelfStudio Package'
-                      : isWeddingOnlyMode
-                        ? 'Wedding & Prewedding Package'
-                        : isEventDocOnlyMode
-                          ? 'Event Dokumentasi Package'
-                          : 'Photo Studio Package'}
+                    {isWeddingOnlyMode
+                      ? 'Wedding & Prewedding Package'
+                      : isEventDocOnlyMode
+                        ? 'Event Dokumentasi Package'
+                        : 'Paket Sesi Foto'}
                   </h3>
                   <span className="text-[10px] font-sans bg-stone-100 text-stone-600 font-bold px-2 py-0.5 rounded-full border border-stone-200">
                     {isSelfStudioOnlyMode
@@ -5814,7 +5798,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                   : 'text-[#3A3A3A] hover:bg-white/60'
                   }`}
               >
-                <span>Fasilitas</span>
+                <span>Peralatan</span>
               </button>
             )}
             <button
@@ -5829,7 +5813,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
             </button>
           </div>
 
-          {/* Komponen Galeri Interaktif: 3 Section Berurutan (Fasilitas, Alat Studio, Background) dengan Slider Sinkron */}
+          {/* Komponen Galeri Interaktif: Peralatan & Gear Fotografi */}
           <StudioFacilityGallery
             selectedBranch={selectedBranch}
             currentBranchName={currentBranchInfo.shortName}
@@ -5873,7 +5857,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                   : 'text-[#3A3A3A] hover:bg-white/60'
                   }`}
               >
-                <span>Fasilitas</span>
+                <span>Peralatan</span>
               </button>
             )}
             <button
@@ -5893,11 +5877,11 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
             {/* Header Disclaimer */}
             <div className="space-y-1 max-w-2xl pb-3.5 border-b border-[#E8DDD6]">
               <p className="text-[11px] sm:text-xs font-sans font-bold tracking-wide text-[#465B45]">
-                Ketentuan &amp; Tata Tertib Resmi
+                Ketentuan &amp; Kebijakan Resmi
               </p>
               <h2 className="text-[18px] sm:text-2xl font-serif font-bold text-[#2A2A2A] tracking-tight">
                 {String(activeDisclaimer.title || '').toUpperCase() === 'DISCLAIMER'
-                  ? 'Ketentuan & Tata Tertib Studio'
+                  ? 'Ketentuan & Kebijakan Booking'
                   : activeDisclaimer.title}
               </h2>
               <p className="text-[12px] sm:text-sm text-[#57534E] font-sans leading-relaxed">

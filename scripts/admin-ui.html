@@ -3130,8 +3130,16 @@
       }
     }
 
-    /* Single-Studio Hamasa.Pict Mode: Hide unused Studio 2 (cabang-2) & MUA controls cleanly */
+    /* Freelance Photography Vendor Mode (Hamasa.Pict): Hide unused Studio-only, Cabang-2, Self-Studio, Photo Strip, Backdrop & MUA controls cleanly */
     #tab-mua,
+    #tab-backgrounds,
+    #tab-photostrip,
+    button[onclick*="tab-backgrounds"],
+    #topTabSelfStudioBtn,
+    #topTabPhotoStripBtn,
+    #secBtnFacility,
+    button[onclick*="filterPackagesCategory('self-studio'"],
+    button[onclick*="filterPackagesCategory('sewa-studio'"],
     #btnMatrixC2,
     #slotBranchFilter2,
     #crFilterC2,
@@ -3140,10 +3148,12 @@
     button[onclick*="'cabang-2'"],
     option[value="cabang-2"],
     label:has(#qsCardMua),
+    label:has(#qsCardSelfStudio),
     label:has(#bgBranch2),
     label:has(#addonBranch2),
     label:has(input[name="crPasteBranchRadio"][value="cabang-2"]),
-    .form-row:has(#invMuaSummaryInput) {
+    .form-row:has(#invMuaSummaryInput),
+    .form-group:has(#invBackdropInput) {
       display: none !important;
     }
   </style>
@@ -3220,7 +3230,7 @@
             <span class="brand-title">Hamasa.Pict Manager</span>
             <span class="brand-tag">Control Panel</span>
           </div>
-          <span class="brand-sub">Pengaturan Background, Jadwal Booking, Promo & Publikasi Web</span>
+          <span class="brand-sub">Pengaturan Paket Foto, Jadwal Booking, Promo &amp; Publikasi Web</span>
         </div>
       </div>
 
@@ -3298,17 +3308,17 @@
   <main>
     <!-- Navigation Tabs -->
     <div class="tabs-wrapper">
-      <button class="tab-btn active" onclick="switchTab('tab-backgrounds', this)">
+      <button class="tab-btn" onclick="switchTab('tab-backgrounds', this)">
         🎨 Background Studio <span class="tab-badge" id="bgCountBadge">0</span>
       </button>
-      <button class="tab-btn" onclick="switchTab('tab-slots', this)">
+      <button class="tab-btn active" onclick="switchTab('tab-slots', this)">
         ⏰ Jam & Jadwal Booking <span class="tab-badge" id="slotCountBadge">0</span>
       </button>
       <button class="tab-btn" onclick="switchTab('tab-promos', this)">
-        🎁 Promo & Informasi Studio <span class="tab-badge" id="promoCountBadge">0</span>
+        🎁 Promo & Informasi <span class="tab-badge" id="promoCountBadge">0</span>
       </button>
       <button class="tab-btn" id="topTabIndoorBtn" onclick="switchTab('tab-indoor', this)">
-        📸 Seluruh Paket Studio <span class="tab-badge" id="indoorCountBadge">0</span>
+        📸 Seluruh Paket Foto <span class="tab-badge" id="indoorCountBadge">0</span>
       </button>
       <button class="tab-btn" id="topTabSelfStudioBtn" onclick="openSelfStudioPackagesTab(this)">
         ✨ Paket Self Studio <span class="tab-badge" id="selfCountTopBadge">6</span>
@@ -3329,10 +3339,10 @@
         ✨ Add-Ons & Tambahan <span class="tab-badge" id="addonsCountBadge">0</span>
       </button>
       <button class="tab-btn" onclick="switchTab('tab-history', this)">
-        📖 Sejarah & Filosofi Studio
+        📖 Tentang & Profil
       </button>
       <button class="tab-btn" onclick="switchTab('tab-branches', this)">
-        🏢 Kontak & Info Studio
+        🏢 Kontak & Pembayaran
       </button>
       <button class="tab-btn" onclick="switchTab('tab-invoice', this)">
         🧾 Buat E-Invoice
@@ -3343,7 +3353,7 @@
     </div>
 
     <!-- TAB 1: BACKGROUNDS MANAGER -->
-    <section id="tab-backgrounds" class="tab-pane active">
+    <section id="tab-backgrounds" class="tab-pane">
       <div class="card">
         <div class="card-header">
           <div>
@@ -3511,7 +3521,7 @@
     </section>
 
     <!-- TAB 2: TIME SLOTS MANAGER (PER CABANG & PER TANGGAL TERTENTU) -->
-    <section id="tab-slots" class="tab-pane">
+    <section id="tab-slots" class="tab-pane active">
       <div class="card">
         <div class="card-header">
           <div>
@@ -3884,7 +3894,7 @@
               <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
                 <label class="toggle-pill"
                   style="display: inline-flex; align-items: center; gap: 0.4rem; background: #333333; padding: 0.3rem 0.65rem; border-radius: 8px; border: 1px solid #52525B; font-size: 0.75rem; color: #FFFFFF; cursor: pointer;">
-                  <input type="checkbox" id="qsCardStudioFoto" onchange="saveQuickServicesConfig()"> 📷 Studio Foto
+                  <input type="checkbox" id="qsCardStudioFoto" onchange="saveQuickServicesConfig()"> 📷 Paket Foto
                 </label>
                 <label class="toggle-pill"
                   style="display: inline-flex; align-items: center; gap: 0.4rem; background: #333333; padding: 0.3rem 0.65rem; border-radius: 8px; border: 1px solid #52525B; font-size: 0.75rem; color: #FFFFFF; cursor: pointer;">
@@ -4109,10 +4119,10 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Kelola Seluruh Paket Studio & Harga</h2>
-            <p class="card-desc">Atur nama paket, harga promo, harga asli coret, durasi, fasilitas & catatan untuk
-              seluruh kategori paket studio (Foto Studio Indoor, Bundling, Outdoor Kampus, Self Studio, Pass Foto,
-              Family, Group, Prewedding, Maternity, Birthday, Sewa Studio) secara dinamis.</p>
+            <h2 class="card-title">Kelola Seluruh Paket Foto &amp; Harga</h2>
+            <p class="card-desc">Atur nama paket, harga promo, harga asli coret, durasi, fasilitas &amp; catatan untuk
+              seluruh kategori paket fotografi freelance (Wisuda, Outdoor, Wedding &amp; Prewed, Event Dokumentasi,
+              Family, Group, Couple, Personal, Maternity, Birthday, Undangan) secara dinamis.</p>
           </div>
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
             <button class="btn btn-add" onclick="openAddIndoorPackageModal()">
@@ -4129,7 +4139,7 @@
           style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border);">
           <button type="button" class="pill-btn active" id="indoorSubBtnPackages"
             onclick="switchIndoorSubView('packages', this)" style="font-weight: 800; padding: 0.5rem 1rem;">
-            📦 Daftar Paket & Harga Studio
+            📦 Daftar Paket &amp; Harga Foto
           </button>
           <button type="button" class="pill-btn" id="indoorSubBtnCategories"
             onclick="switchIndoorSubView('categories', this)" style="font-weight: 800; padding: 0.5rem 1rem;">
@@ -4145,7 +4155,7 @@
           <!-- Category Filter & Search Bar -->
           <div class="filter-panel" style="margin-bottom: 1.25rem;">
             <div class="filter-group">
-              <span class="filter-label">Kategori Studio:</span>
+              <span class="filter-label">Kategori Paket:</span>
               <button class="pill-btn active" onclick="filterPackagesCategory('all', this)">🌟 Semua (<span
                   id="catCountAll">0</span>)</button>
               <button class="pill-btn" onclick="filterPackagesCategory('grad-indoor', this)">🎓 Studio Indoor (<span
@@ -4225,7 +4235,7 @@
           <div class="filter-group" id="categoriesMenuGroupFilterBar" style="margin-bottom: 1rem; flex-wrap: wrap;">
             <span class="filter-label">Grup Menu:</span>
             <button type="button" class="pill-btn active" onclick="filterCategoriesMenuGroup('all', this)">✨ Semua (<span id="catMenuGrpAll">0</span>)</button>
-            <button type="button" class="pill-btn" onclick="filterCategoriesMenuGroup('studio', this)">📸 Photo Studio &amp; SelfStudio (<span id="catMenuGrpStudio">0</span>)</button>
+            <button type="button" class="pill-btn" onclick="filterCategoriesMenuGroup('studio', this)">📸 Paket Foto &amp; Portrait (<span id="catMenuGrpStudio">0</span>)</button>
             <button type="button" class="pill-btn" onclick="filterCategoriesMenuGroup('wedding', this)">💐 Wedding &amp; Prewedding (<span id="catMenuGrpWedding">0</span>)</button>
             <button type="button" class="pill-btn" onclick="filterCategoriesMenuGroup('event-dokumentasi', this)">📅 Event Dokumentasi (<span id="catMenuGrpEvent">0</span>)</button>
           </div>
@@ -4769,8 +4779,8 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Manajemen Foto & Galeri Tiap Bagian Web</h2>
-            <p class="card-desc">Atur dan upload foto untuk Banner Utama (Hero Slider), Galeri Hasil Foto Studio,
-              Fasilitas Ruangan, dan Peralatan Studio secara visual.</p>
+            <p class="card-desc">Atur dan upload foto untuk Banner Utama (Hero Slider), Portofolio Hasil Foto,
+              dan Peralatan Fotografi secara visual.</p>
           </div>
           <button class="btn btn-preview"
             style="font-size: 0.82rem; padding: 0.45rem 0.85rem; font-weight: 700; background: #FAF5F0; border-color: #E2D8CF; color: #8A5A36; margin-right: 0.5rem;"
@@ -4788,11 +4798,11 @@
             <span class="filter-label">Bagian Web:</span>
             <button class="pill-btn active" id="secBtnHero" onclick="switchGallerySection('hero', this)">🌟 Banner Utama
               (Hero)</button>
-            <button class="pill-btn" id="secBtnShowcase" onclick="switchGallerySection('showcase', this)">✨ Galeri Hasil Foto Studio</button>
+            <button class="pill-btn" id="secBtnShowcase" onclick="switchGallerySection('showcase', this)">✨ Portofolio &amp; Hasil Foto</button>
             <button class="pill-btn" id="secBtnFacility" onclick="switchGallerySection('facility', this)">🛋️ Fasilitas
               Ruangan</button>
             <button class="pill-btn" id="secBtnEquipment" onclick="switchGallerySection('equipment', this)">💡 Peralatan
-              Studio</button>
+              Fotografi</button>
           </div>
 
           <!-- Branch filter for showcase -->
@@ -5276,12 +5286,11 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Kontak & Informasi Cabang Studio</h2>
-            <p class="card-desc">Atur nomor WhatsApp admin, alamat resmi, dan link Google Maps untuk Studio 1 & Studio
-              2.</p>
+            <h2 class="card-title">Kontak, Profil &amp; Pengaturan Pembayaran</h2>
+            <p class="card-desc">Atur nomor WhatsApp admin, profil vendor Hamasa.Pict, rekening bank, QRIS, serta ketentuan booking.</p>
           </div>
           <button class="btn btn-save-local" onclick="saveBranchInfo()">
-            💾 Simpan Info Cabang
+            💾 Simpan Info Vendor
           </button>
         </div>
 
@@ -5524,7 +5533,7 @@
                 </div>
               </div>
               <div class="form-group" style="margin-bottom: 0;">
-                <label class="form-label">Lokasi Studio *</label>
+                <label class="form-label">Vendor Fotografi *</label>
                 <select id="invBranchSelect" class="form-control" onchange="renderAdminInvoicePreview()">
                   <option value="cabang-1">Hamasa.Pict</option>
                 </select>
@@ -5597,8 +5606,8 @@
                 <input type="text" id="invOutdoorTimeInput" class="form-control" placeholder="Contoh: 08:00 - 09:00 WIB" oninput="renderAdminInvoicePreview()">
               </div>
               <div class="form-group" style="margin-bottom: 0;">
-                <label class="form-label">Lokasi Outdoor (Opsional)</label>
-                <input type="text" id="invOutdoorLocInput" class="form-control" placeholder="Contoh: Universitas Brawijaya" oninput="renderAdminInvoicePreview()">
+                <label class="form-label">Lokasi Pemotretan / Venue (Opsional)</label>
+                <input type="text" id="invOutdoorLocInput" class="form-control" placeholder="Contoh: Universitas Brawijaya / Gedung Acara" oninput="renderAdminInvoicePreview()">
               </div>
             </div>
 
@@ -5751,7 +5760,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Panduan & Sinkronisasi ke Web Internet</h2>
-            <p class="card-desc">Kirim seluruh perubahan background, jam slot, dan data studio langsung ke website
+            <p class="card-desc">Kirim seluruh perubahan paket foto, jam slot, promo, dan data Hamasa.Pict langsung ke website
               internet Anda di Vercel.</p>
           </div>
         </div>
@@ -18455,7 +18464,9 @@
       if (isAuth) {
         if (gate) gate.style.display = 'none';
         loadConfig().then(() => {
-          const hash = window.location.hash ? window.location.hash.substring(1) : '';
+          const rawHash = window.location.hash ? window.location.hash.substring(1) : '';
+          const hiddenTabs = ['tab-backgrounds', 'tab-photostrip', 'tab-mua'];
+          const hash = (!rawHash || hiddenTabs.includes(rawHash)) ? 'tab-slots' : rawHash;
           if (hash && document.getElementById(hash)) {
             const btn = document.querySelector(`.tab-btn[onclick*="${hash}"]`);
             if (btn) switchTab(hash, btn);
@@ -18528,7 +18539,9 @@
         }
 
         loadConfig().then(() => {
-          const hash = window.location.hash ? window.location.hash.substring(1) : '';
+          const rawHash = window.location.hash ? window.location.hash.substring(1) : '';
+          const hiddenTabs = ['tab-backgrounds', 'tab-photostrip', 'tab-mua'];
+          const hash = (!rawHash || hiddenTabs.includes(rawHash)) ? 'tab-slots' : rawHash;
           if (hash && document.getElementById(hash)) {
             const btn = document.querySelector(`.tab-btn[onclick*="${hash}"]`);
             if (btn) switchTab(hash, btn);

@@ -98,10 +98,10 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
       {/* 1. Editorial Header (Asymmetric Left-Aligned, No Eyebrow Pill) */}
       <MotionReveal className="border-b border-[#E5D9D1] pb-4 sm:pb-6 space-y-2 max-w-3xl">
         <h1 className="text-[20px] sm:text-3xl md:text-4xl font-serif font-bold text-[#2A2A2A] leading-snug">
-          Lokasi &amp; Tata Tertib Hamasa.Pict
+          Info Layanan &amp; Ketentuan Hamasa.Pict
         </h1>
         <p className="text-[12.5px] sm:text-sm text-[#57534E] font-sans leading-[1.6]">
-          Informasi alamat, jam operasional, pilihan background, serta tata tertib reservasi Hamasa.Pict. Buka setiap hari pukul 08:00 - 21:00 WIB.
+          Informasi layanan fotografi freelance, jam operasional pemesanan, kontak admin WhatsApp, serta ketentuan reservasi Hamasa.Pict. Melayani setiap hari pukul 08:00 - 21:00 WIB.
         </p>
       </MotionReveal>
 
@@ -153,44 +153,35 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
                   </div>
                 </dl>
 
-                {/* Pilihan Background */}
+                {/* Layanan Fotografi Freelance */}
                 <div className="space-y-1.5 pt-2 border-t border-[#F2E9E4]">
                   <div className="text-[12px] sm:text-xs font-serif font-bold text-[#2A2A2A] flex items-center gap-1.5">
                     <Camera className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
-                    <span>Pilihan background</span>
+                    <span>Cakupan Layanan Fotografi</span>
                   </div>
-                  <ul className="space-y-1 text-[11.5px] sm:text-xs text-[#57534E] font-sans leading-relaxed">
-                    {studio.backdrops.map((bg, idx) => (
-                      <li key={idx}>{bg}</li>
+                  <ul className="space-y-1">
+                    {[
+                      'Sesi Foto On-Location & Outdoor (Wisuda, Portrait, Couple, Family, Group)',
+                      'Dokumentasi Wedding, Lamaran, Akad, Resepsi & Prewedding',
+                      'Event Dokumentasi, Seminar, Travel Trip & Company Profile',
+                      'Layanan Cetak Lab, Bingkai Minimalis & Album Eksklusif'
+                    ].map((srv, idx) => (
+                      <li key={idx} className="flex items-center gap-2 text-[11.5px] sm:text-xs text-[#3A3A3A]">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#465B45] shrink-0" aria-hidden="true" />
+                        <span>{srv}</span>
+                      </li>
                     ))}
                   </ul>
                 </div>
-
-                {/* Fasilitas Unggulan */}
-                {studio.featuredFacilities.length > 0 && (
-                  <div className="space-y-1.5 pt-2 border-t border-[#F2E9E4]">
-                    <div className="text-[12px] sm:text-xs font-serif font-bold text-[#2A2A2A]">
-                      Fasilitas ruangan {studio.badge}
-                    </div>
-                    <ul className="space-y-1">
-                      {studio.featuredFacilities.map((fac: any) => (
-                        <li key={fac.id} className="flex items-center gap-2 text-[11.5px] sm:text-xs text-[#3A3A3A]">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#465B45] shrink-0" aria-hidden="true" />
-                          <span>{fac.title}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
 
                 {onNavigateToFacilities && (
                   <button
                     type="button"
                     onClick={() => onNavigateToFacilities(studio.id)}
                     className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#C6D8C4] bg-[#EDF3EC] hover:bg-[#DFEBDD] text-left text-[11.5px] sm:text-xs font-sans font-bold text-[#2F422E] flex items-center justify-between gap-2 transition-colors motion-press"
-                    aria-label={`Lihat fasilitas dan galeri background ${studio.name}`}
+                    aria-label={`Lihat peralatan fotografi ${studio.name}`}
                   >
-                    <span>Lihat galeri background &amp; fasilitas {studio.badge}</span>
+                    <span>Lihat peralatan &amp; gear fotografi {studio.name}</span>
                     <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </button>
                 )}
@@ -264,7 +255,7 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
         <div className="border-b border-[#E5D9D1] pb-3.5 space-y-1">
           <h2 className="text-[17px] sm:text-2xl font-serif font-bold text-[#2A2A2A]">
             {String(activeDisclaimer.title || '').toUpperCase() === 'DISCLAIMER'
-              ? 'Ketentuan & Tata Tertib Studio'
+              ? 'Ketentuan & Kebijakan Booking'
               : activeDisclaimer.title}
           </h2>
           <p className="text-[12px] sm:text-sm text-[#57534E] font-sans leading-relaxed">

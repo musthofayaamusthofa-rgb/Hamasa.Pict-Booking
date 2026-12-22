@@ -1,16 +1,16 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-22T09:22:52.749Z",
+  "lastUpdated": "2026-12-22T09:36:26.909Z",
   "operationalHours": "Buka Setiap Hari: 08:00 - 21:00 WIB",
   "announcement": "",
   "landingQuickServices": {
     "active": true,
-    "title": "Siap Berekspresi? Jelajahi Pricelist & Booking!",
-    "subtitle": "Pilih layanan di bawah untuk melihat rincian paket, tema foto & estimasi biaya:",
+    "title": "Siap Mengabadikan Momen? Jelajahi Pricelist & Booking!",
+    "subtitle": "Pilih layanan fotografi di bawah untuk melihat rincian paket & estimasi biaya:",
     "badgeText": "RESERVASI JADWAL ONLINE",
     "visibleCards": {
       "studioFoto": true,
-      "selfStudio": true,
+      "selfStudio": false,
       "cetakBingkai": true,
       "wedding": true,
       "event": true,
@@ -19,7 +19,7 @@
   },
   "landingEditorial": {
     "heroTitle": "Fotografer Mu",
-    "heroSubtitle": "Pilih paket wisuda, keluarga, pasangan, grup. Cek jadwal kosong langsung dan dapatkan seluruh file asli via Google Drive.",
+    "heroSubtitle": "Pilih paket wisuda, wedding, prewedding, keluarga, pasangan, hingga dokumentasi event. Cek jadwal kosong langsung dan dapatkan seluruh file asli via Google Drive.",
     "heroPrimaryCta": "Lihat Pricelist & Paket",
     "heroSecondaryCta": "Tentang Hamasa.Pict",
     "highlightsActive": true,
@@ -28,29 +28,29 @@
     "highlights": [
       {
         "title": "Seluruh File Asli via Google Drive",
-        "description": "Semua foto hasil sesi dibagikan di hari yang sama (maksimal H+1 saat studio padat) tanpa biaya tambahan per file."
+        "description": "Semua foto hasil sesi dibagikan di hari yang sama (maksimal H+1 saat jadwal padat) tanpa biaya tambahan per file."
       },
       {
-        "title": "Arahan Gaya atau Foto Mandiri",
-        "description": "Fotografer membantu arahan pose pada paket studio, atau kendalikan sendiri shutter nirkabel di sesi SelfStudio."
+        "title": "Fotografer Profesional & Arahan Pose",
+        "description": "Sesi foto on-location maupun outdoor didampingi fotografer berpengalaman dengan arahan pose yang santai dan natural."
       },
       {
         "title": "Reschedule Bebas Biaya",
         "description": "Jadwal bisa digeser ke hari atau jam lain tanpa biaya tambahan selama slot pengganti masih tersedia."
       }
     ],
-    "footerTagline": "Fotografi Profesional • Hamasa.Pict",
-    "footerLocationLine": "Layanan Foto Studio & Outdoor • WhatsApp Admin: 0895-2462-7688"
+    "footerTagline": "Vendor Fotografi Freelance • Hamasa.Pict",
+    "footerLocationLine": "Layanan Fotografi On-Location, Outdoor, Wedding & Event • WhatsApp Admin: 0895-2462-7688"
   },
   "branches": [
     {
       "id": "cabang-1",
       "name": "Hamasa.Pict",
       "shortName": "Hamasa.Pict",
-      "tagline": "Junrejo, Kota Batu",
+      "tagline": "Fotografi On-Location, Outdoor, Wedding & Event",
       "address": "Ruko Hijau, Jl. Ir. Soekarno No.2, Dadaprejo, Kec. Junrejo, Kota Batu, Jawa Timur 65233",
-      "badge": "Hamasa.Pict",
-      "description": "Vendor Fotografi Profesional & Studio Foto",
+      "badge": "Vendor Fotografi",
+      "description": "Vendor Fotografi Freelance Profesional — Wisuda, Wedding, Prewedding, Event & Portrait",
       "icon": "🏛️",
       "mapsUrl": "",
       "reviewUrl": "",
@@ -74,7 +74,7 @@
       "applicableBranches": [
         "cabang-1"
       ],
-      "active": true,
+      "active": false,
       "_origIndex": 0,
       "previewImages": [
         "/images/backgrounds/bg_classic_white_window_foto1_1795943558811_1795943559094.jpg",
@@ -101,7 +101,7 @@
       "applicableBranches": [
         "cabang-1"
       ],
-      "active": true,
+      "active": false,
       "_origIndex": 1,
       "previewImages": [
         "/images/backgrounds/bg_black_noir_foto1_1795943499638_1795943500139.jpg",
@@ -128,7 +128,7 @@
       "applicableBranches": [
         "cabang-1"
       ],
-      "active": true,
+      "active": false,
       "_origIndex": 2,
       "previewImages": [
         "/images/backgrounds/bg_ivory_mediterania_foto1_1795943812690_1795943813009.jpg",
@@ -155,7 +155,7 @@
       "applicableBranches": [
         "cabang-1"
       ],
-      "active": true,
+      "active": false,
       "_origIndex": 3,
       "previewImages": [
         "/images/backgrounds/bg_amber_wood_foto1_1795943784170_1795943784443.jpg",
@@ -182,7 +182,7 @@
       "applicableBranches": [
         "cabang-1"
       ],
-      "active": true,
+      "active": false,
       "_origIndex": 4,
       "previewImages": [
         "/images/backgrounds/bg_list_white_panel_foto1_1795943627008_1795943627435.jpg",
@@ -213,7 +213,7 @@
       "applicableTo": [
         "pro-studio"
       ],
-      "active": true,
+      "active": false,
       "_origIndex": 5,
       "dimensionP": "5,2",
       "dimensionT": "3,6",
@@ -235,7 +235,7 @@
       "applicableBranches": [
         "cabang-1"
       ],
-      "active": true,
+      "active": false,
       "_origIndex": 6,
       "previewImages": [
         "/images/backgrounds/bg_putih_self_foto1_1795943949308_1795943949503.jpg"
@@ -255,7 +255,7 @@
       "applicableBranches": [
         "cabang-1"
       ],
-      "active": true,
+      "active": false,
       "_origIndex": 7,
       "previewImages": [
         "/images/backgrounds/bg_abu_self_foto1_1795943961312_1795943961497.jpg"
@@ -275,7 +275,7 @@
       "applicableBranches": [
         "cabang-1"
       ],
-      "active": true,
+      "active": false,
       "_origIndex": 8,
       "previewImages": [
         "/images/backgrounds/bg_coklat_self_foto1_1795943969457_1795943969645.jpg"
@@ -297,7 +297,7 @@
       "applicableTo": [
         "self-studio"
       ],
-      "active": true,
+      "active": false,
       "_origIndex": 18
     },
     {
@@ -316,7 +316,7 @@
       "applicableTo": [
         "self-studio"
       ],
-      "active": true,
+      "active": false,
       "_origIndex": 19
     },
     {
@@ -337,7 +337,7 @@
       "applicableTo": [
         "self-studio"
       ],
-      "active": true,
+      "active": false,
       "_origIndex": 20
     }
   ],
@@ -2230,7 +2230,8 @@
       "imageUrls": [
         "/images/packages/normal_narsis_1791787834137.jpg"
       ],
-      "_origIndex": 9
+      "_origIndex": 9,
+      "active": false
     },
     {
       "id": "self-normal-super-narsis",
@@ -2294,7 +2295,8 @@
       "imageUrls": [
         "/images/packages/normal_super_narsis_1791787879710.jpg"
       ],
-      "_origIndex": 10
+      "_origIndex": 10,
+      "active": false
     },
     {
       "id": "self-special-spotlight",
@@ -2360,7 +2362,8 @@
       "imageUrls": [
         "/images/packages/special_colour_spotlight_1791787890705.jpg"
       ],
-      "_origIndex": 11
+      "_origIndex": 11,
+      "active": false
     },
     {
       "id": "self-normal-spotlight",
@@ -2424,7 +2427,8 @@
       "imageUrls": [
         "/images/packages/normal_colour_spotlight_1791787901644.jpg"
       ],
-      "_origIndex": 12
+      "_origIndex": 12,
+      "active": false
     },
     {
       "id": "self-special-narsis",
@@ -2490,7 +2494,8 @@
       ],
       "_origIndex": 13,
       "terms": "Follow salah satu akun Instagram kami (@hamasa.pict) — 1 akun untuk 1x booking.\nTag 3 temanmu di kolom komentar feed Instagram @hamasa.pict.\nShare di Instagram kamu (story/feed/reels) & tag @hamasa.pict, lalu like minimal 1 postingan kami.\nSimpan nomor WhatsApp Hamasa.Pict di kontak HP kamu.\nKonfirmasi ke admin WhatsApp setelah memenuhi syarat & ketentuan untuk klaim all file softfile Google Drive.\nFree cetak 1 lembar polaroid tambahan jika memberikan rating bintang 5 dan ulasan positif di Google Maps Hamasa.Pict!",
-      "hasTerms": true
+      "hasTerms": true,
+      "active": false
     },
     {
       "id": "self-special-super-narsis",
@@ -2556,7 +2561,8 @@
       ],
       "_origIndex": 14,
       "terms": "Follow salah satu akun Instagram kami (@hamasa.pict) — 1 akun untuk 1x booking.\nTag 3 temanmu di kolom komentar feed Instagram @hamasa.pict.\nShare di Instagram kamu (story/feed/reels) & tag @hamasa.pict, lalu like minimal 1 postingan kami.\nSimpan nomor WhatsApp Hamasa.Pict di kontak HP kamu.\nKonfirmasi ke admin WhatsApp setelah memenuhi syarat & ketentuan untuk klaim all file softfile Google Drive.\nFree cetak 1 lembar polaroid tambahan jika memberikan rating bintang 5 dan ulasan positif di Google Maps Hamasa.Pict!",
-      "hasTerms": true
+      "hasTerms": true,
+      "active": false
     },
     {
       "id": "passfoto-1",
@@ -4316,7 +4322,8 @@
         "sewa-extra-bg",
         "sewa-extra-time-30m",
         "sewa-extra-time-60m"
-      ]
+      ],
+      "active": false
     },
     {
       "id": "undangan-paket-1",
@@ -4631,7 +4638,8 @@
         "sewa-extra-bg",
         "sewa-extra-time-30m",
         "sewa-extra-time-60m"
-      ]
+      ],
+      "active": false
     },
     {
       "id": "wedding-akad-1",
@@ -10300,7 +10308,7 @@
       "badgeText": "Rental 175K",
       "icon": "🏛️",
       "thumbnailImage": "/images/categories/cat_1796309841726_1796309841983.jpg",
-      "active": true,
+      "active": false,
       "label": "Sewa Studio",
       "badge": "Rental 175K",
       "tagline": "2 Background, Maks 60 Menit, 2 Lighting & Trigger",
@@ -10314,7 +10322,7 @@
       "badgeText": "Best Seller",
       "icon": "✨",
       "thumbnailImage": "/images/categories/selfphoto.jpg",
-      "active": true
+      "active": false
     },
     {
       "id": "wedding-sub-akad-engagement",

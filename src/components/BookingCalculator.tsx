@@ -2260,7 +2260,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       if (isPassFoto && !isPassFotoValid) {
         alert('Mohon pilih warna background cetak atau isi warna yang diinginkan terlebih dahulu.');
       } else {
-        alert('Lengkapi pilihan background sesuai paket terlebih dahulu.');
+        alert('Mohon lengkapi jadwal sesi yang tersedia terlebih dahulu.');
       }
       return;
     }
@@ -2749,13 +2749,15 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
     return list;
   }, [studioConfig, selectedBranch, isSelfStudio, isOutdoorOnly, isTwoSlotIndoor, currentPackage?.id, currentPackage?.category, bookingDate, isBookingDateClosed]);
 
-  // Filter paket berdasarkan tipe ruangan yang aktif (SelfStudio vs Studio Foto)
+  // Filter paket aktif (mode Vendor Fotografi Freelance: sembunyikan paket Self Studio & Sewa Studio)
   const filteredPackages = useMemo(() => {
     return activePackages.filter(pkg => {
-      const isPkgSelf = (pkg?.category === 'self-studio' || String(pkg?.id || '').toLowerCase().includes('self'));
-      return isSelfStudio ? isPkgSelf : !isPkgSelf;
+      const cat = String(pkg?.category || '').toLowerCase();
+      const pid = String(pkg?.id || '').toLowerCase();
+      const isStudioOnly = cat === 'self-studio' || cat === 'selfstudio' || cat === 'sewa-studio' || pid.startsWith('self-') || pid.startsWith('sewa-studio');
+      return !isStudioOnly;
     });
-  }, [isSelfStudio, activePackages]);
+  }, [activePackages]);
 
   // Tema Warna Pastel untuk Paket Aktif
   const currentPackagePastelTheme = useMemo(() => getPackagePastelTheme(currentPackage), [currentPackage]);
@@ -3464,9 +3466,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
   const backdropDisplayName = isPassFoto
     ? `Background Cetak: ${passFotoColor || 'Belum Dipilih'} • Ukuran: ${passFotoPrintSize} • Kertas: ${passFotoPaperType}`
-    : selectedBackdropObjects.length > 1
-      ? `Background 1: ${selectedBackdropObjects[0]?.name} & Background 2: ${selectedBackdropObjects[1]?.name}`
-      : (isOutdoorOnly ? '-' : (selectedBackdropObjects[0]?.name || availableBackdrops[0]?.name || 'Background Standar'));
+    : '-';
 
   const currentFrame = useMemo(() => {
     const s = currentSeries || selfStudioPrintLayouts[0];
@@ -3778,27 +3778,26 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       lines.push(`• Lokasi Acara / Destinasi: *${outdoorLocation.trim()}*`);
       lines.push(`• Tipe Layanan: *Event & Travel Documentation Team*`);
     } else {
-      lines.push(`• Jam Sesi Foto: *${formattedSessionTime} WIB* (Durasi: ${formatDurationLabel(sessionDurationMinutes)} / ${maxBackdrops} Background)`);
+      lines.push(`• Jam Sesi Foto: *${formattedSessionTime} WIB* (Durasi: ${formatDurationLabel(sessionDurationMinutes)})`);
       if (hasOutdoorSession) {
         if (!isOutdoorOnly) {
-          lines.push(`• Waktu Indoor: *${formattedIndoorTime} WIB*`);
+          lines.push(`• Waktu Sesi 1: *${formattedIndoorTime} WIB*`);
         }
         lines.push(`• Waktu Outdoor: *${formattedOutdoorTime} WIB* (Durasi sesi ${formatDurationLabel(outdoorSessionDurationMinutes)})`);
-        lines.push(`• Lokasi Foto Outdoor: *${outdoorLocation.trim()}*`);
       }
-      lines.push(`• Tipe Ruangan: *${isSelfStudio ? 'Bilik Self Studio (Shutter Mandiri)' : 'Studio Foto Profesional (Fotografer)'}*`);
+      if (outdoorLocation.trim()) {
+        lines.push(`• Lokasi Pemotretan: *${outdoorLocation.trim()}*`);
+      }
     }
-    lines.push(`• Lokasi Studio: *${currentBranchInfo.name}*`);
+    lines.push(`• Vendor Fotografi: *${currentBranchInfo.name}*`);
     lines.push('');
 
-    lines.push(isWeddingPackage ? '*PAKET WEDDING & PREWEDDING:*' : isEventDocPackage ? '*PAKET EVENT DOKUMENTASI:*' : '*PAKET & KONSEP STUDIO:*');
+    lines.push(isWeddingPackage ? '*PAKET WEDDING & PREWEDDING:*' : isEventDocPackage ? '*PAKET EVENT DOKUMENTASI:*' : '*PAKET & DETAIL SESI FOTO:*');
     lines.push(`• Paket Utama: *${currentPackage.name}* (Rp ${currentPackage.price.toLocaleString('id-ID')})`);
     if (isPassFoto) {
       lines.push(`• Warna Background Cetak: *${passFotoColor || '-'}*`);
       lines.push(`• Ukuran Cetak Pass Foto: *${passFotoPrintSize}*`);
       lines.push(`• Jenis Kertas Cetak: *${passFotoPaperType}*`);
-    } else if (!isWeddingPackage && !isEventDocPackage) {
-      lines.push(`• Pencahayaan / Background: ${backdropDisplayName}`);
     }
     if (isSelfStudio) {
       lines.push(`• Template Layout Grid: ${currentFrame.name}`);
@@ -3872,7 +3871,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       if (isPassFoto && !isPassFotoValid) {
         alert('Mohon pilih warna background cetak atau isi warna yang diinginkan terlebih dahulu.');
       } else {
-        alert('Pilih seluruh background sesuai paket terlebih dahulu.');
+        alert('Mohon lengkapi jadwal sesi yang tersedia terlebih dahulu.');
       }
       goToStep(1);
       return;
@@ -3899,22 +3898,9 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       : { isAvailable: true };
     if (!availability.isAvailable || !outdoorAvailability.isAvailable || (!isOutdoorOnly && hasOutdoorSession && timeSlot === outdoorTimeSlot) || (!isOutdoorOnly && hasOutdoorSession && !isBundlingGapValid(timeSlot, outdoorTimeSlot, 90))) {
       const gap = calculateTimeGapMinutes(timeSlot, outdoorTimeSlot);
-      alert(availability.reason || outdoorAvailability.reason || `Waktu indoor dan outdoor harus berbeda dan berjarak minimal 90 menit (saat ini ${gap} menit).`);
+      alert(availability.reason || outdoorAvailability.reason || `Waktu sesi 1 dan sesi 2 harus berbeda dan berjarak minimal 90 menit (saat ini ${gap} menit).`);
       goToStep(1);
       return;
-    }
-
-    // Validasi pre-submit background (mencegah double-booking & menegakkan aturan Studio 2 Group 3/4)
-    if (!isOutdoorOnly && !isPassFoto && selectedBackdropIds.length > 0) {
-      for (const bdId of selectedBackdropIds) {
-        const bdAvail = getBackdropAvailability(bdId);
-        if (!bdAvail.isAvailable) {
-          const bdName = availableBackdrops.find(b => b.id === bdId)?.name || BACKDROPS.find(b => b.id === bdId)?.name || 'Background';
-          alert(`${bdName} tidak tersedia: ${bdAvail.reason || 'bentrok dengan jadwal studio.'}`);
-          goToStep(1);
-          return;
-        }
-      }
     }
 
     if (!customerName.trim()) {
@@ -4056,7 +4042,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       indoor_time: isOutdoorOnly ? '' : formattedIndoorTime,
       outdoor_time: hasOutdoorSession ? outdoorTimeSlot : '',
       outdoor_duration: hasOutdoorSession ? outdoorSessionDurationMinutes : 0,
-      outdoor_location: hasOutdoorSession ? outdoorLocation.trim() : '',
+      outdoor_location: outdoorLocation.trim() || '',
       instagram: socialUsername.trim().replace(/^@/, '') || (allowSocialUpload ? '' : '-'),
       izin_publikasi: allowSocialUpload ? 'Ya' : 'Tidak',
       universitas: isGraduationPackage ? universityName.trim() : '',
@@ -4226,10 +4212,10 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       outdoorScheduleText: (hasOutdoorSession && !isOutdoorOnly && outdoorTimeSlot)
         ? `${outdoorTimeSlot} - ${calculateEndTime(outdoorTimeSlot, outdoorSessionDurationMinutes)} WIB`
         : undefined,
-      outdoorLocation: hasOutdoorSession ? outdoorLocation.trim() : undefined,
+      outdoorLocation: outdoorLocation.trim() || undefined,
       backdropText: isPassFoto
         ? `Pass Foto (Warna: ${passFotoColor || '-'} • Ukuran: ${passFotoPrintSize} • Kertas: ${passFotoPaperType})`
-        : (isOutdoorOnly ? 'Sesi Outdoor' : backdropDisplayName),
+        : '-',
       frameText: isSelfStudio ? currentFrame.name : undefined,
       addonsSummary: selectedAddOnsSummary,
       muaSummary: muaCartSummaryText,
@@ -4381,13 +4367,10 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
   const isSocialValid = allowSocialUpload !== null && (allowSocialUpload === false || socialUsername.trim().length > 0);
   const canSubmitBooking = !isBookingDateClosed && !isCompressingProof && customerName.trim().length > 0 && customerPhone.trim().length > 0 && isSocialValid && !!paymentProofImage && (!hasOutdoorSession || outdoorLocation.trim().length > 0);
 
-  // Validasi Step 1:
-  // - Tanggal tidak sedang ditutup seharian oleh studio
-  // - Untuk Pass Foto: wajib memilih warna background cetak (Biru, Merah, Putih, atau teks warna jika isi sendiri)
-  // - Untuk Paket Studio Foto umum: jika memilih paket 2 background ke atas, wajib memilih semua background (misal 2/2)
+  // Validasi Step 1 (Mode Vendor Fotografi Freelance — tanpa wajib pilih background fisik studio)
   const isStep1Valid = !isBookingDateClosed &&
     (isOutdoorOnly ? outdoorTimeSlots.length > 0 : (activeTimeSlots.length > 0 && isSlotAvailableForBooking(timeSlot).isAvailable)) &&
-    (isPassFoto ? isPassFotoValid : (isOutdoorOnly || selectedBackdropIds.length >= maxBackdrops)) &&
+    (!isPassFoto || isPassFotoValid) &&
     (!hasOutdoorSession || outdoorLocation.trim().length > 0) &&
     (!hasOutdoorSession || (
       isOutdoorTimeSlotAvailable(outdoorTimeSlot).isAvailable &&
@@ -4498,7 +4481,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                     </div>
                     <div className="min-w-0">
                       <div className="text-[10px] font-serif font-bold text-stone-600 uppercase tracking-widest">
-                        LOKASI STUDIO AKTIF:
+                        VENDOR FOTOGRAFI:
                       </div>
                       <div className="text-xs sm:text-sm font-serif font-bold text-[#3A3A3A] truncate">
                         {(currentBranchInfo.name || '').replace(/\s*—\s*/g, ' ')}
@@ -4530,7 +4513,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                 {/* 1. Pilih Paket Utama */}
                 <div>
                   <label htmlFor="booking-selfstudio-cat" className="block text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider mb-2">
-                    1. PILIH PAKET {isSelfStudio ? 'SELFSTUDIO' : isWeddingPackage ? 'WEDDING & PREWEDDING' : isEventDocPackage ? 'EVENT DOKUMENTASI' : 'STUDIO FOTO'}:
+                    1. PILIH PAKET {isWeddingPackage ? 'WEDDING & PREWEDDING' : isEventDocPackage ? 'EVENT DOKUMENTASI' : 'FOTOGRAFI'}:
                   </label>
                   {isSelfStudio ? (
                     <div className="space-y-2.5">
@@ -5098,9 +5081,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                           2x
                         </span>
                         <p className="text-[11px] text-[#3A3A3A] font-medium">
-                          {maxBackdrops > 1
-                            ? <>Paket 2 Background: Durasi sesi foto dialokasikan <strong>60 Menit (2 Slot Berturut-turut)</strong>.</>
-                            : <>Paket 1 Background ({currentPackage?.durationMinutes || 45} Menit): Alokasi jadwal studio <strong>60 Menit (2 Slot Berturut-turut)</strong>.</>}
+                          Durasi sesi pemotretan dialokasikan <strong>60 Menit (2 Slot Berturut-turut)</strong>.
                         </p>
                       </div>
                       <span className="text-[10.5px] font-mono font-bold bg-white border border-[#E8DDD6] px-2.5 py-0.5 rounded-full text-stone-800 shrink-0">
@@ -5114,7 +5095,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                     <div className={`flex items-center justify-between mb-2 flex-wrap gap-1.5 ${isOutdoorOnly ? 'hidden' : ''}`}>
                       <label className="text-xs font-serif font-bold text-stone-700 uppercase tracking-wider flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5 text-[#6E856C]" />
-                        PILIH JAM SLOT {isSelfStudio ? 'SELF STUDIO' : 'STUDIO FOTO'} ({activeTimeSlots.length} PILIHAN{isTwoSlotIndoor ? ' • KELIPATAN 1 JAM & 20:30' : ''}):
+                        PILIH JAM MULAI SESI FOTO ({activeTimeSlots.length} PILIHAN{isTwoSlotIndoor ? ' • KELIPATAN 1 JAM & 20:30' : ''}):
                       </label>
                       <span className="text-[10.5px] font-sans font-bold text-[#3A3A3A] bg-white px-3 py-1 rounded-full border border-[#E8DDD6] shadow-2xs">
                         Terpilih: {formattedSessionTime} WIB ({sessionDurationMinutes} Menit)
@@ -5631,186 +5612,23 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                       </div>
                     </div>
                   ) : (
-                    <>
-                      <div className="flex items-center justify-between mb-2 flex-wrap gap-1.5">
-                        <label className="text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider">
-                          3. {maxBackdrops > 1 ? 'PILIH 2 BACKGROUND FOTO / PENCAHAYAAN:' : 'PILIH BACKGROUND FOTO / PENCAHAYAAN:'}
-                        </label>
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[10px] bg-[#EBF2EA] text-[#6E856C] border border-[#A9BCA7] font-bold px-2.5 py-0.5 rounded-full shadow-2xs">
-                            {isSelfStudio ? '✨ Bilik Self Studio' : '📸 Studio Foto Pro'}
-                          </span>
-                          {maxBackdrops > 1 ? (
-                            <span className="text-[10.5px] bg-[#FDFBF7] text-stone-800 border border-[#E8DDD6] font-bold px-3 py-1 rounded-full shadow-2xs">
-                              Bebas Pilih 2 Background ({selectedBackdropIds.length}/2 Dipilih)
-                            </span>
-                          ) : (
-                            <span className="text-[10.5px] bg-white text-stone-600 border border-[#E8DDD6] font-medium px-3 py-1 rounded-full shadow-2xs">
-                              1 Background
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      {isCurrentPkgGroup34 && activeSharedFloorRule && (
-                        <div className="mb-2.5 px-3.5 py-2.5 rounded-2xl border border-[#A9BCA7]/60 bg-[#EBF2EA]/70 text-[#3A3A3A] text-[11px] leading-relaxed flex items-start gap-2">
-                          <span className="shrink-0 mt-0.5">🏢</span>
-                          <span>
-                            <strong className="font-bold text-[#5C725A]">Aturan Khusus Studio 2 (Dinoyo):</strong>{' '}
-                            {activeSharedFloorRule.restrictionReason}. Ketersediaan jam otomatis menyesuaikan okupansi lantai studio (kecuali Black Noir non-Self).
-                          </span>
-                        </div>
-                      )}
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {availableBackdrops.map((backdrop) => {
-                          const isSelected = selectedBackdropIds.includes(backdrop.id);
-                          const selectionIndex = selectedBackdropIds.indexOf(backdrop.id);
-                          const availability = getBackdropAvailability(backdrop.id);
-                          const isAvailable = availability.isAvailable;
-
-                          return (
-                            <div
-                              key={backdrop.id}
-                              onClick={() => {
-                                if (isAvailable || isSelected) handleSelectBackdrop(backdrop.id);
-                              }}
-                              role="button"
-                              tabIndex={isAvailable || isSelected ? 0 : -1}
-                              aria-disabled={!isAvailable && !isSelected}
-                              className={`min-h-[56px] p-3 rounded-2xl border text-left flex items-center gap-3 transition-all relative ${!isAvailable && !isSelected
-                                ? 'border-stone-200 bg-stone-100/70 text-stone-400 opacity-60 cursor-not-allowed'
-                                : isSelected
-                                  ? 'border-[#3A3A3A] bg-white ring-1 ring-[#3A3A3A] shadow-sm cursor-pointer active:scale-98'
-                                  : 'border-[#E8DDD6] bg-white hover:bg-[#FDFBF7] cursor-pointer active:scale-98 shadow-2xs'
-                                }`}
-                            >
-                              <div
-                                className="w-10 h-10 rounded-xl border border-black/15 shrink-0 overflow-hidden relative flex items-center justify-center text-white text-[11px] font-bold shadow-2xs cursor-pointer group/thumb"
-                                style={{ backgroundColor: backdrop.hex }}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setActiveBackdropImgIndex(0);
-                                  setIsBackdropImageZoomed(false);
-                                  setActiveBackdropDetail(backdrop);
-                                }}
-                                title="Klik untuk melihat foto/detail background"
-                              >
-                                {backdrop.previewImage && (
-                                  <img
-                                    src={backdrop.previewImage}
-                                    alt={backdrop.name}
-                                    onError={(e) => {
-                                      if (tryGitHubRawImageFallback(e.currentTarget, backdrop.previewImage)) return;
-                                      e.currentTarget.style.display = 'none';
-                                    }}
-                                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover/thumb:scale-110"
-                                  />
-                                )}
-                                {isSelected && maxBackdrops > 1 ? (
-                                  <span className="relative z-10 bg-black/75 w-full h-full flex items-center justify-center font-bold text-white text-xs">
-                                    {selectionIndex + 1}
-                                  </span>
-                                ) : isSelected ? (
-                                  <span className="relative z-10 bg-black/60 w-full h-full flex items-center justify-center text-white">
-                                    <Check className="w-4 h-4 stroke-[3]" />
-                                  </span>
-                                ) : (
-                                  <span className="absolute inset-0 bg-black/0 hover:bg-black/25 transition-colors flex items-center justify-center opacity-0 hover:opacity-100">
-                                    <ZoomIn className="w-3.5 h-3.5 text-white drop-shadow" />
-                                  </span>
-                                )}
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-1.5 flex-wrap">
-                                  <span className={`font-serif font-bold text-xs truncate ${!isAvailable && !isSelected ? 'text-stone-400 line-through' : 'text-[#3A3A3A]'}`}>
-                                    {backdrop.name}
-                                  </span>
-                                  {(backdrop.id.includes('cream') || backdrop.name.toLowerCase().includes('cream')) && (
-                                    <span className="text-[9px] font-sans font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.2 rounded-full">
-                                      Maks. 5 Orang
-                                    </span>
-                                  )}
-                                  {isSelected && maxBackdrops > 1 && (
-                                    <span className="text-[9.5px] font-bold bg-[#3A3A3A] text-white px-2 py-0.2 rounded-full">
-                                      Background {selectionIndex + 1}
-                                    </span>
-                                  )}
-                                  {isAvailable && availability.isSharedRotation && (
-                                    <span className="text-[9px] font-bold bg-[#EBF2EA] text-[#2D452B] px-2 py-0.2 rounded-full border border-[#CDE0CB]">
-                                      Bisa Bergantian
-                                    </span>
-                                  )}
-                                  {!isAvailable && !isSelected && (
-                                    <span className="text-[9px] font-bold bg-rose-100 text-rose-700 px-2 py-0.2 rounded-full border border-rose-200">
-                                      Tidak Tersedia
-                                    </span>
-                                  )}
-                                </div>
-                                <div className="text-[11px] text-stone-600 truncate mt-0.5">
-                                  {!isAvailable && !isSelected ? (
-                                    <span className="text-rose-700 font-medium">{availability.reason}</span>
-                                  ) : availability.isSharedRotation && availability.sharedNote ? (
-                                    <span className="text-[#465B45] font-medium">{availability.sharedNote}</span>
-                                  ) : (
-                                    backdrop.description
-                                  )}
-                                </div>
-                              </div>
-                              <div className="flex items-center gap-1.5 shrink-0">
-                                <button
-                                  type="button"
-                                  onClick={(event) => {
-                                    event.stopPropagation();
-                                    setActiveBackdropImgIndex(0);
-                                    setIsBackdropImageZoomed(false);
-                                    setActiveBackdropDetail(backdrop);
-                                  }}
-                                  className="min-h-[34px] rounded-lg border border-[#E8DDD6] bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-stone-700 hover:border-[#465B45] hover:text-[#3A3A3A] cursor-pointer"
-                                >
-                                  Detail
-                                </button>
-                                {isSelected && (
-                                  <div className="w-5 h-5 rounded-full bg-[#3A3A3A] text-white flex items-center justify-center text-xs shadow-2xs">
-                                    <Check className="w-3.5 h-3.5 stroke-[3]" />
-                                  </div>
-                                )}
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-
-                      {/* Info Studio 2: Tematik Cream Maksimal 5 Orang */}
-                      {selectedBranch === 'cabang-2' && selectedBackdropIds.some(id => id.includes('cream')) && (
-                        <div className="mt-2.5 p-3 bg-amber-50 border border-amber-300 rounded-xl text-amber-950 text-xs font-sans flex items-center gap-2 animate-fade-in shadow-2xs">
-                          <span>
-                            <strong>Pemberitahuan Khusus Tematik Cream:</strong> Background <em>Tematik Cream (Studio 2)</em> memiliki batasan kapasitas panggung maksimal <strong>5 orang</strong>.
-                          </span>
-                        </div>
-                      )}
-
-                      {/* Helper notice for 2 backdrops */}
-                      {maxBackdrops > 1 && (
-                        <div className={`mt-2.5 p-3.5 border rounded-xl text-xs font-sans flex items-center justify-between gap-2 transition-colors shadow-2xs ${selectedBackdropIds.length >= maxBackdrops
-                          ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
-                          : 'bg-amber-50 border-amber-300 text-amber-950'
-                          }`}>
-                          <span className="font-medium flex items-center gap-2">
-                            {selectedBackdropIds.length >= maxBackdrops ? (
-                              <>
-                                <Check className="w-4 h-4 text-emerald-700 shrink-0 stroke-[2.5]" />
-                                <span><strong>{maxBackdrops} Background Lengkap:</strong> {backdropDisplayName}</span>
-                              </>
-                            ) : (
-                              <span>
-                                <strong>Wajib Pilih {maxBackdrops} Background ({selectedBackdropIds.length}/{maxBackdrops}):</strong> Silakan klik {maxBackdrops - selectedBackdropIds.length} background lagi di atas untuk mengaktifkan tombol <strong>Lanjut</strong>.
-                              </span>
-                            )}
-                          </span>
-                        </div>
-                      )}
-                    </>
+                    <div className="space-y-2">
+                      <label htmlFor="freelance-session-location" className="text-xs font-serif font-bold text-[#3A3A3A] uppercase tracking-wider flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 text-[#6E856C]" />
+                        <span>3. LOKASI / ALAMAT PEMOTRETAN (ON-LOCATION / OUTDOOR):</span>
+                      </label>
+                      <input
+                        id="freelance-session-location"
+                        type="text"
+                        value={outdoorLocation}
+                        onChange={(e) => setOutdoorLocation(e.target.value)}
+                        placeholder="Contoh: Kampus UB, Taman Kota, Rumah Klien, Cafe, atau lokasi pilihan Anda (Opsional)"
+                        className="w-full min-h-[44px] rounded-xl border border-[#E8DDD6] bg-white px-3.5 py-2.5 text-xs text-[#3A3A3A] placeholder:text-stone-400 focus:border-[#5C725A] transition-colors"
+                      />
+                      <p className="text-[11px] text-stone-500 font-sans">
+                        Tuliskan lokasi pemotretan yang diinginkan agar fotografer Hamasa.Pict dapat menyesuaikan jadwal dan perlengkapan.
+                      </p>
+                    </div>
                   )}
                 </div>
 
