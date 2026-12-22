@@ -2356,42 +2356,48 @@ export const PromoDetailModal: React.FC<{
             </div>
           )}
 
-          {/* Conditional Rendering Area Konten: Default (S&K & Info) vs Struktur vs Galeri */}
+          {/* Conditional Rendering Area Konten: Default (S&K & Info khusus non-tim) vs Struktur vs Galeri */}
           {activeView === 'default' ? (
-            <>
-              {/* Syarat & Ketentuan (S&K) */}
-              <div className="bg-white p-4 rounded-2xl border border-[#E8DDD6] space-y-2.5 shadow-2xs">
-                <div className="flex items-center gap-2 text-xs font-serif font-bold uppercase tracking-wider text-[#3A3A3A]">
-                  <ShieldCheck className="w-4 h-4 text-[#6E856C]" />
-                  <span>Syarat & Ketentuan:</span>
-                </div>
-                <ul className="space-y-1.5">
-                  {promo.terms.map((term, i) => (
-                    <li key={i} className="flex items-start gap-2 text-xs font-sans text-stone-600 leading-relaxed">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#6E856C] shrink-0 mt-0.5" />
-                      <span>{term}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            promo.kind !== 'tim' ? (
+              <>
+                {/* Syarat & Ketentuan (S&K) */}
+                {Array.isArray(promo.terms) && promo.terms.length > 0 && (
+                  <div className="bg-white p-4 rounded-2xl border border-[#E8DDD6] space-y-2.5 shadow-2xs">
+                    <div className="flex items-center gap-2 text-xs font-serif font-bold uppercase tracking-wider text-[#3A3A3A]">
+                      <ShieldCheck className="w-4 h-4 text-[#6E856C]" />
+                      <span>Syarat & Ketentuan:</span>
+                    </div>
+                    <ul className="space-y-1.5">
+                      {promo.terms.map((term, i) => (
+                        <li key={i} className="flex items-start gap-2 text-xs font-sans text-stone-600 leading-relaxed">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#6E856C] shrink-0 mt-0.5" />
+                          <span>{term}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
-              {/* Cara penggunaan promo atau tindak lanjut informasi */}
-              <div className="bg-[#FAF8F5] p-4 rounded-2xl border border-[#E8DDD6] space-y-2 text-left">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#6E856C] block">
-                  {promo.kind === 'promo' ? 'CARA KLAIM PROMO:' : 'INFORMASI UNTUK KLIEN:'}
-                </span>
-                <ol className="space-y-1.5 text-xs text-stone-700 font-sans">
-                  {promo.howToUse.map((step, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span className="w-4 h-4 rounded-full bg-[#EBF2EA] text-[#6E856C] font-mono font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
-                        {i + 1}
-                      </span>
-                      <span>{step}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </>
+                {/* Cara penggunaan promo atau tindak lanjut informasi */}
+                {Array.isArray(promo.howToUse) && promo.howToUse.length > 0 && (
+                  <div className="bg-[#FAF8F5] p-4 rounded-2xl border border-[#E8DDD6] space-y-2 text-left">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#6E856C] block">
+                      {promo.kind === 'promo' ? 'CARA KLAIM PROMO:' : 'INFORMASI UNTUK KLIEN:'}
+                    </span>
+                    <ol className="space-y-1.5 text-xs text-stone-700 font-sans">
+                      {promo.howToUse.map((step, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="w-4 h-4 rounded-full bg-[#EBF2EA] text-[#6E856C] font-mono font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                            {i + 1}
+                          </span>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </>
+            ) : null
           ) : activeView === 'struktur' ? (
             /* Tampilan Dinamis Struktur Tim Hamasa.Pict */
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8DDD6] space-y-4 sm:space-y-5 shadow-2xs animate-in fade-in duration-200 text-left">
@@ -3085,32 +3091,32 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
         }}
       />
 
-      {/* 2. Overlapping High-Contrast Matte Charcoal Service Strip (Amore Matte Charcoal × Warm Sand) */}
+      {/* 2. Overlapping Alabaster Ivory 5-Service Strip (Amore Ivory × Warm Sand) */}
       {isQuickServicesActive && serviceItems.length > 0 && (
         <section
           id="section-services"
           aria-label="Pilih Layanan Hamasa.Pict"
-          className="relative z-30 w-full max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-10 -mt-12 sm:-mt-16 scroll-mt-28"
+          className="relative z-30 w-full max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-10 -mt-10 sm:-mt-14 scroll-mt-28"
         >
-          <div className="bg-[#262422] text-[#FBF9F5] rounded-2xl border border-[#433D37] shadow-[0_28px_64px_-20px_rgba(24,21,18,0.48)] overflow-hidden ring-1 ring-[#DFD2C0]/15">
-            {/* High-Contrast Header Row */}
-            <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[#1C1A18]">
-              <div className="flex items-center gap-2.5 text-left min-w-0 flex-wrap sm:flex-nowrap">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#DFD2C0] text-[#1C1A18] text-[10px] font-sans font-extrabold uppercase tracking-[0.16em] shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#262422]" aria-hidden="true" />
-                  <span>{quickServicesConfig?.badgeText || 'LAYANAN KAMI'}</span>
+          <div className="bg-[#FBF9F5] text-[#262422] rounded-2xl border border-[#DDD4C7] shadow-[0_22px_54px_-22px_rgba(38,36,34,0.18)] overflow-hidden">
+            {/* Compact Header Row inside Alabaster Strip */}
+            <div className="px-4 py-3 sm:px-6 sm:py-3.5 border-b border-[#E6DFD5] flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#EFEAE1]/75">
+              <div className="flex items-center gap-2.5 text-left min-w-0">
+                <span className="text-[10px] font-sans font-bold uppercase tracking-[0.22em] text-[#8A7B6A] shrink-0">
+                  {quickServicesConfig?.badgeText || 'LAYANAN KAMI'}
                 </span>
-                <p className="text-xs sm:text-[13px] font-sans font-semibold text-[#F5EFE6] truncate">
+                <span className="text-[#C8BEB0] hidden sm:inline">•</span>
+                <p className="text-xs font-sans text-[#5E5850] truncate">
                   {(quickServicesConfig?.title || 'Pilih layanan fotografi di bawah untuk melihat pricelist & jadwal').replace(/\s*—\s*/g, ': ')}
                 </p>
               </div>
-              <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-white/[0.08] border border-[#DFD2C0]/25 text-[11px] font-sans font-semibold text-[#EAE0D2] shrink-0">
+              <span className="text-[11px] font-sans font-semibold text-[#6E675E] shrink-0">
                 Klik kategori untuk melihat paket
               </span>
             </div>
 
             {/* Dynamic-Column Direct Service Strip */}
-            <div className={`grid grid-cols-2 ${serviceItems.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : serviceItems.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-3 lg:grid-cols-5'} divide-y sm:divide-y-0 sm:divide-x divide-white/10`}>
+            <div className={`grid grid-cols-2 ${serviceItems.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : serviceItems.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-3 lg:grid-cols-5'} divide-y sm:divide-y-0 sm:divide-x divide-[#EAE3D8]`}>
               {serviceItems.map((item, idx) => {
                 const IconComponent = item.icon;
                 return (
@@ -3120,24 +3126,24 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => item.onPickStudio1()}
-                    className={`relative group px-4 py-6 sm:px-6 sm:py-7 flex flex-col items-center text-center gap-3 hover:bg-[#312D29] transition-colors cursor-pointer ${
+                    className={`relative group px-3.5 py-5 sm:px-5 sm:py-6 flex flex-col items-center text-center gap-2.5 hover:bg-[#F3EFE8] transition-colors ${
                       idx === serviceItems.length - 1 && serviceItems.length % 2 === 1 ? 'col-span-2 sm:col-span-1' : ''
                     }`}
                   >
-                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#EFEAE1] text-[#262422] border border-[#DFD2C0] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)] group-hover:bg-[#DFD2C0] group-hover:scale-105 transition-all">
-                      <IconComponent className="w-5 h-5 stroke-[1.9]" aria-hidden="true" />
+                    <div className="w-10 h-10 rounded-full flex items-center justify-center border bg-[#EFEAE1] text-[#262422] border-[#DDD4C7] group-hover:bg-[#262422] group-hover:text-[#FBF9F5] group-hover:border-[#262422] transition-colors">
+                      <IconComponent className="w-4 h-4 stroke-[1.7]" aria-hidden="true" />
                     </div>
-                    <div className="space-y-1.5">
-                      <h3 className="font-serif font-bold text-[13px] sm:text-[15px] tracking-wider uppercase text-[#FBF9F5] group-hover:text-[#DFD2C0] transition-colors">
+                    <div className="space-y-1">
+                      <h3 className="font-serif font-bold text-xs sm:text-[13.5px] tracking-wider uppercase text-[#262422] group-hover:text-[#000000] transition-colors">
                         {item.title}
                       </h3>
-                      <p className="text-[11.5px] sm:text-xs font-sans text-[#CFC6BA] line-clamp-2 leading-relaxed">
+                      <p className="text-[11px] font-sans text-[#6E675E] line-clamp-2 leading-snug">
                         {item.desc}
                       </p>
                     </div>
-                    <span className="mt-auto pt-1 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#EFEAE1] text-[#262422] group-hover:bg-white text-[10.5px] font-sans font-bold uppercase tracking-wider shadow-xs transition-colors">
+                    <span className="mt-auto inline-flex items-center gap-1 text-[10px] font-sans font-bold uppercase tracking-widest text-[#8A7B6A] group-hover:text-[#262422]">
                       <span>Lihat Paket</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>
                   </motion.button>
                 );
