@@ -420,7 +420,7 @@ export default function App() {
       />
 
       {/* Main View Area */}
-      <main className="flex-1 pb-2 sm:pb-8">
+      <main className={`flex-1 ${mainViewKey === 'landing' ? 'pb-0' : 'pb-2 sm:pb-8'}`}>
         <Suspense
           fallback={
             <div className="min-h-[55vh] flex items-center justify-center p-8" role="status" aria-live="polite">

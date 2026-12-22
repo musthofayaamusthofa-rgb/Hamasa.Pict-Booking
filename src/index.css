@@ -77,6 +77,16 @@ img {
   --studio-charcoal-muted: #57534E;
   --studio-charcoal-subtle: #66625E;
 
+  /* Editorial Obsidian, Smoked Bronze Glass & Warm Champagne Gold Accents */
+  --editorial-obsidian: #13100E;
+  --editorial-espresso: #1B1613;
+  --editorial-gold: #D8B994;
+  --editorial-gold-bright: #E6CCA9;
+  --editorial-gold-deep: #B5926B;
+  --editorial-ivory-warm: #FAF6F1;
+  --glass-bronze-bg: rgba(26, 21, 17, 0.66);
+  --glass-bronze-border: rgba(229, 201, 168, 0.22);
+
   --studio-primary: #A9BCA7;
   --studio-primary-dark: #465B45;
   --studio-primary-light: #EDF3EC;
@@ -278,6 +288,27 @@ img {
 .scroll-mask-x {
   mask-image: linear-gradient(to right, transparent 0%, black 16px, black calc(100% - 16px), transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 16px, black calc(100% - 16px), transparent 100%);
+}
+
+/* Warm Smoked-Bronze Glassmorphism (Rooms of Light × ArtVista Fusion) */
+.glass-bronze {
+  background: var(--glass-bronze-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-bronze-border);
+  box-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 220, 0.12);
+}
+
+.glass-bronze-soft {
+  background: rgba(24, 19, 15, 0.52);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(229, 201, 168, 0.18);
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 220, 0.1);
+}
+
+.perspective-stage {
+  perspective: 1400px;
 }
 
 /* Editorial Motion Primitives (GPU-composited transform & opacity only) */

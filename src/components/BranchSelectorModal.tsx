@@ -82,14 +82,24 @@ export const BACKDROP_BANNER_IMAGES = BACKGROUND_BANNER_IMAGES;
 interface BackgroundHeroSliderProps {
   onViewPlans?: () => void;
   onOpenAbout?: () => void;
+  onOpenBooking?: () => void;
+  onNavigateToLocation?: () => void;
+  isOpen?: boolean;
 }
 
 export type BackdropHeroSliderProps = BackgroundHeroSliderProps;
 
 /**
- * Hero Slider Banner Background Studio (Desain Tegas, Modern, Responsif Mobile & Desktop)
+ * Cinematic Full-Bleed Hero Stage (Lenscraft × ArtVista × Rooms of Light Fusion)
+ * Driven by GSAP ScrollTrigger parallax + Motion spring crossfade + Smoked Bronze Glass Dock
  */
-export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onViewPlans, onOpenAbout }) => {
+export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
+  onViewPlans,
+  onOpenAbout,
+  onOpenBooking,
+  onNavigateToLocation,
+  isOpen = true,
+}) => {
   const studioConfig = useStudioConfig();
   const [currentIdx, setCurrentIdx] = useState<number>(0);
   const [isPaused, setIsPaused] = useState<boolean>(() => {
@@ -118,7 +128,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
 
     const interval = setInterval(() => {
       setCurrentIdx((prev) => (prev + 1) % bannerSlides.length);
-    }, 4800);
+    }, 5200);
 
     return () => clearInterval(interval);
   }, [isPaused, isHoverPaused, bannerSlides.length]);
@@ -132,12 +142,12 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.hero-stagger', {
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        tl.from('.hero-stagger', {
           opacity: 0,
-          y: 16,
-          duration: 0.72,
-          stagger: 0.09,
-          ease: 'power3.out',
+          y: 22,
+          duration: 0.8,
+          stagger: 0.1,
           clearProps: 'transform,opacity',
         });
       });
@@ -146,10 +156,10 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
         if (!parallax) return;
         gsap.fromTo(
           parallax,
-          { yPercent: -3.5, scale: 1.07 },
+          { yPercent: -5, scale: 1.1 },
           {
-            yPercent: 3.5,
-            scale: 1.07,
+            yPercent: 7,
+            scale: 1.04,
             ease: 'none',
             scrollTrigger: {
               trigger: section,
@@ -199,33 +209,56 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
   const heroPrimaryCta = landingEditorial.heroPrimaryCta || 'Pilih Studio & Pricelist';
   const heroSecondaryCta = landingEditorial.heroSecondaryCta || 'Tentang Hamasa.Pict';
 
+  const heroTitleWords = heroTitle.trim().split(/\s+/);
+  const heroTitleLead = heroTitleWords.length > 1 ? heroTitleWords.slice(0, -1).join(' ') : '';
+  const heroTitleAccent = heroTitleWords.length > 1 ? heroTitleWords[heroTitleWords.length - 1] : heroTitle;
+
   const currentItem = bannerSlides[safeIdx] || bannerSlides[0];
 
   return (
     <section
       ref={heroSectionRef}
-      aria-label="Galeri latar studio Hamasa.Pict"
-      className="relative w-full overflow-hidden select-none bg-[#FDFBF7] flex flex-col border-b border-[#E5D9D1]"
+      aria-label="Hero Hamasa.Pict"
+      className="relative w-full overflow-hidden select-none bg-[#120F0D] text-white flex flex-col"
       onMouseEnter={() => setIsHoverPaused(true)}
       onMouseLeave={() => setIsHoverPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      {/* 1. Mobile Brand Header (Hamasa.Pict Logo) */}
-      <div className="w-full bg-[#FDFBF7] px-5 py-3.5 sm:px-8 flex lg:hidden flex-col items-center justify-center gap-1 border-b border-[#E5D9D1] z-30">
-        <img
-          src="/images/hamasa-logo-official.png"
-          alt="Hamasa.Pict"
-          width={180}
-          height={79}
-          className="h-9 sm:h-10 w-auto object-contain"
-        />
+      {/* 1. Mobile Top Obsidian Brand Bar */}
+      <div className="w-full bg-[#120F0D]/95 backdrop-blur-md px-4 py-2.5 flex lg:hidden items-center justify-between gap-3 border-b border-[#D8B994]/18 z-30">
+        <div className="bg-[#FDFBF7] px-2.5 py-1 rounded-xl border border-[#D8B994]/30">
+          <img
+            src="/images/hamasa-logo-official.png"
+            alt="Hamasa.Pict"
+            width={150}
+            height={66}
+            className="h-7 w-auto object-contain"
+          />
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] border border-[#E5C9A8]/18 text-[10.5px] font-sans font-semibold text-[#E6DDD5]">
+            <span className={`w-1.5 h-1.5 rounded-full ${isOpen ? 'bg-[#A9BCA7]' : 'bg-rose-400'}`} aria-hidden="true" />
+            <span>{isOpen ? 'Buka' : 'Tutup'}</span>
+          </span>
+          {onOpenBooking && (
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.95 }}
+              onClick={onOpenBooking}
+              className="min-h-[34px] px-3 py-1 rounded-full bg-[#D8B994] text-[#14110F] text-[11px] font-sans font-bold tracking-wide"
+            >
+              Booking
+            </motion.button>
+          )}
+        </div>
       </div>
 
-      {/* 2. Hero Image Banner with GSAP ScrollTrigger Parallax + Motion Crossfade */}
-      <div className="w-full aspect-[16/10] sm:aspect-auto sm:h-80 md:h-[440px] lg:h-[500px] relative overflow-hidden bg-[#2A2A2A]">
-        <div ref={parallaxRef} className="w-full h-full relative">
+      {/* 2. Full-Bleed Cinematic Stage */}
+      <div className="relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[670px] flex flex-col justify-between overflow-hidden">
+        {/* Parallax Photographic Backdrop */}
+        <div ref={parallaxRef} className="absolute inset-0 w-full h-full pointer-events-none">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.img
               key={currentItem.id}
@@ -234,113 +267,187 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
               width={1440}
               height={900}
               fetchPriority="high"
-              initial={{ opacity: 0, scale: 1.03 }}
+              initial={{ opacity: 0, scale: 1.05 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
+              transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
               className="w-full h-full object-cover object-center absolute inset-0"
             />
           </AnimatePresence>
         </div>
 
-        {/* Scrim for guaranteed AA contrast on bottom caption */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
+        {/* Directional Warm Obsidian Editorial Scrims */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(100deg, rgba(14,11,9,0.92) 0%, rgba(14,11,9,0.74) 44%, rgba(14,11,9,0.34) 76%, rgba(14,11,9,0.52) 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#120F0D] via-transparent to-[#120F0D]/40 pointer-events-none"
+        />
 
-        {/* Bottom Left Background Title */}
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={`caption-${currentItem.id}`}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
-            className="absolute bottom-3.5 left-4 right-28 sm:bottom-5 sm:left-7 sm:right-auto z-20 text-left pointer-events-none"
-          >
-            <p className="text-[11px] sm:text-xs font-sans font-bold tracking-wide text-[#A9BCA7]">
-              {currentItem.theme}
-            </p>
-            <p className="text-sm sm:text-base font-serif text-white font-bold mt-0.5 truncate">
-              {currentItem.title}
-            </p>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Manual Arrow Controls (44x44px tap target) */}
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.92 }}
-          onClick={handlePrev}
-          aria-label="Slide background sebelumnya"
-          className="absolute left-2.5 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl bg-black/55 hover:bg-black/80 text-white flex items-center justify-center border border-white/25 transition-colors z-20"
-        >
-          <ChevronLeft className="w-5 h-5 stroke-[2]" aria-hidden="true" />
-        </motion.button>
-
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.92 }}
-          onClick={handleNext}
-          aria-label="Slide background berikutnya"
-          className="absolute right-2.5 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl bg-black/55 hover:bg-black/80 text-white flex items-center justify-center border border-white/25 transition-colors z-20"
-        >
-          <ChevronRight className="w-5 h-5 stroke-[2]" aria-hidden="true" />
-        </motion.button>
-
-        {/* Bottom Right Counter & Pause Control */}
-        {bannerSlides.length > 1 && (
-          <div className="absolute bottom-3.5 right-3.5 sm:bottom-5 sm:right-7 z-20 flex items-center gap-2">
-            <div className="flex items-center gap-1 bg-black/70 px-3 py-1.5 rounded-xl border border-white/20 text-xs font-sans font-bold text-white">
-              <span className="text-[#A9BCA7]">{safeIdx + 1}</span>
-              <span className="text-white/50">/</span>
-              <span>{bannerSlides.length}</span>
+        {/* Hero Inner Content Container */}
+        <div className="relative z-20 w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-16 lg:pt-20 pb-20 sm:pb-24 lg:pb-28 flex-1 flex flex-col justify-between gap-10">
+          {/* Top-Right Active Slide Ambient Tag (Desktop) */}
+          <div className="flex items-start justify-between gap-4">
+            <div className="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-bronze-soft text-[11px] font-sans font-semibold tracking-[0.16em] uppercase text-[#E6CCA9]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D8B994]" aria-hidden="true" />
+              <span>Hamasa.Pict • Photography &amp; Studio</span>
             </div>
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.92 }}
-              onClick={() => setIsPaused((p) => !p)}
-              aria-label={isPaused ? 'Putar otomatis galeri hero' : 'Jeda galeri hero'}
-              className="w-11 h-11 rounded-xl bg-black/70 hover:bg-black/90 text-white border border-white/20 flex items-center justify-center transition-colors"
-            >
-              {isPaused ? <Play className="w-4 h-4" aria-hidden="true" /> : <Pause className="w-4 h-4" aria-hidden="true" />}
-            </motion.button>
-          </div>
-        )}
-      </div>
 
-      {/* 3. Hero Editorial Content */}
-      <div className="w-full bg-[#FDFBF7] px-4 py-5 sm:px-6 sm:py-10 md:py-12">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-4 sm:gap-6 text-left">
-          <div className="space-y-2 sm:space-y-3 max-w-2xl">
-            <h1 className="hero-stagger font-serif font-bold text-[20px] sm:text-3xl lg:text-[42px] text-[#2A2A2A] leading-[1.24] sm:leading-[1.18]">
-              {heroTitle}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={`slide-meta-${currentItem.id}`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+                className="hidden md:flex flex-col items-end text-right px-4 py-2 rounded-2xl glass-bronze-soft"
+              >
+                <span className="text-[10px] font-sans font-bold uppercase tracking-[0.16em] text-[#D8B994]">
+                  {currentItem.theme}
+                </span>
+                <span className="text-xs font-serif font-bold text-white mt-0.5">
+                  {currentItem.title}
+                </span>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Center-Left Editorial Display Typography + Pill CTAs */}
+          <div className="max-w-2xl space-y-5 sm:space-y-6 text-left my-auto">
+            <h1 className="hero-stagger font-serif font-bold text-[34px] sm:text-5xl lg:text-[62px] text-white leading-[1.08] tracking-tight">
+              {heroTitleLead ? (
+                <>
+                  <span>{heroTitleLead} </span>
+                  <span className="text-[#D8B994] italic font-normal">{heroTitleAccent}</span>
+                </>
+              ) : (
+                <span className="text-[#D8B994]">{heroTitleAccent}</span>
+              )}
             </h1>
-            <p className="hero-stagger font-sans text-[12.5px] sm:text-base text-[#57534E] leading-[1.6]">
+
+            <p className="hero-stagger font-sans text-sm sm:text-base lg:text-[17px] text-[#E6DDD5]/90 leading-[1.68] max-w-xl">
               {heroSubtitle}
             </p>
+
+            <div className="hero-stagger flex flex-wrap items-center gap-3 pt-1">
+              {onViewPlans && (
+                <motion.button
+                  type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  onClick={onViewPlans}
+                  className="min-h-[48px] px-6 sm:px-7 py-3 rounded-full bg-[#D8B994] hover:bg-[#E6CCA9] text-[#14110F] text-xs sm:text-sm font-sans font-bold tracking-wider uppercase inline-flex items-center gap-2 shadow-[0_12px_30px_-10px_rgba(216,185,148,0.6)] transition-colors"
+                >
+                  <span>{heroPrimaryCta}</span>
+                  <ArrowRight className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
+                </motion.button>
+              )}
+
+              {onOpenAbout && (
+                <motion.button
+                  type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  onClick={onOpenAbout}
+                  className="min-h-[48px] px-6 py-3 rounded-full glass-bronze-soft hover:bg-white/[0.14] text-white text-xs sm:text-sm font-sans font-semibold tracking-wider uppercase inline-flex items-center gap-2 transition-colors"
+                >
+                  <span>{heroSecondaryCta}</span>
+                </motion.button>
+              )}
+            </div>
           </div>
 
-          <div className="hero-stagger grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto shrink-0">
-            {onViewPlans && (
-              <motion.button
+          {/* Bottom Row: Smoked-Bronze Glass Dock (ArtVista × Rooms of Light) + Carousel Controls */}
+          <div className="hero-stagger flex flex-col md:flex-row md:items-end justify-between gap-4 pt-2">
+            {/* Floating Smoked-Glass Trust & Open-Today Bar */}
+            <div className="glass-bronze rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 inline-flex flex-wrap sm:flex-nowrap items-center divide-x divide-[#E5C9A8]/18 max-w-full">
+              <div className="pr-4 sm:pr-5 flex items-center gap-2.5">
+                <span
+                  className={`w-2 h-2 rounded-full shrink-0 ${isOpen ? 'bg-[#A9BCA7]' : 'bg-rose-400'}`}
+                  aria-hidden="true"
+                />
+                <div className="text-left">
+                  <div className="font-serif font-bold text-xs sm:text-sm text-white leading-tight">
+                    {isOpen ? 'Buka Hari Ini' : 'Buka Besok'}
+                  </div>
+                  <div className="text-[10.5px] font-sans text-[#D8B994]">08:00 - 21:00 WIB</div>
+                </div>
+              </div>
+
+              <button
                 type="button"
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={onViewPlans}
-                className="min-h-[44px] sm:min-h-[46px] px-3 sm:px-5 py-2.5 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white text-[11.5px] sm:text-sm font-sans font-bold tracking-normal sm:tracking-wide transition-colors text-center"
+                onClick={onNavigateToLocation || onViewPlans}
+                className="px-4 sm:px-5 flex items-center gap-2 text-left hover:text-[#D8B994] transition-colors"
               >
-                {heroPrimaryCta}
-              </motion.button>
-            )}
-            {onOpenAbout && (
-              <motion.button
-                type="button"
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={onOpenAbout}
-                className="min-h-[44px] sm:min-h-[46px] px-3 sm:px-5 py-2.5 rounded-xl bg-[#F2E9E4] hover:bg-[#E5D9D1] text-[#2A2A2A] text-[11.5px] sm:text-sm font-sans font-bold tracking-normal sm:tracking-wide border border-[#DFCFC5] transition-colors text-center"
-              >
-                {heroSecondaryCta}
-              </motion.button>
+                <MapPin className="w-4 h-4 text-[#D8B994] shrink-0" aria-hidden="true" />
+                <div>
+                  <div className="font-serif font-bold text-xs sm:text-sm text-white leading-tight">2 Studio</div>
+                  <div className="text-[10.5px] font-sans text-[#C9BAAC]">Junrejo &amp; Dinoyo</div>
+                </div>
+              </button>
+
+              <div className="pl-4 sm:pl-5 hidden sm:flex items-center gap-2 text-left">
+                <CheckCircle2 className="w-4 h-4 text-[#A9BCA7] shrink-0" aria-hidden="true" />
+                <div>
+                  <div className="font-serif font-bold text-xs sm:text-sm text-white leading-tight">All File Asli</div>
+                  <div className="text-[10.5px] font-sans text-[#C9BAAC]">Via Google Drive</div>
+                </div>
+              </div>
+            </div>
+
+            {/* ArtVista Pill Dots + Minimalist Slide Controls */}
+            {bannerSlides.length > 1 && (
+              <div className="flex items-center justify-between md:justify-end gap-3">
+                <div className="flex items-center gap-1.5 px-3 py-2 rounded-full glass-bronze-soft">
+                  {bannerSlides.map((slide, idx) => (
+                    <button
+                      key={slide.id || idx}
+                      type="button"
+                      onClick={() => setCurrentIdx(idx)}
+                      aria-label={`Pilih slide ${idx + 1}`}
+                      className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
+                        safeIdx === idx ? 'w-7 bg-[#D8B994]' : 'w-1.5 bg-white/35 hover:bg-white/65'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.92 }}
+                    onClick={handlePrev}
+                    aria-label="Slide sebelumnya"
+                    className="w-10 h-10 rounded-full glass-bronze-soft hover:bg-white/[0.15] text-white flex items-center justify-center transition-colors"
+                  >
+                    <ChevronLeft className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+                  </motion.button>
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.92 }}
+                    onClick={handleNext}
+                    aria-label="Slide berikutnya"
+                    className="w-10 h-10 rounded-full glass-bronze-soft hover:bg-white/[0.15] text-white flex items-center justify-center transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+                  </motion.button>
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.92 }}
+                    onClick={() => setIsPaused((p) => !p)}
+                    aria-label={isPaused ? 'Putar otomatis galeri hero' : 'Jeda galeri hero'}
+                    className="w-10 h-10 rounded-full glass-bronze-soft hover:bg-white/[0.15] text-[#D8B994] flex items-center justify-center transition-colors"
+                  >
+                    {isPaused ? <Play className="w-3.5 h-3.5" aria-hidden="true" /> : <Pause className="w-3.5 h-3.5" aria-hidden="true" />}
+                  </motion.button>
+                </div>
+              </div>
             )}
           </div>
         </div>
@@ -531,7 +638,7 @@ export const ClientReviewCarousel: React.FC = () => {
     return allReviews.filter((r) => r.branch === activeBranchFilter);
   }, [activeBranchFilter, allReviews]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredReviews.length / 2));
+  const totalPages = Math.max(1, Math.ceil(filteredReviews.length / 3));
 
   const handleFilterChange = (filter: 'all' | 'cabang-1' | 'cabang-2') => {
     setActiveBranchFilter(filter);
@@ -543,7 +650,7 @@ export const ClientReviewCarousel: React.FC = () => {
 
     const interval = setInterval(() => {
       setCurrentReviewIdx((prev) => (prev + 1) % totalPages);
-    }, 5200);
+    }, 5600);
 
     return () => clearInterval(interval);
   }, [isPaused, isHoverPaused, totalPages]);
@@ -573,88 +680,40 @@ export const ClientReviewCarousel: React.FC = () => {
     touchEndX.current = null;
   };
 
-  const visibleReviews = filteredReviews.slice(currentReviewIdx * 2, currentReviewIdx * 2 + 2);
+  const visibleReviews = filteredReviews.slice(currentReviewIdx * 3, currentReviewIdx * 3 + 3);
 
   return (
     <div
-      className="space-y-5 relative select-none"
+      className="space-y-7 relative select-none"
       onMouseEnter={() => setIsHoverPaused(true)}
       onMouseLeave={() => setIsHoverPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Editorial Asymmetric Header: Left Title + Right Verified Rating Summary */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 text-left">
-        <div className="space-y-1">
-          <h2 className="font-serif text-[17.5px] sm:text-2xl font-bold text-[#2A2A2A]">
-            Ulasan Klien Hamasa.Pict
-          </h2>
-          <p className="text-xs sm:text-sm font-sans text-[#57534E]">
-            {reviewSummary.branch1ReviewUrl || reviewSummary.branch2ReviewUrl
-              ? 'Klik kartu ulasan atau tautan studio di samping untuk membaca langsung di Google Maps.'
-              : 'Testimoni asli dari klien yang telah berfoto di Studio 1 Junrejo dan Studio 2 Dinoyo.'}
-          </p>
+      {/* Lenscraft Centered Editorial Header with Champagne Ornament */}
+      <div className="text-center space-y-2.5 max-w-2xl mx-auto">
+        <span className="text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#9A7A56] block">
+          Kata Klien Kami
+        </span>
+        <h2 className="font-serif text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#1E1A17] leading-tight">
+          Ulasan Klien Hamasa.Pict
+        </h2>
+        <div className="flex items-center justify-center gap-3 pt-1" aria-hidden="true">
+          <span className="h-px w-10 bg-[#D8B994]/70" />
+          <span className="w-1.5 h-1.5 rotate-45 bg-[#C5A27B]" />
+          <span className="h-px w-10 bg-[#D8B994]/70" />
         </div>
-
-        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 shrink-0">
-          {reviewSummary.branch1ReviewUrl ? (
-            <a
-              href={reviewSummary.branch1ReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] flex flex-col sm:flex-row sm:inline-flex items-center justify-center gap-1 sm:gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF6F2] text-[#2A2A2A] border border-[#E5D9D1] hover:border-[#2A2A2A] text-xs font-sans transition-colors"
-              title="Buka ulasan Google Maps Hamasa.Pict Studio 1 (Junrejo)"
-            >
-              <span className="font-bold text-[#2A2A2A] whitespace-nowrap">Studio 1</span>
-              <span className="flex items-center gap-1 text-xs">
-                <span className="font-bold text-[#2A2A2A]">{reviewSummary.branch1Rating}</span>
-                <span className="text-amber-700 font-bold leading-none" aria-hidden="true">★</span>
-                <span className="text-[#57534E] font-medium truncate">({reviewSummary.branch1ReviewCount})</span>
-              </span>
-            </a>
-          ) : (
-            <div className="min-h-[44px] flex flex-col sm:flex-row sm:inline-flex items-center justify-center gap-1 sm:gap-2 px-3.5 py-2 rounded-xl bg-white text-[#2A2A2A] border border-[#E5D9D1] text-xs font-sans">
-              <span className="font-bold text-[#2A2A2A] whitespace-nowrap">Studio 1</span>
-              <span className="flex items-center gap-1 text-xs">
-                <span className="font-bold text-[#2A2A2A]">{reviewSummary.branch1Rating}</span>
-                <span className="text-amber-700 font-bold leading-none" aria-hidden="true">★</span>
-                <span className="text-[#57534E] font-medium truncate">({reviewSummary.branch1ReviewCount})</span>
-              </span>
-            </div>
-          )}
-
-          {reviewSummary.branch2ReviewUrl ? (
-            <a
-              href={reviewSummary.branch2ReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] flex flex-col sm:flex-row sm:inline-flex items-center justify-center gap-1 sm:gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF6F2] text-[#2A2A2A] border border-[#E5D9D1] hover:border-[#2A2A2A] text-xs font-sans transition-colors"
-              title="Buka ulasan Google Maps Hamasa.Pict Studio 2 (Dinoyo)"
-            >
-              <span className="font-bold text-[#2A2A2A] whitespace-nowrap">Studio 2</span>
-              <span className="flex items-center gap-1 text-xs">
-                <span className="font-bold text-[#2A2A2A]">{reviewSummary.branch2Rating}</span>
-                <span className="text-amber-700 font-bold leading-none" aria-hidden="true">★</span>
-                <span className="text-[#57534E] font-medium truncate">({reviewSummary.branch2ReviewCount})</span>
-              </span>
-            </a>
-          ) : (
-            <div className="min-h-[44px] flex flex-col sm:flex-row sm:inline-flex items-center justify-center gap-1 sm:gap-2 px-3.5 py-2 rounded-xl bg-white text-[#2A2A2A] border border-[#E5D9D1] text-xs font-sans">
-              <span className="font-bold text-[#2A2A2A] whitespace-nowrap">Studio 2</span>
-              <span className="flex items-center gap-1 text-xs">
-                <span className="font-bold text-[#2A2A2A]">{reviewSummary.branch2Rating}</span>
-                <span className="text-amber-700 font-bold leading-none" aria-hidden="true">★</span>
-                <span className="text-[#57534E] font-medium truncate">({reviewSummary.branch2ReviewCount})</span>
-              </span>
-            </div>
-          )}
-        </div>
+        <p className="text-xs sm:text-sm font-sans text-[#6B625B] pt-0.5">
+          {reviewSummary.branch1ReviewUrl || reviewSummary.branch2ReviewUrl
+            ? 'Klik kartu ulasan atau tautan studio di bawah untuk membaca langsung di Google Maps.'
+            : 'Testimoni asli dari klien yang telah berfoto bersama Hamasa.Pict.'}
+        </p>
       </div>
 
-      {/* Filter & Playback Controls Row */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2 flex-wrap">
+      {/* Rating Summary + Filter Tabs Row */}
+      <div className="flex flex-col md:flex-row items-center justify-between gap-3">
+        <div className="flex items-center gap-2 flex-wrap justify-center">
           {([
             { id: 'all', label: `Semua (${allReviews.length})` },
             { id: 'cabang-1', label: 'Studio 1' },
@@ -667,16 +726,16 @@ export const ClientReviewCarousel: React.FC = () => {
                 type="button"
                 whileTap={{ scale: 0.96 }}
                 onClick={() => handleFilterChange(tab.id)}
-                className={`relative z-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-sans font-bold transition-colors border ${isTabActive
-                    ? 'text-white border-[#2A2A2A]'
-                    : 'bg-white hover:bg-[#F2E9E4] text-[#3A3A3A] border-[#E5D9D1]'
+                className={`relative z-0 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-sans font-bold transition-colors border ${isTabActive
+                    ? 'text-[#14110F] border-[#D8B994]'
+                    : 'bg-white hover:bg-[#F4ECE4] text-[#3A3531] border-[#E5D9D1]'
                   }`}
               >
                 {isTabActive && (
                   <motion.span
                     layoutId="reviews-branch-filter-pill"
                     transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.3 }}
-                    className="absolute inset-0 rounded-xl bg-[#2A2A2A] -z-10"
+                    className="absolute inset-0 rounded-full bg-[#D8B994] -z-10"
                   />
                 )}
                 {tab.label}
@@ -685,122 +744,201 @@ export const ClientReviewCarousel: React.FC = () => {
           })}
         </div>
 
+        <div className="flex items-center gap-2 flex-wrap justify-center">
+          {reviewSummary.branch1ReviewUrl ? (
+            <a
+              href={reviewSummary.branch1ReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#F5EFE8] text-[#1E1A17] border border-[#E5D9D1] text-xs font-sans transition-colors"
+            >
+              <span className="font-bold">Studio 1</span>
+              <span className="font-bold text-[#9A7A56]">{reviewSummary.branch1Rating} ★</span>
+              <span className="text-[#6B625B]">({reviewSummary.branch1ReviewCount})</span>
+            </a>
+          ) : (
+            <div className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#1E1A17] border border-[#E5D9D1] text-xs font-sans">
+              <span className="font-bold">Studio 1</span>
+              <span className="font-bold text-[#9A7A56]">{reviewSummary.branch1Rating} ★</span>
+              <span className="text-[#6B625B]">({reviewSummary.branch1ReviewCount})</span>
+            </div>
+          )}
+
+          {reviewSummary.branch2ReviewUrl ? (
+            <a
+              href={reviewSummary.branch2ReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#F5EFE8] text-[#1E1A17] border border-[#E5D9D1] text-xs font-sans transition-colors"
+            >
+              <span className="font-bold">Studio 2</span>
+              <span className="font-bold text-[#9A7A56]">{reviewSummary.branch2Rating} ★</span>
+              <span className="text-[#6B625B]">({reviewSummary.branch2ReviewCount})</span>
+            </a>
+          ) : (
+            <div className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#1E1A17] border border-[#E5D9D1] text-xs font-sans">
+              <span className="font-bold">Studio 2</span>
+              <span className="font-bold text-[#9A7A56]">{reviewSummary.branch2Rating} ★</span>
+              <span className="text-[#6B625B]">({reviewSummary.branch2ReviewCount})</span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Review Cards Row with Circular Edge Arrows (Lenscraft Style) */}
+      <div className="relative flex items-center gap-3">
         {totalPages > 1 && (
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setIsPaused((p) => !p)}
-              aria-label={isPaused ? 'Putar otomatis ulasan' : 'Jeda ulasan otomatis'}
-              className="w-11 h-11 rounded-xl bg-white hover:bg-[#F2E9E4] text-[#2A2A2A] border border-[#E5D9D1] flex items-center justify-center transition-colors motion-press"
-            >
-              {isPaused ? <Play className="w-4 h-4" aria-hidden="true" /> : <Pause className="w-4 h-4" aria-hidden="true" />}
-            </button>
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Ulasan sebelumnya"
-              className="w-11 h-11 rounded-xl bg-white hover:bg-[#2A2A2A] text-[#2A2A2A] hover:text-white border border-[#E5D9D1] flex items-center justify-center transition-colors motion-press"
-            >
-              <ChevronLeft className="w-4 h-4 stroke-[2]" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Ulasan berikutnya"
-              className="w-11 h-11 rounded-xl bg-white hover:bg-[#2A2A2A] text-[#2A2A2A] hover:text-white border border-[#E5D9D1] flex items-center justify-center transition-colors motion-press"
-            >
-              <ChevronRight className="w-4 h-4 stroke-[2]" aria-hidden="true" />
-            </button>
-          </div>
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.92 }}
+            onClick={handlePrev}
+            aria-label="Ulasan sebelumnya"
+            className="hidden lg:flex w-11 h-11 rounded-full bg-white hover:bg-[#14110F] text-[#1E1A17] hover:text-[#D8B994] border border-[#E5D9D1] items-center justify-center shrink-0 transition-colors shadow-xs"
+          >
+            <ChevronLeft className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+          </motion.button>
+        )}
+
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={`${activeBranchFilter}-${currentReviewIdx}`}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+            className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"
+          >
+            {visibleReviews.map((review) => {
+              const cardReviewUrl = (
+                review.reviewUrl ||
+                (review.branch === 'cabang-2'
+                  ? reviewSummary.branch2ReviewUrl || GOOGLE_MAPS_STUDIO_2_URL
+                  : reviewSummary.branch1ReviewUrl || GOOGLE_MAPS_STUDIO_1_URL)
+              ).trim();
+              const starCount = Math.max(1, Math.min(5, Math.round(Number(review.stars) || 5)));
+              const studioBadgeText =
+                review.studioBadge || (review.branch === 'cabang-2' ? 'Studio 2 (Dinoyo)' : 'Studio 1 (Junrejo)');
+              const initials = String(review.name || 'HP')
+                .split(/\s+/)
+                .slice(0, 2)
+                .map((s) => s[0])
+                .join('')
+                .toUpperCase();
+
+              const cardBody = (
+                <div className="flex flex-col justify-between h-full gap-5">
+                  <p className="text-[13px] sm:text-sm font-sans text-[#3F3A36] leading-[1.68] line-clamp-4">
+                    “{review.text}”
+                  </p>
+
+                  <div className="pt-3.5 border-t border-[#F0E7DE] flex items-center justify-between gap-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-9 h-9 rounded-full bg-[#1C1814] text-[#D8B994] font-serif font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-[#D8B994]/30">
+                        {initials}
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-serif font-bold text-xs sm:text-sm text-[#1E1A17] leading-tight truncate">
+                          {review.name}
+                        </h3>
+                        <p className="text-[11px] font-sans text-[#78716C] truncate mt-0.5">
+                          {studioBadgeText}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div
+                      className="text-[#C59B5F] text-xs tracking-wider shrink-0"
+                      aria-label={`${starCount} dari 5 bintang`}
+                    >
+                      {'★'.repeat(starCount)}
+                    </div>
+                  </div>
+                </div>
+              );
+
+              const cardClasses =
+                'bg-white p-5 sm:p-6 rounded-2xl border border-[#EBE2D9] hover:border-[#D8B994] shadow-[0_12px_32px_-16px_rgba(24,18,12,0.12)] flex flex-col justify-between text-left motion-card';
+
+              if (!cardReviewUrl) {
+                return (
+                  <article key={review.id} className={cardClasses}>
+                    {cardBody}
+                  </article>
+                );
+              }
+
+              return (
+                <a
+                  key={review.id}
+                  href={cardReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cardClasses}
+                  title={`Buka ulasan langsung di Google Maps (${studioBadgeText})`}
+                >
+                  {cardBody}
+                </a>
+              );
+            })}
+          </motion.div>
+        </AnimatePresence>
+
+        {totalPages > 1 && (
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.92 }}
+            onClick={handleNext}
+            aria-label="Ulasan berikutnya"
+            className="hidden lg:flex w-11 h-11 rounded-full bg-white hover:bg-[#14110F] text-[#1E1A17] hover:text-[#D8B994] border border-[#E5D9D1] items-center justify-center shrink-0 transition-colors shadow-xs"
+          >
+            <ChevronRight className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+          </motion.button>
         )}
       </div>
 
-      {/* Review Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {visibleReviews.map((review) => {
-          const cardReviewUrl = (
-            review.reviewUrl ||
-            (review.branch === 'cabang-2'
-              ? reviewSummary.branch2ReviewUrl || GOOGLE_MAPS_STUDIO_2_URL
-              : reviewSummary.branch1ReviewUrl || GOOGLE_MAPS_STUDIO_1_URL)
-          ).trim();
-          const starCount = Math.max(1, Math.min(5, Math.round(Number(review.stars) || 5)));
-          const studioBadgeText =
-            review.studioBadge || (review.branch === 'cabang-2' ? 'Studio 2 (Dinoyo)' : 'Studio 1 (Junrejo)');
-
-          const cardBody = (
-            <div className="space-y-2">
-              <div className="flex items-start justify-between gap-2 flex-nowrap">
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-serif font-bold text-[13.5px] sm:text-base text-[#2A2A2A] leading-tight truncate">
-                    {review.name}
-                  </h3>
-                  {review.reviewerMeta && (
-                    <p className="text-[11px] sm:text-xs font-sans text-[#57534E] mt-0.5 truncate">
-                      {review.reviewerMeta} {review.date ? `(${review.date})` : ''}
-                    </p>
-                  )}
-                </div>
-
-                <span
-                  className={`text-[10.5px] sm:text-[11px] font-sans font-bold px-2 py-0.5 rounded-lg border shrink-0 whitespace-nowrap ${review.branch === 'cabang-2'
-                      ? 'bg-[#F4EBE2] text-[#6B4E3B] border-[#E0CFC0]'
-                      : 'bg-[#EDF3EC] text-[#465B45] border-[#C6D8C4]'
-                    }`}
-                >
-                  {studioBadgeText}
-                </span>
-              </div>
-
-              <div className="text-amber-700 text-xs tracking-wide" aria-label={`${starCount} dari 5 bintang`}>
-                {'★'.repeat(starCount) + '☆'.repeat(5 - starCount)}
-              </div>
-
-              <p className="text-[12px] sm:text-sm font-sans text-[#3A3A3A] leading-[1.58] line-clamp-4">
-                {review.text}
-              </p>
-            </div>
-          );
-
-          if (!cardReviewUrl) {
-            return (
-              <article
-                key={review.id}
-                className="bg-white p-4 sm:p-6 rounded-2xl border border-[#E5D9D1] flex flex-col justify-between gap-2.5 text-left animate-fade-in"
-              >
-                {cardBody}
-              </article>
-            );
-          }
-
-          return (
-            <a
-              key={review.id}
-              href={cardReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white p-4 sm:p-6 rounded-2xl border border-[#E5D9D1] hover:border-[#465B45] flex flex-col justify-between gap-2.5 text-left motion-card animate-fade-in"
-              title={`Buka ulasan langsung di Google Maps (${studioBadgeText})`}
-            >
-              {cardBody}
-            </a>
-          );
-        })}
-      </div>
-
-      {/* Pagination Counter */}
+      {/* Pagination & Mobile Arrows */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2 pt-1">
-          {Array.from({ length: totalPages }).map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setCurrentReviewIdx(idx)}
-              aria-label={`Halaman ulasan ${idx + 1} dari ${totalPages}`}
-              className={`h-2 rounded-full transition-[width,background-color] duration-200 ${currentReviewIdx === idx ? 'w-7 bg-[#2A2A2A]' : 'w-2.5 bg-[#D4C7BE] hover:bg-[#57534E]'
+        <div className="flex items-center justify-center gap-3 pt-1">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Ulasan sebelumnya"
+            className="lg:hidden w-9 h-9 rounded-full bg-white border border-[#E5D9D1] text-[#1E1A17] flex items-center justify-center"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          </button>
+
+          <div className="flex items-center gap-2">
+            {Array.from({ length: totalPages }).map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setCurrentReviewIdx(idx)}
+                aria-label={`Halaman ulasan ${idx + 1} dari ${totalPages}`}
+                className={`h-1.5 rounded-full transition-[width,background-color] duration-250 ${
+                  currentReviewIdx === idx ? 'w-7 bg-[#14110F]' : 'w-2 bg-[#D4C7BE] hover:bg-[#9A7A56]'
                 }`}
-            />
-          ))}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Ulasan berikutnya"
+            className="lg:hidden w-9 h-9 rounded-full bg-white border border-[#E5D9D1] text-[#1E1A17] flex items-center justify-center"
+          >
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsPaused((p) => !p)}
+            aria-label={isPaused ? 'Putar otomatis ulasan' : 'Jeda ulasan otomatis'}
+            className="w-9 h-9 rounded-full bg-white border border-[#E5D9D1] text-[#6B625B] hover:text-[#1E1A17] flex items-center justify-center transition-colors"
+          >
+            {isPaused ? <Play className="w-3.5 h-3.5" aria-hidden="true" /> : <Pause className="w-3.5 h-3.5" aria-hidden="true" />}
+          </button>
         </div>
       )}
     </div>
@@ -1138,103 +1276,158 @@ export const StudioTourAndEducationShowcase: React.FC<{
     previewTouchEndX.current = null;
   };
 
+  const galleryScopeRef = useRef<HTMLDivElement | null>(null);
+
+  useGSAP(
+    () => {
+      const scope = galleryScopeRef.current;
+      if (!scope) return;
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.portfolio-tile', {
+          opacity: 0,
+          y: 26,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: scope,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: galleryScopeRef }
+  );
+
+  // Tampilkan 5 kartu potret sinematik sekaligus di desktop (seperti Lenscraft "Moments We've Captured")
+  const visibleCards = useMemo(() => {
+    const count = Math.min(5, showcaseSlides.length);
+    const items: { slide: any; origIdx: number }[] = [];
+    for (let i = 0; i < count; i++) {
+      const idx = (safeSlideIdx + i) % showcaseSlides.length;
+      items.push({ slide: showcaseSlides[idx], origIdx: idx });
+    }
+    return items;
+  }, [showcaseSlides, safeSlideIdx]);
+
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-left">
-        <div className="space-y-1">
-          <h2 className="font-serif text-[17.5px] sm:text-2xl font-bold text-[#2A2A2A]">
-            Galeri Hasil Foto Studio
+    <div ref={galleryScopeRef} className="space-y-6">
+      {/* Lenscraft Editorial Section Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-left">
+        <div className="space-y-1.5">
+          <span className="text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#9A7A56] block">
+            Portofolio Kami
+          </span>
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#1E1A17] leading-tight">
+            Momen yang Kami Abadikan
           </h2>
-          <p className="text-xs sm:text-sm text-[#57534E] font-sans max-w-xl">
-            Potret asli dan inspirasi gaya dari sesi pemotretan klien Hamasa.Pict. Klik foto untuk memperbesar.
+          <p className="text-xs sm:text-sm text-[#6B625B] font-sans max-w-xl">
+            Potret asli dan inspirasi gaya dari sesi pemotretan klien Hamasa.Pict. Klik foto mana saja untuk memperbesar.
           </p>
         </div>
 
-        {showcaseSlides.length > 1 && (
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setIsPaused((p) => !p)}
-              aria-label={isPaused ? 'Putar otomatis galeri foto' : 'Jeda galeri foto'}
-              className="w-11 h-11 rounded-xl bg-white hover:bg-[#F2E9E4] text-[#2A2A2A] border border-[#E5D9D1] flex items-center justify-center transition-colors motion-press"
-            >
-              {isPaused ? <Play className="w-4 h-4" aria-hidden="true" /> : <Pause className="w-4 h-4" aria-hidden="true" />}
-            </button>
-            <button
-              type="button"
-              onClick={handlePrevSlide}
-              aria-label="Foto sebelumnya"
-              className="w-11 h-11 rounded-xl bg-white hover:bg-[#2A2A2A] text-[#2A2A2A] hover:text-white border border-[#E5D9D1] flex items-center justify-center transition-colors motion-press"
-            >
-              <ChevronLeft className="w-4 h-4 stroke-[2]" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNextSlide}
-              aria-label="Foto berikutnya"
-              className="w-11 h-11 rounded-xl bg-white hover:bg-[#2A2A2A] text-[#2A2A2A] hover:text-white border border-[#E5D9D1] flex items-center justify-center transition-colors motion-press"
-            >
-              <ChevronRight className="w-4 h-4 stroke-[2]" aria-hidden="true" />
-            </button>
-          </div>
-        )}
+        <div className="flex items-center gap-2 shrink-0">
+          {showcaseSlides.length > 1 && (
+            <>
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.92 }}
+                onClick={() => setIsPaused((p) => !p)}
+                aria-label={isPaused ? 'Putar otomatis galeri foto' : 'Jeda galeri foto'}
+                className="w-10 h-10 rounded-full bg-white hover:bg-[#14110F] text-[#1E1A17] hover:text-[#D8B994] border border-[#E5D9D1] flex items-center justify-center transition-colors"
+              >
+                {isPaused ? <Play className="w-3.5 h-3.5" aria-hidden="true" /> : <Pause className="w-3.5 h-3.5" aria-hidden="true" />}
+              </motion.button>
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.92 }}
+                onClick={handlePrevSlide}
+                aria-label="Foto sebelumnya"
+                className="w-10 h-10 rounded-full bg-white hover:bg-[#14110F] text-[#1E1A17] hover:text-[#D8B994] border border-[#E5D9D1] flex items-center justify-center transition-colors"
+              >
+                <ChevronLeft className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+              </motion.button>
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.92 }}
+                onClick={handleNextSlide}
+                aria-label="Foto berikutnya"
+                className="w-10 h-10 rounded-full bg-white hover:bg-[#14110F] text-[#1E1A17] hover:text-[#D8B994] border border-[#E5D9D1] flex items-center justify-center transition-colors"
+              >
+                <ChevronRight className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+              </motion.button>
+            </>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setIsPreviewOpen(true)}
+            className="hidden sm:inline-flex items-center gap-1.5 ml-2 text-xs font-sans font-bold uppercase tracking-[0.14em] text-[#1E1A17] hover:text-[#9A7A56] transition-colors"
+          >
+            <span>Lihat Galeri ({showcaseSlides.length})</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
-      {/* Main Visual Stage */}
-      <div className="max-w-6xl mx-auto">
-        <div
-          className="relative w-full aspect-[4/3] sm:aspect-auto sm:h-96 md:h-[460px] lg:h-[520px] bg-[#222222] rounded-2xl overflow-hidden border border-[#E5D9D1] group flex flex-col justify-between select-none cursor-pointer"
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-          onClick={() => setIsPreviewOpen(true)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              setIsPreviewOpen(true);
-            }
-          }}
-          role="button"
-          tabIndex={0}
-          aria-label="Buka pratinjau foto ukuran penuh"
-        >
-          <img
-            key={currentSlideIdx}
-            src={activeSlide.src || (activeSlide as any).imageUrl || (activeSlide as any).image}
-            alt={(activeSlide.caption || (activeSlide as any).title || 'Hasil foto Hamasa.Pict').replace(/\s*—\s*/g, ': ')}
-            width={1200}
-            height={800}
-            className="absolute inset-0 w-full h-full object-cover object-center motion-img-zoom animate-hero-slide"
-          />
+      {/* 5-Card Cinematic Vertical Portrait Grid (Lenscraft Signature) */}
+      <div
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
+        {visibleCards.map(({ slide, origIdx }, cardIdx) => {
+          const imgSrc = slide.src || slide.imageUrl || slide.image;
+          const tagLabel = slide.tag || slide.badge || 'Portofolio';
+          const captionText = (slide.caption || slide.title || 'Hasil Foto Hamasa.Pict').replace(/\s*—\s*/g, ': ');
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/25 pointer-events-none" />
+          return (
+            <motion.button
+              key={`${origIdx}-${cardIdx}`}
+              type="button"
+              whileHover={{ y: -4 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => {
+                setCurrentSlideIdx(origIdx);
+                setIsPreviewOpen(true);
+              }}
+              className={`portfolio-tile group relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#181411] border border-[#E5D9D1] hover:border-[#D8B994] shadow-[0_14px_34px_-18px_rgba(18,14,10,0.35)] text-left ${
+                cardIdx === 4 ? 'col-span-2 sm:col-span-1 aspect-[16/9] sm:aspect-[3/4]' : ''
+              }`}
+              aria-label={`Perbesar foto ${captionText}`}
+            >
+              <img
+                src={imgSrc}
+                alt={captionText}
+                width={600}
+                height={800}
+                loading="lazy"
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E0B09]/92 via-[#0E0B09]/25 to-transparent pointer-events-none" />
 
-          {/* Top Bar Tag & Preview Hint */}
-          <div className="absolute top-3 sm:top-4 inset-x-3 sm:inset-x-5 z-10 pointer-events-none flex items-center justify-between gap-2">
-            <span className="inline-flex items-center text-[11px] font-sans font-bold text-[#2A2A2A] bg-[#FDFBF7] px-3 py-1 rounded-lg border border-[#E5D9D1] max-w-[65%] truncate">
-              {activeSlide.tag || (activeSlide as any).badge || 'Portofolio Studio'}
-            </span>
+              {/* Top-Right Subtle Zoom Pill on Hover */}
+              <span className="absolute top-3 right-3 w-8 h-8 rounded-full glass-bronze-soft text-[#D8B994] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
 
-            <span className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap text-[11px] font-sans font-bold text-white bg-black/75 px-3 py-1 rounded-lg border border-white/20">
-              <ZoomIn className="w-3.5 h-3.5 text-[#A9BCA7] shrink-0" aria-hidden="true" />
-              <span>Perbesar</span>
-            </span>
-          </div>
-
-          {/* Bottom Caption & Counter */}
-          <div className="absolute bottom-3.5 sm:bottom-5 inset-x-3.5 sm:inset-x-5 z-10 pointer-events-none flex items-end justify-between gap-3">
-            {(activeSlide.caption || (activeSlide as any).title) && (
-              <p className="text-white font-serif font-bold text-sm sm:text-lg leading-snug line-clamp-2 max-w-xl text-left">
-                {(activeSlide.caption || (activeSlide as any).title).replace(/\s*—\s*/g, ': ')}
-              </p>
-            )}
-            <div className="shrink-0 bg-black/75 px-3 py-1 rounded-lg border border-white/20 text-white font-sans text-xs font-bold">
-              <span className="text-[#A9BCA7]">{safeSlideIdx + 1}</span>
-              <span className="text-white/50"> / </span>
-              <span>{showcaseSlides.length}</span>
-            </div>
-          </div>
-        </div>
+              {/* Bottom Editorial Caption */}
+              <div className="absolute inset-x-3.5 bottom-3.5 z-10 pointer-events-none space-y-0.5">
+                <span className="text-[10px] font-sans font-bold uppercase tracking-[0.16em] text-[#D8B994] block truncate">
+                  {tagLabel}
+                </span>
+                <p className="font-serif font-bold text-xs sm:text-sm text-white leading-snug line-clamp-2">
+                  {captionText}
+                </p>
+              </div>
+            </motion.button>
+          );
+        })}
       </div>
 
       {/* FULLSCREEN LIGHTBOX PREVIEW MODAL */}
@@ -1618,6 +1811,9 @@ export const PromoSpecialSection: React.FC<{
 }> = ({ selectedBranch, onSelectPromo }) => {
   const studioConfig = useStudioConfig();
   const [branchFilter, setBranchFilter] = useState<'all' | 'cabang-1' | 'cabang-2'>('all');
+  const [activePromoIdx, setActivePromoIdx] = useState<number>(0);
+  const deckTouchStartX = useRef<number | null>(null);
+  const deckTouchEndX = useRef<number | null>(null);
 
   const allActivePromos = useMemo(() => {
     const raw = (studioConfig as any)?.promos as StudioPromo[];
@@ -1635,233 +1831,305 @@ export const PromoSpecialSection: React.FC<{
     return allActivePromos.filter(p => isPromoApplicableToBranch(p, branchFilter));
   }, [allActivePromos, branchFilter]);
 
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [activePromoIdx, setActivePromoIdx] = useState<number>(0);
-
   useEffect(() => {
     setActivePromoIdx(0);
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollTo({ left: 0, behavior: 'smooth' });
-    }
   }, [branchFilter, selectedBranch]);
 
   if (allActivePromos.length === 0) {
     return null;
   }
 
-  const scrollToIndex = (index: number) => {
-    if (!scrollContainerRef.current) return;
-    const container = scrollContainerRef.current;
-    const cards = container.querySelectorAll<HTMLElement>('.promo-card-item');
-    if (cards[index]) {
-      cards[index].scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-        inline: 'start'
-      });
-      setActivePromoIdx(index);
-    }
-  };
-
-  const handleScroll = () => {
-    if (!scrollContainerRef.current) return;
-    const container = scrollContainerRef.current;
-    const scrollLeft = container.scrollLeft;
-    const itemWidth = container.querySelector<HTMLElement>('.promo-card-item')?.offsetWidth || 300;
-    const newIdx = Math.round(scrollLeft / (itemWidth + 14));
-    if (newIdx >= 0 && newIdx < displayPromos.length && newIdx !== activePromoIdx) {
-      setActivePromoIdx(newIdx);
-    }
-  };
+  const total = Math.max(1, displayPromos.length);
+  const safeActiveIdx = Math.min(activePromoIdx, total - 1);
+  const activePromo = displayPromos[safeActiveIdx] || displayPromos[0];
+  const activeBgImg = (activePromo?.images && activePromo.images[0]) || activePromo?.imageUrl || '/images/categories/selfphoto.jpg';
 
   const handleNext = () => {
-    const nextIdx = (activePromoIdx + 1) % Math.max(1, displayPromos.length);
-    scrollToIndex(nextIdx);
+    setActivePromoIdx((prev) => (prev + 1) % total);
   };
 
   const handlePrev = () => {
-    const len = Math.max(1, displayPromos.length);
-    const prevIdx = (activePromoIdx - 1 + len) % len;
-    scrollToIndex(prevIdx);
+    setActivePromoIdx((prev) => (prev - 1 + total) % total);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    deckTouchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    deckTouchEndX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    if (!deckTouchStartX.current || !deckTouchEndX.current) return;
+    const diff = deckTouchStartX.current - deckTouchEndX.current;
+    if (diff > 45) handleNext();
+    if (diff < -45) handlePrev();
+    deckTouchStartX.current = null;
+    deckTouchEndX.current = null;
+  };
+
+  const getCircularOffset = (idx: number) => {
+    let diff = idx - safeActiveIdx;
+    if (total > 2) {
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+    }
+    return diff;
   };
 
   return (
-    <div className="space-y-4 text-left">
-      <div className="flex items-end justify-between gap-3">
-        <div className="space-y-1">
-          <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#2A2A2A]">
+    <div
+      className="relative rounded-3xl bg-[#15110E] border border-[#D8B994]/22 overflow-hidden px-4 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-14 text-white shadow-[0_28px_70px_-24px_rgba(14,10,7,0.65)] select-none"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+    >
+      {/* Ambient Blurred Exhibition Backdrop (Rooms of Light Atmosphere) */}
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.div
+          key={`ambient-${activePromo?.id}`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.24 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.6 }}
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+        >
+          <img
+            src={activeBgImg}
+            alt=""
+            className="w-full h-full object-cover object-center blur-2xl scale-110"
+          />
+        </motion.div>
+      </AnimatePresence>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-[#15110E]/80 via-[#15110E]/55 to-[#15110E]/92 pointer-events-none"
+      />
+
+      {/* Top Header + Filter Pill Bar */}
+      <div className="relative z-20 flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 sm:mb-10">
+        <div className="space-y-1.5 text-left">
+          <span className="text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#D8B994] block">
+            Kurasi Promo &amp; Cerita Studio
+          </span>
+          <h2 className="font-serif font-bold text-2xl sm:text-3xl lg:text-[34px] text-white leading-tight">
             {(studioConfig as any)?.promoSection?.title || 'Promo & Informasi Terbaru'}
           </h2>
-          <p className="text-xs sm:text-sm text-[#57534E] font-sans">
-            {(studioConfig as any)?.promoSection?.subtitle || 'Geser untuk melihat promo aktif, kabar terbaru, dan profil tim Hamasa.Pict.'}
+          <p className="text-xs sm:text-sm text-[#D6CBC0] font-sans max-w-xl">
+            {(studioConfig as any)?.promoSection?.subtitle || 'Pilih kartu di samping untuk menggeser, atau klik kartu utama untuk membuka detail lengkap.'}
           </p>
         </div>
 
-        <div className="hidden sm:flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Promo sebelumnya"
-            className="w-11 h-11 rounded-xl bg-white text-[#2A2A2A] hover:bg-[#2A2A2A] hover:text-white border border-[#E5D9D1] flex items-center justify-center transition-colors motion-press"
-          >
-            <ChevronLeft className="w-4 h-4 stroke-[2]" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Promo selanjutnya"
-            className="w-11 h-11 rounded-xl bg-white text-[#2A2A2A] hover:bg-[#2A2A2A] hover:text-white border border-[#E5D9D1] flex items-center justify-center transition-colors motion-press"
-          >
-            <ChevronRight className="w-4 h-4 stroke-[2]" aria-hidden="true" />
-          </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {hasBranchRestrictedPromo && (
+            <div className="inline-flex items-center gap-1 p-1 rounded-full glass-bronze-soft">
+              {([
+                { id: 'all', label: 'Semua' },
+                { id: 'cabang-1', label: 'Studio 1' },
+                { id: 'cabang-2', label: 'Studio 2' },
+              ] as const).map((tab) => {
+                const isAct = branchFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setBranchFilter(tab.id)}
+                    className={`relative z-0 px-3.5 py-1.5 rounded-full text-xs font-sans font-bold transition-colors ${
+                      isAct ? 'text-[#14110F]' : 'text-[#E6DDD5] hover:text-white'
+                    }`}
+                  >
+                    {isAct && (
+                      <motion.span
+                        layoutId="promo-deck-branch-pill"
+                        transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.3 }}
+                        className="absolute inset-0 rounded-full bg-[#D8B994] -z-10"
+                      />
+                    )}
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {total > 1 && (
+            <div className="flex items-center gap-2">
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.92 }}
+                onClick={handlePrev}
+                aria-label="Kartu sebelumnya"
+                className="w-10 h-10 rounded-full glass-bronze-soft hover:bg-white/[0.16] text-white flex items-center justify-center transition-colors"
+              >
+                <ChevronLeft className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+              </motion.button>
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.92 }}
+                onClick={handleNext}
+                aria-label="Kartu selanjutnya"
+                className="w-10 h-10 rounded-full glass-bronze-soft hover:bg-white/[0.16] text-white flex items-center justify-center transition-colors"
+              >
+                <ChevronRight className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+              </motion.button>
+            </div>
+          )}
         </div>
       </div>
 
-      {hasBranchRestrictedPromo && (
-        <div className="flex items-center gap-2 flex-wrap">
-          {([
-            { id: 'all', label: 'Semua Studio' },
-            { id: 'cabang-1', label: 'Studio 1 (Junrejo)' },
-            { id: 'cabang-2', label: 'Studio 2 (Dinoyo)' }
-          ] as const).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setBranchFilter(tab.id)}
-              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-sans font-bold transition-colors border motion-press ${branchFilter === tab.id
-                  ? 'bg-[#2A2A2A] text-white border-[#2A2A2A]'
-                  : 'bg-white text-[#3A3A3A] border-[#E5D9D1] hover:bg-[#F2E9E4]'
-                }`}
+      {/* Spatial 3D Fanned Glass Card Deck (Rooms of Light Signature) */}
+      <div className="relative z-20 perspective-stage min-h-[430px] sm:min-h-[460px] flex items-center justify-center overflow-visible">
+        {displayPromos.map((promo, idx) => {
+          const offset = getCircularOffset(idx);
+          const absOffset = Math.abs(offset);
+          const isCenter = offset === 0;
+          const isVisible = absOffset <= 2;
+
+          if (!isVisible) return null;
+
+          const branchRestrictionLabel = getPromoBranchRestrictionLabel(promo);
+          const imgSrc = (promo.images && promo.images[0]) || promo.imageUrl || '/images/categories/selfphoto.jpg';
+
+          const xShift = offset * 255;
+          const scaleVal = isCenter ? 1 : absOffset === 1 ? 0.86 : 0.74;
+          const rotateYVal = offset * -14;
+          const opacityVal = isCenter ? 1 : absOffset === 1 ? 0.72 : 0.36;
+          const zIndexVal = 30 - absOffset * 10;
+
+          return (
+            <motion.div
+              key={promo.id}
+              initial={false}
+              animate={{
+                x: xShift,
+                scale: scaleVal,
+                rotateY: rotateYVal,
+                opacity: opacityVal,
+              }}
+              transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+              style={{ zIndex: zIndexVal, transformStyle: 'preserve-3d' }}
+              onClick={() => {
+                if (isCenter) {
+                  onSelectPromo(promo);
+                } else {
+                  setActivePromoIdx(idx);
+                }
+              }}
+              role="button"
+              tabIndex={isCenter ? 0 : -1}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  if (isCenter) onSelectPromo(promo);
+                  else setActivePromoIdx(idx);
+                }
+              }}
+              className={`absolute w-[92%] max-w-[380px] sm:w-[410px] sm:max-w-none rounded-3xl overflow-hidden cursor-pointer ${
+                isCenter
+                  ? 'glass-bronze ring-1 ring-[#E5C9A8]/35'
+                  : 'glass-bronze-soft hidden sm:block hover:opacity-90'
+              }`}
             >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      )}
+              {/* Card Image Header */}
+              <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-[#1E1915]">
+                <img
+                  src={imgSrc}
+                  alt={promo.title}
+                  width={760}
+                  height={420}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
+                  onError={(e) => {
+                    const target = e.currentTarget as HTMLImageElement;
+                    if (tryGitHubRawImageFallback(target)) return;
+                    if (!target.src.includes('selfphoto.jpg')) {
+                      target.src = '/images/categories/selfphoto.jpg';
+                    }
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1A1511] via-[#1A1511]/30 to-transparent" />
 
-      <div className="relative -mx-3.5 sm:-mx-6 md:mx-0 px-3.5 sm:px-6 md:px-0">
-        <div
-          ref={scrollContainerRef}
-          onScroll={handleScroll}
-          className="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-5 pb-3 scroll-smooth no-scrollbar overscroll-x-contain"
-          style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-x pan-y' }}
-        >
-          {displayPromos.map((promo) => {
-            const branchRestrictionLabel = getPromoBranchRestrictionLabel(promo);
-            return (
-              <button
-                key={promo.id}
-                type="button"
-                onClick={() => onSelectPromo(promo)}
-                className="promo-card-item w-[86%] sm:w-[340px] md:w-[380px] shrink-0 snap-start rounded-2xl bg-white border border-[#E5D9D1] hover:border-[#465B45] overflow-hidden flex flex-col justify-between text-left motion-card group"
-              >
-                <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-[#F2E9E4]">
-                  <img
-                    src={(promo.images && promo.images[0]) || promo.imageUrl}
-                    alt={promo.title}
-                    width={760}
-                    height={384}
-                    className="w-full h-full object-cover object-center motion-img-zoom"
-                    loading="lazy"
-                    onError={(e) => {
-                      const target = e.currentTarget as HTMLImageElement;
-                      if (tryGitHubRawImageFallback(target)) return;
-                      if (!target.src.includes('selfphoto.jpg')) {
-                        target.src = '/images/categories/selfphoto.jpg';
-                      }
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/15" />
-
-                  <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 bg-[#2A2A2A] text-[#A9BCA7] border border-[#A9BCA7]/40 px-2.5 py-1 rounded-lg text-[11px] font-sans font-bold shrink-0">
-                      <Tag className="w-3 h-3 shrink-0" aria-hidden="true" />
-                      {promo.badge}
+                <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#15110E]/80 backdrop-blur-md text-[#D8B994] border border-[#E5C9A8]/30 text-[10.5px] font-sans font-bold uppercase tracking-wider">
+                    <Tag className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    <span>{promo.badge}</span>
+                  </span>
+                  {branchRestrictionLabel && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/90 text-[#14110F] text-[10.5px] font-sans font-bold truncate max-w-[50%]">
+                      <MapPin className="w-3 h-3 text-[#465B45] shrink-0" aria-hidden="true" />
+                      <span className="truncate">{branchRestrictionLabel.replace(/\s*\([^)]*\)/, '')}</span>
                     </span>
-                    {branchRestrictionLabel && (
-                      <span className="inline-flex items-center gap-1 bg-white text-[#2A2A2A] border border-[#E5D9D1] px-2.5 py-1 rounded-lg text-[11px] font-sans font-bold truncate max-w-[55%]">
-                        <MapPin className="w-3 h-3 text-[#465B45] shrink-0" aria-hidden="true" />
-                        <span className="truncate">{branchRestrictionLabel.replace(/\s*\([^)]*\)/, '')}</span>
-                      </span>
-                    )}
-                  </div>
-
-                  {promo.images && promo.images.length > 1 && (
-                    <div className="absolute bottom-2.5 right-3 z-10">
-                      <span className="bg-black/80 text-white border border-white/20 px-2 py-0.5 rounded-lg text-[11px] font-sans font-bold flex items-center gap-1">
-                        <Images className="w-3 h-3 text-[#A9BCA7]" aria-hidden="true" />
-                        <span>{promo.images.length} Foto</span>
-                      </span>
-                    </div>
                   )}
+                </div>
 
-                  <div className="absolute bottom-2.5 left-3 right-20">
-                    <span className="text-white text-xs font-serif font-bold truncate block">
+                {promo.discountHighlight && (
+                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
+                    <span className="text-xs font-serif italic text-[#E6CCA9] truncate">
                       {promo.discountHighlight}
                     </span>
-                  </div>
-                </div>
-
-                <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-3 w-full">
-                  <div className="space-y-1">
-                    {(promo.period || (promo.category && promo.category.trim().toLowerCase() !== String(promo.badge || '').trim().toLowerCase())) && (
-                      <div className="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
-                        {promo.category && promo.category.trim().toLowerCase() !== String(promo.badge || '').trim().toLowerCase() && (
-                          <span className="text-[11px] font-sans font-bold text-[#465B45] truncate">
-                            {promo.category}
-                          </span>
-                        )}
-                        {promo.period && (
-                          <span className="text-[10.5px] sm:text-[11px] font-sans font-medium text-[#57534E] bg-[#FAF6F2] border border-[#E5D9D1] px-2 py-0.5 rounded-lg truncate max-w-full">
-                            {promo.period}
-                          </span>
-                        )}
-                      </div>
+                    {promo.images && promo.images.length > 1 && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/65 border border-white/20 text-[10.5px] font-sans font-semibold text-white shrink-0">
+                        <Images className="w-3 h-3 text-[#D8B994]" aria-hidden="true" />
+                        <span>{promo.images.length}</span>
+                      </span>
                     )}
-                    <h3 className="font-serif font-bold text-[14.5px] sm:text-base text-[#2A2A2A] group-hover:text-[#465B45] transition-colors leading-snug">
-                      {promo.title}
-                    </h3>
-                    <p className="text-[11.5px] sm:text-xs font-sans text-[#57534E] line-clamp-2 leading-[1.55]">
-                      {promo.shortDesc}
-                    </p>
                   </div>
+                )}
+              </div>
 
-                  <div className="pt-3 border-t border-[#F2E9E4] flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 bg-[#FAF6F2] text-[#2A2A2A] border border-[#E5D9D1] px-2.5 py-1 rounded-lg text-[11px] font-sans font-bold">
-                      <span>{promo.kind === 'promo' ? 'Kode:' : promo.kind === 'berita' ? 'Info:' : 'Profil:'}</span>
-                      <span className="text-[#465B45]">{promo.code}</span>
-                    </div>
-                    <span className="text-xs font-sans font-bold text-[#465B45] group-hover:text-[#2A2A2A] shrink-0">
-                      Lihat detail
+              {/* Card Body */}
+              <div className="p-5 sm:p-6 space-y-4 text-left">
+                <div className="space-y-1.5">
+                  {promo.period && (
+                    <span className="text-[10.5px] font-sans font-semibold uppercase tracking-[0.14em] text-[#D8B994] block">
+                      {promo.period}
                     </span>
-                  </div>
+                  )}
+                  <h3 className="font-serif font-bold text-lg sm:text-xl text-white leading-snug line-clamp-2">
+                    {promo.title}
+                  </h3>
+                  <p className="text-xs sm:text-[13px] font-sans text-[#D6CBC0] leading-relaxed line-clamp-2">
+                    {promo.shortDesc}
+                  </p>
                 </div>
-              </button>
-            );
-          })}
-        </div>
 
-        <div className="flex items-center justify-between pt-1 px-1">
-          <span className="text-xs font-sans text-[#57534E] sm:hidden">
-            Geser ke samping untuk melihat lainnya
-          </span>
+                <div className="pt-3 border-t border-[#E5C9A8]/15 flex items-center justify-between gap-3">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] border border-[#E5C9A8]/20 text-[11px] font-sans font-bold text-[#E6DDD5]">
+                    <span>{promo.kind === 'promo' ? 'Kode:' : promo.kind === 'berita' ? 'Info:' : 'Profil:'}</span>
+                    <span className="text-[#D8B994]">{promo.code}</span>
+                  </div>
 
-          <div className="flex items-center gap-2 mx-auto sm:mx-0">
-            {displayPromos.map((_, dotIdx) => (
+                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#D8B994] text-[#14110F] text-xs font-sans font-bold tracking-wide">
+                    <span>{isCenter ? 'Lihat Detail' : 'Pilih'}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* Bottom Floating Exhibition Dock Indicator */}
+      {total > 1 && (
+        <div className="relative z-20 flex items-center justify-center gap-2 pt-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-bronze-soft">
+            {displayPromos.map((p, dotIdx) => (
               <button
-                key={dotIdx}
+                key={p.id || dotIdx}
                 type="button"
-                onClick={() => scrollToIndex(dotIdx)}
-                aria-label={`Promo ${dotIdx + 1}`}
-                className={`h-2 rounded-full transition-[width,background-color] duration-200 ${activePromoIdx === dotIdx
-                    ? 'w-7 bg-[#465B45]'
-                    : 'w-2.5 bg-[#D4C7BE] hover:bg-[#57534E]'
-                  }`}
+                onClick={() => setActivePromoIdx(dotIdx)}
+                aria-label={`Pilih kartu ${dotIdx + 1}`}
+                className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
+                  safeActiveIdx === dotIdx ? 'w-7 bg-[#D8B994]' : 'w-2 bg-white/30 hover:bg-white/60'
+                }`}
               />
             ))}
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
@@ -2684,14 +2952,25 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
   const isEventVisible = qsVisibleCards.event !== false;
   const isMuaVisible = qsVisibleCards.mua !== false;
 
+  const closeAllServicesExcept = (keep?: string) => {
+    if (keep !== 'studio-foto') setIsStudioFotoExpanded(false);
+    if (keep !== 'selfstudio') setIsSelfStudioExpanded(false);
+    if (keep !== 'cetak') setIsCetakCardExpanded(false);
+    if (keep !== 'wedding') setIsWeddingCardExpanded(false);
+    if (keep !== 'event') setIsEventCardExpanded(false);
+    if (keep !== 'mua') setIsMuaCardExpanded(false);
+    window.setTimeout(() => ScrollTrigger.refresh(), 300);
+  };
+
   const toggleStudioFoto = () => {
     setIsStudioFotoExpanded((prev) => {
       const next = !prev;
       if (next) {
         localStorage.setItem('hamasapict_expanded_service', 'studio-foto');
-        setIsSelfStudioExpanded(false);
+        closeAllServicesExcept('studio-foto');
       } else {
         localStorage.removeItem('hamasapict_expanded_service');
+        window.setTimeout(() => ScrollTrigger.refresh(), 300);
       }
       return next;
     });
@@ -2702,36 +2981,49 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
       const next = !prev;
       if (next) {
         localStorage.setItem('hamasapict_expanded_service', 'selfstudio');
-        setIsStudioFotoExpanded(false);
+        closeAllServicesExcept('selfstudio');
       } else {
         localStorage.removeItem('hamasapict_expanded_service');
+        window.setTimeout(() => ScrollTrigger.refresh(), 300);
       }
       return next;
     });
   };
 
   const toggleMua = () => {
-    setIsMuaCardExpanded((previous) => !previous);
-    setIsStudioFotoExpanded(false);
-    setIsSelfStudioExpanded(false);
+    setIsMuaCardExpanded((prev) => {
+      const next = !prev;
+      if (next) closeAllServicesExcept('mua');
+      else window.setTimeout(() => ScrollTrigger.refresh(), 300);
+      return next;
+    });
   };
 
   const toggleCetak = () => {
-    setIsCetakCardExpanded((previous) => !previous);
-    setIsStudioFotoExpanded(false);
-    setIsSelfStudioExpanded(false);
+    setIsCetakCardExpanded((prev) => {
+      const next = !prev;
+      if (next) closeAllServicesExcept('cetak');
+      else window.setTimeout(() => ScrollTrigger.refresh(), 300);
+      return next;
+    });
   };
 
   const toggleEvent = () => {
-    setIsEventCardExpanded((previous) => !previous);
-    setIsStudioFotoExpanded(false);
-    setIsSelfStudioExpanded(false);
+    setIsEventCardExpanded((prev) => {
+      const next = !prev;
+      if (next) closeAllServicesExcept('event');
+      else window.setTimeout(() => ScrollTrigger.refresh(), 300);
+      return next;
+    });
   };
 
   const toggleWedding = () => {
-    setIsWeddingCardExpanded((previous) => !previous);
-    setIsStudioFotoExpanded(false);
-    setIsSelfStudioExpanded(false);
+    setIsWeddingCardExpanded((prev) => {
+      const next = !prev;
+      if (next) closeAllServicesExcept('wedding');
+      else window.setTimeout(() => ScrollTrigger.refresh(), 300);
+      return next;
+    });
   };
 
   useEffect(() => {
@@ -2868,256 +3160,387 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
     },
   ].filter((item) => item.visible);
 
+  const activeExpandedService = serviceItems.find((s) => s.expanded) || null;
+
+  const instagramStripPhotos = useMemo(() => {
+    const customShowcase = ((studioConfig as any)?.showcaseImages as any[]);
+    const list = Array.isArray(customShowcase) && customShowcase.length > 0
+      ? customShowcase.filter((s) => s && s.active !== false && !s.bgId)
+      : STUDIO_PHOTO_RESULTS_SHOWCASE;
+    return list.slice(0, 8);
+  }, [studioConfig]);
+
   return (
-    <div className="w-full max-w-[1440px] mx-auto my-0 sm:my-4 md:my-6 px-0 sm:px-4 md:px-8 lg:px-10">
-      <div className="bg-[#FDFBF7] border-x-0 sm:border sm:border-[#E5D9D1] sm:rounded-2xl overflow-hidden flex flex-col relative w-full">
-        {/* Top Hero Banner Slider */}
-        <BackgroundHeroSlider
-          onViewPlans={() => {
-            const target = document.getElementById('section-services');
-            if (target) {
-              smoothScrollTo(target, { offset: -88, duration: 0.9 });
-            } else {
-              onSelectBranch(selectedBranch);
-            }
-          }}
-          onOpenAbout={() => setIsAboutModalOpen(true)}
-        />
+    <div className="w-full overflow-x-clip flex flex-col bg-[#FAF6F1] relative">
+      {/* 1. Full-Bleed Cinematic Hero (Lenscraft × ArtVista × Rooms of Light) */}
+      <BackgroundHeroSlider
+        isOpen={isOpen}
+        onViewPlans={() => {
+          const target = document.getElementById('section-services');
+          if (target) {
+            smoothScrollTo(target, { offset: -96, duration: 0.9 });
+          } else {
+            onSelectBranch(selectedBranch);
+          }
+        }}
+        onOpenAbout={() => setIsAboutModalOpen(true)}
+        onOpenBooking={() => onOpenBooking?.()}
+        onNavigateToLocation={() => {
+          if (onNavigateToLocation) {
+            onNavigateToLocation();
+          } else {
+            setIsModalOpen(true);
+          }
+        }}
+      />
 
-        {/* Main Content Flow (Varied Rhythm, Action First) */}
-        <div className="px-3 py-5 sm:p-6 md:p-8 lg:p-10 space-y-8 sm:space-y-14 bg-[#FDFBF7] flex-1">
-          {/* 1. Primary Destination: Pilih Layanan & Lokasi Studio */}
-          {isQuickServicesActive && (
-            <MotionReveal as="section" className="scroll-mt-24">
-              <div
-                id="section-services"
-                className="w-full bg-[#2A2A2A] text-white p-3.5 sm:p-7 md:p-8 rounded-2xl border border-[#3A3A3A] space-y-4 sm:space-y-6 text-left"
-              >
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 border-b border-white/10 pb-4 sm:pb-5">
-                  <div className="space-y-1 max-w-2xl">
-                    <h2 className="font-serif font-bold text-[17.5px] sm:text-2xl md:text-3xl text-white leading-snug">
-                      {(quickServicesConfig?.title || 'Pilih Layanan & Studio').replace(/\s*—\s*/g, ': ')}
-                    </h2>
-                    <p className="text-[11.5px] sm:text-sm text-[#F2E9E4]/85 font-sans leading-relaxed">
-                      {quickServicesConfig?.subtitle || 'Pilih kategori di bawah lalu tentukan Studio 1 (Junrejo) atau Studio 2 (Dinoyo) untuk membuka pricelist.'}
-                    </p>
-                  </div>
-
-                  <div className="inline-flex items-center gap-2 self-start md:self-auto px-2.5 py-1.5 rounded-xl bg-[#1E1E1E] border border-white/15 text-[11px] sm:text-xs font-sans font-semibold shrink-0">
-                    <span
-                      className={`w-2 h-2 rounded-full shrink-0 ${isOpen ? 'bg-[#A9BCA7]' : 'bg-rose-400'}`}
-                      aria-hidden="true"
-                    />
-                    <span className={isOpen ? 'text-[#A9BCA7]' : 'text-rose-200'}>
-                      {isOpen ? 'Buka 08:00 - 21:00 WIB' : 'Tutup (Buka 08:00 WIB)'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* 6 Service Cards in Official Ivory & Champagne (WCAG AA Verified) */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 items-start">
-                  {serviceItems.map((item) => {
-                    const IconComponent = item.icon;
-                    return (
-                      <div
-                        key={item.key}
-                        className={`flex w-full flex-col justify-between rounded-xl p-3.5 sm:p-4 ${item.surface} text-[#2A2A2A] border border-[#E5D9D1] transition-colors text-left`}
-                      >
-                        <div className="flex items-start gap-2.5 sm:gap-3">
-                          <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.8] text-[#465B45] shrink-0 mt-0.5" aria-hidden="true" />
-                          <div className="min-w-0 flex-1 space-y-1">
-                            <div className="flex items-center justify-between gap-1.5">
-                              <h3 className="font-serif font-bold text-[13.5px] sm:text-base text-[#2A2A2A] leading-tight">
-                                {item.title}
-                              </h3>
-                              <span className="text-[10px] sm:text-[11px] font-sans font-bold text-[#465B45] bg-white px-1.5 sm:px-2 py-0.5 rounded-md border border-[#E5D9D1] shrink-0 whitespace-nowrap">
-                                {item.tag}
-                              </span>
-                            </div>
-                            <p className="text-[11.5px] sm:text-xs font-sans text-[#57534E] leading-[1.55]">
-                              {item.desc}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="mt-3 pt-2.5 sm:mt-3.5 sm:pt-3 border-t border-[#E5D9D1]">
-                          <motion.button
-                            type="button"
-                            whileTap={{ scale: 0.98 }}
-                            onClick={item.toggle}
-                            aria-expanded={item.expanded}
-                            className={`w-full min-h-[44px] py-2 px-3 sm:px-3.5 rounded-xl border text-xs font-sans font-bold flex items-center justify-between transition-colors ${item.expanded
-                                ? 'bg-[#2A2A2A] text-white border-[#2A2A2A]'
-                                : 'bg-white hover:bg-[#FAF6F2] text-[#2A2A2A] border-[#D8C9BE] hover:border-[#2A2A2A]'
-                              }`}
-                          >
-                            <span>{item.expanded ? 'Tutup Pilihan Studio' : 'Pilih Studio'}</span>
-                            <ChevronDown
-                              className={`w-4 h-4 transition-transform duration-200 ${item.expanded ? 'rotate-180 text-[#A9BCA7]' : 'text-[#57534E]'}`}
-                              aria-hidden="true"
-                            />
-                          </motion.button>
-
-                          <AnimatePresence initial={false}>
-                            {item.expanded && (
-                              <motion.div
-                                key={`${item.key}-studios`}
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: 'auto', opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
-                                style={{ overflow: 'hidden' }}
-                              >
-                                <div className="pt-2.5 space-y-2">
-                                  <motion.button
-                                    type="button"
-                                    whileTap={{ scale: 0.98 }}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      item.onPickStudio1();
-                                    }}
-                                    className="w-full min-h-[48px] p-2.5 rounded-xl bg-white hover:bg-[#2A2A2A] text-[#2A2A2A] hover:text-white border border-[#E5D9D1] hover:border-[#2A2A2A] transition-colors flex items-center justify-between gap-2 group/s1 text-left"
-                                  >
-                                    <div className="min-w-0">
-                                      <div className="flex items-center gap-1.5">
-                                        <span className="text-[11px] font-sans font-bold bg-[#EDF3EC] text-[#2F422E] group-hover/s1:bg-[#A9BCA7] group-hover/s1:text-[#1E1E1E] px-2 py-0.5 rounded-md">
-                                          Studio 1
-                                        </span>
-                                        <span className="font-serif font-bold text-xs">Junrejo</span>
-                                      </div>
-                                      <p className="text-[11px] text-[#57534E] group-hover/s1:text-[#F2E9E4]/85 truncate mt-0.5">
-                                        {studio1Branch.address || 'Junrejo, Kota Batu'}
-                                      </p>
-                                    </div>
-                                    <span className="text-xs font-sans font-bold text-[#465B45] group-hover/s1:text-[#A9BCA7] shrink-0">
-                                      Buka
-                                    </span>
-                                  </motion.button>
-
-                                  <motion.button
-                                    type="button"
-                                    whileTap={{ scale: 0.98 }}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      item.onPickStudio2();
-                                    }}
-                                    className="w-full min-h-[48px] p-2.5 rounded-xl bg-white hover:bg-[#2A2A2A] text-[#2A2A2A] hover:text-white border border-[#E5D9D1] hover:border-[#2A2A2A] transition-colors flex items-center justify-between gap-2 group/s2 text-left"
-                                  >
-                                    <div className="min-w-0">
-                                      <div className="flex items-center gap-1.5">
-                                        <span className="text-[11px] font-sans font-bold bg-[#F4EBE2] text-[#6B4E3B] group-hover/s2:bg-[#A9BCA7] group-hover/s2:text-[#1E1E1E] px-2 py-0.5 rounded-md">
-                                          Studio 2
-                                        </span>
-                                        <span className="font-serif font-bold text-xs">Dinoyo</span>
-                                      </div>
-                                      <p className="text-[11px] text-[#57534E] group-hover/s2:text-[#F2E9E4]/85 truncate mt-0.5">
-                                        {studio2Branch.address || 'Dinoyo, Kota Malang'}
-                                      </p>
-                                    </div>
-                                    <span className="text-xs font-sans font-bold text-[#465B45] group-hover/s2:text-[#A9BCA7] shrink-0">
-                                      Buka
-                                    </span>
-                                  </motion.button>
-                                </div>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+      {/* 2. Overlapping Obsidian 6-Service Interactive Strip (Lenscraft Signature Move) */}
+      {isQuickServicesActive && serviceItems.length > 0 && (
+        <section
+          id="section-services"
+          aria-label="Pilih Layanan & Studio"
+          className="relative z-30 w-full max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-10 -mt-10 sm:-mt-14 scroll-mt-28"
+        >
+          <div className="bg-[#13100E] text-white rounded-2xl border border-[#D8B994]/22 shadow-[0_28px_70px_-20px_rgba(10,8,6,0.65)] overflow-hidden">
+            {/* Compact Header Row inside Dark Strip */}
+            <div className="px-4 py-3 sm:px-6 sm:py-3.5 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#0F0C0A]/70">
+              <div className="flex items-center gap-2.5 text-left min-w-0">
+                <span className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-[#D8B994] shrink-0">
+                  {quickServicesConfig?.badgeText || 'LAYANAN KAMI'}
+                </span>
+                <span className="text-white/20 hidden sm:inline">•</span>
+                <p className="text-xs font-sans text-[#D6CBC0] truncate">
+                  {(quickServicesConfig?.title || 'Pilih layanan di bawah untuk membuka Studio 1 atau Studio 2').replace(/\s*—\s*/g, ': ')}
+                </p>
               </div>
-            </MotionReveal>
-          )}
+              <span className="text-[11px] font-sans text-[#A9BCA7] shrink-0">
+                Klik kategori untuk memilih studio
+              </span>
+            </div>
 
-          {/* 2. Galeri Hasil Foto Studio */}
-          <MotionReveal as="section" className="pt-1">
-            <StudioTourAndEducationShowcase
-              selectedBranch={selectedBranch}
-              onSelectBranch={onSelectBranch}
-              onSelectCategory={onSelectCategory}
-            />
-          </MotionReveal>
+            {/* 6-Column Horizontal Service Bar */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+              {serviceItems.map((item) => {
+                const IconComponent = item.icon;
+                const isActive = item.expanded;
+                return (
+                  <motion.button
+                    key={item.key}
+                    type="button"
+                    whileTap={{ scale: 0.98 }}
+                    onClick={item.toggle}
+                    aria-expanded={isActive}
+                    className={`relative group px-3.5 py-4 sm:px-4 sm:py-5 flex flex-col items-center text-center gap-2 transition-colors ${
+                      isActive ? 'bg-[#1D1713]' : 'hover:bg-white/[0.04]'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="active-service-strip-accent"
+                        transition={{ type: 'spring', bounce: 0.18, visualDuration: 0.3 }}
+                        className="absolute top-0 inset-x-0 h-[2.5px] bg-[#D8B994]"
+                      />
+                    )}
+                    <div
+                      className={`w-10 h-10 rounded-full flex items-center justify-center border transition-colors ${
+                        isActive
+                          ? 'bg-[#D8B994] text-[#14110F] border-[#D8B994]'
+                          : 'bg-white/[0.04] text-[#D8B994] border-[#E5C9A8]/20 group-hover:border-[#D8B994]/60'
+                      }`}
+                    >
+                      <IconComponent className="w-4 h-4 stroke-[1.7]" aria-hidden="true" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <h3 className="font-serif font-bold text-xs sm:text-[13px] tracking-wider uppercase text-white group-hover:text-[#E6CCA9] transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-[11px] font-sans text-[#AFA398] line-clamp-2 leading-snug">
+                        {item.desc}
+                      </p>
+                    </div>
+                    <span
+                      className={`mt-auto inline-flex items-center gap-1 text-[10px] font-sans font-bold uppercase tracking-widest ${
+                        isActive ? 'text-[#D8B994]' : 'text-white/45 group-hover:text-[#D8B994]'
+                      }`}
+                    >
+                      <span>{isActive ? 'Tutup' : 'Pilih'}</span>
+                      <ChevronDown
+                        className={`w-3 h-3 transition-transform duration-200 ${isActive ? 'rotate-180' : ''}`}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </motion.button>
+                );
+              })}
+            </div>
 
-          {/* 3. Promo & Informasi Terbaru */}
-          <MotionReveal as="section" className="pt-5 sm:pt-6 border-t border-[#E5D9D1]">
-            <PromoSpecialSection
-              selectedBranch={selectedBranch}
-              onSelectPromo={(promo) => setSelectedPromoModal(promo)}
-            />
-          </MotionReveal>
+            {/* Integrated Expandable Studio 1 / Studio 2 Selector Drawer */}
+            <AnimatePresence initial={false}>
+              {activeExpandedService && (
+                <motion.div
+                  key={`drawer-${activeExpandedService.key}`}
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+                  style={{ overflow: 'hidden' }}
+                  className="border-t border-[#D8B994]/25 bg-[#1B1612]"
+                >
+                  <div className="p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div className="text-left space-y-1 max-w-md">
+                      <span className="text-[10.5px] font-sans font-bold uppercase tracking-[0.18em] text-[#D8B994] block">
+                        Pilih Lokasi untuk {activeExpandedService.title}
+                      </span>
+                      <p className="text-xs sm:text-sm font-sans text-[#D6CBC0]">
+                        {activeExpandedService.desc}
+                      </p>
+                    </div>
 
-          {/* 4. Asymmetric Editorial Studio Highlights (Dynamic from Dashboard Admin) */}
-          {((studioConfig as any)?.landingEditorial?.highlightsActive !== false) && (() => {
-            const le = (studioConfig as any)?.landingEditorial || {};
-            const defaultHighlights = [
-              {
-                title: 'Seluruh File Asli via Google Drive',
-                description:
-                  'Semua foto hasil sesi dibagikan di hari yang sama (maksimal H+1 saat studio padat) tanpa biaya tambahan per file.'
-              },
-              {
-                title: 'Arahan Gaya atau Foto Mandiri',
-                description:
-                  'Fotografer membantu arahan pose pada paket studio, atau kendalikan sendiri shutter nirkabel di sesi SelfStudio.'
-              },
-              {
-                title: 'Reschedule Bebas Biaya',
-                description:
-                  'Jadwal bisa digeser ke hari atau jam lain tanpa biaya tambahan selama slot pengganti masih tersedia.'
-              }
-            ];
-            const highlightItems =
-              Array.isArray(le.highlights) && le.highlights.length > 0
-                ? le.highlights
-                : defaultHighlights;
-            const highlightsTitle = le.highlightsTitle || 'Yang Anda Dapatkan di Setiap Sesi';
-            const highlightsSubtitle =
-              le.highlightsSubtitle ||
-              'Ketentuan pemotretan yang jelas sejak awal agar sesi foto berjalan santai tanpa biaya kejutan.';
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 max-w-2xl">
+                      <motion.button
+                        type="button"
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => activeExpandedService.onPickStudio1()}
+                        className="min-h-[60px] p-3.5 rounded-xl bg-white/[0.06] hover:bg-[#D8B994] text-white hover:text-[#14110F] border border-[#E5C9A8]/22 hover:border-[#D8B994] transition-colors flex items-center justify-between gap-3 group/s1 text-left"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10.5px] font-sans font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#A9BCA7]/20 text-[#A9BCA7] group-hover/s1:bg-[#14110F] group-hover/s1:text-[#D8B994]">
+                              Studio 1
+                            </span>
+                            <span className="font-serif font-bold text-sm">Junrejo</span>
+                          </div>
+                          <p className="text-[11px] text-[#C9BAAC] group-hover/s1:text-[#14110F]/80 truncate mt-1">
+                            {studio1Branch.address || 'Junrejo, Kota Batu'}
+                          </p>
+                        </div>
+                        <ArrowRight className="w-4 h-4 text-[#D8B994] group-hover/s1:text-[#14110F] shrink-0" aria-hidden="true" />
+                      </motion.button>
 
-            return (
-              <MotionReveal as="section" className="pt-5 sm:pt-8 border-t border-[#E5D9D1]">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-start text-left">
-                  <div className="lg:col-span-4 space-y-1.5 sm:space-y-2.5">
-                    <h2 className="font-serif text-[17.5px] sm:text-2xl font-bold text-[#2A2A2A] leading-snug">
+                      <motion.button
+                        type="button"
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => activeExpandedService.onPickStudio2()}
+                        className="min-h-[60px] p-3.5 rounded-xl bg-white/[0.06] hover:bg-[#D8B994] text-white hover:text-[#14110F] border border-[#E5C9A8]/22 hover:border-[#D8B994] transition-colors flex items-center justify-between gap-3 group/s2 text-left"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10.5px] font-sans font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#D8B994]/20 text-[#D8B994] group-hover/s2:bg-[#14110F] group-hover/s2:text-[#D8B994]">
+                              Studio 2
+                            </span>
+                            <span className="font-serif font-bold text-sm">Dinoyo</span>
+                          </div>
+                          <p className="text-[11px] text-[#C9BAAC] group-hover/s2:text-[#14110F]/80 truncate mt-1">
+                            {studio2Branch.address || 'Dinoyo, Kota Malang'}
+                          </p>
+                        </div>
+                        <ArrowRight className="w-4 h-4 text-[#D8B994] group-hover/s2:text-[#14110F] shrink-0" aria-hidden="true" />
+                      </motion.button>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </section>
+      )}
+
+      {/* Main Warm Ivory Editorial Sections Container */}
+      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 lg:py-20 space-y-16 sm:space-y-24 flex-1">
+        {/* 3. Portfolio Gallery ("Moments We've Captured" — 5-Card Cinematic Grid) */}
+        <MotionReveal as="section">
+          <StudioTourAndEducationShowcase
+            selectedBranch={selectedBranch}
+            onSelectBranch={onSelectBranch}
+            onSelectCategory={onSelectCategory}
+          />
+        </MotionReveal>
+
+        {/* 4. Dark Atmospheric Highlights & Package Banner (Lenscraft Dark Showcase + Dynamic Dashboard Editorial) */}
+        {((studioConfig as any)?.landingEditorial?.highlightsActive !== false) && (() => {
+          const le = (studioConfig as any)?.landingEditorial || {};
+          const defaultHighlights = [
+            {
+              title: 'Seluruh File Asli via Google Drive',
+              description:
+                'Semua foto hasil sesi dibagikan di hari yang sama (maksimal H+1 saat studio padat) tanpa biaya tambahan per file.'
+            },
+            {
+              title: 'Arahan Gaya atau Foto Mandiri',
+              description:
+                'Fotografer membantu arahan pose pada paket studio, atau kendalikan sendiri shutter nirkabel di sesi SelfStudio.'
+            },
+            {
+              title: 'Reschedule Bebas Biaya',
+              description:
+                'Jadwal bisa digeser ke hari atau jam lain tanpa biaya tambahan selama slot pengganti masih tersedia.'
+            }
+          ];
+          const highlightItems =
+            Array.isArray(le.highlights) && le.highlights.length > 0
+              ? le.highlights
+              : defaultHighlights;
+          const highlightsTitle = le.highlightsTitle || 'Yang Anda Dapatkan di Setiap Sesi';
+          const highlightsSubtitle =
+            le.highlightsSubtitle ||
+            'Ketentuan pemotretan yang jelas sejak awal agar sesi foto berjalan santai tanpa biaya kejutan.';
+          const bannerAccentPhoto =
+            instagramStripPhotos[0]?.src ||
+            instagramStripPhotos[0]?.imageUrl ||
+            '/images/backdrops/backdrop-4.jpg';
+
+          return (
+            <MotionReveal as="section">
+              <div className="relative rounded-3xl bg-[#13100E] border border-[#D8B994]/22 overflow-hidden shadow-[0_28px_70px_-24px_rgba(14,10,7,0.55)]">
+                {/* Warm Atmospheric Background Image Fade on Right */}
+                <div aria-hidden="true" className="hidden lg:block absolute inset-y-0 right-0 w-[34%] pointer-events-none">
+                  <img
+                    src={bannerAccentPhoto}
+                    alt=""
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center opacity-45"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background: 'linear-gradient(90deg, #13100E 0%, rgba(19,16,14,0.68) 45%, rgba(19,16,14,0.22) 100%)',
+                    }}
+                  />
+                </div>
+
+                <div className="relative z-10 p-6 sm:p-9 lg:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
+                  {/* Left Editorial Headline + Champagne CTA */}
+                  <div className="lg:col-span-4 space-y-4 lg:pr-4">
+                    <span className="text-[10.5px] font-sans font-bold uppercase tracking-[0.22em] text-[#D8B994] block">
+                      Standar Pelayanan Hamasa.Pict
+                    </span>
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
                       {highlightsTitle}
                     </h2>
                     {highlightsSubtitle && (
-                      <p className="text-[12.5px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
+                      <p className="text-xs sm:text-sm font-sans text-[#D6CBC0] leading-relaxed">
                         {highlightsSubtitle}
                       </p>
                     )}
+                    <div className="pt-1 flex flex-wrap gap-2.5">
+                      <motion.button
+                        type="button"
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.97 }}
+                        onClick={() => onOpenBooking?.()}
+                        className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#D8B994] hover:bg-[#E6CCA9] text-[#14110F] text-xs font-sans font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                      >
+                        <span>Booking Sekarang</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </motion.button>
+                      <button
+                        type="button"
+                        onClick={() => onSelectBranch(selectedBranch)}
+                        className="min-h-[44px] px-4 py-2.5 rounded-full border border-[#E5C9A8]/25 hover:border-[#D8B994] text-[#F2E9E4] text-xs font-sans font-semibold transition-colors"
+                      >
+                        Lihat Paket
+                      </button>
+                    </div>
                   </div>
 
-                  <dl className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 sm:gap-y-6">
+                  {/* Right Hairline-Divided Highlights Columns */}
+                  <dl
+                    className={`lg:col-span-8 grid grid-cols-1 ${
+                      highlightItems.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'
+                    } gap-6 lg:gap-0 lg:divide-x divide-white/10`}
+                  >
                     {highlightItems.map((item: { title?: string; description?: string }, idx: number) => (
-                      <div key={`hl-${idx}`} className="border-t border-[#E5D9D1] pt-2.5 sm:pt-3.5 space-y-1">
-                        <dt className="font-serif font-bold text-[14px] sm:text-base text-[#2A2A2A]">
+                      <div key={`hl-${idx}`} className="lg:px-6 first:lg:pl-2 space-y-2">
+                        <div className="inline-flex items-center gap-2 text-[#D8B994]">
+                          <span className="text-[11px] font-sans font-bold tracking-[0.18em]">
+                            0{idx + 1}
+                          </span>
+                          <span className="w-5 h-px bg-[#D8B994]/50" aria-hidden="true" />
+                        </div>
+                        <dt className="font-serif font-bold text-base text-white leading-snug">
                           {item.title}
                         </dt>
-                        <dd className="text-[12px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
+                        <dd className="text-xs sm:text-[13px] font-sans text-[#CFC3B8] leading-[1.62]">
                           {item.description}
                         </dd>
                       </div>
                     ))}
                   </dl>
                 </div>
-              </MotionReveal>
-            );
-          })()}
+              </div>
+            </MotionReveal>
+          );
+        })()}
 
-          {/* 5. Ulasan Klien di Google Maps */}
-          <MotionReveal as="section" className="pt-5 sm:pt-8 border-t border-[#E5D9D1]">
-            <ClientReviewCarousel />
-          </MotionReveal>
+        {/* 5. Spatial Smoked-Bronze Glass Exhibition Deck (Rooms of Light — Promo, Berita & Tim) */}
+        <MotionReveal as="section">
+          <PromoSpecialSection
+            selectedBranch={selectedBranch}
+            onSelectPromo={(promo) => setSelectedPromoModal(promo)}
+          />
+        </MotionReveal>
+
+        {/* 6. Kind Words — Client Testimonials */}
+        <MotionReveal as="section">
+          <ClientReviewCarousel />
+        </MotionReveal>
+      </div>
+
+      {/* 7. Dark Instagram Photo Strip (Lenscraft Footer Prelude) */}
+      <section aria-label="Galeri Instagram Hamasa.Pict" className="w-full bg-[#15120F] border-t border-[#D8B994]/18">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-6 flex flex-col lg:flex-row items-center gap-5">
+          <a
+            href="https://instagram.com/hamasa.pict"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center lg:items-start text-center lg:text-left shrink-0 lg:w-52 group"
+          >
+            <span className="text-[10px] font-sans font-bold uppercase tracking-[0.22em] text-[#D8B994]">
+              Ikuti Kami di Instagram
+            </span>
+            <span className="font-serif font-bold text-base text-white group-hover:text-[#D8B994] transition-colors mt-0.5 inline-flex items-center gap-1.5">
+              <Instagram className="w-4 h-4 text-[#D8B994]" aria-hidden="true" />
+              <span>@hamasa.pict</span>
+            </span>
+          </a>
+
+          <div className="flex-1 grid grid-cols-4 sm:grid-cols-8 gap-2 w-full">
+            {instagramStripPhotos.map((item: any, idx: number) => {
+              const src = item.src || item.imageUrl || item.image;
+              return (
+                <a
+                  key={`ig-${idx}`}
+                  href="https://instagram.com/hamasa.pict"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative aspect-square rounded-xl overflow-hidden bg-[#221D19] border border-white/10"
+                >
+                  <img
+                    src={src}
+                    alt={item.caption || 'Instagram Hamasa.Pict'}
+                    width={240}
+                    height={240}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center">
+                    <Instagram className="w-4 h-4 text-white opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
         </div>
+      </section>
 
-        {/* EDITORIAL DARK FOOTER */}
-        <footer className="w-full bg-[#222222] text-[#F2E9E4] border-t border-[#3A3A3A]">
-          <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-8 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3.5 text-left">
+      {/* 8. Multi-Column Obsidian Editorial Footer (Lenscraft Style + Dynamic Dashboard Footer) */}
+      <footer className="w-full bg-[#0D0B0A] text-[#E6DDD5] border-t border-white/[0.08]">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 text-left">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-4">
+            <div className="flex items-center gap-3">
               <img
                 src="/images/hamasa-icon-192.png"
                 alt="Hamasa.Pict"
@@ -3126,88 +3549,142 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                 className="w-11 h-11 rounded-xl bg-[#FDFBF7] p-1 object-contain shrink-0"
               />
               <div>
-                <span className="font-serif font-bold text-lg sm:text-xl tracking-wide text-white block">
+                <span className="font-serif font-bold text-xl tracking-wide text-white block">
                   Hamasa.Pict
                 </span>
-                <span className="text-xs font-sans text-[#A9BCA7] block">
+                <span className="text-xs font-sans text-[#D8B994] block">
                   {(studioConfig as any)?.landingEditorial?.footerTagline || 'Studio Foto & Self-Studio, Malang Raya'}
                 </span>
               </div>
             </div>
-
-            <div className="text-center md:text-right font-sans text-xs text-[#F2E9E4]/85 space-y-1">
-              <p className="font-semibold text-white">
-                {(studioConfig as any)?.landingEditorial?.footerLocationLine || 'Studio 1 Junrejo (Kota Batu) & Studio 2 Dinoyo (Kota Malang)'}
-              </p>
-              <p className="text-[#F2E9E4]/75">
-                Buka setiap hari pukul 08:00 - 21:00 WIB
-              </p>
-            </div>
-          </div>
-
-          <div className="border-t border-white/10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-4 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#F2E9E4]/80">
-            <div>
-              <span>© {new Date().getFullYear()} Hamasa.Pict. Seluruh hak cipta dilindungi.</span>
-            </div>
-
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1A1A1A] border border-white/10">
+            <p className="text-xs font-sans text-[#AFA398] leading-relaxed max-w-sm">
+              {(studioConfig as any)?.landingEditorial?.footerLocationLine || 'Studio 1 Junrejo (Kota Batu) & Studio 2 Dinoyo (Kota Malang)'}
+            </p>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-[#E5C9A8]/18 text-xs">
               <span
                 className={`w-2 h-2 rounded-full shrink-0 ${isOpen ? 'bg-[#A9BCA7]' : 'bg-rose-400'}`}
                 aria-hidden="true"
               />
               <span className={isOpen ? 'text-[#A9BCA7] font-semibold' : 'text-rose-200 font-semibold'}>
-                {isOpen ? 'Studio buka hari ini (08:00 - 21:00 WIB)' : 'Studio tutup (buka 08:00 WIB)'}
+                {isOpen ? 'Buka hari ini • 08:00 - 21:00 WIB' : 'Tutup • Buka 08:00 WIB'}
               </span>
             </div>
+          </div>
 
-            <div className="flex items-center gap-5 font-sans text-xs text-[#F2E9E4] flex-wrap justify-center">
+          {/* Quick Links Column */}
+          <div className="lg:col-span-2 space-y-3">
+            <h3 className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#D8B994]">
+              Navigasi
+            </h3>
+            <ul className="space-y-2 text-xs font-sans text-[#CFC3B8]">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => smoothScrollTo(0, { duration: 0.8 })}
+                  className="hover:text-[#D8B994] transition-colors"
+                >
+                  Beranda
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onSelectBranch(selectedBranch)}
+                  className="hover:text-[#D8B994] transition-colors"
+                >
+                  Pricelist &amp; Katalog
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setIsAboutModalOpen(true)}
+                  className="hover:text-[#D8B994] transition-colors"
+                >
+                  Tentang Hamasa.Pict
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => (onNavigateToLocation ? onNavigateToLocation() : setIsModalOpen(true))}
+                  className="hover:text-[#D8B994] transition-colors"
+                >
+                  Lokasi Studio
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Services Column */}
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#D8B994]">
+              Layanan Utama
+            </h3>
+            <ul className="space-y-2 text-xs font-sans text-[#CFC3B8]">
+              {serviceItems.slice(0, 5).map((srv) => (
+                <li key={`ft-${srv.key}`}>
+                  <button
+                    type="button"
+                    onClick={() => srv.onPickStudio1()}
+                    className="hover:text-[#D8B994] transition-colors text-left"
+                  >
+                    {srv.title}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact & Social Column */}
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#D8B994]">
+              Reservasi &amp; Kontak
+            </h3>
+            <p className="text-xs font-sans text-[#AFA398] leading-relaxed">
+              Buka setiap hari pukul 08:00 - 21:00 WIB. Konsultasi jadwal atau konsep sesi langsung via WhatsApp Admin.
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <a
+                href={`https://wa.me/${studio1Branch.whatsappNumber || '6287777538164'}?text=Halo%20Admin%20Hamasa.Pict`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#D8B994] hover:bg-[#E6CCA9] text-[#14110F] font-sans font-bold text-xs inline-flex items-center gap-1.5 transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Chat WhatsApp</span>
+              </a>
               <a
                 href="https://instagram.com/hamasa.pict"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[40px] inline-flex items-center gap-1.5 hover:text-[#A9BCA7] transition-colors"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-[#E5C9A8]/20 text-white font-sans font-semibold text-xs inline-flex items-center gap-1.5 transition-colors"
               >
-                <Instagram className="w-4 h-4 text-[#A9BCA7] shrink-0" aria-hidden="true" />
+                <Instagram className="w-3.5 h-3.5 text-[#D8B994]" aria-hidden="true" />
                 <span>Instagram</span>
               </a>
               <a
                 href="https://tiktok.com/@hamasa.pict"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[40px] inline-flex items-center gap-1.5 hover:text-[#A9BCA7] transition-colors"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-[#E5C9A8]/20 text-white font-sans font-semibold text-xs inline-flex items-center gap-1.5 transition-colors"
               >
-                <svg className="w-4 h-4 fill-[#A9BCA7] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="w-3.5 h-3.5 fill-[#D8B994] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.47 6.27 6.27 0 0 0 1.83-4.47V8.9a8.18 8.18 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-.83-.33z" />
                 </svg>
                 <span>TikTok</span>
               </a>
-              <a
-                href="https://wa.me/6287777538164?text=Halo%20Admin%20Hamasa.Pict"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[40px] inline-flex items-center gap-1.5 hover:text-[#A9BCA7] transition-colors"
-              >
-                <MessageCircle className="w-4 h-4 text-[#A9BCA7] shrink-0" aria-hidden="true" />
-                <span>WhatsApp</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => {
-                  if (onNavigateToLocation) {
-                    onNavigateToLocation();
-                  } else {
-                    setIsModalOpen(true);
-                  }
-                }}
-                className="min-h-[40px] inline-flex items-center gap-1.5 hover:text-[#A9BCA7] transition-colors"
-              >
-                <MapPin className="w-4 h-4 text-[#A9BCA7] shrink-0" aria-hidden="true" />
-                <span>Lokasi Studio</span>
-              </button>
             </div>
           </div>
-        </footer>
-      </div>
+        </div>
+
+        <div className="border-t border-white/[0.06]">
+          <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-sans text-[#8E8277]">
+            <span>© {new Date().getFullYear()} Hamasa.Pict. Seluruh hak cipta dilindungi.</span>
+            <span>Photography • Self-Studio • Creative Visuals</span>
+          </div>
+        </div>
+      </footer>
 
       {/* Pop-up Modal Pilihan Studio 1 & Studio 2 */}
       <BranchSelectorModal
