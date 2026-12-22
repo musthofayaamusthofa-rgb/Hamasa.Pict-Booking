@@ -3085,32 +3085,32 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
         }}
       />
 
-      {/* 2. Overlapping Alabaster Ivory 5-Service Strip (Amore Ivory × Warm Sand) */}
+      {/* 2. Overlapping High-Contrast Matte Charcoal Service Strip (Amore Matte Charcoal × Warm Sand) */}
       {isQuickServicesActive && serviceItems.length > 0 && (
         <section
           id="section-services"
           aria-label="Pilih Layanan Hamasa.Pict"
-          className="relative z-30 w-full max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-10 -mt-10 sm:-mt-14 scroll-mt-28"
+          className="relative z-30 w-full max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-10 -mt-12 sm:-mt-16 scroll-mt-28"
         >
-          <div className="bg-[#FBF9F5] text-[#262422] rounded-2xl border border-[#DDD4C7] shadow-[0_22px_54px_-22px_rgba(38,36,34,0.18)] overflow-hidden">
-            {/* Compact Header Row inside Alabaster Strip */}
-            <div className="px-4 py-3 sm:px-6 sm:py-3.5 border-b border-[#E6DFD5] flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#EFEAE1]/75">
-              <div className="flex items-center gap-2.5 text-left min-w-0">
-                <span className="text-[10px] font-sans font-bold uppercase tracking-[0.22em] text-[#8A7B6A] shrink-0">
-                  {quickServicesConfig?.badgeText || 'LAYANAN KAMI'}
+          <div className="bg-[#262422] text-[#FBF9F5] rounded-2xl border border-[#433D37] shadow-[0_28px_64px_-20px_rgba(24,21,18,0.48)] overflow-hidden ring-1 ring-[#DFD2C0]/15">
+            {/* High-Contrast Header Row */}
+            <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[#1C1A18]">
+              <div className="flex items-center gap-2.5 text-left min-w-0 flex-wrap sm:flex-nowrap">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#DFD2C0] text-[#1C1A18] text-[10px] font-sans font-extrabold uppercase tracking-[0.16em] shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#262422]" aria-hidden="true" />
+                  <span>{quickServicesConfig?.badgeText || 'LAYANAN KAMI'}</span>
                 </span>
-                <span className="text-[#C8BEB0] hidden sm:inline">•</span>
-                <p className="text-xs font-sans text-[#5E5850] truncate">
+                <p className="text-xs sm:text-[13px] font-sans font-semibold text-[#F5EFE6] truncate">
                   {(quickServicesConfig?.title || 'Pilih layanan fotografi di bawah untuk melihat pricelist & jadwal').replace(/\s*—\s*/g, ': ')}
                 </p>
               </div>
-              <span className="text-[11px] font-sans font-semibold text-[#6E675E] shrink-0">
+              <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-white/[0.08] border border-[#DFD2C0]/25 text-[11px] font-sans font-semibold text-[#EAE0D2] shrink-0">
                 Klik kategori untuk melihat paket
               </span>
             </div>
 
             {/* Dynamic-Column Direct Service Strip */}
-            <div className={`grid grid-cols-2 ${serviceItems.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : serviceItems.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-3 lg:grid-cols-5'} divide-y sm:divide-y-0 sm:divide-x divide-[#EAE3D8]`}>
+            <div className={`grid grid-cols-2 ${serviceItems.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : serviceItems.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-3 lg:grid-cols-5'} divide-y sm:divide-y-0 sm:divide-x divide-white/10`}>
               {serviceItems.map((item, idx) => {
                 const IconComponent = item.icon;
                 return (
@@ -3120,24 +3120,24 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => item.onPickStudio1()}
-                    className={`relative group px-3.5 py-5 sm:px-5 sm:py-6 flex flex-col items-center text-center gap-2.5 hover:bg-[#F3EFE8] transition-colors ${
+                    className={`relative group px-4 py-6 sm:px-6 sm:py-7 flex flex-col items-center text-center gap-3 hover:bg-[#312D29] transition-colors cursor-pointer ${
                       idx === serviceItems.length - 1 && serviceItems.length % 2 === 1 ? 'col-span-2 sm:col-span-1' : ''
                     }`}
                   >
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center border bg-[#EFEAE1] text-[#262422] border-[#DDD4C7] group-hover:bg-[#262422] group-hover:text-[#FBF9F5] group-hover:border-[#262422] transition-colors">
-                      <IconComponent className="w-4 h-4 stroke-[1.7]" aria-hidden="true" />
+                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#EFEAE1] text-[#262422] border border-[#DFD2C0] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)] group-hover:bg-[#DFD2C0] group-hover:scale-105 transition-all">
+                      <IconComponent className="w-5 h-5 stroke-[1.9]" aria-hidden="true" />
                     </div>
-                    <div className="space-y-1">
-                      <h3 className="font-serif font-bold text-xs sm:text-[13.5px] tracking-wider uppercase text-[#262422] group-hover:text-[#000000] transition-colors">
+                    <div className="space-y-1.5">
+                      <h3 className="font-serif font-bold text-[13px] sm:text-[15px] tracking-wider uppercase text-[#FBF9F5] group-hover:text-[#DFD2C0] transition-colors">
                         {item.title}
                       </h3>
-                      <p className="text-[11px] font-sans text-[#6E675E] line-clamp-2 leading-snug">
+                      <p className="text-[11.5px] sm:text-xs font-sans text-[#CFC6BA] line-clamp-2 leading-relaxed">
                         {item.desc}
                       </p>
                     </div>
-                    <span className="mt-auto inline-flex items-center gap-1 text-[10px] font-sans font-bold uppercase tracking-widest text-[#8A7B6A] group-hover:text-[#262422]">
+                    <span className="mt-auto pt-1 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#EFEAE1] text-[#262422] group-hover:bg-white text-[10.5px] font-sans font-bold uppercase tracking-wider shadow-xs transition-colors">
                       <span>Lihat Paket</span>
-                      <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>
                   </motion.button>
                 );
