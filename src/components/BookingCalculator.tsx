@@ -4002,14 +4002,12 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       ? muaCartDetails.map(item => `${item.vendorName} - ${item.serviceName} (${item.quantity}x)`).join(', ')
       : '-';
 
-    const studioType = isSelfStudio ? 'selfstudio' : 'studio_foto';
-    const studioLabel = isSelfStudio
-      ? 'Self Studio'
-      : isWeddingPackage
-        ? 'Wedding & Prewedding'
-        : isEventDocPackage
-          ? 'Event Dokumentasi'
-          : 'Studio Foto Profesional';
+    const studioType = isWeddingPackage ? 'wedding' : 'studio_foto';
+    const studioLabel = isWeddingPackage
+      ? 'Wedding & Prewedding'
+      : isEventDocPackage
+        ? 'Event & Dokumentasi'
+        : 'Fotografi Freelance';
 
     const activeRotationCfg = getBackdropRotationSettings(studioConfig, selectedBranch);
     const rotationExcludedKeys = (activeRotationCfg.excludedBackdropIds || [])

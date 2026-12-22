@@ -234,7 +234,7 @@ export default async function handler(req, res) {
           qs.set(field, String(req.query[field]).slice(0, 64));
         }
       }
-      // Single-studio Hamasa.Pict backend normalization
+      // Single-vendor Freelance Hamasa.Pict backend normalization
       qs.set('branch', 'cabang-1');
       const cacheKey = qs.toString();
       const bypassMicroCache = req.query?.nocache === '1' || req.query?.fresh === '1';
@@ -371,6 +371,7 @@ export default async function handler(req, res) {
       const normalizedPayload = {
         ...payload,
         branch: 'cabang-1',
+        vendor: 'Hamasa.Pict',
         cabang: 'Hamasa.Pict'
       };
       const forwardPayload = proxySecret ? { ...normalizedPayload, proxy_secret: proxySecret } : normalizedPayload;

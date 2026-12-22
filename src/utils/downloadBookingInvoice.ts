@@ -132,7 +132,7 @@ export function generateInvoiceNumber(bookingId: string, bookingDate: string): s
     getTodayJakartaYmd().replace(/-/g, '');
   const suffixRaw = String(bookingId || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
   const suffix = suffixRaw.slice(-5) || String(Date.now()).slice(-5);
-  return `INV-ALV-${dateCompact}-${suffix}`;
+  return `INV-HMS-${dateCompact}-${suffix}`;
 }
 
 export async function renderBookingInvoiceDataUrl(data: BookingInvoiceData): Promise<string> {

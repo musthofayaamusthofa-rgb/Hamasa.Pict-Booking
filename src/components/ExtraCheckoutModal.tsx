@@ -524,7 +524,7 @@ export const ExtraCheckoutModal: React.FC<ExtraCheckoutModalProps> = ({
       action: 'extra_booking',
       booking_id: extraBookingId,
       invoice_no: extraInvoiceNo,
-      jenisPesanan: `EXTRA/MUA (${selectedStudio})`,
+      jenisPesanan: 'EXTRA/CETAK (Hamasa.Pict)',
       namaLengkap: customerName,
       whatsapp: customerPhone,
       instagram: customerInstagram,
