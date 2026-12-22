@@ -191,6 +191,14 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
     touchEndX.current = null;
   };
 
+  const landingEditorial = (studioConfig as any)?.landingEditorial || {};
+  const heroTitle = landingEditorial.heroTitle || 'Fotografer Mu';
+  const heroSubtitle =
+    landingEditorial.heroSubtitle ||
+    'Pilih paket wisuda, keluarga, pasangan, grup. Cek jadwal kosong langsung dan dapatkan seluruh file asli via Google Drive.';
+  const heroPrimaryCta = landingEditorial.heroPrimaryCta || 'Pilih Studio & Pricelist';
+  const heroSecondaryCta = landingEditorial.heroSecondaryCta || 'Tentang Hamasa.Pict';
+
   const currentItem = bannerSlides[safeIdx] || bannerSlides[0];
 
   return (
@@ -304,10 +312,10 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-4 sm:gap-6 text-left">
           <div className="space-y-2 sm:space-y-3 max-w-2xl">
             <h1 className="hero-stagger font-serif font-bold text-[20px] sm:text-3xl lg:text-[42px] text-[#2A2A2A] leading-[1.24] sm:leading-[1.18]">
-              Studio Foto &amp; Self-Studio di Junrejo dan Dinoyo
+              {heroTitle}
             </h1>
             <p className="hero-stagger font-sans text-[12.5px] sm:text-base text-[#57534E] leading-[1.6]">
-              Pilih paket wisuda, keluarga, pasangan, grup, hingga self-studio nirkabel. Cek jadwal kosong langsung dan dapatkan seluruh file asli via Google Drive.
+              {heroSubtitle}
             </p>
           </div>
 
@@ -320,7 +328,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
                 onClick={onViewPlans}
                 className="min-h-[44px] sm:min-h-[46px] px-3 sm:px-5 py-2.5 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white text-[11.5px] sm:text-sm font-sans font-bold tracking-normal sm:tracking-wide transition-colors text-center"
               >
-                Pilih Studio &amp; Pricelist
+                {heroPrimaryCta}
               </motion.button>
             )}
             {onOpenAbout && (
@@ -331,7 +339,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
                 onClick={onOpenAbout}
                 className="min-h-[44px] sm:min-h-[46px] px-3 sm:px-5 py-2.5 rounded-xl bg-[#F2E9E4] hover:bg-[#E5D9D1] text-[#2A2A2A] text-[11.5px] sm:text-sm font-sans font-bold tracking-normal sm:tracking-wide border border-[#DFCFC5] transition-colors text-center"
               >
-                Tentang Hamasa.Pict
+                {heroSecondaryCta}
               </motion.button>
             )}
           </div>
@@ -659,11 +667,10 @@ export const ClientReviewCarousel: React.FC = () => {
                 type="button"
                 whileTap={{ scale: 0.96 }}
                 onClick={() => handleFilterChange(tab.id)}
-                className={`relative z-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-sans font-bold transition-colors border ${
-                  isTabActive
+                className={`relative z-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-sans font-bold transition-colors border ${isTabActive
                     ? 'text-white border-[#2A2A2A]'
                     : 'bg-white hover:bg-[#F2E9E4] text-[#3A3A3A] border-[#E5D9D1]'
-                }`}
+                  }`}
               >
                 {isTabActive && (
                   <motion.span
@@ -736,11 +743,10 @@ export const ClientReviewCarousel: React.FC = () => {
                 </div>
 
                 <span
-                  className={`text-[10.5px] sm:text-[11px] font-sans font-bold px-2 py-0.5 rounded-lg border shrink-0 whitespace-nowrap ${
-                    review.branch === 'cabang-2'
+                  className={`text-[10.5px] sm:text-[11px] font-sans font-bold px-2 py-0.5 rounded-lg border shrink-0 whitespace-nowrap ${review.branch === 'cabang-2'
                       ? 'bg-[#F4EBE2] text-[#6B4E3B] border-[#E0CFC0]'
                       : 'bg-[#EDF3EC] text-[#465B45] border-[#C6D8C4]'
-                  }`}
+                    }`}
                 >
                   {studioBadgeText}
                 </span>
@@ -791,9 +797,8 @@ export const ClientReviewCarousel: React.FC = () => {
               type="button"
               onClick={() => setCurrentReviewIdx(idx)}
               aria-label={`Halaman ulasan ${idx + 1} dari ${totalPages}`}
-              className={`h-2 rounded-full transition-[width,background-color] duration-200 ${
-                currentReviewIdx === idx ? 'w-7 bg-[#2A2A2A]' : 'w-2.5 bg-[#D4C7BE] hover:bg-[#57534E]'
-              }`}
+              className={`h-2 rounded-full transition-[width,background-color] duration-200 ${currentReviewIdx === idx ? 'w-7 bg-[#2A2A2A]' : 'w-2.5 bg-[#D4C7BE] hover:bg-[#57534E]'
+                }`}
             />
           ))}
         </div>
@@ -1723,11 +1728,10 @@ export const PromoSpecialSection: React.FC<{
               key={tab.id}
               type="button"
               onClick={() => setBranchFilter(tab.id)}
-              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-sans font-bold transition-colors border motion-press ${
-                branchFilter === tab.id
+              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-sans font-bold transition-colors border motion-press ${branchFilter === tab.id
                   ? 'bg-[#2A2A2A] text-white border-[#2A2A2A]'
                   : 'bg-white text-[#3A3A3A] border-[#E5D9D1] hover:bg-[#F2E9E4]'
-              }`}
+                }`}
             >
               {tab.label}
             </button>
@@ -1849,11 +1853,10 @@ export const PromoSpecialSection: React.FC<{
                 type="button"
                 onClick={() => scrollToIndex(dotIdx)}
                 aria-label={`Promo ${dotIdx + 1}`}
-                className={`h-2 rounded-full transition-[width,background-color] duration-200 ${
-                  activePromoIdx === dotIdx
+                className={`h-2 rounded-full transition-[width,background-color] duration-200 ${activePromoIdx === dotIdx
                     ? 'w-7 bg-[#465B45]'
                     : 'w-2.5 bg-[#D4C7BE] hover:bg-[#57534E]'
-                }`}
+                  }`}
               />
             ))}
           </div>
@@ -2149,8 +2152,8 @@ export const PromoDetailModal: React.FC<{
                 type="button"
                 onClick={() => setActiveView(activeView === 'struktur' ? 'default' : 'struktur')}
                 className={`w-full py-2.5 px-3 rounded-xl border text-xs sm:text-[12.5px] font-serif font-bold tracking-wide uppercase flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer shadow-2xs active:scale-98 ${activeView === 'struktur'
-                    ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-xs'
-                    : 'bg-[#F2E9E4] hover:bg-[#E8DDD6] text-[#3A3A3A] border-[#E8DDD6] hover:border-[#D5C7BE]'
+                  ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-xs'
+                  : 'bg-[#F2E9E4] hover:bg-[#E8DDD6] text-[#3A3A3A] border-[#E8DDD6] hover:border-[#D5C7BE]'
                   }`}
                 aria-label="Tampilkan Bagan Struktur Tim"
               >
@@ -2162,8 +2165,8 @@ export const PromoDetailModal: React.FC<{
                 type="button"
                 onClick={() => setActiveView(activeView === 'galeri' ? 'default' : 'galeri')}
                 className={`w-full py-2.5 px-3 rounded-xl border text-xs sm:text-[12.5px] font-serif font-bold tracking-wide uppercase flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer shadow-2xs active:scale-98 ${activeView === 'galeri'
-                    ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-xs'
-                    : 'bg-[#F2E9E4] hover:bg-[#E8DDD6] text-[#3A3A3A] border-[#E8DDD6] hover:border-[#D5C7BE]'
+                  ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-xs'
+                  : 'bg-[#F2E9E4] hover:bg-[#E8DDD6] text-[#3A3A3A] border-[#E8DDD6] hover:border-[#D5C7BE]'
                   }`}
                 aria-label="Tampilkan Kumpulan Foto Galeri Tim"
               >
@@ -2420,11 +2423,10 @@ export const PromoDetailModal: React.FC<{
                             key={cat}
                             type="button"
                             onClick={() => setSelectedGalleryCategory(cat)}
-                            className={`min-h-[36px] px-3 py-1 rounded-full text-[11px] font-mono font-bold transition-colors shrink-0 cursor-pointer ${
-                              selectedGalleryCategory === cat
+                            className={`min-h-[36px] px-3 py-1 rounded-full text-[11px] font-mono font-bold transition-colors shrink-0 cursor-pointer ${selectedGalleryCategory === cat
                                 ? 'bg-[#465B45] text-white shadow-2xs'
                                 : 'bg-[#FAF8F5] text-stone-700 hover:bg-[#F0EAE3] border border-[#E8DDD6]'
-                            }`}
+                              }`}
                           >
                             {cat} {cat === 'Semua' ? `(${galleryItems.length})` : ''}
                           </button>
@@ -2944,11 +2946,10 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                             whileTap={{ scale: 0.98 }}
                             onClick={item.toggle}
                             aria-expanded={item.expanded}
-                            className={`w-full min-h-[44px] py-2 px-3 sm:px-3.5 rounded-xl border text-xs font-sans font-bold flex items-center justify-between transition-colors ${
-                              item.expanded
+                            className={`w-full min-h-[44px] py-2 px-3 sm:px-3.5 rounded-xl border text-xs font-sans font-bold flex items-center justify-between transition-colors ${item.expanded
                                 ? 'bg-[#2A2A2A] text-white border-[#2A2A2A]'
                                 : 'bg-white hover:bg-[#FAF6F2] text-[#2A2A2A] border-[#D8C9BE] hover:border-[#2A2A2A]'
-                            }`}
+                              }`}
                           >
                             <span>{item.expanded ? 'Tutup Pilihan Studio' : 'Pilih Studio'}</span>
                             <ChevronDown
@@ -3047,57 +3048,65 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
             />
           </MotionReveal>
 
-          {/* 4. Asymmetric Editorial Studio Highlights (Real Verifiable Facts, Zero Fake Stats) */}
-          <MotionReveal as="section" className="pt-5 sm:pt-8 border-t border-[#E5D9D1]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-start text-left">
-              <div className="lg:col-span-4 space-y-1.5 sm:space-y-2.5">
-                <h2 className="font-serif text-[17.5px] sm:text-2xl font-bold text-[#2A2A2A] leading-snug">
-                  Yang Anda Dapatkan di Setiap Sesi
-                </h2>
-                <p className="text-[12.5px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
-                  Ketentuan pemotretan yang jelas sejak awal agar sesi foto berjalan santai tanpa biaya kejutan.
-                </p>
-              </div>
+          {/* 4. Asymmetric Editorial Studio Highlights (Dynamic from Dashboard Admin) */}
+          {((studioConfig as any)?.landingEditorial?.highlightsActive !== false) && (() => {
+            const le = (studioConfig as any)?.landingEditorial || {};
+            const defaultHighlights = [
+              {
+                title: 'Seluruh File Asli via Google Drive',
+                description:
+                  'Semua foto hasil sesi dibagikan di hari yang sama (maksimal H+1 saat studio padat) tanpa biaya tambahan per file.'
+              },
+              {
+                title: 'Arahan Gaya atau Foto Mandiri',
+                description:
+                  'Fotografer membantu arahan pose pada paket studio, atau kendalikan sendiri shutter nirkabel di sesi SelfStudio.'
+              },
+              {
+                title: 'Reschedule Bebas Biaya',
+                description:
+                  'Jadwal bisa digeser ke hari atau jam lain tanpa biaya tambahan selama slot pengganti masih tersedia.'
+              }
+            ];
+            const highlightItems =
+              Array.isArray(le.highlights) && le.highlights.length > 0
+                ? le.highlights
+                : defaultHighlights;
+            const highlightsTitle = le.highlightsTitle || 'Yang Anda Dapatkan di Setiap Sesi';
+            const highlightsSubtitle =
+              le.highlightsSubtitle ||
+              'Ketentuan pemotretan yang jelas sejak awal agar sesi foto berjalan santai tanpa biaya kejutan.';
 
-              <dl className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 sm:gap-y-6">
-                <div className="border-t border-[#E5D9D1] pt-2.5 sm:pt-3.5 space-y-1">
-                  <dt className="font-serif font-bold text-[14px] sm:text-base text-[#2A2A2A]">
-                    Seluruh File Asli via Google Drive
-                  </dt>
-                  <dd className="text-[12px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
-                    Semua foto hasil sesi dibagikan di hari yang sama (maksimal H+1 saat studio padat) tanpa biaya tambahan per file.
-                  </dd>
-                </div>
+            return (
+              <MotionReveal as="section" className="pt-5 sm:pt-8 border-t border-[#E5D9D1]">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-start text-left">
+                  <div className="lg:col-span-4 space-y-1.5 sm:space-y-2.5">
+                    <h2 className="font-serif text-[17.5px] sm:text-2xl font-bold text-[#2A2A2A] leading-snug">
+                      {highlightsTitle}
+                    </h2>
+                    {highlightsSubtitle && (
+                      <p className="text-[12.5px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
+                        {highlightsSubtitle}
+                      </p>
+                    )}
+                  </div>
 
-                <div className="border-t border-[#E5D9D1] pt-2.5 sm:pt-3.5 space-y-1">
-                  <dt className="font-serif font-bold text-[14px] sm:text-base text-[#2A2A2A]">
-                    Dua Lokasi: Junrejo &amp; Dinoyo
-                  </dt>
-                  <dd className="text-[12px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
-                    Pilih Studio 1 (Kota Batu) untuk panggung limbo dan grup besar, atau Studio 2 (Kota Malang) untuk studio foto dan self-studio.
-                  </dd>
+                  <dl className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 sm:gap-y-6">
+                    {highlightItems.map((item: { title?: string; description?: string }, idx: number) => (
+                      <div key={`hl-${idx}`} className="border-t border-[#E5D9D1] pt-2.5 sm:pt-3.5 space-y-1">
+                        <dt className="font-serif font-bold text-[14px] sm:text-base text-[#2A2A2A]">
+                          {item.title}
+                        </dt>
+                        <dd className="text-[12px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
+                          {item.description}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
-
-                <div className="border-t border-[#E5D9D1] pt-2.5 sm:pt-3.5 space-y-1">
-                  <dt className="font-serif font-bold text-[14px] sm:text-base text-[#2A2A2A]">
-                    Arahan Gaya atau Foto Mandiri
-                  </dt>
-                  <dd className="text-[12px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
-                    Fotografer membantu arahan pose pada paket studio, atau kendalikan sendiri shutter nirkabel di sesi SelfStudio.
-                  </dd>
-                </div>
-
-                <div className="border-t border-[#E5D9D1] pt-2.5 sm:pt-3.5 space-y-1">
-                  <dt className="font-serif font-bold text-[14px] sm:text-base text-[#2A2A2A]">
-                    Reschedule Bebas Biaya
-                  </dt>
-                  <dd className="text-[12px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
-                    Jadwal bisa digeser ke hari atau jam lain tanpa biaya tambahan selama slot pengganti masih tersedia.
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </MotionReveal>
+              </MotionReveal>
+            );
+          })()}
 
           {/* 5. Ulasan Klien di Google Maps */}
           <MotionReveal as="section" className="pt-5 sm:pt-8 border-t border-[#E5D9D1]">
@@ -3121,14 +3130,14 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                   Hamasa.Pict
                 </span>
                 <span className="text-xs font-sans text-[#A9BCA7] block">
-                  Studio Foto &amp; Self-Studio, Malang Raya
+                  {(studioConfig as any)?.landingEditorial?.footerTagline || 'Studio Foto & Self-Studio, Malang Raya'}
                 </span>
               </div>
             </div>
 
             <div className="text-center md:text-right font-sans text-xs text-[#F2E9E4]/85 space-y-1">
               <p className="font-semibold text-white">
-                Studio 1 Junrejo (Kota Batu) &amp; Studio 2 Dinoyo (Kota Malang)
+                {(studioConfig as any)?.landingEditorial?.footerLocationLine || 'Studio 1 Junrejo (Kota Batu) & Studio 2 Dinoyo (Kota Malang)'}
               </p>
               <p className="text-[#F2E9E4]/75">
                 Buka setiap hari pukul 08:00 - 21:00 WIB
@@ -3396,11 +3405,10 @@ export const BranchSelectorModal: React.FC<BranchSelectorModalProps> = ({
                 return (
                   <div
                     key={branch.id}
-                    className={`p-4 sm:p-5 rounded-xl border transition-colors text-left ${
-                      isSelected
+                    className={`p-4 sm:p-5 rounded-xl border transition-colors text-left ${isSelected
                         ? 'bg-white border-[#465B45] ring-1 ring-[#465B45]'
                         : 'bg-white hover:bg-[#FAF6F2] border-[#E5D9D1] hover:border-[#2A2A2A]'
-                    }`}
+                      }`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1 space-y-1.5">
@@ -3409,11 +3417,10 @@ export const BranchSelectorModal: React.FC<BranchSelectorModalProps> = ({
                             {cleanBranchName}
                           </h3>
                           <span
-                            className={`text-[11px] font-sans font-bold px-2.5 py-0.5 rounded-lg border ${
-                              isSelected
+                            className={`text-[11px] font-sans font-bold px-2.5 py-0.5 rounded-lg border ${isSelected
                                 ? 'bg-[#2A2A2A] text-white border-[#2A2A2A]'
                                 : 'bg-[#EDF3EC] text-[#465B45] border-[#C6D8C4]'
-                            }`}
+                              }`}
                           >
                             {branch.badge}
                           </span>
@@ -3453,11 +3460,10 @@ export const BranchSelectorModal: React.FC<BranchSelectorModalProps> = ({
                         type="button"
                         whileTap={{ scale: 0.96 }}
                         onClick={() => handleChoose(branch.id)}
-                        className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-sans font-bold shrink-0 transition-colors ${
-                          isSelected
+                        className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-sans font-bold shrink-0 transition-colors ${isSelected
                             ? 'bg-[#465B45] text-white'
                             : 'bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white'
-                        }`}
+                          }`}
                       >
                         {isSelected ? 'Aktif' : 'Pilih'}
                       </motion.button>

@@ -3149,6 +3149,121 @@
           </div>
         </div>
 
+        <!-- Fitur Manajemen Teks Hero, Keunggulan & Footer Halaman Depan -->
+        <div class="preset-box"
+          style="margin-bottom: 1.5rem; background: #FDFBF7; border: 1px solid #DFCFC5; border-radius: 16px; padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+          <div
+            style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+            <div style="flex: 1; min-width: 280px;">
+              <div
+                style="font-size: 0.95rem; font-weight: 800; color: #2A2A2A; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span>Teks Hero, Keunggulan &amp; Footer Halaman Depan</span>
+                <span id="landingHighlightsStatusBadge"
+                  style="font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #E9F0E8; color: #3D523B;">AKTIF</span>
+              </div>
+              <div style="font-size: 0.76rem; color: #57534E; margin-top: 0.25rem; line-height: 1.45;">
+                Ubah judul utama di bawah banner depan, deskripsi pembuka, label tombol, daftar poin keunggulan
+                ("Yang Anda Dapatkan di Setiap Sesi"), serta teks footer secara langsung tanpa ubah kode.
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-save-local" onclick="saveLandingEditorialConfig()">Simpan Teks
+                Halaman Depan</button>
+            </div>
+          </div>
+
+          <!-- A. Hero Editorial (Di Bawah Banner Utama) -->
+          <div style="border-top: 1px solid #E8DDD6; padding-top: 0.9rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #5C725A; text-transform: uppercase; letter-spacing: 0.06em;">
+              1. Teks Hero (Di Bawah Banner Utama)
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem;">
+              <div>
+                <label class="form-label" style="font-size: 0.74rem; margin-bottom: 0.25rem;">Judul Utama Hero (H1)</label>
+                <input type="text" id="landingHeroTitleInput" class="form-control"
+                  placeholder="Fotografer Mu" onchange="saveLandingEditorialConfig()">
+              </div>
+              <div>
+                <label class="form-label" style="font-size: 0.74rem; margin-bottom: 0.25rem;">Label Tombol Utama (Hitam)</label>
+                <input type="text" id="landingHeroPrimaryCtaInput" class="form-control"
+                  placeholder="Pilih Studio & Pricelist" onchange="saveLandingEditorialConfig()">
+              </div>
+              <div>
+                <label class="form-label" style="font-size: 0.74rem; margin-bottom: 0.25rem;">Label Tombol Kedua (Krem)</label>
+                <input type="text" id="landingHeroSecondaryCtaInput" class="form-control"
+                  placeholder="Tentang Hamasa.Pict" onchange="saveLandingEditorialConfig()">
+              </div>
+            </div>
+            <div>
+              <label class="form-label" style="font-size: 0.74rem; margin-bottom: 0.25rem;">Deskripsi / Sub-judul Hero</label>
+              <textarea id="landingHeroSubtitleInput" class="form-control" rows="2"
+                placeholder="Pilih paket wisuda, keluarga, pasangan, grup. Cek jadwal kosong langsung dan dapatkan seluruh file asli via Google Drive."
+                onchange="saveLandingEditorialConfig()"></textarea>
+            </div>
+          </div>
+
+          <!-- B. Bagian Keunggulan ("Yang Anda Dapatkan di Setiap Sesi") -->
+          <div style="border-top: 1px solid #E8DDD6; padding-top: 0.9rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem;">
+              <div style="font-size: 0.78rem; font-weight: 800; color: #5C725A; text-transform: uppercase; letter-spacing: 0.06em;">
+                2. Poin Keunggulan ("Yang Anda Dapatkan di Setiap Sesi")
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                <label class="toggle-label-wrap"
+                  style="background: #FFFFFF; padding: 0.3rem 0.65rem; border-radius: 8px; border: 1px solid #DFCFC5;">
+                  <div class="switch">
+                    <input type="checkbox" id="landingHighlightsActiveToggle" onchange="saveLandingEditorialConfig()">
+                    <span class="slider"></span>
+                  </div>
+                  <span class="toggle-text" id="landingHighlightsActiveLabel" style="font-weight: 700;">Tampilkan Bagian Ini</span>
+                </label>
+                <button type="button" class="btn btn-add" style="padding: 0.35rem 0.75rem; font-size: 0.76rem;"
+                  onclick="addLandingHighlightItem()">+ Tambah Poin</button>
+              </div>
+            </div>
+
+            <div id="landingHighlightsDetailWrap" style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem;">
+                <div>
+                  <label class="form-label" style="font-size: 0.74rem; margin-bottom: 0.25rem;">Judul Seksi Keunggulan</label>
+                  <input type="text" id="landingHighlightsTitleInput" class="form-control"
+                    placeholder="Yang Anda Dapatkan di Setiap Sesi" onchange="saveLandingEditorialConfig()">
+                </div>
+                <div>
+                  <label class="form-label" style="font-size: 0.74rem; margin-bottom: 0.25rem;">Sub-judul Seksi Keunggulan</label>
+                  <input type="text" id="landingHighlightsSubtitleInput" class="form-control"
+                    placeholder="Ketentuan pemotretan yang jelas sejak awal agar sesi foto berjalan santai tanpa biaya kejutan."
+                    onchange="saveLandingEditorialConfig()">
+                </div>
+              </div>
+
+              <div id="landingHighlightsListContainer"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem;">
+              </div>
+            </div>
+          </div>
+
+          <!-- C. Teks Footer Halaman Depan -->
+          <div style="border-top: 1px solid #E8DDD6; padding-top: 0.9rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #5C725A; text-transform: uppercase; letter-spacing: 0.06em;">
+              3. Teks Footer Halaman Depan
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem;">
+              <div>
+                <label class="form-label" style="font-size: 0.74rem; margin-bottom: 0.25rem;">Tagline di Bawah Nama Brand</label>
+                <input type="text" id="landingFooterTaglineInput" class="form-control"
+                  placeholder="Studio Foto & Self-Studio, Malang Raya" onchange="saveLandingEditorialConfig()">
+              </div>
+              <div>
+                <label class="form-label" style="font-size: 0.74rem; margin-bottom: 0.25rem;">Baris Info Lokasi / Wilayah Layanan</label>
+                <input type="text" id="landingFooterLocationInput" class="form-control"
+                  placeholder="Studio 1 Junrejo (Kota Batu) & Studio 2 Dinoyo (Kota Malang)"
+                  onchange="saveLandingEditorialConfig()">
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Fitur Manajemen Bagian 'Siap Berekspresi? Jelajahi Pricelist & Booking!' -->
         <div class="preset-box"
           style="margin-bottom: 1.5rem; background: #262626; color: #FFFFFF; border: 1px solid #3F3F46; border-radius: 16px; padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
@@ -11734,6 +11849,7 @@
 
       renderPromos();
       renderAnnouncementConfig();
+      renderLandingEditorialConfig();
       renderQuickServicesConfig();
       renderGoogleReviewSummary();
       renderClientReviews();
@@ -13901,6 +14017,10 @@
             event: document.getElementById('qsCardEvent') ? document.getElementById('qsCardEvent').checked : true,
             mua: document.getElementById('qsCardMua') ? document.getElementById('qsCardMua').checked : true
           };
+        }
+        // 5A. Teks Hero, Keunggulan & Footer Halaman Depan (landingEditorial)
+        if (typeof syncLandingEditorialDomToConfig === 'function') {
+          syncLandingEditorialDomToConfig();
         }
         // 5B. Pengaturan Rekening Bank, QRIS & Toggle Opsi Pembayaran
         if (typeof syncPaymentDomToConfigObj === 'function' && document.getElementById('paymentBcaAccountInput')) {
@@ -19554,6 +19674,221 @@
       renderQuickServicesConfig();
       saveConfigLocally();
       showToast(isEnabled ? '✅ Bagian "Siap Berekspresi?" berhasil diaktifkan di web!' : '⚪ Bagian "Siap Berekspresi?" dinonaktifkan dari web.', '🗂️');
+    }
+
+    // 1C. Pengaturan Teks Hero, Keunggulan & Footer Halaman Depan (landingEditorial)
+    const DEFAULT_LANDING_EDITORIAL = {
+      heroTitle: 'Fotografer Mu',
+      heroSubtitle: 'Pilih paket wisuda, keluarga, pasangan, grup. Cek jadwal kosong langsung dan dapatkan seluruh file asli via Google Drive.',
+      heroPrimaryCta: 'Pilih Studio & Pricelist',
+      heroSecondaryCta: 'Tentang Hamasa.Pict',
+      highlightsActive: true,
+      highlightsTitle: 'Yang Anda Dapatkan di Setiap Sesi',
+      highlightsSubtitle: 'Ketentuan pemotretan yang jelas sejak awal agar sesi foto berjalan santai tanpa biaya kejutan.',
+      highlights: [
+        {
+          title: 'Seluruh File Asli via Google Drive',
+          description: 'Semua foto hasil sesi dibagikan di hari yang sama (maksimal H+1 saat studio padat) tanpa biaya tambahan per file.'
+        },
+        {
+          title: 'Arahan Gaya atau Foto Mandiri',
+          description: 'Fotografer membantu arahan pose pada paket studio, atau kendalikan sendiri shutter nirkabel di sesi SelfStudio.'
+        },
+        {
+          title: 'Reschedule Bebas Biaya',
+          description: 'Jadwal bisa digeser ke hari atau jam lain tanpa biaya tambahan selama slot pengganti masih tersedia.'
+        }
+      ],
+      footerTagline: 'Studio Foto & Self-Studio, Malang Raya',
+      footerLocationLine: 'Studio 1 Junrejo (Kota Batu) & Studio 2 Dinoyo (Kota Malang)'
+    };
+
+    function getOrInitLandingEditorial() {
+      if (!appConfig) return JSON.parse(JSON.stringify(DEFAULT_LANDING_EDITORIAL));
+      if (!appConfig.landingEditorial || typeof appConfig.landingEditorial !== 'object') {
+        appConfig.landingEditorial = JSON.parse(JSON.stringify(DEFAULT_LANDING_EDITORIAL));
+      } else {
+        const le = appConfig.landingEditorial;
+        if (typeof le.heroTitle !== 'string') le.heroTitle = DEFAULT_LANDING_EDITORIAL.heroTitle;
+        if (typeof le.heroSubtitle !== 'string') le.heroSubtitle = DEFAULT_LANDING_EDITORIAL.heroSubtitle;
+        if (typeof le.heroPrimaryCta !== 'string') le.heroPrimaryCta = DEFAULT_LANDING_EDITORIAL.heroPrimaryCta;
+        if (typeof le.heroSecondaryCta !== 'string') le.heroSecondaryCta = DEFAULT_LANDING_EDITORIAL.heroSecondaryCta;
+        if (typeof le.highlightsActive !== 'boolean') le.highlightsActive = true;
+        if (typeof le.highlightsTitle !== 'string') le.highlightsTitle = DEFAULT_LANDING_EDITORIAL.highlightsTitle;
+        if (typeof le.highlightsSubtitle !== 'string') le.highlightsSubtitle = DEFAULT_LANDING_EDITORIAL.highlightsSubtitle;
+        if (!Array.isArray(le.highlights)) le.highlights = JSON.parse(JSON.stringify(DEFAULT_LANDING_EDITORIAL.highlights));
+        if (typeof le.footerTagline !== 'string') le.footerTagline = DEFAULT_LANDING_EDITORIAL.footerTagline;
+        if (typeof le.footerLocationLine !== 'string') le.footerLocationLine = DEFAULT_LANDING_EDITORIAL.footerLocationLine;
+      }
+      return appConfig.landingEditorial;
+    }
+
+    function renderLandingHighlightsList() {
+      const container = document.getElementById('landingHighlightsListContainer');
+      if (!container) return;
+      const le = getOrInitLandingEditorial();
+      const items = Array.isArray(le.highlights) ? le.highlights : [];
+
+      if (items.length === 0) {
+        container.innerHTML = `<div style="grid-column: 1 / -1; padding: 1rem; border-radius: 12px; border: 1px dashed #DFCFC5; background: #FFFFFF; text-align: center; font-size: 0.78rem; color: #78716C;">Belum ada poin keunggulan. Klik <strong>+ Tambah Poin</strong> untuk menambahkan.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map((item, idx) => `
+        <div style="background: #FFFFFF; border: 1px solid #E8DDD6; border-radius: 12px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+            <span style="font-size: 0.72rem; font-weight: 800; color: #5C725A; text-transform: uppercase; letter-spacing: 0.05em;">Poin #${idx + 1}</span>
+            <button type="button" onclick="removeLandingHighlightItem(${idx})"
+              style="background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; border-radius: 6px; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer;">Hapus</button>
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.7rem; font-weight: 700; color: #57534E; margin-bottom: 0.2rem;">Judul Poin</label>
+            <input type="text" class="form-control" data-hl-idx="${idx}" data-hl-field="title"
+              value="${escapeHtml(item.title || '')}"
+              placeholder="Contoh: Seluruh File Asli via Google Drive"
+              onchange="updateLandingHighlightField(${idx}, 'title', this.value)">
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.7rem; font-weight: 700; color: #57534E; margin-bottom: 0.2rem;">Deskripsi Poin</label>
+            <textarea class="form-control" rows="2" data-hl-idx="${idx}" data-hl-field="description"
+              placeholder="Jelaskan manfaat atau ketentuan poin ini..."
+              onchange="updateLandingHighlightField(${idx}, 'description', this.value)">${escapeHtml(item.description || '')}</textarea>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderLandingEditorialConfig() {
+      if (!appConfig) return;
+      const le = getOrInitLandingEditorial();
+      const isActive = le.highlightsActive !== false;
+
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val || '';
+      };
+
+      setVal('landingHeroTitleInput', le.heroTitle);
+      setVal('landingHeroSubtitleInput', le.heroSubtitle);
+      setVal('landingHeroPrimaryCtaInput', le.heroPrimaryCta);
+      setVal('landingHeroSecondaryCtaInput', le.heroSecondaryCta);
+      setVal('landingHighlightsTitleInput', le.highlightsTitle);
+      setVal('landingHighlightsSubtitleInput', le.highlightsSubtitle);
+      setVal('landingFooterTaglineInput', le.footerTagline);
+      setVal('landingFooterLocationInput', le.footerLocationLine);
+
+      const toggle = document.getElementById('landingHighlightsActiveToggle');
+      if (toggle) toggle.checked = isActive;
+
+      const badge = document.getElementById('landingHighlightsStatusBadge');
+      if (badge) {
+        badge.textContent = isActive ? 'AKTIF' : 'NONAKTIF';
+        badge.style.background = isActive ? '#E9F0E8' : '#FEE2E2';
+        badge.style.color = isActive ? '#3D523B' : '#991B1B';
+      }
+
+      const label = document.getElementById('landingHighlightsActiveLabel');
+      if (label) {
+        label.textContent = isActive ? 'Tampilkan Bagian Ini' : 'Sembunyikan Keunggulan';
+      }
+
+      const detailWrap = document.getElementById('landingHighlightsDetailWrap');
+      if (detailWrap) {
+        detailWrap.style.opacity = isActive ? '1' : '0.45';
+        detailWrap.style.pointerEvents = isActive ? 'auto' : 'none';
+      }
+
+      renderLandingHighlightsList();
+    }
+
+    function syncLandingEditorialDomToConfig() {
+      if (!appConfig) return;
+      const heroTitleEl = document.getElementById('landingHeroTitleInput');
+      if (!heroTitleEl) return;
+
+      const le = getOrInitLandingEditorial();
+      le.heroTitle = heroTitleEl.value.trim() || DEFAULT_LANDING_EDITORIAL.heroTitle;
+
+      const heroSubEl = document.getElementById('landingHeroSubtitleInput');
+      if (heroSubEl) le.heroSubtitle = heroSubEl.value.trim();
+
+      const primaryCtaEl = document.getElementById('landingHeroPrimaryCtaInput');
+      if (primaryCtaEl) le.heroPrimaryCta = primaryCtaEl.value.trim() || DEFAULT_LANDING_EDITORIAL.heroPrimaryCta;
+
+      const secondaryCtaEl = document.getElementById('landingHeroSecondaryCtaInput');
+      if (secondaryCtaEl) le.heroSecondaryCta = secondaryCtaEl.value.trim() || DEFAULT_LANDING_EDITORIAL.heroSecondaryCta;
+
+      const hlToggleEl = document.getElementById('landingHighlightsActiveToggle');
+      if (hlToggleEl) le.highlightsActive = hlToggleEl.checked;
+
+      const hlTitleEl = document.getElementById('landingHighlightsTitleInput');
+      if (hlTitleEl) le.highlightsTitle = hlTitleEl.value.trim() || DEFAULT_LANDING_EDITORIAL.highlightsTitle;
+
+      const hlSubEl = document.getElementById('landingHighlightsSubtitleInput');
+      if (hlSubEl) le.highlightsSubtitle = hlSubEl.value.trim();
+
+      const footerTagEl = document.getElementById('landingFooterTaglineInput');
+      if (footerTagEl) le.footerTagline = footerTagEl.value.trim();
+
+      const footerLocEl = document.getElementById('landingFooterLocationInput');
+      if (footerLocEl) le.footerLocationLine = footerLocEl.value.trim();
+
+      const hlContainer = document.getElementById('landingHighlightsListContainer');
+      if (hlContainer) {
+        const titleInputs = hlContainer.querySelectorAll('[data-hl-field="title"]');
+        const descInputs = hlContainer.querySelectorAll('[data-hl-field="description"]');
+        if (titleInputs.length > 0) {
+          const syncedItems = [];
+          titleInputs.forEach((tEl, i) => {
+            const title = (tEl.value || '').trim();
+            const description = (descInputs[i]?.value || '').trim();
+            if (title || description) {
+              syncedItems.push({ title, description });
+            }
+          });
+          le.highlights = syncedItems;
+        }
+      }
+    }
+
+    function addLandingHighlightItem() {
+      if (!appConfig) return;
+      syncLandingEditorialDomToConfig();
+      const le = getOrInitLandingEditorial();
+      le.highlights.push({
+        title: 'Keunggulan Baru',
+        description: 'Tuliskan deskripsi singkat mengenai layanan atau fasilitas unggulan Anda.'
+      });
+      renderLandingEditorialConfig();
+      saveConfigLocally();
+      showToast('Poin keunggulan baru ditambahkan!', '➕');
+    }
+
+    function removeLandingHighlightItem(idx) {
+      if (!appConfig) return;
+      syncLandingEditorialDomToConfig();
+      const le = getOrInitLandingEditorial();
+      if (idx < 0 || idx >= le.highlights.length) return;
+      le.highlights.splice(idx, 1);
+      renderLandingEditorialConfig();
+      saveConfigLocally();
+      showToast('Poin keunggulan dihapus.', '🗑️');
+    }
+
+    function updateLandingHighlightField(idx, field, value) {
+      if (!appConfig) return;
+      const le = getOrInitLandingEditorial();
+      if (!le.highlights[idx]) return;
+      le.highlights[idx][field] = (value || '').trim();
+      saveConfigLocally();
+    }
+
+    function saveLandingEditorialConfig() {
+      if (!appConfig) return;
+      syncLandingEditorialDomToConfig();
+      renderLandingEditorialConfig();
+      saveConfigLocally();
+      showToast('Teks Hero, Keunggulan & Footer halaman depan tersimpan!', '✅');
     }
 
         // ==========================================

@@ -17,6 +17,31 @@
       "mua": true
     }
   },
+  "landingEditorial": {
+    "heroTitle": "Fotografer Mu",
+    "heroSubtitle": "Pilih paket wisuda, keluarga, pasangan, grup. Cek jadwal kosong langsung dan dapatkan seluruh file asli via Google Drive.",
+    "heroPrimaryCta": "Pilih Studio & Pricelist",
+    "heroSecondaryCta": "Tentang Hamasa.Pict",
+    "highlightsActive": true,
+    "highlightsTitle": "Yang Anda Dapatkan di Setiap Sesi",
+    "highlightsSubtitle": "Ketentuan pemotretan yang jelas sejak awal agar sesi foto berjalan santai tanpa biaya kejutan.",
+    "highlights": [
+      {
+        "title": "Seluruh File Asli via Google Drive",
+        "description": "Semua foto hasil sesi dibagikan di hari yang sama (maksimal H+1 saat studio padat) tanpa biaya tambahan per file."
+      },
+      {
+        "title": "Arahan Gaya atau Foto Mandiri",
+        "description": "Fotografer membantu arahan pose pada paket studio, atau kendalikan sendiri shutter nirkabel di sesi SelfStudio."
+      },
+      {
+        "title": "Reschedule Bebas Biaya",
+        "description": "Jadwal bisa digeser ke hari atau jam lain tanpa biaya tambahan selama slot pengganti masih tersedia."
+      }
+    ],
+    "footerTagline": "Studio Foto & Self-Studio, Malang Raya",
+    "footerLocationLine": "Studio 1 Junrejo (Kota Batu) & Studio 2 Dinoyo (Kota Malang)"
+  },
   "branches": [
     {
       "id": "cabang-1",
