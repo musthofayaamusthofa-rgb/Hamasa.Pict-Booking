@@ -14,6 +14,7 @@ interface HeaderProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   selectedBranch?: StudioBranch;
+  isLanding?: boolean;
   onOpenBranchModal?: () => void;
   onOpenBooking?: () => void;
   onBackToLanding?: () => void;
@@ -24,6 +25,7 @@ export const Header: React.FC<HeaderProps> = ({
   activeTab,
   setActiveTab,
   selectedBranch = 'cabang-1',
+  isLanding = false,
   onOpenBranchModal,
   onOpenBooking,
   onBackToLanding,
@@ -102,7 +104,8 @@ export const Header: React.FC<HeaderProps> = ({
     }
   };
 
-  const isPricelistActive = activeTab === 'katalog' || activeTab === 'pricelist-sheets';
+  const isHomeActive = Boolean(isLanding);
+  const isPricelistActive = !isHomeActive && (activeTab === 'katalog' || activeTab === 'pricelist-sheets');
   const isStripActive = activeTab === 'strip-builder';
   const isRulesActive = activeTab === 'rules';
 
@@ -227,11 +230,20 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               whileTap={{ scale: 0.95 }}
               onClick={handleGoHome}
-              className="min-h-[36px] px-3.5 flex items-center gap-1.5 rounded-full text-xs font-sans font-semibold tracking-wider uppercase text-[#5E5850] hover:text-[#262422] hover:bg-[#FBF9F5] transition-colors"
+              className={`relative z-0 min-h-[36px] px-4 py-1.5 flex items-center gap-1.5 rounded-full text-xs font-sans font-bold tracking-wider uppercase transition-colors ${
+                isHomeActive ? 'text-[#FBF9F5]' : 'text-[#5E5850] hover:text-[#262422] hover:bg-[#FBF9F5]'
+              }`}
               title="Beranda"
               aria-label="Kembali ke beranda"
             >
-              <Home className="w-3.5 h-3.5 text-[#8A7B6A] stroke-[1.8]" aria-hidden="true" />
+              {isHomeActive && (
+                <motion.span
+                  layoutId="header-active-nav"
+                  transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.34 }}
+                  className="absolute inset-0 rounded-full bg-[#262422] -z-10 shadow-xs"
+                />
+              )}
+              <Home className={`w-3.5 h-3.5 stroke-[1.8] ${isHomeActive ? 'text-[#DFD2C0]' : 'text-[#8A7B6A]'}`} aria-hidden="true" />
               <span>Beranda</span>
             </motion.button>
 

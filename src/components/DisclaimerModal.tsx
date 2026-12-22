@@ -71,48 +71,37 @@ export const DisclaimerModal: React.FC<DisclaimerModalProps> = ({
     : [
       {
         id: 'sec-operasional',
-        title: '1. Ketentuan Umum Operasional',
+        title: '1. Ketentuan Umum Pemesanan',
         items: [
-          'Jam operasional buka setiap hari 08:00 - 21:00 WIB. Request di luar jam operasional dikenakan biaya tambahan Rp 35.000 (kecuali wisuda outdoor tanpa biaya tambahan).',
-          'Keterlambatan dikenakan biaya tambahan Rp 25.000, dan sesi yang melewati 21.00 WIB dikenakan biaya overtime sebesar Rp 35.000.',
-          'Tautan seluruh file asli via Google Drive dikirim di hari yang sama, dan maksimal H+1 saat studio sedang padat.'
+          'Jam operasional layanan setiap hari pukul 08:00 - 21:00 WIB. Sesi outdoor pagi (wisuda/sunrise) dapat dijadwalkan mulai pukul 05:00 WIB sesuai kesepakatan.',
+          'Tautan seluruh file asli (softfile) via Google Drive dikirim di hari yang sama, dan maksimal H+1 saat jadwal padat.'
         ]
       },
       {
         id: 'sec-file-edit',
-        title: '2. File Edit dan Pengambilan Cetak Foto',
+        title: '2. File Edit dan Pengiriman Cetak',
         items: [
-          'Proses edit maksimal 7 hari dan cetak 5 hari (kecuali pass foto selesai kilat) dihitung sejak Anda selesai memilih nomor foto di Google Drive.',
-          'Hasil cetakan foto diambil di Hamasa.Pict. Pengiriman via kurir instan (Grab, Gojek, atau Gosend) diperbolehkan dengan pemesanan mandiri oleh klien.',
-          'Batas waktu pengambilan cetakan foto maksimal 1 bulan. Di atas 1 bulan, kerusakan atau kehilangan cetakan berada di luar tanggung jawab studio.',
-          'Pilihan foto untuk edit dan cetak maksimal 1 bulan sejak tanggal sesi foto.',
-          'Retouch foto mencakup pembersihan background, pencahayaan, dan penyesuaian warna dasar studio.'
+          'Proses edit foto membutuhkan waktu maksimal 7 hari kerja dihitung sejak klien mengirimkan daftar pilihan foto.',
+          'Pesanan cetak foto/bingkai dapat dikirim via kurir instan (Grab/Gojek/ekspedisi) dengan biaya pengiriman ditanggung klien.',
+          'Batas waktu pemilihan foto untuk edit maksimal 1 bulan sejak tanggal sesi pemotretan.'
         ]
       },
       {
         id: 'sec-reschedule',
-        title: '3. Keterlambatan dan Reschedule Jadwal',
+        title: '3. Keterlambatan, Cuaca & Reschedule',
         items: [
-          'Jika kondisi studio tidak padat, keterlambatan dapat disesuaikan tanpa pengurangan durasi atau digeser ke slot kosong berikutnya.',
-          'Saat kondisi studio penuh, toleransi keterlambatan adalah 5 menit dari jam booking, lalu slot dialihkan ke klien berikutnya yang sudah siap.',
-          'Reschedule ke hari lain bebas biaya selama tanggal dan jam pengganti masih tersedia.'
+          'Keterlambatan klien akan mengurangi durasi sesi apabila fotografer memiliki jadwal klien berikutnya.',
+          'Reschedule ke tanggal lain bebas biaya selama dikonfirmasi maksimal H-2 dan jadwal pengganti masih tersedia.',
+          'Untuk sesi outdoor, penyesuaian lokasi/jam karena kendala cuaca hujan dapat didiskusikan langsung bersama fotografer.'
         ]
       },
       {
         id: 'sec-pembayaran',
-        title: '4. Reservasi dan Ketentuan Pembayaran',
+        title: '4. Reservasi dan Pembayaran',
         items: [
-          'Booking jadwal sah setelah pembayaran DP minimal 50% dari total biaya.',
-          'Pelunasan dapat diselesaikan sebelum atau setelah sesi foto di studio melalui tunai atau QRIS.',
-          'Pembatalan sepihak oleh klien menyebabkan DP tidak dapat dikembalikan (non-refundable).',
-          'Klien diperbolehkan upgrade paket, namun tidak dapat melakukan downgrade paket.'
-        ]
-      },
-      {
-        id: 'sec-properti',
-        title: '5. Background dan Properti Studio',
-        items: [
-          'Properti studio bersifat fleksibel sesuai ketersediaan dan dapat diminta selama jadwal studio tidak sedang padat.'
+          'Jadwal sesi terkunci sah setelah pembayaran DP minimal 50% melalui transfer rekening resmi yang tertera pada formulir booking.',
+          'Pelunasan sisa pembayaran diselesaikan paling lambat sebelum atau sesudah sesi pemotretan berlangsung.',
+          'Pembatalan sepihak oleh klien menyebabkan DP tidak dapat dikembalikan (non-refundable). Upgrade paket diperbolehkan, namun downgrade paket tidak berlaku.'
         ]
       }
     ];
@@ -140,7 +129,7 @@ export const DisclaimerModal: React.FC<DisclaimerModalProps> = ({
         <div className="p-4 sm:p-5 border-b border-[#E5D9D1] bg-[#FDFBF7] flex items-start justify-between gap-3 text-left">
           <div className="space-y-1.5 min-w-0">
             <h2 id="disclaimer-modal-title" className="font-serif text-lg sm:text-xl font-bold text-[#2A2A2A] leading-tight">
-              {disclaimerData?.title || 'Ketentuan & Aturan Studio'}
+              {disclaimerData?.title || 'Ketentuan & Tata Tertib Layanan'}
             </h2>
             {selectedPackageName && (
               <div>
@@ -157,7 +146,7 @@ export const DisclaimerModal: React.FC<DisclaimerModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup ketentuan studio"
+            aria-label="Tutup ketentuan layanan"
             className="w-11 h-11 rounded-xl bg-white hover:bg-[#F2E9E4] text-[#3A3A3A] border border-[#E5D9D1] flex items-center justify-center transition-colors shrink-0 motion-press"
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -208,7 +197,7 @@ export const DisclaimerModal: React.FC<DisclaimerModalProps> = ({
                 <>
                   <CheckCircle2 className="w-4 h-4 text-[#465B45] shrink-0" aria-hidden="true" />
                   <span className="text-xs font-sans font-bold">
-                    Seluruh ketentuan studio telah dibaca.
+                    Seluruh ketentuan layanan telah dibaca.
                   </span>
                 </>
               ) : (

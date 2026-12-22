@@ -363,38 +363,38 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
 
           {/* Bottom Row: Frosted Alabaster Ivory Dock + Carousel Controls */}
           <div className="hero-stagger flex flex-col md:flex-row md:items-end justify-between gap-4 pt-2">
-            {/* Floating Alabaster-Ivory Trust & Open-Today Bar */}
-            <div className="glass-bronze rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 inline-flex flex-wrap sm:flex-nowrap items-center divide-x divide-[#DDD4C7] max-w-full text-[#262422]">
-              <div className="pr-4 sm:pr-5 flex items-center gap-2.5">
+            {/* Floating High-Contrast Alabaster-Ivory Trust & Open-Today Bar */}
+            <div className="bg-[#FBF9F5]/95 backdrop-blur-md border border-[#DDD4C7] shadow-[0_12px_32px_-14px_rgba(24,21,18,0.45)] rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3.5 grid grid-cols-2 sm:inline-flex sm:items-center max-w-full text-[#262422]">
+              <div className="pr-3 sm:pr-5 flex items-center gap-2.5">
                 <span
-                  className={`w-2 h-2 rounded-full shrink-0 ${isOpen ? 'bg-[#5C725A]' : 'bg-rose-500'}`}
+                  className={`w-2 h-2 rounded-full shrink-0 ${isOpen ? 'bg-[#465B45]' : 'bg-rose-600'}`}
                   aria-hidden="true"
                 />
                 <div className="text-left">
-                  <div className="font-serif font-bold text-xs sm:text-sm text-[#262422] leading-tight">
+                  <div className="font-serif font-bold text-xs sm:text-sm text-[#1C1A18] leading-tight">
                     {isOpen ? 'Buka Hari Ini' : 'Buka Besok'}
                   </div>
-                  <div className="text-[10.5px] font-sans text-[#7D7164]">08:00 - 21:00 WIB</div>
+                  <div className="text-[11px] font-sans font-semibold text-[#4A433B]">08:00 - 21:00 WIB</div>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={onNavigateToLocation || onViewPlans}
-                className="px-4 sm:px-5 flex items-center gap-2 text-left hover:text-[#8A7B6A] transition-colors"
+                className="pl-3 sm:px-5 border-l border-[#D6CBBC] flex items-center gap-2 text-left hover:text-[#465B45] transition-colors"
               >
-                <MapPin className="w-4 h-4 text-[#8A7B6A] shrink-0" aria-hidden="true" />
+                <MapPin className="w-4 h-4 text-[#5C4E3F] shrink-0" aria-hidden="true" />
                 <div>
-                  <div className="font-serif font-bold text-xs sm:text-sm text-[#262422] leading-tight">Hamasa.Pict</div>
-                  <div className="text-[10.5px] font-sans text-[#7D7164]">Info &amp; Ketentuan</div>
+                  <div className="font-serif font-bold text-xs sm:text-sm text-[#1C1A18] leading-tight">Hamasa.Pict</div>
+                  <div className="text-[11px] font-sans font-semibold text-[#4A433B]">Info &amp; Ketentuan</div>
                 </div>
               </button>
 
-              <div className="pl-4 sm:pl-5 hidden sm:flex items-center gap-2 text-left">
-                <CheckCircle2 className="w-4 h-4 text-[#5C725A] shrink-0" aria-hidden="true" />
+              <div className="pl-5 hidden sm:flex items-center gap-2 border-l border-[#D6CBBC] text-left">
+                <CheckCircle2 className="w-4 h-4 text-[#465B45] shrink-0" aria-hidden="true" />
                 <div>
-                  <div className="font-serif font-bold text-xs sm:text-sm text-[#262422] leading-tight">All File Asli</div>
-                  <div className="text-[10.5px] font-sans text-[#7D7164]">Via Google Drive</div>
+                  <div className="font-serif font-bold text-xs sm:text-sm text-[#1C1A18] leading-tight">All File Asli</div>
+                  <div className="text-[11px] font-sans font-semibold text-[#4A433B]">Via Google Drive</div>
                 </div>
               </div>
             </div>
@@ -1121,10 +1121,25 @@ export const StudioTourAndEducationShowcase: React.FC<{
   const showcaseSlides = useMemo(() => {
     const customShowcase = ((studioConfig as any)?.showcaseImages as any[]);
     if (Array.isArray(customShowcase) && customShowcase.length > 0) {
-      // Hanya sertakan yang benar-benar merupakan hasil foto (bukan background panggung kosong tanpa subjek)
+      // Hanya sertakan hasil foto fotografi aktif (kecualikan background kosong & item studio fisik lama)
       const active = customShowcase.filter(s => {
-        if (s.active === false) return false;
+        if (!s || s.active === false) return false;
         if (s.bgId) return false;
+        const pid = String(s.packageId || s.id || '').toLowerCase();
+        const meta = `${s.title || ''} ${s.tag || ''} ${s.badge || ''} ${s.caption || ''}`.toLowerCase();
+        if (
+          pid.includes('self') ||
+          pid.includes('grad-indoor') ||
+          pid.includes('sewa-studio') ||
+          pid.includes('passfoto') ||
+          meta.includes('selfstudio') ||
+          meta.includes('graduation indoor') ||
+          meta.includes('studio 2') ||
+          meta.includes('colour spotlight') ||
+          meta.includes('normal narsis')
+        ) {
+          return false;
+        }
         if (selectedBranch && s.branchId && s.branchId !== 'all') {
           return s.branchId === selectedBranch;
         }
@@ -1855,13 +1870,15 @@ export const PromoSpecialSection: React.FC<{
       <div className="relative z-20 flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 sm:mb-10">
         <div className="space-y-1.5 text-left">
           <span className="text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#8A7B6A] block">
-            Kurasi Promo &amp; Cerita Studio
+            Kurasi Promo &amp; Tim Fotografi
           </span>
           <h2 className="font-serif font-bold text-2xl sm:text-3xl lg:text-[34px] text-[#262422] leading-tight">
             {(studioConfig as any)?.promoSection?.title || 'Promo & Informasi Terbaru'}
           </h2>
           <p className="text-xs sm:text-sm text-[#5E5850] font-sans max-w-xl">
-            {(studioConfig as any)?.promoSection?.subtitle || 'Pilih kartu di samping untuk menggeser, atau klik kartu utama untuk membuka detail lengkap.'}
+            {total > 1
+              ? ((studioConfig as any)?.promoSection?.subtitle || 'Pilih kartu di samping untuk menggeser, atau klik kartu utama untuk membuka detail lengkap.')
+              : 'Klik kartu di bawah untuk membuka detail profil, struktur tim, dan galeri karya Hamasa.Pict.'}
           </p>
         </div>
 
@@ -2086,7 +2103,10 @@ export const PromoDetailModal: React.FC<{
     rawPromoBranch === 'cabang-1' ? 'cabang-1' : (rawPromoBranch === 'cabang-2' ? 'cabang-2' : undefined);
   const effectivePromoBranch: StudioBranch = exclusivePromoBranch || selectedBranch;
   const whatsappPhone = effectivePromoBranch === 'cabang-2' ? '6289524627688' : '6289524627688';
-  const whatsappUrl = `https://wa.me/${whatsappPhone}?text=Halo%20Admin%20Hamasa.Pict,%20saya%20tertarik%20dengan%20promo:%20${encodeURIComponent(promo.title)}%20(Kode%20Promo:%20${promo.code}).%20Bagaimana%20cara%20klaimnya?`;
+  const isTeamCard = promo.kind === 'tim' || promo.id === 'team-hamasa' || promo.id === 'team-alviero';
+  const whatsappUrl = isTeamCard
+    ? `https://wa.me/${whatsappPhone}?text=Halo%20Admin%20Hamasa.Pict,%20saya%20ingin%20konsultasi%20jadwal%20dan%20konsep%20sesi%20foto%20bersama%20tim%20Hamasa.Pict.`
+    : `https://wa.me/${whatsappPhone}?text=Halo%20Admin%20Hamasa.Pict,%20saya%20tertarik%20dengan%20promo:%20${encodeURIComponent(promo.title)}%20(Kode%20Promo:%20${promo.code}).%20Bagaimana%20cara%20klaimnya?`;
 
   return (
     <div
@@ -2536,7 +2556,7 @@ export const PromoDetailModal: React.FC<{
                     <div className="rounded-xl border border-[#A9BCA7]/40 bg-[#EBF2EA]/60 p-3 sm:p-3.5 flex items-start gap-2.5 text-left mt-2">
                       <Sparkles className="w-4 h-4 text-[#5C725A] shrink-0 mt-0.5" />
                       <p className="text-[11px] sm:text-xs font-sans text-stone-700 leading-relaxed">
-                        <strong>Standar Pelayanan:</strong> Seluruh personil Hamasa.Pict telah terlatih secara profesional untuk mengarahkan gaya pose terbaik, mengatur tata lampu studio yang proporsional, dan memastikan setiap sesi foto berjalan hangat dan menyenangkan.
+                        <strong>Standar Pelayanan:</strong> Seluruh personil Hamasa.Pict telah terlatih secara profesional untuk mengarahkan gaya pose terbaik, mengatur pencahayaan secara proporsional di berbagai lokasi, dan memastikan setiap sesi foto berjalan hangat dan menyenangkan.
                       </p>
                     </div>
                   </div>
@@ -3062,7 +3082,22 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
   const instagramStripPhotos = useMemo(() => {
     const customShowcase = ((studioConfig as any)?.showcaseImages as any[]);
     const list = Array.isArray(customShowcase) && customShowcase.length > 0
-      ? customShowcase.filter((s) => s && s.active !== false && !s.bgId)
+      ? customShowcase.filter((s) => {
+          if (!s || s.active === false || s.bgId) return false;
+          const pid = String(s.packageId || s.id || '').toLowerCase();
+          const meta = `${s.title || ''} ${s.tag || ''} ${s.badge || ''} ${s.caption || ''}`.toLowerCase();
+          return !(
+            pid.includes('self') ||
+            pid.includes('grad-indoor') ||
+            pid.includes('sewa-studio') ||
+            pid.includes('passfoto') ||
+            meta.includes('selfstudio') ||
+            meta.includes('graduation indoor') ||
+            meta.includes('studio 2') ||
+            meta.includes('colour spotlight') ||
+            meta.includes('normal narsis')
+          );
+        })
       : STUDIO_PHOTO_RESULTS_SHOWCASE;
     return list.slice(0, 8);
   }, [studioConfig]);

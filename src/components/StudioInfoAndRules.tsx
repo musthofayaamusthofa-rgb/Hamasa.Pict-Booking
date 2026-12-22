@@ -94,7 +94,7 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
   });
 
   return (
-    <section className="py-4 sm:py-10 px-3.5 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-6 sm:space-y-12 text-left">
+    <section className="py-4 pb-24 sm:py-10 sm:pb-12 px-3.5 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-6 sm:space-y-12 text-left">
       {/* 1. Editorial Header (Asymmetric Left-Aligned, No Eyebrow Pill) */}
       <MotionReveal className="border-b border-[#E5D9D1] pb-4 sm:pb-6 space-y-2 max-w-3xl">
         <h1 className="text-[20px] sm:text-3xl md:text-4xl font-serif font-bold text-[#2A2A2A] leading-snug">
@@ -105,10 +105,10 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
         </p>
       </MotionReveal>
 
-      {/* 2. Kartu Lokasi Studio */}
+      {/* 2. Kartu Info Layanan */}
       <div className={`grid grid-cols-1 ${studios.length > 1 ? 'lg:grid-cols-2' : 'max-w-3xl'} gap-4 sm:gap-6 items-stretch`}>
         {studios.map((studio, index) => {
-          const isSelected = selectedBranch === studio.id;
+          const isSelected = studios.length > 1 && selectedBranch === studio.id;
           const isCopied = copiedBranch === studio.id;
 
           return (
@@ -135,7 +135,7 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
                   <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-[#465B45] shrink-0 mt-1" aria-hidden="true" />
                 </div>
 
-                {/* Jam Operasional & Alamat (Grouped with clean spacing instead of nested bordered boxes) */}
+                {/* Jam Operasional & Area Layanan */}
                 <dl className="space-y-2.5 text-[12px] sm:text-sm font-sans">
                   <div className="flex items-start gap-2.5 text-[#3A3A3A]">
                     <Clock className="w-4 h-4 text-[#465B45] shrink-0 mt-0.5" aria-hidden="true" />
@@ -147,7 +147,7 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
                   <div className="flex items-start gap-2.5 text-[#3A3A3A]">
                     <MapPin className="w-4 h-4 text-[#465B45] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <dt className="font-bold text-[#2A2A2A] text-[11.5px] sm:text-xs">Alamat lengkap</dt>
+                      <dt className="font-bold text-[#2A2A2A] text-[11.5px] sm:text-xs">Area layanan</dt>
                       <dd className="text-[#3A3A3A] leading-relaxed">{studio.address}</dd>
                     </div>
                   </div>
@@ -210,12 +210,12 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
                     {isCopied ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
-                        <span className="text-[#465B45]">Alamat tersalin</span>
+                        <span className="text-[#465B45]">Info tersalin</span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5 text-[#57534E]" aria-hidden="true" />
-                        <span>Salin alamat</span>
+                        <span>Salin area layanan</span>
                       </>
                     )}
                   </button>
@@ -229,13 +229,13 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
                       rel="noopener noreferrer"
                       className="min-h-[44px] py-2 px-3 bg-white hover:bg-[#F2E9E4] text-[#2A2A2A] font-sans font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5 border border-[#E5D9D1]"
                     >
-                      <span>Ulasan Google Maps</span>
+                      <span>Ulasan Klien</span>
                       <ExternalLink className="w-3.5 h-3.5 text-[#465B45]" aria-hidden="true" />
                     </a>
                   )}
 
                   <a
-                    href={`https://wa.me/${studio.whatsappNumber}?text=Halo%20Admin%20${encodeURIComponent(studio.name)},%20saya%20ingin%20bertanya%20mengenai%20lokasi%20dan%20rute%20menuju%20studio`}
+                    href={`https://wa.me/${studio.whatsappNumber}?text=Halo%20Admin%20${encodeURIComponent(studio.name)},%20saya%20ingin%20konsultasi%20jadwal%20dan%20paket%20sesi%20foto`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="min-h-[44px] py-2 px-3 bg-[#EDF3EC] hover:bg-[#DFEBDD] text-[#2F422E] font-sans font-bold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5 border border-[#C6D8C4]"

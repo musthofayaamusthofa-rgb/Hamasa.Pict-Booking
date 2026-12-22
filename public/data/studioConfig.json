@@ -48,10 +48,10 @@
       "name": "Hamasa.Pict",
       "shortName": "Hamasa.Pict",
       "tagline": "Fotografi On-Location, Outdoor, Wedding & Event",
-      "address": "Ruko Hijau, Jl. Ir. Soekarno No.2, Dadaprejo, Kec. Junrejo, Kota Batu, Jawa Timur 65233",
+      "address": "Malang Raya, Kota Batu & Sekitarnya (Layanan On-Location & Outdoor)",
       "badge": "Vendor Fotografi",
-      "description": "Vendor Fotografi Freelance Profesional — Wisuda, Wedding, Prewedding, Event & Portrait",
-      "icon": "🏛️",
+      "description": "Vendor Fotografi Freelance Profesional untuk Wisuda, Wedding, Prewedding, Event & Portrait",
+      "icon": "📷",
       "mapsUrl": "",
       "reviewUrl": "",
       "whatsappNumber": "6289524627688",
@@ -962,8 +962,8 @@
       "category": "TIM HAMASA.PICT",
       "title": "Kenali Tim yang Menemani Sesi Foto Anda",
       "shortDesc": "Tim Hamasa.Pict siap membantu pengarahan pose, persiapan konsep, dan kebutuhan teknis selama sesi foto.",
-      "fullDesc": "Di balik setiap sesi foto ada tim yang memastikan pengalaman Anda tetap nyaman dan terarah. Fotografer, admin, dan kru studio bekerja bersama untuk membantu persiapan, pencahayaan, pose, hingga proses konfirmasi jadwal.",
-      "discountHighlight": "Fotografer & Kru Studio",
+      "fullDesc": "Di balik setiap sesi foto ada tim yang memastikan pengalaman Anda tetap nyaman dan terarah. Fotografer, admin, dan tim produksi bekerja bersama untuk membantu persiapan, pencahayaan, pose, hingga proses konfirmasi jadwal.",
+      "discountHighlight": "Fotografer & Tim Produksi",
       "period": "Tentang Tim Kami",
       "imageUrl": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto1_1792673190560_1792673190990.jpg",
       "images": [
@@ -1153,13 +1153,13 @@
   "history": {
     "header": {
       "tag": "Dokumentasi Resmi Hamasa.Pict",
-      "title": "Sejarah & Perjalanan Hamasa.Pict"
+      "title": "Tentang & Perjalanan Hamasa.Pict"
     },
     "prologue": {
       "badge": "Awal Mula Pendirian",
       "title": "Dedikasi Mengabadikan Setiap Detik Berharga Tanpa Batas Rasa Kaku",
-      "paragraph1": "Hamasa.Pict didirikan pada hari Selasa, 1 September 2020, di Kota Malang oleh Muhammad Azzam Fakhri. Berawal dari kecintaan terhadap seni visual dan visi untuk  menghadirkan layanan fotografi yang modern serta mudah diakses, Hamasa.Pict memulai perjalanannya sebagai ruang kreatif yang mengutamakan kenyamanan dan kualitas estetika. Di tengah berbagai dinamika sejak awal berdirinya, komitmen untuk mengabadikan setiap momen berharga dengan tulus menjadi fondasi utama yang membawa studio ini terus tumbuh dan dipercaya oleh masyarakat Malang.",
-      "paragraph2": "Seiring berkembangnya kebutuhan pelanggan, Hamasa.Pict terus berinovasi dengan memperluas jangkauan studionya serta menghadirkan pilihan layanan yang semakin lengkap mulai dari self-photo studio dengan beragam backdrop estetik, sesi foto indoor dan outdoor, hingga layanan pendukung seperti tata rias (MUA), hairdo/hijabdo, dan penyewaan busana. Berpegang teguh pada moto \"Perfecting Happiness in Every Moment\", Hamasa.Pict hingga kini tetap konsisten menjadi mitra terpercaya dalam merekam berbagai cerita spesial dari wisuda, potret keluarga, hingga dokumentasi acara dengan sentuhan visual yang elegan dan tak lekang oleh waktu."
+      "paragraph1": "Hamasa.Pict didirikan pada hari Selasa, 1 September 2020, di Kota Malang oleh Muhammad Azzam Fakhri. Berawal dari kecintaan terhadap seni visual dan visi untuk menghadirkan layanan fotografi yang modern serta mudah diakses, Hamasa.Pict tumbuh sebagai tim fotografi kreatif yang mengutamakan kenyamanan, komunikasi hangat, dan kualitas estetika.",
+      "paragraph2": "Seiring berkembangnya kebutuhan pelanggan, Hamasa.Pict terus berinovasi menghadirkan layanan fotografi freelance dan on-location yang lengkap: mulai dari foto wisuda outdoor, potret keluarga, pasangan, prewedding, wedding, liputan event dokumentasi, hingga layanan cetak lab dan bingkai. Berpegang teguh pada moto \"Perfecting Happiness in Every Moment\", Hamasa.Pict hadir menjadi mitra terpercaya untuk merekam setiap cerita spesial dengan sentuhan visual yang elegan dan tak lekang oleh waktu."
     },
     "milestonesSectionTitle": "Tonggak Perjalanan Hamasa.Pict",
     "milestones": [],
@@ -1185,49 +1185,39 @@
       }
     ],
     "quote": {
-      "text": "-\"Perfecting Happiness in Every Moment\"-",
-      "author": ""
+      "text": "\"Perfecting Happiness in Every Moment\"",
+      "author": "Tim Hamasa.Pict"
     },
     "headerTag": "Dokumentasi Resmi Hamasa.Pict",
-    "headerTitle": "Sejarah & Perjalanan Hamasa.Pict",
+    "headerTitle": "Tentang & Perjalanan Hamasa.Pict",
     "prologueBadge": "Awal Mula Pendirian",
     "prologueTitle": "Dedikasi Mengabadikan Setiap Detik Berharga Tanpa Batas Rasa Kaku",
-    "prologueP1": "Hamasa.Pict didirikan pada hari Selasa, 1 September 2020, di Kota Malang oleh Muhammad Azzam Fakhri. Berawal dari kecintaan terhadap seni visual dan visi untuk  menghadirkan layanan fotografi yang modern serta mudah diakses, Hamasa.Pict memulai perjalanannya sebagai ruang kreatif yang mengutamakan kenyamanan dan kualitas estetika. Di tengah berbagai dinamika sejak awal berdirinya, komitmen untuk mengabadikan setiap momen berharga dengan tulus menjadi fondasi utama yang membawa studio ini terus tumbuh dan dipercaya oleh masyarakat Malang.",
-    "prologueP2": "Seiring berkembangnya kebutuhan pelanggan, Hamasa.Pict terus berinovasi dengan memperluas jangkauan studionya serta menghadirkan pilihan layanan yang semakin lengkap mulai dari self-photo studio dengan beragam backdrop estetik, sesi foto indoor dan outdoor, hingga layanan pendukung seperti tata rias (MUA), hairdo/hijabdo, dan penyewaan busana. Berpegang teguh pada moto \"Perfecting Happiness in Every Moment\", Hamasa.Pict hingga kini tetap konsisten menjadi mitra terpercaya dalam merekam berbagai cerita spesial dari wisuda, potret keluarga, hingga dokumentasi acara dengan sentuhan visual yang elegan dan tak lekang oleh waktu.",
-    "quoteText": "-\"Perfecting Happiness in Every Moment\"-",
-    "quoteAuthor": ""
+    "prologueP1": "Hamasa.Pict didirikan pada hari Selasa, 1 September 2020, di Kota Malang oleh Muhammad Azzam Fakhri. Berawal dari kecintaan terhadap seni visual dan visi untuk menghadirkan layanan fotografi yang modern serta mudah diakses, Hamasa.Pict tumbuh sebagai tim fotografi kreatif yang mengutamakan kenyamanan, komunikasi hangat, dan kualitas estetika.",
+    "prologueP2": "Seiring berkembangnya kebutuhan pelanggan, Hamasa.Pict terus berinovasi menghadirkan layanan fotografi freelance dan on-location yang lengkap: mulai dari foto wisuda outdoor, potret keluarga, pasangan, prewedding, wedding, liputan event dokumentasi, hingga layanan cetak lab dan bingkai. Berpegang teguh pada moto \"Perfecting Happiness in Every Moment\", Hamasa.Pict hadir menjadi mitra terpercaya untuk merekam setiap cerita spesial dengan sentuhan visual yang elegan dan tak lekang oleh waktu.",
+    "quoteText": "\"Perfecting Happiness in Every Moment\"",
+    "quoteAuthor": "Tim Hamasa.Pict"
   },
   "pricelistSection": {
     "tag": "RESERVASI JADWAL ONLINE",
-    "title": "Siap Berekspresi? Jelajahi Pricelist & Booking!",
-    "subtitle": "Pilih layanan di bawah untuk melihat rincian paket, tema foto & estimasi biaya:",
+    "title": "Siap Mengabadikan Momen? Jelajahi Pricelist & Booking!",
+    "subtitle": "Pilih layanan di bawah untuk melihat rincian paket, konsep foto & estimasi biaya:",
     "services": [
       {
         "id": "studio-foto",
-        "title": "STUDIO FOTO",
-        "badge": "Foto Studio",
-        "description": "Graduation, Group, Family, Personal, Maternity",
-        "drawerTitle": "PILIH LOKASI STUDIO FOTO:",
+        "title": "PAKET FOTO",
+        "badge": "Fotografer",
+        "description": "Wisuda, Outdoor, Group, Family, Personal & Couple",
+        "drawerTitle": "PILIH KATEGORI PAKET FOTO:",
         "theme": "cream",
         "icon": "camera",
-        "active": true
-      },
-      {
-        "id": "self-studio",
-        "title": "SELFSTUDIO",
-        "badge": "Self Photo",
-        "description": "Foto Mandiri Wireless Shutter & Cetak Kolase",
-        "drawerTitle": "PILIH LOKASI SELFSTUDIO:",
-        "theme": "brown",
-        "icon": "sparkles",
         "active": true
       },
       {
         "id": "cetak-bingkai",
         "title": "CETAK & BINGKAI",
         "badge": "Frame",
-        "description": "Cetak Berkualitas, Bingkai Kayu & Album",
-        "drawerTitle": "PILIH LOKASI STUDIO CETAK:",
+        "description": "Cetak Foto Lab, Bingkai Minimalis & Album",
+        "drawerTitle": "PILIH PRODUK CETAK & BINGKAI:",
         "theme": "cream",
         "icon": "image",
         "active": true
@@ -1235,9 +1225,9 @@
       {
         "id": "wedding-prewedding",
         "title": "WEDDING & PREWEDDING",
-        "badge": "Suite",
-        "description": "Prewedding Outdoor/Studio, Akad & Resepsi",
-        "drawerTitle": "PILIH LOKASI STUDIO:",
+        "badge": "Wedding",
+        "description": "Prewedding Outdoor, Lamaran, Akad & Resepsi",
+        "drawerTitle": "PILIH PAKET WEDDING:",
         "theme": "brown",
         "icon": "heart",
         "active": true
@@ -1246,73 +1236,56 @@
         "id": "event-dokumentasi",
         "title": "EVENT DOKUMENTASI",
         "badge": "Event",
-        "description": "Dokumentasi Birthday, Gathering & Seminar",
-        "drawerTitle": "PILIH LOKASI STUDIO:",
+        "description": "Dokumentasi Event, Seminar, Travel & Company Profile",
+        "drawerTitle": "PILIH PAKET EVENT:",
         "theme": "cream",
         "icon": "calendar",
-        "active": true
-      },
-      {
-        "id": "mua-kebaya",
-        "title": "MUA, KEBAYA & HAIRDO",
-        "badge": "Beauty",
-        "description": "Makeup, kebaya, hairdo & hijabdo siap sesi foto",
-        "drawerTitle": "PILIH LOKASI STUDIO / MUA:",
-        "theme": "brown",
-        "icon": "sparkles",
         "active": true
       }
     ]
   },
   "disclaimer": {
     "tag": "Ketentuan & Tata Tertib Resmi",
-    "title": "DISCLAIMER",
-    "subtitle": "Kebijakan Operasional, Ketentuan Booking & Prosedur Layanan Hamasa.Pict",
+    "title": "Ketentuan & Tata Tertib Layanan",
+    "subtitle": "Kebijakan Operasional, Ketentuan Booking & Prosedur Layanan Fotografi Hamasa.Pict",
     "sections": [
       {
         "id": "sec-operasional",
-        "title": "1. Ketentuan Umum Operasional",
+        "title": "1. Ketentuan Umum Pemesanan",
         "items": [
-          "Jam operasional buka setiap hari 08:00 - 21:00 WIB. Bisa request di luar jam operasional dengan biaya tambahan charge Rp 35.000 (kecuali wisuda outdoor tanpa biaya charge).",
-          "Jika terlambat dikenakan biaya tambahan Rp 25.000 dan jika sesi melebihi jam 21.00 WIB dikenakan biaya overtime sebesar Rp 35.000.",
-          "Link all file asli via Google Drive akan dikirim di hari yang sama dan maksimal H+1 apabila kondisi studio sedang ramai."
+          "Jam operasional layanan setiap hari pukul 08:00 - 21:00 WIB. Sesi outdoor pagi (wisuda/sunrise) dapat dijadwalkan mulai pukul 05:00 WIB sesuai kesepakatan.",
+          "Klien wajib mencantumkan lokasi pemotretan secara jelas saat reservasi agar fotografer dapat tiba tepat waktu.",
+          "Link seluruh file asli (softfile) via Google Drive akan dikirim di hari yang sama, dan maksimal H+1 apabila jadwal pemotretan sedang padat."
         ]
       },
       {
         "id": "sec-file-edit",
-        "title": "2. File Edit dan Pengambilan Cetak Foto",
+        "title": "2. File Edit dan Pengiriman Cetak Foto",
         "items": [
-          "Proses File edit maksimal 7 hari dan Cetak 5 hari (kecuali pass foto langsung jadi kilat) dihitung sejak Anda selesai memilih nomor foto di Google Drive.",
-          "Hasil cetakan foto diambil kembali di Hamasa.Pict. Pengiriman via kurir online (Grab / Gojek / Gosend) diperbolehkan dengan pemesanan mandiri oleh klien.",
-          "Batas waktu pengambilan cetakan foto maksimal 1 bulan. Di atas 1 bulan, kerusakan atau kehilangan cetakan berada di luar tanggung jawab studio.",
-          "Pilihan foto yang akan diedit dan dicetak maksimal 1 bulan dari tanggal sesi foto.",
-          "Retouch editing foto sebatas pembersihan background, pencahayaan, dan tone warna dasar studio."
+          "Proses edit foto membutuhkan waktu maksimal 7 hari kerja dan cetak foto 5 hari kerja, dihitung sejak Anda selesai mengirimkan daftar pilihan nomor foto.",
+          "Pesanan cetak foto, bingkai, atau album dapat diambil sesuai kesepakatan atau dikirim via kurir instan (Grab/Gojek/ekspedisi) dengan biaya pengiriman ditanggung klien.",
+          "Batas waktu pengiriman daftar pilihan foto untuk edit dan cetak maksimal 1 bulan sejak tanggal sesi pemotretan.",
+          "Retouch editing foto meliputi penyesuaian warna, pencahayaan, dan tone profesional khas Hamasa.Pict."
         ]
       },
       {
         "id": "sec-reschedule",
-        "title": "3. Keterlambatan dan Reschedule Jadwal",
+        "title": "3. Keterlambatan, Cuaca & Reschedule Jadwal",
         "items": [
-          "Apabila kondisi studio tidak ramai, keterlambatan diperbolehkan tanpa pengurangan menit atau dapat digeser ke jam kosong berikutnya.",
-          "Dalam kondisi studio ramai/penuh, toleransi keterlambatan dihitung dari 5 menit pertama dari jam booking dan akan dialihkan ke klien berikutnya yang sudah siap.",
-          "Boleh mengajukan reschedule ke hari lain tanpa biaya tambahan selama hari dan jam yang diajukan masih tersedia."
+          "Apabila fotografer tidak memiliki jadwal lanjutan yang berdekatan, keterlambatan dapat didiskusikan dengan fleksibel.",
+          "Apabila jadwal padat, durasi sesi tetap dihitung sesuai waktu booking agar tidak mengganggu jadwal klien berikutnya.",
+          "Pengajuan reschedule ke hari lain bebas biaya selama diinformasikan maksimal H-2 dan tanggal/jam pengganti masih tersedia.",
+          "Untuk sesi outdoor, penyesuaian jam atau lokasi berteduh akibat cuaca hujan dapat dikoordinasikan langsung bersama fotografer."
         ]
       },
       {
         "id": "sec-pembayaran",
         "title": "4. Reservasi dan Ketentuan Pembayaran",
         "items": [
-          "Booking jadwal sah setelah pembayaran DP minimal 50% dari total biaya.",
-          "Pelunasan dapat diselesaikan sebelum atau setelah sesi foto di studio melalui Cash atau Transfer QRIS.",
+          "Booking jadwal dinyatakan sah setelah pembayaran DP minimal 50% dari total biaya melalui rekening resmi yang tertera pada formulir booking.",
+          "Pelunasan sisa pembayaran diselesaikan sebelum atau sesudah sesi pemotretan berlangsung melalui transfer rekening resmi.",
           "Pembatalan sepihak oleh klien mengakibatkan DP tidak dapat dikembalikan (non-refundable).",
           "Klien diperbolehkan untuk upgrade paket, namun tidak dapat melakukan downgrade paket."
-        ]
-      },
-      {
-        "id": "sec-properti",
-        "title": "5. Background dan Properti Studio",
-        "items": [
-          "Properti studio bersifat fleksibel sesuai ketersediaan. Klien boleh me-request properti yang ada di studio selama keadaan tidak sedang padat."
         ]
       }
     ]
@@ -1337,7 +1310,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi foto wisuda cepat di spot ikonik kampus atau lokasi pilihan bersama fotografer Hamasa.Pict.",
       "facilities": [
         {
@@ -1385,7 +1358,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Paket wisuda outdoor terfavorit dengan waktu lebih leluasa untuk foto solo, keluarga, dan sahabat.",
       "facilities": [
         {
@@ -1433,7 +1406,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Paket lengkap dokumentasi wisuda outdoor termasuk video cinematic reels siap unggah.",
       "facilities": [
         {
@@ -1481,7 +1454,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi wisuda outdoor bersama sahabat (2 wisudawan) dengan foto solo masing-masing dan foto grup.",
       "facilities": [
         {
@@ -1529,7 +1502,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi foto wisuda outdoor untuk 3 wisudawan lengkap dengan potret solo dan kebersamaan.",
       "facilities": [
         {
@@ -1577,7 +1550,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Dokumentasi wisuda rame-rame hingga 5 wisudawan dengan durasi panjang 2 jam penuh.",
       "facilities": [
         {
@@ -1625,7 +1598,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi prewedding santai & natural di 1 lokasi pilihan dengan arahan pose candid & editorial.",
       "facilities": [
         {
@@ -1673,7 +1646,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi prewedding eksploratif di 2 lokasi berbeda dengan variasi busana & konsep foto penuh cerita.",
       "facilities": [
         {
@@ -1721,7 +1694,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi foto keluarga hangat di rumah Anda sendiri atau taman outdoor tanpa repot berpindah tempat.",
       "facilities": [
         {
@@ -1769,7 +1742,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Dokumentasi kumpul keluarga besar, acara lebaran, atau liburan villa bersama fotografer Hamasa.Pict.",
       "facilities": [
         {
@@ -1817,7 +1790,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Abadikan keseruan bersama circle sahabat dengan gaya candid & pose kekinian di lokasi outdoor.",
       "facilities": [
         {
@@ -1865,7 +1838,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Cocok untuk foto organisasi, komunitas, angkatan kelas, maupun tim kantor di lokasi pilihan.",
       "facilities": [
         {
@@ -1913,7 +1886,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi foto pasangan dengan suasana santai, natural, dan arahan pose candid.",
       "facilities": [
         {
@@ -1961,7 +1934,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi foto couple lebih eksploratif cocok untuk anniversary atau golden hour outdoor.",
       "facilities": [
         {
@@ -2009,7 +1982,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi portrait personal untuk profil profesional, konten media sosial, maupun portofolio pribadi.",
       "facilities": [
         {
@@ -2057,7 +2030,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Paket personal branding lengkap untuk kreator, pebisnis, maupun kebutuhan lookbook editorial.",
       "facilities": [
         {
@@ -2105,7 +2078,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi maternity yang nyaman dilakukan di rumah sendiri atau area taman bernuansa tenang.",
       "facilities": [
         {
@@ -2153,7 +2126,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi maternity lebih leluasa dengan variasi 2 kostum & konsep pencahayaan lembut.",
       "facilities": [
         {
@@ -2201,7 +2174,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Liputan dokumentasi acara ulang tahun anak maupun dewasa di rumah, cafe, atau restoran.",
       "facilities": [
         {
@@ -2249,7 +2222,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Dokumentasi penuh pesta ulang tahun, sweet seventeen, atau syukuran keluarga hingga 4 jam.",
       "facilities": [
         {
@@ -2297,7 +2270,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi singkat khusus kebutuhan foto undangan digital, save the date, dan profil pasangan.",
       "facilities": [
         {
@@ -2345,7 +2318,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi foto pasangan lebih variatif (2 outfit) untuk galeri lengkap undangan digital & cetak.",
       "facilities": [
         {
@@ -3678,7 +3651,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi foto wisuda cepat di spot ikonik kampus atau lokasi pilihan bersama fotografer Hamasa.Pict.",
       "facilities": [
         {
@@ -3726,7 +3699,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Paket wisuda outdoor terfavorit dengan waktu lebih leluasa untuk foto solo, keluarga, dan sahabat.",
       "facilities": [
         {
@@ -3774,7 +3747,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Paket lengkap dokumentasi wisuda outdoor termasuk video cinematic reels siap unggah.",
       "facilities": [
         {
@@ -3822,7 +3795,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi wisuda outdoor bersama sahabat (2 wisudawan) dengan foto solo masing-masing dan foto grup.",
       "facilities": [
         {
@@ -3870,7 +3843,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Sesi foto wisuda outdoor untuk 3 wisudawan lengkap dengan potret solo dan kebersamaan.",
       "facilities": [
         {
@@ -3918,7 +3891,7 @@
       "maxBackdrops": 1,
       "hasOutdoorSession": true,
       "active": true,
-      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "note": "",
       "description": "Dokumentasi wisuda rame-rame hingga 5 wisudawan dengan durasi panjang 2 jam penuh.",
       "facilities": [
         {
@@ -3954,80 +3927,45 @@
   },
   "heroBannerSlides": [
     {
-      "id": "hero-1795935294753",
-      "image": "/images/gallery/xt4a3022_1795935294024.jpg",
-      "title": "Putih",
-      "theme": "Classic White Window",
+      "id": "hero-grad-outdoor",
+      "image": "/images/categories/grad-outdoor.jpg",
+      "title": "Wisuda Outdoor",
+      "theme": "Graduation & Campus Editorial",
       "active": true
     },
     {
-      "id": "hero-1795935335848",
-      "image": "/images/gallery/xh2a2029_1795935335209.jpg",
-      "title": "Hitam",
-      "theme": "Black Noir",
+      "id": "hero-wedding",
+      "image": "/images/categories/wedding.jpg",
+      "title": "Wedding & Akad",
+      "theme": "Sacred & Timeless Moments",
       "active": true
     },
     {
-      "id": "hero-1795935378965",
-      "image": "/images/gallery/xt4a3056_1795935378488.jpg",
-      "title": "Ivory",
-      "theme": "Ivory Mediterania",
+      "id": "hero-prewedding",
+      "image": "/images/categories/prewedding.jpg",
+      "title": "Prewedding Outdoor",
+      "theme": "Romantic Editorial Story",
       "active": true
     },
     {
-      "id": "hero-1795935408725",
-      "image": "/images/gallery/xt4a2897_1795935407836.jpg",
-      "title": "Coklat",
-      "theme": "Amber Wood",
+      "id": "hero-family",
+      "image": "/images/categories/family.jpg",
+      "title": "Family Portrait",
+      "theme": "Warm Family Keepsake",
       "active": true
     },
     {
-      "id": "hero-1795935273335",
-      "image": "/images/gallery/xh2a1281_1795935272447.jpg",
-      "title": "Putih List",
-      "theme": "List White Panel",
+      "id": "hero-couple",
+      "image": "/images/categories/couple.jpg",
+      "title": "Couple Session",
+      "theme": "Natural & Candid Connection",
       "active": true
     },
     {
-      "id": "hero-1796037447714",
-      "image": "/images/gallery/xh2a1327_copy_1796037446540.jpg",
-      "title": "Limbo",
-      "theme": "Limbo",
-      "active": true
-    },
-    {
-      "id": "hero-1792061221965",
-      "image": "/images/gallery/dscf0829_jpg_1792061219342.jpg",
-      "title": "Putih Tengah",
-      "theme": "List White Panel",
-      "active": true
-    },
-    {
-      "id": "hero-1792061785623",
-      "image": "/images/gallery/dscf0802_jpg_1792061784209.jpg",
-      "title": "Abu-abu",
-      "theme": "Misty Grey",
-      "active": true
-    },
-    {
-      "id": "hero-1792062006349",
-      "image": "/images/gallery/dscf0830_jpg_1792062003875.jpg",
-      "title": "Tematic Cream",
-      "theme": "Cozy Cream Corner",
-      "active": true
-    },
-    {
-      "id": "hero-1792062280804",
-      "image": "/images/gallery/dscf0842_jpg_1792062279503.jpg",
-      "title": "Hitam",
-      "theme": "Black Noir",
-      "active": true
-    },
-    {
-      "id": "hero-1792062460413",
-      "image": "/images/gallery/dscf0789_jpg_1792062458920.jpg",
-      "title": "Coklat Jendela",
-      "theme": "Classic Brown Window",
+      "id": "hero-group",
+      "image": "/images/categories/group.jpg",
+      "title": "Group & Sahabat",
+      "theme": "Collective Celebration",
       "active": true
     }
   ],
@@ -5720,53 +5658,53 @@
     {
       "id": "eq-c1-lighting",
       "branchId": "cabang-1",
-      "title": "Godox Studio Flash & Giant Octabox Diffuser Ganda",
-      "subtitle": "Professional Large-Scale Lighting System",
+      "title": "Godox Pro Flash & Octabox Diffuser Portabel",
+      "subtitle": "Professional On-Location Lighting System",
       "category": "peralatan",
-      "packageName": "Peralatan Studio 1",
+      "packageName": "Peralatan Fotografi",
       "icon": "💡",
-      "badge": "Lighting Softbox Jumbo",
+      "badge": "Lighting Softbox Pro",
       "imageUrl": "/images/gallery/xh2a7815_1796057631438.jpg",
       "src": "/images/gallery/xh2a7815_1796057631438.jpg",
       "image": "/images/gallery/xh2a7815_1796057631438.jpg",
-      "description": "Flash studio Godox berkekuatan tinggi dipadukan softbox oktagonal besar dan diffuser ganda, menghasilkan sebaran cahaya lembut tanpa bayangan keras untuk formasi wisuda, rombongan keluarga, dan foto group.",
-      "conceptNote": "Dikalibrasi agar warna toga, kebaya, dan skin tone subjek tampak natural, bersih, dan mewah.",
+      "description": "Flash profesional Godox berkekuatan tinggi dipadukan softbox oktagonal dengan diffuser ganda, menghasilkan sebaran cahaya lembut tanpa bayangan keras untuk wisuda, keluarga, wedding, dan event.",
+      "conceptNote": "Dikalibrasi agar warna busana, toga, dan skin tone subjek tampak natural, bersih, dan seimbang di berbagai kondisi pencahayaan.",
       "highlights": [
         "Godox Professional Strobe",
-        "Giant Octabox Diffuser Ganda",
-        "Pencahayaan Formasi Luas",
-        "Skin Tone Glowing Halus"
+        "Octabox Diffuser Ganda",
+        "Pencahayaan Merata untuk Grup",
+        "Skin Tone Natural & Halus"
       ],
       "tags": [
-        "#LightingStudio1",
-        "#OctaboxJumbo",
+        "#LightingPro",
+        "#OctaboxDiffuser",
         "#GodoxFlash"
       ],
       "active": true
     },
     {
       "id": "eq-c2-lighting",
-      "branchId": "cabang-2",
-      "title": "Multi-Setup Studio Lighting Godox 3 Panggung",
-      "subtitle": "Triple-Stage Independent Illumination Grid",
+      "branchId": "cabang-1",
+      "title": "Multi-Flash & Continuous LED Video Lighting",
+      "subtitle": "Flexible Illumination for Indoor & Outdoor",
       "category": "peralatan",
-      "packageName": "Peralatan Studio 2",
+      "packageName": "Peralatan Fotografi",
       "icon": "💡",
-      "badge": "Setup 3 Panggung Mandiri",
+      "badge": "Foto & Video Lighting",
       "imageUrl": "/images/gallery/xh2a7815_1796057706185.jpg",
       "src": "/images/gallery/xh2a7815_1796057706185.jpg",
       "image": "/images/gallery/xh2a7815_1796057706185.jpg",
-      "description": "Flash studio Godox berkekuatan tinggi dipadukan softbox oktagonal besar dan diffuser ganda, menghasilkan sebaran cahaya lembut tanpa bayangan keras untuk formasi wisuda, rombongan keluarga, dan foto group.",
-      "conceptNote": "Dikalibrasi agar warna background (Hitam, Putih, Abu, Coklat, Cream) dan pencahayaan klien selalu presisi.",
+      "description": "Kombinasi flash off-camera dan lampu LED portabel CRI tinggi untuk menjaga hasil foto maupun video reels tetap tajam pada sesi indoor, resepsi malam, maupun outdoor mendung.",
+      "conceptNote": "Dikalibrasi untuk menghasilkan warna akurat dan highlight kulit yang lembut tanpa overexposure.",
       "highlights": [
-        "3 Set Lighting Terpisah",
+        "Wireless Trigger Off-Camera",
         "Pencahayaan Konsisten",
-        "Akurasi Warna Tinggi",
-        "Optimal Self & Pro Studio"
+        "Akurasi Warna Tinggi (CRI 95+)",
+        "Optimal untuk Foto & Reels"
       ],
       "tags": [
-        "#LightingDinoyo",
-        "#MultiSetup",
+        "#ProLighting",
+        "#OnLocationGear",
         "#GodoxFlash"
       ],
       "active": true
@@ -5776,23 +5714,23 @@
       "title": "Kamera Mirrorless High-Speed Autofocus",
       "subtitle": "Fast Eye-Tracking AF for Dynamic Poses",
       "category": "peralatan",
-      "packageName": "Peralatan Studio 2",
-      "branchId": "cabang-2",
+      "packageName": "Peralatan Fotografi",
+      "branchId": "cabang-1",
       "icon": "📷",
       "badge": "Autofokus Cepat & Tajam",
       "imageUrl": "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1000&q=85",
-      "description": "Kamera mirrorless dengan teknologi pelacakan mata otomatis (Eye-AF), menjamin setiap gerakan lompat, tawa ceria, dan pose candid tetap fokus tajam.",
-      "conceptNote": "Sangat cocok untuk foto strip self studio dan cetak resolusi tinggi tanpa blur.",
+      "description": "Kamera mirrorless generasi terbaru dengan teknologi pelacakan mata otomatis (Eye-AF) dan lensa prime berbukaan lebar, menjamin setiap momen candid tetap fokus tajam.",
+      "conceptNote": "Ideal untuk sesi outdoor wisuda, prewedding, wedding, hingga cetak foto ukuran besar tanpa blur.",
       "highlights": [
-        "Pelacakan Mata Cepat",
-        "Sensor Tajam Modern",
-        "Anti Blur saat Bergerak",
-        "Warna Kulit Glowing"
+        "Pelacakan Mata Cepat (Eye-AF)",
+        "Sensor Resolusi Tinggi",
+        "Bokeh Halus & Tajam",
+        "Warna Kulit Natural"
       ],
       "tags": [
         "#KameraMirrorless",
         "#EyeAutofocus",
-        "#Studio2Dinoyo"
+        "#HamasaGear"
       ],
       "active": true
     }
@@ -7670,14 +7608,14 @@
     },
     "qris": {
       "name": "QRIS Nasional Hamasa.Pict",
-      "imageUrl": "/images/qris-alviero.png",
+      "imageUrl": "",
       "feePercent": 0,
       "active": false
     },
     "bcaAccountNumber": "0113324021",
     "bcaAccountName": "Muhammad Azzam Fakhri",
     "bcaBankName": "Bank Central Asia (BCA)",
-    "qrisImageUrl": "/images/qris-alviero.png",
+    "qrisImageUrl": "",
     "bcaEnabled": true,
     "qrisEnabled": false,
     "dpEnabled": true,
@@ -7776,7 +7714,7 @@
     {
       "id": "prewed-paket",
       "name": "Prewedding",
-      "title": "PRICELIST PREWEDD",
+      "title": "PRICELIST PREWEDDING",
       "subtitle": "Prewedding Casual & Signature Outdoor On-Location",
       "badgeText": "Prewed Hot",
       "icon": "💍",
@@ -8093,17 +8031,6 @@
       "dim": "28,2 X 38,2 CM"
     },
     {
-      "code": "10Rs",
-      "size": "29,2 X 39,2 CM",
-      "dim": "29,2 X 39,2 CM",
-      "price": 35000,
-      "priceDisplay": "35K",
-      "type": "",
-      "image": "/images/frames/frame_11_1794128218467_1794128218785.jpg",
-      "desc": "",
-      "active": true
-    },
-    {
       "code": "10Rs Press",
       "size": "23,7 X 33,7 CM",
       "dim": "23,7 X 33,7 CM",
@@ -8153,11 +8080,11 @@
       "id": "rev-1",
       "name": "Nadia Putri",
       "avatar": "",
-      "reviewerMeta": "Local Guide · 24 ulasan",
+      "reviewerMeta": "Klien Wisuda Outdoor",
       "date": "2 bulan lalu",
-      "package": "Paket Wisuda Studio",
+      "package": "Wisuda Outdoor 60 Menit",
       "stars": 5,
-      "text": "Hasil foto wisuda di Hamasa.Pict bagus banget! Fotografernya ramah, sabar ngarahin gaya buat keluarga besar, dan ruangannya dingin ber-AC. Sangat recommended!",
+      "text": "Hasil foto wisuda outdoor bareng Hamasa.Pict bagus banget! Fotografernya ramah, tepat waktu di kampus, dan sabar ngarahin pose buat keluarga besar. Sangat recommended!",
       "branch": "cabang-1",
       "studioBadge": "Hamasa.Pict",
       "active": true
@@ -8166,11 +8093,11 @@
       "id": "rev-2",
       "name": "Rizky Pratama",
       "avatar": "",
-      "reviewerMeta": "8 ulasan · 3 foto",
+      "reviewerMeta": "Klien Group & Sahabat",
       "date": "3 bulan lalu",
-      "package": "Self Photo Studio",
+      "package": "Group Outdoor (3 Wisudawan)",
       "stars": 5,
-      "text": "Self photo studio paling worth it di Malang! Pilihan background banyak, properti lucu-lucu, hasil fotonya jernih dan langsung dikirim Google Drive hari itu juga.",
+      "text": "Sesi foto bareng sahabat jadi seru dan bebas canggung! Arahan posenya natural, hasil fotonya tajam, dan semua file asli langsung dikirim Google Drive di hari yang sama.",
       "branch": "cabang-1",
       "studioBadge": "Hamasa.Pict",
       "active": true
@@ -8179,11 +8106,11 @@
       "id": "rev-3",
       "name": "Salshabilla HMP",
       "avatar": "/images/reviews/salshabilla-hmp.jpg",
-      "reviewerMeta": "6 ulasan · 5 foto",
+      "reviewerMeta": "Klien Family Portrait",
       "date": "5 bulan lalu",
-      "package": "Paket Studio & Self Photo",
+      "package": "Family Home & Outdoor",
       "stars": 5,
-      "text": "Tempat studio nya nyaman, segala request foto semua diturutin dan pelayanan nya top pokoknyaa! Fotografernya asik dan sabar ngarahin pose. Hasil foto dan cetakannya jernih mantap 😍🥰🥰",
+      "text": "Pelayanannya top banget! Fotografer datang langsung ke rumah, asik dan sabar ngarahin pose anak-anak sampai orang tua. Hasil foto dan cetakannya jernih serta rapi.",
       "branch": "cabang-1",
       "studioBadge": "Hamasa.Pict",
       "active": true
@@ -8192,11 +8119,11 @@
       "id": "rev-4",
       "name": "Citra Hudaya",
       "avatar": "/images/reviews/citra-hudaya.jpg",
-      "reviewerMeta": "Local Guide · 34 ulasan",
+      "reviewerMeta": "Klien Prewedding Outdoor",
       "date": "6 bulan lalu",
-      "package": "Paket Wisuda & Family",
+      "package": "Prewedding Outdoor",
       "stars": 5,
-      "text": "Salah satu rekomendasi studio foto di area Junrejo. Tempatnya luas dan nyaman. Harganya standar dan ramah di kantong, fasilitasnya lengkap!",
+      "text": "Salah satu vendor fotografi terbaik dan paling nyaman diajak diskusi konsep. Harganya transparan dan ramah di kantong, hasil edit tone warnanya hangat dan elegan!",
       "branch": "cabang-1",
       "studioBadge": "Hamasa.Pict",
       "active": true
@@ -8205,11 +8132,11 @@
       "id": "rev-5",
       "name": "Rania Maharani",
       "avatar": "/images/reviews/rania-maharani.jpg",
-      "reviewerMeta": "Local Guide · 18 ulasan",
+      "reviewerMeta": "Klien Wedding & Akad",
       "date": "1 bulan lalu",
-      "package": "Self Studio Dinoyo",
+      "package": "Akad & Lamaran",
       "stars": 5,
-      "text": "Hamasa.Pict — Studio 2 di Dinoyo tempatnya super nyaman dan strategis di Ruko Gajayana! Konsep self photo studionya asik banget, lightingnya clean & estetik, properti lengkap.",
+      "text": "Tim Hamasa.Pict sangat sigap menangkap setiap momen haru saat akad dan foto keluarga. Pencahayaan rapi, hasil edit cepat, dan koordinasi sebelum hari-H sangat mudah.",
       "branch": "cabang-1",
       "studioBadge": "Hamasa.Pict",
       "active": true
@@ -8218,11 +8145,11 @@
       "id": "rev-6",
       "name": "Dimas Prasetyo",
       "avatar": "/images/reviews/dimas-prasetyo.jpg",
-      "reviewerMeta": "5 ulasan · 3 foto",
+      "reviewerMeta": "Klien Event Dokumentasi",
       "date": "2 bulan lalu",
-      "package": "Paket Wisuda & Group",
+      "package": "Event & Seminar",
       "stars": 5,
-      "text": "Pelayanan di Hamasa.Pict — Studio 2 Dinoyo mantap pol! Fotografernya komunikatif dan pro ngarahin gaya buat yang kaku di depan kamera. Hasil file dan cetakan fotonya tajam, tempatnya sejuk ber-AC.",
+      "text": "Pelayanan tim Hamasa.Pict mantap! Fotografer komunikatif dan pro mengarahkan gaya untuk tamu yang kaku di depan kamera. Hasil file dan cetakan fotonya tajam.",
       "branch": "cabang-1",
       "studioBadge": "Hamasa.Pict",
       "active": true

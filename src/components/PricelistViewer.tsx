@@ -1074,7 +1074,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
     },
     {
       id: 'prewed-paket',
-      title: 'PRICELIST PREWEDD',
+      title: 'PRICELIST PREWEDDING',
       subtitle: 'Sweet Promise, Velvet Romance & Bundling 1-2',
       icon: '💍',
       sheetCategory: 'Paket Prewedding',
@@ -2184,11 +2184,11 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
           <div className="text-right shrink-0">
             {pkg.originalPrice && (
               <span className="text-[10.5px] sm:text-[11px] text-slate-400 line-through font-century block">
-                {pkg.originalPrice}
+                {formatPriceDisplay(pkg.originalPrice)}
               </span>
             )}
             <div className="text-[18px] sm:text-2xl font-serif font-bold text-[#465B45] tracking-tight leading-none">
-              {pkg.price}
+              {formatPriceDisplay(pkg.price)}
             </div>
             <span className="text-[10px] text-[#57534E] font-century block mt-0.5">
               {pkg.priceUnit || 'per sesi • all-in'}
@@ -2265,7 +2265,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
           <span className="text-[11px] text-slate-500 font-century italic leading-snug">
             {hasTerms
               ? '*Wajib memenuhi Syarat & Ketentuan (S&K)'
-              : (pkg.note || defaultNote)}
+              : ((pkg.note && !/harga template|dashboard admin/i.test(String(pkg.note))) ? pkg.note : defaultNote)}
           </span>
           <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
             {hasTerms && (
@@ -2562,26 +2562,28 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           }}
                           className="group flex flex-col items-center text-center cursor-pointer active:scale-95 transition-all p-1"
                         >
-                          <div className={`w-14 h-14 sm:w-15 sm:h-15 rounded-full overflow-hidden flex items-center justify-center text-xl sm:text-2xl mb-1.5 transition-all shadow-2xs border relative ${isSelected
-                            ? 'bg-[#232d38] text-white border-[#55735b] ring-3 ring-[#55735b]/35 scale-105 shadow-md'
-                            : `${item.colorBg} ${item.colorBorder} ${item.colorText} group-hover:scale-105 group-hover:shadow-xs`
-                            }`}>
-                            {item.img ? (
-                              <img
-                                src={item.img}
-                                alt={item.name}
-                                className="w-full h-full object-cover rounded-full transition-transform duration-300 group-hover:scale-110"
-                                loading="lazy"
-                                onError={(e) => {
-                                  if (tryGitHubRawImageFallback(e.currentTarget, item.img)) return;
-                                  e.currentTarget.style.display = 'none';
-                                }}
-                              />
-                            ) : (
-                              <span className="group-hover:scale-110 transition-transform">{item.icon}</span>
-                            )}
+                          <div className="relative mb-1.5">
+                            <div className={`w-14 h-14 sm:w-15 sm:h-15 rounded-full overflow-hidden flex items-center justify-center text-xl sm:text-2xl transition-all shadow-2xs border ${isSelected
+                              ? 'bg-[#232d38] text-white border-[#55735b] ring-3 ring-[#55735b]/35 scale-105 shadow-md'
+                              : `${item.colorBg} ${item.colorBorder} ${item.colorText} group-hover:scale-105 group-hover:shadow-xs`
+                              }`}>
+                              {item.img ? (
+                                <img
+                                  src={item.img}
+                                  alt={item.name}
+                                  className="w-full h-full object-cover rounded-full transition-transform duration-300 group-hover:scale-110"
+                                  loading="lazy"
+                                  onError={(e) => {
+                                    if (tryGitHubRawImageFallback(e.currentTarget, item.img)) return;
+                                    e.currentTarget.style.display = 'none';
+                                  }}
+                                />
+                              ) : (
+                                <span className="group-hover:scale-110 transition-transform">{item.icon}</span>
+                              )}
+                            </div>
                             {item.badgeText && (
-                              <span className="absolute -bottom-0.5 right-0.5 text-[8.5px] font-mono font-bold px-1.5 py-0.2 rounded-full bg-[#5C725A] text-white shadow-2xs">
+                              <span className="absolute -bottom-1 -right-1 text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-[#465B45] text-white border border-white shadow-xs leading-none">
                                 {item.badgeText}
                               </span>
                             )}
@@ -3128,7 +3130,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                             onClick={handleGoToDisclaimer}
                             className="inline-flex items-center gap-1.5 text-xs text-[#5C725A] hover:text-[#3D6345] font-bold underline cursor-pointer transition-all hover:scale-105 active:scale-95 bg-[#EBF2EA] hover:bg-[#DEE9DD] px-4 py-2 rounded-full border border-[#D0E2CE] shadow-2xs font-century"
                           >
-                            <span>📖 Harap Membaca Ketentuan & Disclaimer Studio</span>
+                            <span>Harap Membaca Ketentuan &amp; Tata Tertib Layanan</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -3335,7 +3337,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         onClick={handleGoToDisclaimer}
                         className="inline-flex items-center gap-1.5 text-xs text-[#5C725A] hover:text-[#3D6345] font-bold underline cursor-pointer transition-all hover:scale-105 active:scale-95 bg-[#EBF2EA] hover:bg-[#DEE9DD] px-4 py-2 rounded-full border border-[#D0E2CE] shadow-2xs font-century"
                       >
-                        <span>📖 Harap Membaca Ketentuan & Disclaimer Studio</span>
+                        <span>Harap Membaca Ketentuan &amp; Tata Tertib Layanan</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -3400,7 +3402,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         onClick={handleGoToDisclaimer}
                         className="inline-flex items-center gap-1.5 text-xs text-[#5C725A] hover:text-[#3D6345] font-bold underline cursor-pointer transition-all hover:scale-105 active:scale-95 bg-[#EBF2EA] hover:bg-[#DEE9DD] px-4 py-2 rounded-full border border-[#D0E2CE] shadow-2xs font-century"
                       >
-                        <span>📖 Harap Membaca Ketentuan & Disclaimer Studio</span>
+                        <span>Harap Membaca Ketentuan &amp; Tata Tertib Layanan</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -3458,7 +3460,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         onClick={handleGoToDisclaimer}
                         className="inline-flex items-center gap-1.5 text-xs text-[#5C725A] hover:text-[#3D6345] font-bold underline cursor-pointer transition-all hover:scale-105 active:scale-95 bg-[#EBF2EA] hover:bg-[#DEE9DD] px-4 py-2 rounded-full border border-[#D0E2CE] shadow-2xs font-century"
                       >
-                        <span>📖 Harap Membaca Ketentuan & Disclaimer Studio</span>
+                        <span>Harap Membaca Ketentuan &amp; Tata Tertib Layanan</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -3476,8 +3478,8 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         </span>
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
-                        Pricelist Couple Romance Studio
+                      <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
+                        Pricelist Couple Romance
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
                         Ekspresikan kisah cinta romantis dan kehangatan hubungan Anda bersama pasangan dalam potret artistik berkelas.
@@ -3489,7 +3491,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <div className="flex items-center gap-2">
                           <span className="w-2 h-2 rounded-full bg-[#5C725A]"></span>
                           <h4 className="font-serif font-bold text-sm sm:text-base text-[#2A2A2A] tracking-wide uppercase">
-                            Couple Studio Packages
+                            Couple Photography Packages
                           </h4>
                         </div>
                         <span className="text-[11px] font-medium text-slate-500 font-century">
@@ -3508,7 +3510,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         onClick={handleGoToDisclaimer}
                         className="inline-flex items-center gap-1.5 text-xs text-[#5C725A] hover:text-[#3D6345] font-bold underline cursor-pointer transition-all hover:scale-105 active:scale-95 bg-[#EBF2EA] hover:bg-[#DEE9DD] px-4 py-2 rounded-full border border-[#D0E2CE] shadow-2xs font-century"
                       >
-                        <span>📖 Harap Membaca Ketentuan & Disclaimer Studio</span>
+                        <span>Harap Membaca Ketentuan &amp; Tata Tertib Layanan</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -3527,7 +3529,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
-                        Pricelist Personal Portrait Studio
+                        Pricelist Personal Portrait
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
                         Tampilkan citra diri terbaik Anda untuk CV profesional, branding karier, profil LinkedIn, maupun portofolio sosial media.
@@ -3558,7 +3560,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         onClick={handleGoToDisclaimer}
                         className="inline-flex items-center gap-1.5 text-xs text-[#5C725A] hover:text-[#3D6345] font-bold underline cursor-pointer transition-all hover:scale-105 active:scale-95 bg-[#EBF2EA] hover:bg-[#DEE9DD] px-4 py-2 rounded-full border border-[#D0E2CE] shadow-2xs font-century"
                       >
-                        <span>📖 Harap Membaca Ketentuan & Disclaimer Studio</span>
+                        <span>Harap Membaca Ketentuan &amp; Tata Tertib Layanan</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -3577,10 +3579,10 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
-                        Pricelist Maternity Studio
+                        Pricelist Maternity Photography
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
-                        Momen penuh cinta menyambut buah hati tercinta dengan pencahayaan lembut dan suasana studio yang privat nan nyaman.
+                        Momen penuh cinta menyambut buah hati tercinta dengan pencahayaan lembut dan sesi foto yang privat serta nyaman di lokasi pilihan Anda.
                       </p>
                     </div>
 
@@ -3589,7 +3591,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <div className="flex items-center gap-2">
                           <span className="w-2 h-2 rounded-full bg-[#5C725A]"></span>
                           <h4 className="font-serif font-bold text-sm sm:text-base text-[#2A2A2A] tracking-wide uppercase">
-                            Maternity Studio Packages
+                            Maternity Photography Packages
                           </h4>
                         </div>
                         <span className="text-[11px] font-medium text-slate-500 font-century">
@@ -3608,7 +3610,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         onClick={handleGoToDisclaimer}
                         className="inline-flex items-center gap-1.5 text-xs text-[#5C725A] hover:text-[#3D6345] font-bold underline cursor-pointer transition-all hover:scale-105 active:scale-95 bg-[#EBF2EA] hover:bg-[#DEE9DD] px-4 py-2 rounded-full border border-[#D0E2CE] shadow-2xs font-century"
                       >
-                        <span>📖 Harap Membaca Ketentuan & Disclaimer Studio</span>
+                        <span>Harap Membaca Ketentuan &amp; Tata Tertib Layanan</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -3676,7 +3678,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         onClick={handleGoToDisclaimer}
                         className="inline-flex items-center gap-1.5 text-xs text-[#5C725A] hover:text-[#3D6345] font-bold underline cursor-pointer transition-all hover:scale-105 active:scale-95 bg-[#EBF2EA] hover:bg-[#DEE9DD] px-4 py-2 rounded-full border border-[#D0E2CE] shadow-2xs font-century"
                       >
-                        <span>📖 Harap Membaca Ketentuan & Disclaimer Studio</span>
+                        <span>Harap Membaca Ketentuan &amp; Tata Tertib Layanan</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -3695,10 +3697,10 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
-                        Pricelist Family Photo Studio
+                        Pricelist Family Photography
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
-                        Abadikan kehangatan generasi keluarga Anda dalam potret studio mewah yang elegan, abadi, dan penuh kenangan berharga.
+                        Abadikan kehangatan generasi keluarga Anda dalam potret hangat yang elegan, abadi, dan penuh kenangan berharga.
                       </p>
                     </div>
 
@@ -3707,7 +3709,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <div className="flex items-center gap-2">
                           <span className="w-2 h-2 rounded-full bg-[#5C725A]"></span>
                           <h4 className="font-serif font-bold text-sm sm:text-base text-[#2A2A2A] tracking-wide uppercase">
-                            Family Studio Packages
+                            Family Photography Packages
                           </h4>
                         </div>
                         <span className="text-[11px] font-medium text-slate-500 font-century">
@@ -3741,7 +3743,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         onClick={handleGoToDisclaimer}
                         className="inline-flex items-center gap-1.5 text-xs text-[#5C725A] hover:text-[#3D6345] font-bold underline cursor-pointer transition-all hover:scale-105 active:scale-95 bg-[#EBF2EA] hover:bg-[#DEE9DD] px-4 py-2 rounded-full border border-[#D0E2CE] shadow-2xs font-century"
                       >
-                        <span>📖 Harap Membaca Ketentuan & Disclaimer Studio</span>
+                        <span>Harap Membaca Ketentuan &amp; Tata Tertib Layanan</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -3786,7 +3788,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                             </div>
 
                             {filtered.map((pkg: any, idx: number) =>
-                              renderLuxuryPackageCard(pkg, idx, '*Bebas berganti pose, arahan fotografer profesional, dan properti studio')
+                              renderLuxuryPackageCard(pkg, idx, '*Bebas berganti pose dengan arahan fotografer profesional di lokasi pilihan')
                             )}
                           </>
                         );
@@ -3799,7 +3801,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         onClick={handleGoToDisclaimer}
                         className="inline-flex items-center gap-1.5 text-xs text-[#5C725A] hover:text-[#3D6345] font-bold underline cursor-pointer transition-all hover:scale-105 active:scale-95 bg-[#EBF2EA] hover:bg-[#DEE9DD] px-4 py-2 rounded-full border border-[#D0E2CE] shadow-2xs font-century"
                       >
-                        <span>📖 Harap Membaca Ketentuan & Disclaimer Studio</span>
+                        <span>Harap Membaca Ketentuan &amp; Tata Tertib Layanan</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -3864,7 +3866,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         onClick={handleGoToDisclaimer}
                         className="inline-flex items-center gap-1.5 text-xs text-[#5C725A] hover:text-[#3D6345] font-bold underline cursor-pointer transition-all hover:scale-105 active:scale-95 bg-[#EBF2EA] hover:bg-[#DEE9DD] px-4 py-2 rounded-full border border-[#D0E2CE] shadow-2xs font-century"
                       >
-                        <span>📖 Harap Membaca Ketentuan & Disclaimer Studio</span>
+                        <span>Harap Membaca Ketentuan &amp; Tata Tertib Layanan</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -4020,11 +4022,11 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 <div className="sm:text-right">
                                   {pkg.originalPrice && (
                                     <span className="text-[11px] text-slate-400 line-through font-century block">
-                                      {pkg.originalPrice}
+                                      {formatPriceDisplay(pkg.originalPrice)}
                                     </span>
                                   )}
                                   <div className="text-[18px] sm:text-2xl font-serif font-bold text-[#465B45] tracking-tight leading-none">
-                                    {pkg.price}
+                                    {formatPriceDisplay(pkg.price)}
                                   </div>
                                   <span className="text-[10px] text-slate-500 font-century">
                                     {pkg.priceUnit || 'per sesi • all-in'}
@@ -4349,13 +4351,23 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           const price60 = pkgSmart60?.price ? formatPriceDisplay(pkgSmart60.price) : getPkgPrice('grad-outdoor-smart-60', '375K');
                           const smartSubtitle = pkgSmart30?.subtitle ? pkgSmart30.subtitle.replace(/\s*\([^)]*\)/, '') : 'Graduation Outdoor 1';
 
-                          const facilities = Array.isArray(pkgSmart60?.facilities) && pkgSmart60.facilities.length > 0 ? pkgSmart60.facilities : [
+                          const rawFacilities = Array.isArray(pkgSmart60?.facilities) && pkgSmart60.facilities.length > 0 ? pkgSmart60.facilities : [
                             { icon: '👥', label: 'Kapasitas', text: '1 Wisudawan + Keluarga / Teman' },
                             { icon: '🌳', label: 'Lokasi Sesi', text: 'Unlimited Around Campus' },
                             { icon: '✏️', label: 'Jatah Edit Foto', text: 'Edit 10 Foto High-Res' },
                             { icon: '🚗', label: 'Transportasi', text: 'Free Transport Fotografer' },
                             { icon: '📁', label: 'Pengiriman File', text: 'All File via Google Drive' }
                           ];
+                          const facilities = rawFacilities.map((fac: any) => ({
+                            ...fac,
+                            text: typeof fac?.text === 'string' && /^60\s*menit/i.test(fac.text.trim())
+                              ? fac.text.replace(/^60\s*menit/i, '30 / 60 Menit')
+                              : fac?.text
+                          }));
+                          const rawSmartNote = pkgSmart60?.note || pkgSmart30?.note || '';
+                          const cleanSmartNote = rawSmartNote && !/harga template|dashboard admin/i.test(String(rawSmartNote))
+                            ? rawSmartNote
+                            : '*Fotografer siap datang langsung ke kampus pilihan Anda';
 
                           return (
                             <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E8DDD6] hover:border-[#A9BCA7] p-5 sm:p-6 shadow-[0_2px_12px_-2px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200 space-y-4">
@@ -4387,7 +4399,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
                               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#F2E9E4]">
                                 <span className="text-[11px] text-slate-500 font-century italic">
-                                  {pkgSmart60?.note || pkgSmart30?.note || '*Fotografer siap datang langsung ke kampus pilihan Anda di Malang'}
+                                  {cleanSmartNote}
                                 </span>
                                 <div className="flex items-center gap-2">
                                   <button
@@ -4467,7 +4479,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
                               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#F2E9E4]">
                                 <span className="text-[11px] text-slate-500 font-century italic">
-                                  {pkgCumlaude?.note || '*Format video vertikal 9:16 siap posting ke Instagram Reels & TikTok'}
+                                  {(pkgCumlaude?.note && !/harga template|dashboard admin/i.test(String(pkgCumlaude.note))) ? pkgCumlaude.note : '*Format video vertikal 9:16 siap posting ke Instagram Reels & TikTok'}
                                 </span>
                                 <button
                                   onClick={() => onSelectPackageForBooking(pkgCumlaude?.id || 'grad-outdoor-cumlaude')}
@@ -4488,6 +4500,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                             const pkgGroup3 = studioPackagesList.find((p: any) => p.id === 'grad-outdoor-group-3') || getPkg('grad-outdoor-group-3');
                             const pkgGroup45 = studioPackagesList.find((p: any) => p.id === 'grad-outdoor-group-4-5') || getPkg('grad-outdoor-group-4-5');
                             const groupPhoto = pkgGroup2?.imageUrl || (Array.isArray(pkgGroup2?.imageUrls) && pkgGroup2.imageUrls[0]) || '/images/packages/group_wisuda_outdoor_foto1_1794142529157.jpg';
+                            const cleanNote = (n: any, fb: string) => (n && !/harga template|dashboard admin/i.test(String(n)) ? n : fb);
 
                             const groups = [
                               {
@@ -4497,7 +4510,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 name: pkgGroup2?.name || 'Group Outdoor 2 Wisudawan',
                                 duration: pkgGroup2?.duration || '75 Menit Sesi Foto',
                                 edit: pkgGroup2?.edit || 'Edit 20 Foto High-Res',
-                                note: pkgGroup2?.note || 'Rp 255.000 / wisudawan',
+                                note: cleanNote(pkgGroup2?.note, 'Rp 255.000 / wisudawan'),
                                 price: pkgGroup2?.price ? formatPriceDisplay(pkgGroup2.price) : getPkgPrice('grad-outdoor-group-2', '510K'),
                                 tagBg: 'bg-[#EBF2EA] text-[#5C725A]'
                               },
@@ -4508,7 +4521,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 name: pkgGroup3?.name || 'Group Outdoor 3 Wisudawan',
                                 duration: pkgGroup3?.duration || '90 Menit Sesi Foto',
                                 edit: pkgGroup3?.edit || 'Edit 30 Foto High-Res',
-                                note: pkgGroup3?.note || 'Rp 210.000 / wisudawan',
+                                note: cleanNote(pkgGroup3?.note, 'Rp 210.000 / wisudawan'),
                                 price: pkgGroup3?.price ? formatPriceDisplay(pkgGroup3.price) : getPkgPrice('grad-outdoor-group-3', '630K'),
                                 tagBg: 'bg-[#EBF2EA] text-[#5C725A]'
                               },
@@ -4519,7 +4532,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 name: pkgGroup45?.name || 'Group Outdoor 4-5 Wisudawan',
                                 duration: pkgGroup45?.duration || '120 Menit Sesi Foto',
                                 edit: pkgGroup45?.edit || 'Edit 40 Foto High-Res',
-                                note: pkgGroup45?.note || 'Rp 180.000 / wisudawan',
+                                note: cleanNote(pkgGroup45?.note, 'Rp 180.000 / wisudawan'),
                                 price: pkgGroup45?.price ? formatPriceDisplay(pkgGroup45.price) : getPkgPrice('grad-outdoor-group-4-5', '900K'),
                                 tagBg: 'bg-[#FAF0E6] text-[#8A5A36]'
                               }
@@ -4646,22 +4659,21 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                     {/* Filter Sub-Kategori */}
                     <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scroll-mask-x no-scrollbar">
                       {[
-                        { id: 'all', label: '📑 Semua Produk (Cetak, Bingkai, Album)', icon: '✨' },
-                        { id: 'cetak', label: '🖨️ Pricelist Cetak Foto Lab', icon: '🖨️' },
-                        { id: 'bingkai', label: '🖼️ Pricelist Bingkai Foto', icon: '🖼️' },
-                        { id: 'album', label: '📖 Pricelist Album Foto', icon: '📖' },
+                        { id: 'all', label: 'Semua Produk (Cetak, Bingkai, Album)' },
+                        { id: 'cetak', label: 'Pricelist Cetak Foto Lab' },
+                        { id: 'bingkai', label: 'Pricelist Bingkai Foto' },
+                        { id: 'album', label: 'Pricelist Album Foto' },
                       ].map((filter) => {
                         const isSelected = selectedBingkaiSubTab === filter.id;
                         return (
                           <button
                             key={filter.id}
                             onClick={() => setSelectedBingkaiSubTab(filter.id as any)}
-                            className={`min-h-[36px] px-3.5 py-1.5 rounded-xl text-xs font-black transition-all shrink-0 cursor-pointer active:scale-95 whitespace-nowrap flex items-center gap-1.5 shadow-2xs ${isSelected
-                              ? 'bg-slate-900 text-white shadow-md'
-                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                            className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer active:scale-95 whitespace-nowrap flex items-center gap-1.5 shadow-2xs ${isSelected
+                              ? 'bg-[#262422] text-white shadow-md'
+                              : 'bg-[#F2ECE3] text-[#3A3A3A] hover:bg-[#E5DDD2]'
                               }`}
                           >
-                            <span>{filter.icon}</span>
                             <span>{filter.label}</span>
                           </button>
                         );
@@ -5367,7 +5379,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                               onClick={handleGoToDisclaimer}
                               className="inline-flex items-center gap-1.5 text-xs text-[#5C725A] hover:text-[#3D6345] font-bold underline cursor-pointer transition-all hover:scale-105 active:scale-95 bg-[#EBF2EA] hover:bg-[#DEE9DD] px-4 py-2 rounded-full border border-[#D0E2CE] shadow-2xs font-century"
                             >
-                              <span>📖 Harap Membaca Ketentuan &amp; Disclaimer Studio</span>
+                              <span>Harap Membaca Ketentuan &amp; Tata Tertib Layanan</span>
                               <ArrowRight className="w-3.5 h-3.5" />
                             </button>
                           </div>
@@ -5538,7 +5550,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                               onClick={handleGoToDisclaimer}
                               className="inline-flex items-center gap-1.5 text-xs text-[#5C725A] hover:text-[#3D6345] font-bold underline cursor-pointer transition-all hover:scale-105 active:scale-95 bg-[#EBF2EA] hover:bg-[#DEE9DD] px-4 py-2 rounded-full border border-[#D0E2CE] shadow-2xs font-century"
                             >
-                              <span>📖 Harap Membaca Ketentuan &amp; Disclaimer Studio</span>
+                              <span>Harap Membaca Ketentuan &amp; Tata Tertib Layanan</span>
                               <ArrowRight className="w-3.5 h-3.5" />
                             </button>
                           </div>

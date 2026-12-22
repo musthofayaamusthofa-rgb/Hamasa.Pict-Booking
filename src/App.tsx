@@ -302,17 +302,9 @@ export default function App() {
   };
 
   const handleNavigateToPricelist = () => {
+    setHasEnteredBranch(true);
     setActiveTab('katalog');
-    if (!hasEnteredBranch) {
-      setTimeout(() => {
-        const el = document.getElementById('section-services');
-        if (el) {
-          smoothScrollTo(el, { offset: -88, duration: 0.9 });
-        }
-      }, 80);
-    } else {
-      smoothScrollTo(0, { duration: 0.7 });
-    }
+    smoothScrollTo(0, { immediate: true });
   };
 
   const handleOpenBookingWithPackage = (packageId: string) => {
@@ -398,6 +390,7 @@ export default function App() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         selectedBranch={selectedBranch}
+        isLanding={mainViewKey === 'landing'}
         onOpenBooking={handleDirectOpenBooking}
         onBackToLanding={handleBackToLanding}
         onNavigateToPricelist={handleNavigateToPricelist}

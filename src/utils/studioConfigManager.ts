@@ -537,12 +537,12 @@ export function formatPriceDisplay(val: any, fallback = ''): string {
   if (typeof val === 'string') {
     if (val.trim().endsWith('K') || val.trim().endsWith('k')) return val.trim().toUpperCase();
     const parsed = parsePriceToNumber(val, 0);
-    if (parsed >= 1000) return `${Math.round(parsed / 1000)}K`;
+    if (parsed >= 1000) return `${Math.round(parsed / 1000).toLocaleString('id-ID')}K`;
     return val;
   }
   if (typeof val === 'number') {
-    if (val >= 1000) return `${Math.round(val / 1000)}K`;
-    return `Rp ${val}`;
+    if (val >= 1000) return `${Math.round(val / 1000).toLocaleString('id-ID')}K`;
+    return `Rp ${val.toLocaleString('id-ID')}`;
   }
   return fallback;
 }

@@ -279,7 +279,7 @@ export const getPackageCategoryInfo = (pkg: { id?: string; category?: string; na
   if (cat === 'event-dokumentasi' || id.startsWith('event-')) {
     return { key: 'event-dokumentasi', label: 'Event Dokumentasi', badge: 'Event Suite', note: dynamicNote };
   }
-  if (id.includes('outdoor') || cat.includes('outdoor')) {
+  if ((id.includes('grad') || id.includes('wisuda') || cat.includes('grad')) && (id.includes('outdoor') || cat.includes('outdoor'))) {
     return { key: 'grad-outdoor', label: 'Wisuda Outdoor', badge: 'Wisuda Outdoor', note: dynamicNote };
   }
   if (id.includes('grad') || id.includes('wisuda') || cat === 'graduation') {
@@ -2293,17 +2293,33 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
     }
   }, [step]);
 
-  // Form State
-  const [selectedPackageId, setSelectedPackageId] = useState<string>(preselectedPackageId || PACKAGES[0].id);
+  // Form State (defensive guards so empty backdrops/packages never crash template instances)
+  const defaultFreelancePackageId = useMemo(() => {
+    const studioOnlyCats = new Set(['self-studio', 'selfstudio', 'sewa-studio', 'grad-indoor', 'grad-bundling', 'pass-foto']);
+    const firstFreelance = activePackages.find(pkg => {
+      const cat = String(pkg?.category || '').toLowerCase();
+      const pid = String(pkg?.id || '').toLowerCase();
+      const isStudioOnly = studioOnlyCats.has(cat) || pid.startsWith('self-') || pid.startsWith('sewa-studio') || pid.startsWith('passfoto') || pid.startsWith('grad-indoor') || pid.startsWith('grad-bundling');
+      return !isStudioOnly;
+    });
+    return firstFreelance?.id || activePackages[0]?.id || PACKAGES[0]?.id || '';
+  }, [activePackages]);
+
+  const [selectedPackageId, setSelectedPackageId] = useState<string>(preselectedPackageId || defaultFreelancePackageId);
   const initialSelfStudioOption = activeSelfStudioGroups.flatMap(group => group.options).find(option => option.id === preselectedPackageId)
-    || (activeSelfStudioGroups[0] && activeSelfStudioGroups[0].options[0]) || SELF_STUDIO_SUB_PACKAGES[0].options[0];
+    || activeSelfStudioGroups[0]?.options?.[0]
+    || SELF_STUDIO_SUB_PACKAGES[0]?.options?.[0]
+    || { id: '', name: '', price: 0, duration: '15 Menit', hasFreePrint: false };
   const [selfStudioCategory, setSelfStudioCategory] = useState<string>(
-    activeSelfStudioGroups.find(group => group.options.some(option => option.id === initialSelfStudioOption.id))?.category || 'Normal'
+    activeSelfStudioGroups.find(group => group.options.some(option => option.id === initialSelfStudioOption?.id))?.category || 'Normal'
   );
-  const [selfStudioSubPackage, setSelfStudioSubPackage] = useState<string>(initialSelfStudioOption.id);
+  const [selfStudioSubPackage, setSelfStudioSubPackage] = useState<string>(initialSelfStudioOption?.id || '');
   const [ukuranCetak, setUkuranCetak] = useState<keyof typeof PRINT_OPTIONS | ''>('4R');
   const [gridCetak, setGridCetak] = useState<string>('Grid3A');
-  const [selectedBackdropIds, setSelectedBackdropIds] = useState<string[]>([preselectedBackdropId || BACKDROPS[0].id]);
+  const [selectedBackdropIds, setSelectedBackdropIds] = useState<string[]>(() => {
+    if (preselectedBackdropId) return [preselectedBackdropId];
+    return BACKDROPS[0]?.id ? [BACKDROPS[0].id] : [];
+  });
   const [activeBackdropDetail, setActiveBackdropDetail] = useState<typeof BACKDROPS[number] | null>(null);
   const [activeBackdropImgIndex, setActiveBackdropImgIndex] = useState<number>(0);
   const [isBackdropImageZoomed, setIsBackdropImageZoomed] = useState<boolean>(false);
@@ -2572,7 +2588,12 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
   };
 
   // Deteksi Tipe Ruangan / Studio (Self Studio vs Studio Foto)
-  const currentPackage = activePackages.find(p => p.id === selectedPackageId) || PACKAGES.find(p => p.id === selectedPackageId) || (selectedPackageId === 'group-wisuda-outdoor' ? (activePackages.find(p => p.id === 'grad-outdoor-group-2') || PACKAGES.find(p => p.id === 'grad-outdoor-group-2')) : null) || PACKAGES[0];
+  const currentPackage = activePackages.find(p => p.id === selectedPackageId)
+    || PACKAGES.find(p => p.id === selectedPackageId)
+    || (selectedPackageId === 'group-wisuda-outdoor' ? (activePackages.find(p => p.id === 'grad-outdoor-group-2') || PACKAGES.find(p => p.id === 'grad-outdoor-group-2')) : null)
+    || activePackages.find(p => p.id === defaultFreelancePackageId)
+    || activePackages[0]
+    || PACKAGES[0];
   const isPassFoto = (
     currentPackage?.category === 'pass-foto' ||
     (currentPackage?.id || '').toLowerCase().includes('passfoto') ||
@@ -2806,9 +2827,10 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
   const selectedSelfStudioCategory = activeSelfStudioGroups.find(group => group.category === selfStudioCategory)
     || activeSelfStudioGroups[0] || SELF_STUDIO_SUB_PACKAGES[0];
-  const selectedSelfStudioOption = selectedSelfStudioCategory.options.find(option => option.id === selfStudioSubPackage)
-    || selectedSelfStudioCategory.options[0];
-  const hasFreePrint = isSelfStudio && selectedSelfStudioOption.hasFreePrint;
+  const selectedSelfStudioOption = selectedSelfStudioCategory?.options?.find(option => option.id === selfStudioSubPackage)
+    || selectedSelfStudioCategory?.options?.[0]
+    || { id: '', name: '', price: 0, duration: '15 Menit', hasFreePrint: false };
+  const hasFreePrint = isSelfStudio && Boolean(selectedSelfStudioOption?.hasFreePrint);
 
   useEffect(() => {
     if (!isSelfStudio) return;
@@ -5051,10 +5073,14 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                       </div>
                       <div className="flex-1">
                         <p className="font-serif font-bold text-emerald-950 uppercase tracking-wider flex items-center gap-2">
-                          SESI KHUSUS: FOTO GRADUATION OUTDOOR
-                          <span className="text-[9px] bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 rounded-full font-bold">OUTDOOR</span>
+                          {isGraduationPackage ? 'SESI KHUSUS: FOTO GRADUATION OUTDOOR' : 'SESI FOTO ON-LOCATION & OUTDOOR'}
+                          <span className="text-[9px] bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 rounded-full font-bold">ON-LOCATION</span>
                         </p>
-                        <p className="text-[11px] text-emerald-900 mt-0.5">Sesi foto wisuda di lokasi luar ruangan bersama fotografer profesional.</p>
+                        <p className="text-[11px] text-emerald-900 mt-0.5">
+                          {isGraduationPackage
+                            ? 'Sesi foto wisuda di lokasi luar ruangan bersama fotografer profesional.'
+                            : 'Fotografer Hamasa.Pict hadir langsung ke lokasi pilihan Anda (rumah, cafe, taman, maupun venue acara).'}
+                        </p>
                       </div>
                     </div>
                   ) : isSelfStudio ? (

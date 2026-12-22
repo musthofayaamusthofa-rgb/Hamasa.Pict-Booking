@@ -144,8 +144,8 @@ export const AlvieroHistoryModal: React.FC<AlvieroHistoryModalProps> = ({
   };
 
   const operationalHoursText = studioConfig.operationalHours
-    ? `Buka setiap hari: ${studioConfig.operationalHours} (Junrejo & Dinoyo)`
-    : 'Buka setiap hari: 08:00 - 21:00 WIB (Junrejo & Dinoyo)';
+    ? `Layanan setiap hari: ${studioConfig.operationalHours}`
+    : 'Layanan setiap hari: 08:00 - 21:00 WIB';
 
   const renderFormattedText = (text?: string) => {
     if (!text) return null;
@@ -212,21 +212,21 @@ export const AlvieroHistoryModal: React.FC<AlvieroHistoryModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="px-5 py-4 sm:px-7 sm:py-5 border-b border-[#E5D9D1] bg-white flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div className="px-4 py-3.5 sm:px-7 sm:py-5 border-b border-[#E5D9D1] bg-white flex items-center justify-between gap-3 sticky top-0 z-20">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src="/images/hamasa-icon-192.png"
               alt=""
               width={40}
               height={40}
-              className="w-10 h-10 rounded-xl border border-[#E5D9D1] object-contain shrink-0"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#E5D9D1] object-contain shrink-0"
             />
             <div className="min-w-0">
-              <h2 id="history-modal-title" className="text-lg sm:text-xl font-serif font-bold text-[#2A2A2A] truncate">
+              <h2 id="history-modal-title" className="text-[16px] sm:text-xl font-serif font-bold text-[#2A2A2A] leading-snug">
                 {header.title}
               </h2>
-              <p className="text-xs text-[#57534E] font-sans">
-                Studio Foto &amp; Self-Studio di Malang Raya
+              <p className="text-[11.5px] sm:text-xs text-[#57534E] font-sans">
+                Layanan Fotografi Profesional On-Location &amp; Outdoor
               </p>
             </div>
           </div>
@@ -242,10 +242,10 @@ export const AlvieroHistoryModal: React.FC<AlvieroHistoryModalProps> = ({
         </div>
 
         {/* Modal Scrollable Body */}
-        <div className="p-5 sm:p-8 overflow-y-auto space-y-8 flex-1 bg-[#FDFBF7]">
+        <div className="p-5 sm:p-8 overflow-y-auto space-y-7 flex-1 bg-[#FDFBF7]">
           {/* 1. Prologue */}
           <div className="space-y-3 border-b border-[#E5D9D1] pb-6">
-            <h3 className="text-lg sm:text-xl font-serif font-bold text-[#2A2A2A] leading-snug">
+            <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] leading-snug">
               {prologue.title}
             </h3>
             {prologue.paragraph1 && (
@@ -260,58 +260,62 @@ export const AlvieroHistoryModal: React.FC<AlvieroHistoryModalProps> = ({
             )}
           </div>
 
-          {/* 2. Milestones */}
-          <div className="space-y-4">
-            <h4 className="font-serif font-bold text-base text-[#2A2A2A]">
-              {milestonesSectionTitle}
-            </h4>
+          {/* 2. Milestones (Rendered only when items exist) */}
+          {milestones.length > 0 && (
+            <div className="space-y-4 border-b border-[#E5D9D1] pb-6">
+              <h4 className="font-serif font-bold text-base text-[#2A2A2A]">
+                {milestonesSectionTitle}
+              </h4>
 
-            <div className="space-y-4">
-              {milestones.map((m, idx) => (
-                <div key={m.id || idx} className="flex items-start gap-3.5 bg-white p-4 sm:p-5 rounded-xl border border-[#E5D9D1]">
-                  <div className="w-9 h-9 rounded-xl bg-[#EDF3EC] text-[#465B45] flex items-center justify-center shrink-0 mt-0.5">
-                    {renderMilestoneIcon(m.icon)}
-                  </div>
-                  <div className="flex-1 space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-serif font-bold text-[#2A2A2A]">
-                        {m.title}
-                      </span>
-                      {m.badge && (
-                        <span className="text-[11px] font-sans font-bold px-2 py-0.5 rounded-md bg-[#FAF6F2] text-[#465B45] border border-[#E5D9D1]">
-                          {m.badge}
-                        </span>
-                      )}
+              <div className="space-y-4">
+                {milestones.map((m, idx) => (
+                  <div key={m.id || idx} className="flex items-start gap-3.5 bg-white p-4 sm:p-5 rounded-xl border border-[#E5D9D1]">
+                    <div className="w-9 h-9 rounded-xl bg-[#EDF3EC] text-[#465B45] flex items-center justify-center shrink-0 mt-0.5">
+                      {renderMilestoneIcon(m.icon)}
                     </div>
-                    <p className="text-xs sm:text-sm text-[#57534E] font-sans leading-relaxed">
-                      {renderFormattedText(m.description)}
-                    </p>
+                    <div className="flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-sm font-serif font-bold text-[#2A2A2A]">
+                          {m.title}
+                        </span>
+                        {m.badge && (
+                          <span className="text-[11px] font-sans font-bold px-2 py-0.5 rounded-md bg-[#FAF6F2] text-[#465B45] border border-[#E5D9D1]">
+                            {m.badge}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs sm:text-sm text-[#57534E] font-sans leading-relaxed">
+                        {renderFormattedText(m.description)}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* 3. Visi, Misi & Nilai */}
-          <div className="space-y-4 border-t border-[#E5D9D1] pt-6">
-            <h4 className="font-serif font-bold text-base text-[#2A2A2A]">
-              {valuesSectionTitle}
-            </h4>
+          {values.length > 0 && (
+            <div className="space-y-4">
+              <h4 className="font-serif font-bold text-base text-[#2A2A2A]">
+                {valuesSectionTitle}
+              </h4>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {values.map((v, vIdx) => (
-                <div key={v.id || vIdx} className="bg-white p-4 rounded-xl border border-[#E5D9D1] space-y-2">
-                  <div className="flex items-center gap-2">
-                    {renderValueIcon(v.icon, vIdx)}
-                    <h5 className="font-serif font-bold text-sm text-[#2A2A2A]">{stripEmDashes(v.title)}</h5>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {values.map((v, vIdx) => (
+                  <div key={v.id || vIdx} className="bg-white p-4 rounded-xl border border-[#E5D9D1] space-y-2">
+                    <div className="flex items-center gap-2">
+                      {renderValueIcon(v.icon, vIdx)}
+                      <h5 className="font-serif font-bold text-sm text-[#2A2A2A]">{stripEmDashes(v.title)}</h5>
+                    </div>
+                    <div className="text-xs text-[#57534E] font-sans leading-relaxed whitespace-pre-line">
+                      {renderFormattedText(v.description)}
+                    </div>
                   </div>
-                  <div className="text-xs text-[#57534E] font-sans leading-relaxed whitespace-pre-line">
-                    {renderFormattedText(v.description)}
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* 4. Quote */}
           {quote.text && (
@@ -352,7 +356,7 @@ export const AlvieroHistoryModal: React.FC<AlvieroHistoryModalProps> = ({
                 }}
                 className="flex-1 sm:flex-initial min-h-[44px] px-5 py-2.5 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white font-sans text-xs font-bold transition-colors motion-press"
               >
-                Lihat Studio &amp; Paket
+                Lihat Paket &amp; Jadwal
               </button>
             )}
           </div>
