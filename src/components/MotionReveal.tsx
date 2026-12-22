@@ -1,4 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface MotionRevealProps {
   children: React.ReactNode;
@@ -9,8 +14,8 @@ interface MotionRevealProps {
 }
 
 /**
- * Editorial scroll-reveal wrapper using GPU-composited transform & opacity only.
- * Follows Emil Kowalski motion tokens (--ease-out) and respects prefers-reduced-motion.
+ * Editorial scroll-reveal wrapper powered by GSAP + ScrollTrigger (useGSAP).
+ * Animates GPU-composited transform & opacity only and respects prefers-reduced-motion.
  */
 export const MotionReveal: React.FC<MotionRevealProps> = ({
   children,
@@ -20,43 +25,49 @@ export const MotionReveal: React.FC<MotionRevealProps> = ({
   as = 'div',
 }) => {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [isVisible, setIsVisible] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
-    return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-  });
 
-  useEffect(() => {
-    if (isVisible) return;
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setIsVisible(true);
-      return;
-    }
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
-    );
+      const mm = gsap.matchMedia();
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [isVisible]);
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const yOffset = distance === 'md' ? 24 : 16;
+
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: yOffset },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.65,
+            delay: delayMs > 0 ? delayMs / 1000 : 0,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 92%',
+              once: true,
+            },
+          }
+        );
+      });
+
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        gsap.set(el, { opacity: 1, y: 0, clearProps: 'transform,opacity' });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: ref, dependencies: [delayMs, distance] }
+  );
 
   const Component = as;
-  const hiddenClass =
-    distance === 'md' ? 'motion-reveal-hidden-md' : 'motion-reveal-hidden';
 
   return (
-    <Component
-      ref={ref as any}
-      className={`motion-reveal ${isVisible ? 'motion-reveal-visible' : hiddenClass} ${className}`}
-      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
-    >
+    <Component ref={ref as any} className={className}>
       {children}
     </Component>
   );

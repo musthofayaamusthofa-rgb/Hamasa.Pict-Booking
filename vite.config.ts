@@ -90,6 +90,7 @@ export default defineConfig(() => {
           manualChunks: {
             'vendor-react': ['react', 'react-dom'],
             'vendor-icons': ['lucide-react'],
+            'vendor-motion': ['gsap', '@gsap/react', 'motion', 'lenis'],
             'studio-data': ['./src/data/studioConfig.json', './src/data/pricelistData.ts'],
           },
         },

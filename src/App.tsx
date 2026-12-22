@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { Receipt, ShoppingBag } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Header } from './components/Header';
 import { MobileBottomNav } from './components/MobileBottomNav';
+import { SmoothScrollProvider, smoothScrollTo } from './components/SmoothScrollProvider';
 import { BranchSelectorModal, BranchSelectorLanding } from './components/BranchSelectorModal';
 import type { ExtraCartItem } from './components/ExtraCheckoutModal';
 import { StudioBranch } from './types';
@@ -104,23 +107,7 @@ export default function App() {
   const [initialMenuCategory, setInitialMenuCategory] = useState<string | undefined>();
   const [initialCatalogTab, setInitialCatalogTab] = useState<'menu' | 'gallery' | 'guide'>('menu');
 
-  // Selalu scroll halaman ke paling atas saat berganti halaman / tab
-  useEffect(() => {
-    try {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    } catch {
-      window.scrollTo(0, 0);
-    }
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-
-    const timer = setTimeout(() => {
-      window.scrollTo(0, 0);
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    }, 15);
-    return () => clearTimeout(timer);
-  }, [activeTab, hasEnteredBranch]);
+  // Scroll reset pada perpindahan tab / halaman kini ditangani terpusat oleh SmoothScrollProvider (Lenis + ScrollTrigger.refresh)
 
   // Studio Branch Selection State
   const [selectedBranch, setSelectedBranch] = useState<StudioBranch>(() => {
@@ -273,7 +260,7 @@ export default function App() {
     localStorage.setItem('hamasapict_selected_branch', branch);
     localStorage.setItem('hamasapict_selected_mua_studio', branch === 'cabang-2' ? 'Studio 2' : 'Studio 1');
     setHasEnteredBranch(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    smoothScrollTo(0, { immediate: true });
   };
 
   const handleSelectCategoryFromLanding = (category: string, branch?: StudioBranch) => {
@@ -287,7 +274,7 @@ export default function App() {
     setInitialMenuCategory(category);
     setInitialCatalogTab('menu');
     setHasEnteredBranch(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    smoothScrollTo(0, { immediate: true });
   };
 
   const handleNavigateToFacilities = (branch?: StudioBranch) => {
@@ -301,7 +288,7 @@ export default function App() {
     setInitialMenuCategory(undefined);
     setInitialCatalogTab('gallery');
     setActiveTab('katalog');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    smoothScrollTo(0, { immediate: true });
   };
 
   const handleOpenBranchModal = () => {
@@ -316,13 +303,13 @@ export default function App() {
       setTimeout(() => {
         const el = document.getElementById(targetSectionId);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          smoothScrollTo(el, { offset: -88, duration: 0.9 });
         } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          smoothScrollTo(0, { duration: 0.7 });
         }
-      }, 100);
+      }, 120);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      smoothScrollTo(0, { immediate: true });
     }
   };
 
@@ -330,10 +317,13 @@ export default function App() {
     setActiveTab('katalog');
     if (!hasEnteredBranch) {
       setTimeout(() => {
-        document.getElementById('section-services')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
+        const el = document.getElementById('section-services');
+        if (el) {
+          smoothScrollTo(el, { offset: -88, duration: 0.9 });
+        }
+      }, 80);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      smoothScrollTo(0, { duration: 0.7 });
     }
   };
 
@@ -400,7 +390,23 @@ export default function App() {
   // 4. Jika user sedang membuka tab selain 'katalog' (Strip / Lokasi), kembali ke tab utama katalog
   useMobileBackButton(activeTab !== 'katalog', () => setActiveTab('katalog'), 'main-tab');
 
+  const isAnyModalOpen =
+    isBookingOpen ||
+    isDisclaimerModalOpen ||
+    isBranchModalOpen ||
+    isBeautyModalOpen ||
+    isExtraCheckoutOpen ||
+    isInvoiceHistoryOpen;
+
+  const mainViewKey =
+    activeTab === 'katalog' || activeTab === 'pricelist-sheets'
+      ? hasEnteredBranch
+        ? `catalog-${selectedBranch}`
+        : 'landing'
+      : activeTab;
+
   return (
+    <SmoothScrollProvider isScrollLocked={isAnyModalOpen} routeKey={mainViewKey}>
     <div className="min-h-screen bg-[#FDFBF7] text-[#3A3A3A] font-sans flex flex-col selection:bg-[#465B45] selection:text-white pb-20 md:pb-0">
       {/* Top Header */}
       <Header
@@ -425,55 +431,68 @@ export default function App() {
             </div>
           }
         >
-        {(activeTab === 'katalog' || activeTab === 'pricelist-sheets') && (
-          !hasEnteredBranch ? (
-            <BranchSelectorLanding
-              selectedBranch={selectedBranch}
-              onSelectBranch={handleSelectBranch}
-              onSelectCategory={handleSelectCategoryFromLanding}
-              onOpenBooking={handleOpenBookingWithPromo}
-              onOpenBeautyModal={(studio) => {
-                setSelectedMuaStudio(studio);
-                setIsBeautyModalOpen(true);
-              }}
-              onNavigateToLocation={() => {
-                setActiveTab('rules');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
-          ) : (
-            <PricelistViewer
-              selectedBranch={selectedBranch}
-              initialTab={initialCatalogTab}
-              initialCategory={initialMenuCategory}
-              onOpenBranchModal={handleOpenBranchModal}
-              onBackToLanding={handleBackToLanding}
-              onSelectPackageForBooking={handleOpenBookingWithPackage}
-              onNavigateToRules={() => {
-                setInitialCatalogTab('guide');
-                setActiveTab('katalog');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              onNavigateToTab={(tab) => {
-                setActiveTab(tab);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              onOpenBooking={handleDirectOpenBooking}
-              onOpenBeautyModal={() => setIsBeautyModalOpen(true)}
-            />
-          )
-        )}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={mainViewKey}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+            onAnimationComplete={() => {
+              ScrollTrigger.refresh();
+            }}
+          >
+            {(activeTab === 'katalog' || activeTab === 'pricelist-sheets') && (
+              !hasEnteredBranch ? (
+                <BranchSelectorLanding
+                  selectedBranch={selectedBranch}
+                  onSelectBranch={handleSelectBranch}
+                  onSelectCategory={handleSelectCategoryFromLanding}
+                  onOpenBooking={handleOpenBookingWithPromo}
+                  onOpenBeautyModal={(studio) => {
+                    setSelectedMuaStudio(studio);
+                    setIsBeautyModalOpen(true);
+                  }}
+                  onNavigateToLocation={() => {
+                    setActiveTab('rules');
+                    smoothScrollTo(0, { immediate: true });
+                  }}
+                />
+              ) : (
+                <PricelistViewer
+                  selectedBranch={selectedBranch}
+                  initialTab={initialCatalogTab}
+                  initialCategory={initialMenuCategory}
+                  onOpenBranchModal={handleOpenBranchModal}
+                  onBackToLanding={handleBackToLanding}
+                  onSelectPackageForBooking={handleOpenBookingWithPackage}
+                  onNavigateToRules={() => {
+                    setInitialCatalogTab('guide');
+                    setActiveTab('katalog');
+                    smoothScrollTo(0, { immediate: true });
+                  }}
+                  onNavigateToTab={(tab) => {
+                    setActiveTab(tab);
+                    smoothScrollTo(0, { immediate: true });
+                  }}
+                  onOpenBooking={handleDirectOpenBooking}
+                  onOpenBeautyModal={() => setIsBeautyModalOpen(true)}
+                />
+              )
+            )}
 
-        {activeTab === 'strip-builder' && (
-          <PhotoStripCustomizer />
-        )}
+            {activeTab === 'strip-builder' && (
+              <PhotoStripCustomizer />
+            )}
 
-        {activeTab === 'rules' && (
-          <StudioInfoAndRules
-            selectedBranch={selectedBranch}
-            onNavigateToFacilities={handleNavigateToFacilities}
-          />
-        )}
+            {activeTab === 'rules' && (
+              <StudioInfoAndRules
+                selectedBranch={selectedBranch}
+                onNavigateToFacilities={handleNavigateToFacilities}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
         </Suspense>
       </main>
 
@@ -594,33 +613,52 @@ export default function App() {
       )}
 
       {/* Quick Access Saved E-Invoice */}
-      {savedInvoiceCount > 0 && !isBookingOpen && !isExtraCheckoutOpen && !isBeautyModalOpen && !isInvoiceHistoryOpen && (
-        <button
-          type="button"
-          onClick={() => setIsInvoiceHistoryOpen(true)}
-          className="fixed bottom-[78px] left-3 md:bottom-5 md:left-5 z-[84] inline-flex min-h-[44px] items-center gap-2.5 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white border border-[#A9BCA7]/40 px-3.5 py-2.5 shadow-lg motion-press"
-          aria-label={`Lihat E-Invoice booking tersimpan (${savedInvoiceCount})`}
-        >
-          <Receipt className="w-4 h-4 text-[#A9BCA7] shrink-0" aria-hidden="true" />
-          <span className="text-xs font-sans font-bold whitespace-nowrap">
-            E-Invoice ({savedInvoiceCount})
-          </span>
-        </button>
-      )}
+      <AnimatePresence>
+        {savedInvoiceCount > 0 && !isBookingOpen && !isExtraCheckoutOpen && !isBeautyModalOpen && !isInvoiceHistoryOpen && (
+          <motion.button
+            key="floating-einvoice-btn"
+            type="button"
+            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.94 }}
+            transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.28 }}
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={() => setIsInvoiceHistoryOpen(true)}
+            className="fixed bottom-[78px] left-3 md:bottom-5 md:left-5 z-[84] inline-flex min-h-[44px] items-center gap-2.5 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white border border-[#A9BCA7]/40 px-3.5 py-2.5 shadow-lg"
+            aria-label={`Lihat E-Invoice booking tersimpan (${savedInvoiceCount})`}
+          >
+            <Receipt className="w-4 h-4 text-[#A9BCA7] shrink-0" aria-hidden="true" />
+            <span className="text-xs font-sans font-bold whitespace-nowrap">
+              E-Invoice ({savedInvoiceCount})
+            </span>
+          </motion.button>
+        )}
+      </AnimatePresence>
 
-      {extraCart.length > 0 && (
-        <button
-          type="button"
-          onClick={() => setIsExtraCheckoutOpen(true)}
-          className="hidden md:flex fixed bottom-5 right-5 z-[85] min-h-[46px] items-center gap-2.5 rounded-xl bg-[#2A2A2A] px-4 py-2.5 text-white border border-[#A9BCA7]/40 shadow-lg hover:bg-[#1E1E1E] motion-press"
-          aria-label={`Lihat keranjang tambahan (${extraCartCount} item)`}
-        >
-          <ShoppingBag className="w-4 h-4 text-[#A9BCA7] shrink-0" aria-hidden="true" />
-          <span className="text-xs font-sans font-bold">
-            Keranjang ({extraCartCount})
-          </span>
-        </button>
-      )}
+      <AnimatePresence>
+        {extraCart.length > 0 && (
+          <motion.button
+            key="floating-extra-cart-btn"
+            type="button"
+            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.94 }}
+            transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.28 }}
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={() => setIsExtraCheckoutOpen(true)}
+            className="hidden md:flex fixed bottom-5 right-5 z-[85] min-h-[46px] items-center gap-2.5 rounded-xl bg-[#2A2A2A] px-4 py-2.5 text-white border border-[#A9BCA7]/40 shadow-lg hover:bg-[#1E1E1E]"
+            aria-label={`Lihat keranjang tambahan (${extraCartCount} item)`}
+          >
+            <ShoppingBag className="w-4 h-4 text-[#A9BCA7] shrink-0" aria-hidden="true" />
+            <span className="text-xs font-sans font-bold">
+              Keranjang ({extraCartCount})
+            </span>
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
+    </SmoothScrollProvider>
   );
 }

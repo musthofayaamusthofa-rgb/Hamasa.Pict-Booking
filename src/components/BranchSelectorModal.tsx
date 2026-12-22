@@ -45,6 +45,13 @@ import { AlvieroHistoryModal } from './AlvieroHistoryModal';
 import { useMobileBackButton } from '../hooks/useMobileBackButton';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { MotionReveal } from './MotionReveal';
+import { smoothScrollTo } from './SmoothScrollProvider';
+import { AnimatePresence, motion } from 'motion/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface BranchSelectorViewProps {
   selectedBranch: StudioBranch;
@@ -90,6 +97,8 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
     return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   });
   const [isHoverPaused, setIsHoverPaused] = useState<boolean>(false);
+  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const parallaxRef = useRef<HTMLDivElement | null>(null);
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
 
@@ -113,6 +122,49 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
 
     return () => clearInterval(interval);
   }, [isPaused, isHoverPaused, bannerSlides.length]);
+
+  useGSAP(
+    () => {
+      const section = heroSectionRef.current;
+      const parallax = parallaxRef.current;
+      if (!section) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.hero-stagger', {
+          opacity: 0,
+          y: 16,
+          duration: 0.72,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      });
+
+      mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+        if (!parallax) return;
+        gsap.fromTo(
+          parallax,
+          { yPercent: -3.5, scale: 1.07 },
+          {
+            yPercent: 3.5,
+            scale: 1.07,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      });
+
+      return () => mm.revert();
+    },
+    { scope: heroSectionRef }
+  );
 
   const handleNext = () => {
     setCurrentIdx((prev) => (prev + 1) % bannerSlides.length);
@@ -143,6 +195,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
 
   return (
     <section
+      ref={heroSectionRef}
       aria-label="Galeri latar studio Hamasa.Pict"
       className="relative w-full overflow-hidden select-none bg-[#FDFBF7] flex flex-col border-b border-[#E5D9D1]"
       onMouseEnter={() => setIsHoverPaused(true)}
@@ -162,49 +215,68 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
         />
       </div>
 
-      {/* 2. Hero Image Banner */}
+      {/* 2. Hero Image Banner with GSAP ScrollTrigger Parallax + Motion Crossfade */}
       <div className="w-full aspect-[16/10] sm:aspect-auto sm:h-80 md:h-[440px] lg:h-[500px] relative overflow-hidden bg-[#2A2A2A]">
-        <img
-          key={currentItem.id}
-          src={currentItem.image}
-          alt={currentItem.title}
-          width={1440}
-          height={900}
-          fetchPriority="high"
-          className="w-full h-full object-cover object-center animate-hero-slide"
-        />
+        <div ref={parallaxRef} className="w-full h-full relative">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.img
+              key={currentItem.id}
+              src={currentItem.image}
+              alt={currentItem.title}
+              width={1440}
+              height={900}
+              fetchPriority="high"
+              initial={{ opacity: 0, scale: 1.03 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
+              className="w-full h-full object-cover object-center absolute inset-0"
+            />
+          </AnimatePresence>
+        </div>
 
         {/* Scrim for guaranteed AA contrast on bottom caption */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
 
         {/* Bottom Left Background Title */}
-        <div className="absolute bottom-3.5 left-4 right-28 sm:bottom-5 sm:left-7 sm:right-auto z-20 text-left pointer-events-none">
-          <p className="text-[11px] sm:text-xs font-sans font-bold tracking-wide text-[#A9BCA7]">
-            {currentItem.theme}
-          </p>
-          <p className="text-sm sm:text-base font-serif text-white font-bold mt-0.5 truncate">
-            {currentItem.title}
-          </p>
-        </div>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={`caption-${currentItem.id}`}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+            className="absolute bottom-3.5 left-4 right-28 sm:bottom-5 sm:left-7 sm:right-auto z-20 text-left pointer-events-none"
+          >
+            <p className="text-[11px] sm:text-xs font-sans font-bold tracking-wide text-[#A9BCA7]">
+              {currentItem.theme}
+            </p>
+            <p className="text-sm sm:text-base font-serif text-white font-bold mt-0.5 truncate">
+              {currentItem.title}
+            </p>
+          </motion.div>
+        </AnimatePresence>
 
         {/* Manual Arrow Controls (44x44px tap target) */}
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.92 }}
           onClick={handlePrev}
           aria-label="Slide background sebelumnya"
-          className="absolute left-2.5 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl bg-black/55 hover:bg-black/80 text-white flex items-center justify-center border border-white/25 transition-colors z-20 motion-press"
+          className="absolute left-2.5 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl bg-black/55 hover:bg-black/80 text-white flex items-center justify-center border border-white/25 transition-colors z-20"
         >
           <ChevronLeft className="w-5 h-5 stroke-[2]" aria-hidden="true" />
-        </button>
+        </motion.button>
 
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.92 }}
           onClick={handleNext}
           aria-label="Slide background berikutnya"
-          className="absolute right-2.5 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl bg-black/55 hover:bg-black/80 text-white flex items-center justify-center border border-white/25 transition-colors z-20 motion-press"
+          className="absolute right-2.5 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl bg-black/55 hover:bg-black/80 text-white flex items-center justify-center border border-white/25 transition-colors z-20"
         >
           <ChevronRight className="w-5 h-5 stroke-[2]" aria-hidden="true" />
-        </button>
+        </motion.button>
 
         {/* Bottom Right Counter & Pause Control */}
         {bannerSlides.length > 1 && (
@@ -214,14 +286,15 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
               <span className="text-white/50">/</span>
               <span>{bannerSlides.length}</span>
             </div>
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.92 }}
               onClick={() => setIsPaused((p) => !p)}
               aria-label={isPaused ? 'Putar otomatis galeri hero' : 'Jeda galeri hero'}
-              className="w-11 h-11 rounded-xl bg-black/70 hover:bg-black/90 text-white border border-white/20 flex items-center justify-center transition-colors motion-press"
+              className="w-11 h-11 rounded-xl bg-black/70 hover:bg-black/90 text-white border border-white/20 flex items-center justify-center transition-colors"
             >
               {isPaused ? <Play className="w-4 h-4" aria-hidden="true" /> : <Pause className="w-4 h-4" aria-hidden="true" />}
-            </button>
+            </motion.button>
           </div>
         )}
       </div>
@@ -230,32 +303,36 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
       <div className="w-full bg-[#FDFBF7] px-5 py-8 sm:py-10 md:py-12">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-6 text-left">
           <div className="space-y-3 max-w-2xl">
-            <h1 className="font-serif font-bold text-2xl sm:text-4xl lg:text-[42px] text-[#2A2A2A] leading-[1.18]">
+            <h1 className="hero-stagger font-serif font-bold text-2xl sm:text-4xl lg:text-[42px] text-[#2A2A2A] leading-[1.18]">
               Studio Foto &amp; Self-Studio di Junrejo dan Dinoyo
             </h1>
-            <p className="font-sans text-sm sm:text-base text-[#57534E] leading-relaxed">
+            <p className="hero-stagger font-sans text-sm sm:text-base text-[#57534E] leading-relaxed">
               Pilih paket wisuda, keluarga, pasangan, grup, hingga self-studio nirkabel. Cek jadwal kosong langsung dan dapatkan seluruh file asli via Google Drive.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="hero-stagger flex flex-wrap items-center gap-3 shrink-0">
             {onViewPlans && (
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={onViewPlans}
-                className="min-h-[46px] px-5 py-2.5 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white text-xs sm:text-sm font-sans font-bold tracking-wide transition-colors motion-press"
+                className="min-h-[46px] px-5 py-2.5 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white text-xs sm:text-sm font-sans font-bold tracking-wide transition-colors"
               >
                 Pilih Studio &amp; Pricelist
-              </button>
+              </motion.button>
             )}
             {onOpenAbout && (
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={onOpenAbout}
-                className="min-h-[46px] px-5 py-2.5 rounded-xl bg-[#F2E9E4] hover:bg-[#E5D9D1] text-[#2A2A2A] text-xs sm:text-sm font-sans font-bold tracking-wide border border-[#DFCFC5] transition-colors motion-press"
+                className="min-h-[46px] px-5 py-2.5 rounded-xl bg-[#F2E9E4] hover:bg-[#E5D9D1] text-[#2A2A2A] text-xs sm:text-sm font-sans font-bold tracking-wide border border-[#DFCFC5] transition-colors"
               >
                 Tentang Hamasa.Pict
-              </button>
+              </motion.button>
             )}
           </div>
         </div>
@@ -574,20 +651,31 @@ export const ClientReviewCarousel: React.FC = () => {
             { id: 'all', label: `Semua (${allReviews.length})` },
             { id: 'cabang-1', label: 'Studio 1' },
             { id: 'cabang-2', label: 'Studio 2' },
-          ] as const).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => handleFilterChange(tab.id)}
-              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-sans font-bold transition-colors border motion-press ${
-                activeBranchFilter === tab.id
-                  ? 'bg-[#2A2A2A] text-white border-[#2A2A2A]'
-                  : 'bg-white hover:bg-[#F2E9E4] text-[#3A3A3A] border-[#E5D9D1]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+          ] as const).map((tab) => {
+            const isTabActive = activeBranchFilter === tab.id;
+            return (
+              <motion.button
+                key={tab.id}
+                type="button"
+                whileTap={{ scale: 0.96 }}
+                onClick={() => handleFilterChange(tab.id)}
+                className={`relative z-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-sans font-bold transition-colors border ${
+                  isTabActive
+                    ? 'text-white border-[#2A2A2A]'
+                    : 'bg-white hover:bg-[#F2E9E4] text-[#3A3A3A] border-[#E5D9D1]'
+                }`}
+              >
+                {isTabActive && (
+                  <motion.span
+                    layoutId="reviews-branch-filter-pill"
+                    transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.3 }}
+                    className="absolute inset-0 rounded-xl bg-[#2A2A2A] -z-10"
+                  />
+                )}
+                {tab.label}
+              </motion.button>
+            );
+          })}
         </div>
 
         {totalPages > 1 && (
@@ -2782,7 +2870,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
           onViewPlans={() => {
             const target = document.getElementById('section-services');
             if (target) {
-              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              smoothScrollTo(target, { offset: -88, duration: 0.9 });
             } else {
               onSelectBranch(selectedBranch);
             }
@@ -2847,11 +2935,12 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                         </div>
 
                         <div className="mt-3.5 pt-3 border-t border-[#E5D9D1]">
-                          <button
+                          <motion.button
                             type="button"
+                            whileTap={{ scale: 0.98 }}
                             onClick={item.toggle}
                             aria-expanded={item.expanded}
-                            className={`w-full min-h-[44px] py-2 px-3.5 rounded-xl border text-xs font-sans font-bold flex items-center justify-between transition-colors motion-press ${
+                            className={`w-full min-h-[44px] py-2 px-3.5 rounded-xl border text-xs font-sans font-bold flex items-center justify-between transition-colors ${
                               item.expanded
                                 ? 'bg-[#2A2A2A] text-white border-[#2A2A2A]'
                                 : 'bg-white hover:bg-[#FAF6F2] text-[#2A2A2A] border-[#D8C9BE] hover:border-[#2A2A2A]'
@@ -2862,59 +2951,72 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                               className={`w-4 h-4 transition-transform duration-200 ${item.expanded ? 'rotate-180 text-[#A9BCA7]' : 'text-[#57534E]'}`}
                               aria-hidden="true"
                             />
-                          </button>
+                          </motion.button>
 
-                          {item.expanded && (
-                            <div className="mt-2.5 space-y-2 animate-fade-in">
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  item.onPickStudio1();
-                                }}
-                                className="w-full min-h-[48px] p-2.5 rounded-xl bg-white hover:bg-[#2A2A2A] text-[#2A2A2A] hover:text-white border border-[#E5D9D1] hover:border-[#2A2A2A] transition-colors flex items-center justify-between gap-2 group/s1 text-left motion-press"
+                          <AnimatePresence initial={false}>
+                            {item.expanded && (
+                              <motion.div
+                                key={`${item.key}-studios`}
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
+                                style={{ overflow: 'hidden' }}
                               >
-                                <div className="min-w-0">
-                                  <div className="flex items-center gap-1.5">
-                                    <span className="text-[11px] font-sans font-bold bg-[#EDF3EC] text-[#2F422E] group-hover/s1:bg-[#A9BCA7] group-hover/s1:text-[#1E1E1E] px-2 py-0.5 rounded-md">
-                                      Studio 1
+                                <div className="pt-2.5 space-y-2">
+                                  <motion.button
+                                    type="button"
+                                    whileTap={{ scale: 0.98 }}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      item.onPickStudio1();
+                                    }}
+                                    className="w-full min-h-[48px] p-2.5 rounded-xl bg-white hover:bg-[#2A2A2A] text-[#2A2A2A] hover:text-white border border-[#E5D9D1] hover:border-[#2A2A2A] transition-colors flex items-center justify-between gap-2 group/s1 text-left"
+                                  >
+                                    <div className="min-w-0">
+                                      <div className="flex items-center gap-1.5">
+                                        <span className="text-[11px] font-sans font-bold bg-[#EDF3EC] text-[#2F422E] group-hover/s1:bg-[#A9BCA7] group-hover/s1:text-[#1E1E1E] px-2 py-0.5 rounded-md">
+                                          Studio 1
+                                        </span>
+                                        <span className="font-serif font-bold text-xs">Junrejo</span>
+                                      </div>
+                                      <p className="text-[11px] text-[#57534E] group-hover/s1:text-[#F2E9E4]/85 truncate mt-0.5">
+                                        {studio1Branch.address || 'Junrejo, Kota Batu'}
+                                      </p>
+                                    </div>
+                                    <span className="text-xs font-sans font-bold text-[#465B45] group-hover/s1:text-[#A9BCA7] shrink-0">
+                                      Buka
                                     </span>
-                                    <span className="font-serif font-bold text-xs">Junrejo</span>
-                                  </div>
-                                  <p className="text-[11px] text-[#57534E] group-hover/s1:text-[#F2E9E4]/85 truncate mt-0.5">
-                                    {studio1Branch.address || 'Junrejo, Kota Batu'}
-                                  </p>
-                                </div>
-                                <span className="text-xs font-sans font-bold text-[#465B45] group-hover/s1:text-[#A9BCA7] shrink-0">
-                                  Buka
-                                </span>
-                              </button>
+                                  </motion.button>
 
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  item.onPickStudio2();
-                                }}
-                                className="w-full min-h-[48px] p-2.5 rounded-xl bg-white hover:bg-[#2A2A2A] text-[#2A2A2A] hover:text-white border border-[#E5D9D1] hover:border-[#2A2A2A] transition-colors flex items-center justify-between gap-2 group/s2 text-left motion-press"
-                              >
-                                <div className="min-w-0">
-                                  <div className="flex items-center gap-1.5">
-                                    <span className="text-[11px] font-sans font-bold bg-[#F4EBE2] text-[#6B4E3B] group-hover/s2:bg-[#A9BCA7] group-hover/s2:text-[#1E1E1E] px-2 py-0.5 rounded-md">
-                                      Studio 2
+                                  <motion.button
+                                    type="button"
+                                    whileTap={{ scale: 0.98 }}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      item.onPickStudio2();
+                                    }}
+                                    className="w-full min-h-[48px] p-2.5 rounded-xl bg-white hover:bg-[#2A2A2A] text-[#2A2A2A] hover:text-white border border-[#E5D9D1] hover:border-[#2A2A2A] transition-colors flex items-center justify-between gap-2 group/s2 text-left"
+                                  >
+                                    <div className="min-w-0">
+                                      <div className="flex items-center gap-1.5">
+                                        <span className="text-[11px] font-sans font-bold bg-[#F4EBE2] text-[#6B4E3B] group-hover/s2:bg-[#A9BCA7] group-hover/s2:text-[#1E1E1E] px-2 py-0.5 rounded-md">
+                                          Studio 2
+                                        </span>
+                                        <span className="font-serif font-bold text-xs">Dinoyo</span>
+                                      </div>
+                                      <p className="text-[11px] text-[#57534E] group-hover/s2:text-[#F2E9E4]/85 truncate mt-0.5">
+                                        {studio2Branch.address || 'Dinoyo, Kota Malang'}
+                                      </p>
+                                    </div>
+                                    <span className="text-xs font-sans font-bold text-[#465B45] group-hover/s2:text-[#A9BCA7] shrink-0">
+                                      Buka
                                     </span>
-                                    <span className="font-serif font-bold text-xs">Dinoyo</span>
-                                  </div>
-                                  <p className="text-[11px] text-[#57534E] group-hover/s2:text-[#F2E9E4]/85 truncate mt-0.5">
-                                    {studio2Branch.address || 'Dinoyo, Kota Malang'}
-                                  </p>
+                                  </motion.button>
                                 </div>
-                                <span className="text-xs font-sans font-bold text-[#465B45] group-hover/s2:text-[#A9BCA7] shrink-0">
-                                  Buka
-                                </span>
-                              </button>
-                            </div>
-                          )}
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
                         </div>
                       </div>
                     );
@@ -3228,131 +3330,145 @@ export const BranchSelectorModal: React.FC<BranchSelectorModalProps> = ({
   useMobileBackButton(isOpen && canDismiss, () => onClose?.(), 'branch-selector');
   useEscapeKey(isOpen && canDismiss, () => onClose?.());
 
-  if (!isOpen) return null;
-
   const handleChoose = (branchId: StudioBranch) => {
     onSelectBranch(branchId);
     if (onClose) onClose();
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[72] bg-black/65 flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-modal-backdrop"
-      onClick={() => {
-        if (canDismiss && onClose) onClose();
-      }}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="branch-selector-modal-title"
-        className="bg-[#FDFBF7] max-w-xl w-full rounded-2xl border border-[#E5D9D1] shadow-2xl overflow-hidden flex flex-col my-auto relative animate-modal-panel"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5D9D1] bg-white">
-          <div className="space-y-0.5 text-left">
-            <h2 id="branch-selector-modal-title" className="font-serif text-lg font-bold text-[#2A2A2A]">
-              Pilih Lokasi Studio
-            </h2>
-            <p className="text-xs font-sans text-[#57534E]">
-              Tentukan lokasi Hamasa.Pict untuk melihat katalog paket dan jadwal tersedia.
-            </p>
-          </div>
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          key="branch-selector-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          data-lenis-prevent
+          className="fixed inset-0 z-[72] bg-black/65 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          onClick={() => {
+            if (canDismiss && onClose) onClose();
+          }}
+        >
+          <motion.div
+            key="branch-selector-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="branch-selector-modal-title"
+            initial={{ opacity: 0, y: 14, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.97 }}
+            transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.28 }}
+            className="bg-[#FDFBF7] max-w-xl w-full rounded-2xl border border-[#E5D9D1] shadow-2xl overflow-hidden flex flex-col my-auto relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5D9D1] bg-white">
+              <div className="space-y-0.5 text-left">
+                <h2 id="branch-selector-modal-title" className="font-serif text-lg font-bold text-[#2A2A2A]">
+                  Pilih Lokasi Studio
+                </h2>
+                <p className="text-xs font-sans text-[#57534E]">
+                  Tentukan lokasi Hamasa.Pict untuk melihat katalog paket dan jadwal tersedia.
+                </p>
+              </div>
 
-          {canDismiss && onClose && (
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Tutup pilihan lokasi studio"
-              className="w-11 h-11 rounded-xl bg-[#FAF6F2] hover:bg-[#2A2A2A] text-[#3A3A3A] hover:text-white flex items-center justify-center transition-colors border border-[#E5D9D1] shrink-0 motion-press"
-            >
-              <X className="w-4 h-4" aria-hidden="true" />
-            </button>
-          )}
-        </div>
+              {canDismiss && onClose && (
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Tutup pilihan lokasi studio"
+                  className="w-11 h-11 rounded-xl bg-[#FAF6F2] hover:bg-[#2A2A2A] text-[#3A3A3A] hover:text-white flex items-center justify-center transition-colors border border-[#E5D9D1] shrink-0 motion-press"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
 
-        <div className="p-4 sm:p-5 space-y-3 bg-[#FDFBF7] flex-1">
-          {branches.map((branch: any) => {
-            const isSelected = selectedBranch === branch.id;
-            const cleanBranchName = (branch.name || '').replace(/\s*—\s*/g, ' ');
+            <div className="p-4 sm:p-5 space-y-3 bg-[#FDFBF7] flex-1">
+              {branches.map((branch: any) => {
+                const isSelected = selectedBranch === branch.id;
+                const cleanBranchName = (branch.name || '').replace(/\s*—\s*/g, ' ');
 
-            return (
-              <div
-                key={branch.id}
-                className={`p-4 sm:p-5 rounded-xl border transition-colors text-left ${
-                  isSelected
-                    ? 'bg-white border-[#465B45] ring-1 ring-[#465B45]'
-                    : 'bg-white hover:bg-[#FAF6F2] border-[#E5D9D1] hover:border-[#2A2A2A]'
-                }`}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0 flex-1 space-y-1.5">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-serif font-bold text-base text-[#2A2A2A]">
-                        {cleanBranchName}
-                      </h3>
-                      <span
-                        className={`text-[11px] font-sans font-bold px-2.5 py-0.5 rounded-lg border ${
-                          isSelected
-                            ? 'bg-[#2A2A2A] text-white border-[#2A2A2A]'
-                            : 'bg-[#EDF3EC] text-[#465B45] border-[#C6D8C4]'
-                        }`}
-                      >
-                        {branch.badge}
-                      </span>
-                    </div>
-
-                    <p className="text-xs font-sans text-[#57534E] leading-relaxed">
-                      {branch.address}
-                    </p>
-
-                    {(branch.mapsUrl || branch.reviewUrl) && (
-                      <div className="flex items-center gap-4 pt-1 flex-wrap">
-                        {branch.mapsUrl && (
-                          <a
-                            href={branch.mapsUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-xs font-sans font-semibold text-[#465B45] hover:text-[#2A2A2A] underline underline-offset-2 transition-colors"
-                          >
-                            Google Maps
-                          </a>
-                        )}
-                        {branch.reviewUrl && (
-                          <a
-                            href={branch.reviewUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-xs font-sans font-semibold text-[#6B4E3B] hover:text-[#2A2A2A] underline underline-offset-2 transition-colors"
-                          >
-                            Ulasan Klien
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => handleChoose(branch.id)}
-                    className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-sans font-bold shrink-0 transition-colors motion-press ${
+                return (
+                  <div
+                    key={branch.id}
+                    className={`p-4 sm:p-5 rounded-xl border transition-colors text-left ${
                       isSelected
-                        ? 'bg-[#465B45] text-white'
-                        : 'bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white'
+                        ? 'bg-white border-[#465B45] ring-1 ring-[#465B45]'
+                        : 'bg-white hover:bg-[#FAF6F2] border-[#E5D9D1] hover:border-[#2A2A2A]'
                     }`}
                   >
-                    {isSelected ? 'Aktif' : 'Pilih'}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h3 className="font-serif font-bold text-base text-[#2A2A2A]">
+                            {cleanBranchName}
+                          </h3>
+                          <span
+                            className={`text-[11px] font-sans font-bold px-2.5 py-0.5 rounded-lg border ${
+                              isSelected
+                                ? 'bg-[#2A2A2A] text-white border-[#2A2A2A]'
+                                : 'bg-[#EDF3EC] text-[#465B45] border-[#C6D8C4]'
+                            }`}
+                          >
+                            {branch.badge}
+                          </span>
+                        </div>
 
-        <div className="px-5 py-3.5 bg-[#F2E9E4] border-t border-[#E5D9D1] text-center text-xs text-[#3A3A3A] font-medium">
-          Pilih salah satu studio untuk menampilkan pricelist dan ketersediaan jadwal.
-        </div>
-      </div>
-    </div>
+                        <p className="text-xs font-sans text-[#57534E] leading-relaxed">
+                          {branch.address}
+                        </p>
+
+                        {(branch.mapsUrl || branch.reviewUrl) && (
+                          <div className="flex items-center gap-4 pt-1 flex-wrap">
+                            {branch.mapsUrl && (
+                              <a
+                                href={branch.mapsUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-xs font-sans font-semibold text-[#465B45] hover:text-[#2A2A2A] underline underline-offset-2 transition-colors"
+                              >
+                                Google Maps
+                              </a>
+                            )}
+                            {branch.reviewUrl && (
+                              <a
+                                href={branch.reviewUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-xs font-sans font-semibold text-[#6B4E3B] hover:text-[#2A2A2A] underline underline-offset-2 transition-colors"
+                              >
+                                Ulasan Klien
+                              </a>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.96 }}
+                        onClick={() => handleChoose(branch.id)}
+                        className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-sans font-bold shrink-0 transition-colors ${
+                          isSelected
+                            ? 'bg-[#465B45] text-white'
+                            : 'bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white'
+                        }`}
+                      >
+                        {isSelected ? 'Aktif' : 'Pilih'}
+                      </motion.button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="px-5 py-3.5 bg-[#F2E9E4] border-t border-[#E5D9D1] text-center text-xs text-[#3A3A3A] font-medium">
+              Pilih salah satu studio untuk menampilkan pricelist dan ketersediaan jadwal.
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

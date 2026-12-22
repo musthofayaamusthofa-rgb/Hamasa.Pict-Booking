@@ -135,7 +135,7 @@ img {
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
     -webkit-tap-highlight-color: transparent;
     font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
     color: var(--studio-body);

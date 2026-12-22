@@ -1,8 +1,14 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Camera, Layers, MapPin, MessageCircle, Home, Pause, Play } from 'lucide-react';
+import { motion } from 'motion/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { StudioBranch } from '../types';
 import { STUDIO_BRANCHES } from '../data/pricelistData';
 import { useStudioConfig, getActiveAnnouncement, getActivePhotoStripConfig } from '../utils/studioConfigManager';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface HeaderProps {
   activeTab: string;
@@ -24,6 +30,8 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMarqueePaused, setIsMarqueePaused] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
   const studioConfig = useStudioConfig();
   const branches: any[] = (studioConfig?.branches && Array.isArray(studioConfig.branches)) ? studioConfig.branches : STUDIO_BRANCHES;
   const currentBranchInfo = branches.find((b: any) => b.id === selectedBranch) || branches[0];
@@ -65,6 +73,26 @@ export const Header: React.FC<HeaderProps> = ({
     };
   }, []);
 
+  useGSAP(
+    () => {
+      const bar = progressBarRef.current;
+      if (!bar) return;
+
+      gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
+      gsap.to(bar, {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: 0,
+          end: 'max',
+          scrub: 0.2,
+        },
+      });
+    },
+    { scope: headerRef }
+  );
+
   const handleGoHome = () => {
     if (onBackToLanding) {
       onBackToLanding();
@@ -72,6 +100,10 @@ export const Header: React.FC<HeaderProps> = ({
       setActiveTab('katalog');
     }
   };
+
+  const isPricelistActive = activeTab === 'katalog' || activeTab === 'pricelist-sheets';
+  const isStripActive = activeTab === 'strip-builder';
+  const isRulesActive = activeTab === 'rules';
 
   return (
     <>
@@ -103,7 +135,8 @@ export const Header: React.FC<HeaderProps> = ({
       )}
 
       <header
-        className={`hidden lg:block sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-200 ${
+        ref={headerRef}
+        className={`hidden lg:block sticky top-0 z-40 relative transition-[background-color,box-shadow,border-color] duration-200 ${
           isScrolled
             ? 'bg-[#FDFBF7]/95 backdrop-blur-md border-b border-[#E5D9D1] shadow-xs'
             : 'bg-[#FDFBF7] border-b border-[#E5D9D1]'
@@ -163,10 +196,11 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Main Header */}
         <div className="max-w-[1440px] mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.97 }}
             onClick={handleGoHome}
-            className="flex items-center gap-3 rounded-lg px-1 py-1 transition-opacity hover:opacity-85 motion-press"
+            className="flex items-center gap-3 rounded-lg px-1 py-1 transition-opacity hover:opacity-85"
             aria-label="Hamasa.Pict, kembali ke beranda"
           >
             <img
@@ -176,76 +210,107 @@ export const Header: React.FC<HeaderProps> = ({
               height={76}
               className="h-9 w-auto object-contain"
             />
-          </button>
+          </motion.button>
 
-          {/* Desktop Navigation Tabs */}
+          {/* Desktop Navigation Tabs with Motion shared-element spring pill */}
           <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-1 bg-[#FAF6F2] p-1 rounded-xl border border-[#E5D9D1]">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.95 }}
               onClick={handleGoHome}
-              className="min-h-[38px] w-9 flex items-center justify-center rounded-lg text-[#465B45] hover:text-[#2A2A2A] hover:bg-[#F2E9E4] transition-colors motion-press"
+              className="min-h-[38px] w-9 flex items-center justify-center rounded-lg text-[#465B45] hover:text-[#2A2A2A] hover:bg-[#F2E9E4] transition-colors"
               title="Beranda"
               aria-label="Kembali ke beranda"
             >
               <Home className="w-4 h-4 stroke-[1.8]" aria-hidden="true" />
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.97 }}
               onClick={onNavigateToPricelist || (() => setActiveTab('katalog'))}
-              className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs transition-colors flex items-center gap-1.5 font-sans font-bold tracking-wide motion-press ${
-                activeTab === 'katalog' || activeTab === 'pricelist-sheets'
-                  ? 'bg-[#2A2A2A] text-white'
-                  : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
+              className={`relative z-0 min-h-[38px] px-4 py-1.5 rounded-lg text-xs transition-colors flex items-center gap-1.5 font-sans font-bold tracking-wide ${
+                isPricelistActive ? 'text-white' : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
               }`}
             >
-              <Camera className={`w-3.5 h-3.5 stroke-[1.8] ${activeTab === 'katalog' || activeTab === 'pricelist-sheets' ? 'text-[#A9BCA7]' : 'text-[#465B45]'}`} aria-hidden="true" />
+              {isPricelistActive && (
+                <motion.span
+                  layoutId="header-active-nav"
+                  transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.32 }}
+                  className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10"
+                />
+              )}
+              <Camera className={`w-3.5 h-3.5 stroke-[1.8] ${isPricelistActive ? 'text-[#A9BCA7]' : 'text-[#465B45]'}`} aria-hidden="true" />
               <span>Pricelist</span>
-            </button>
+            </motion.button>
 
             {stripConfig.active !== false && (
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.97 }}
                 onClick={() => setActiveTab('strip-builder')}
-                className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs transition-colors flex items-center gap-1.5 font-sans font-bold tracking-wide motion-press ${
-                  activeTab === 'strip-builder'
-                    ? 'bg-[#2A2A2A] text-white'
-                    : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
+                className={`relative z-0 min-h-[38px] px-4 py-1.5 rounded-lg text-xs transition-colors flex items-center gap-1.5 font-sans font-bold tracking-wide ${
+                  isStripActive ? 'text-white' : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
                 }`}
               >
-                <Layers className={`w-3.5 h-3.5 stroke-[1.8] ${activeTab === 'strip-builder' ? 'text-[#A9BCA7]' : 'text-[#465B45]'}`} aria-hidden="true" />
+                {isStripActive && (
+                  <motion.span
+                    layoutId="header-active-nav"
+                    transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.32 }}
+                    className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10"
+                  />
+                )}
+                <Layers className={`w-3.5 h-3.5 stroke-[1.8] ${isStripActive ? 'text-[#A9BCA7]' : 'text-[#465B45]'}`} aria-hidden="true" />
                 <span>{stripConfig.navLabel || 'Photo Strip'}</span>
-              </button>
+              </motion.button>
             )}
 
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.97 }}
               onClick={() => setActiveTab('rules')}
-              className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs transition-colors flex items-center gap-1.5 font-sans font-bold tracking-wide motion-press ${
-                activeTab === 'rules'
-                  ? 'bg-[#2A2A2A] text-white'
-                  : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
+              className={`relative z-0 min-h-[38px] px-4 py-1.5 rounded-lg text-xs transition-colors flex items-center gap-1.5 font-sans font-bold tracking-wide ${
+                isRulesActive ? 'text-white' : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
               }`}
             >
-              <MapPin className={`w-3.5 h-3.5 stroke-[1.8] ${activeTab === 'rules' ? 'text-[#A9BCA7]' : 'text-[#465B45]'}`} aria-hidden="true" />
+              {isRulesActive && (
+                <motion.span
+                  layoutId="header-active-nav"
+                  transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.32 }}
+                  className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10"
+                />
+              )}
+              <MapPin className={`w-3.5 h-3.5 stroke-[1.8] ${isRulesActive ? 'text-[#A9BCA7]' : 'text-[#465B45]'}`} aria-hidden="true" />
               <span>Lokasi</span>
-            </button>
+            </motion.button>
           </nav>
 
           {/* Branch Switcher */}
           <div className="flex items-center gap-2.5">
             {onOpenBranchModal && (
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.97 }}
                 onClick={onOpenBranchModal}
-                className="min-h-[42px] flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-[#F2E9E4] text-[#2A2A2A] font-sans font-bold text-xs border border-[#E5D9D1] hover:border-[#3A3A3A] transition-colors motion-press"
+                className="min-h-[42px] flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-[#F2E9E4] text-[#2A2A2A] font-sans font-bold text-xs border border-[#E5D9D1] hover:border-[#3A3A3A] transition-colors"
               >
                 <MapPin className="w-3.5 h-3.5 text-[#465B45] stroke-[1.9]" aria-hidden="true" />
                 <span>{currentBranchInfo.shortName}</span>
                 <span className="text-[11px] text-[#465B45] font-bold underline underline-offset-2 ml-0.5">Ganti</span>
-              </button>
+              </motion.button>
             )}
           </div>
+        </div>
+
+        {/* Subtle Editorial Scroll Progress Hairline driven by GSAP ScrollTrigger */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-transparent overflow-hidden"
+        >
+          <div
+            ref={progressBarRef}
+            className="h-full w-full bg-gradient-to-r from-[#465B45] via-[#6E856C] to-[#A9BCA7] will-change-transform"
+          />
         </div>
       </header>
     </>

@@ -1,5 +1,7 @@
 import React, { StrictMode, Component, ErrorInfo, ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { MotionConfig } from 'motion/react';
+import 'lenis/dist/lenis.css';
 import App from './App.tsx';
 import './index.css';
 
@@ -116,7 +118,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <GlobalErrorBoundary>
-      <App />
+      <MotionConfig reducedMotion="user">
+        <App />
+      </MotionConfig>
     </GlobalErrorBoundary>
   </StrictMode>,
 );

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, CheckCircle2, X, AlertCircle, Lock } from 'lucide-react';
+import { motion } from 'motion/react';
 import { StudioBranch } from '../types';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 
@@ -117,12 +118,19 @@ export const DisclaimerModal: React.FC<DisclaimerModalProps> = ({
     ];
 
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-black/60 animate-modal-backdrop"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.18 }}
+      data-lenis-prevent
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-black/60"
       onClick={onClose}
     >
-      <div
-        className="relative w-full max-w-lg bg-white rounded-2xl border border-[#E5D9D1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-modal-panel"
+      <motion.div
+        initial={{ opacity: 0, y: 12, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: 'spring', bounce: 0.12, visualDuration: 0.28 }}
+        className="relative w-full max-w-lg bg-white rounded-2xl border border-[#E5D9D1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
         role="dialog"
         aria-modal="true"
         aria-labelledby="disclaimer-modal-title"
@@ -160,6 +168,7 @@ export const DisclaimerModal: React.FC<DisclaimerModalProps> = ({
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
+          data-lenis-prevent
           className="p-4 sm:p-6 overflow-y-auto space-y-5 text-left divide-y divide-[#F2E9E4]"
           tabIndex={0}
         >
@@ -257,7 +266,7 @@ export const DisclaimerModal: React.FC<DisclaimerModalProps> = ({
             </button>
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
