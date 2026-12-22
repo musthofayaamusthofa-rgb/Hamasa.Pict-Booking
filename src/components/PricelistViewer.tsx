@@ -2417,15 +2417,17 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (onOpenBranchModal) onOpenBranchModal();
-                  }}
-                  className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white text-xs font-sans font-bold shrink-0 transition-colors motion-press"
-                >
-                  Ganti Studio
-                </button>
+                {onOpenBranchModal && branches.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (onOpenBranchModal) onOpenBranchModal();
+                    }}
+                    className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white text-xs font-sans font-bold shrink-0 transition-colors motion-press"
+                  >
+                    Ganti Studio
+                  </button>
+                )}
               </div>
 
               {/* Mobile Mode Switcher (44px+ tap targets) */}
@@ -5002,7 +5004,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                       </p>
                       <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                         <a
-                          href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')}?text=Halo%20Admin%20${encodeURIComponent(currentBranchInfo.name)},%20saya%20ingin%20pesan%20Cetak%20Foto%20/%20Bingkai%20/%20Album`}
+                          href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6289524627688' : '6289524627688')}?text=Halo%20Admin%20${encodeURIComponent(currentBranchInfo.name)},%20saya%20ingin%20pesan%20Cetak%20Foto%20/%20Bingkai%20/%20Album`}
                           target="_blank"
                           rel="noreferrer"
                           className="min-h-[40px] px-5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-sm active:scale-95"
@@ -5227,7 +5229,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         const waText = encodeURIComponent(
                           `Halo Admin Hamasa.Pict (${currentBranchInfo.name}), saya ingin menanyakan ketersediaan dan sewa busana Kebaya warna ${item.name} untuk sesi foto.`
                         );
-                        const waUrl = `https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')}?text=${waText}`;
+                        const waUrl = `https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6289524627688' : '6289524627688')}?text=${waText}`;
 
                         return (
                           <div
@@ -5349,7 +5351,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
                       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
                         <a
-                          href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')}?text=Halo%20Admin%20Hamasa.Pict%20(${encodeURIComponent(currentBranchInfo.name)}),%20saya%20ingin%20konsultasi%20mengenai%20sewa%20Kebaya%20dan%20Gaun.`}
+                          href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6289524627688' : '6289524627688')}?text=Halo%20Admin%20Hamasa.Pict%20(${encodeURIComponent(currentBranchInfo.name)}),%20saya%20ingin%20konsultasi%20mengenai%20sewa%20Kebaya%20dan%20Gaun.`}
                           target="_blank"
                           rel="noreferrer"
                           className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#2A2A2A] hover:bg-black text-white font-serif font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer active:scale-95"
@@ -5520,7 +5522,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
                       const branchWaRaw = String(
                         currentBranchInfo?.whatsappNumber ||
-                        (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')
+                        (selectedBranch === 'cabang-2' ? '6289524627688' : '6289524627688')
                       ).replace(/[^\d]/g, '');
                       const companyProfileWaUrl = `https://wa.me/${branchWaRaw}?text=${encodeURIComponent(
                         `Halo Admin Hamasa.Pict ${currentBranchInfo.shortName}, saya ingin konsultasi & meminta penawaran khusus untuk layanan *Company Profile* (Foto / Video Perusahaan / Instansi).`
@@ -5756,7 +5758,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                       </div>
 
                       <a
-                        href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')}?text=Halo%20Admin%20${encodeURIComponent(currentBranchInfo.name)},%20saya%20mau%20tanya%20jadwal%20dan%20pricelist`}
+                        href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6289524627688' : '6289524627688')}?text=Halo%20Admin%20${encodeURIComponent(currentBranchInfo.name)},%20saya%20mau%20tanya%20jadwal%20dan%20pricelist`}
                         target="_blank"
                         rel="noreferrer"
                         className="min-h-[42px] px-5 py-2.5 bg-white text-emerald-800 font-black text-xs rounded-xl shadow-md hover:bg-emerald-50 transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer active:scale-95"
@@ -5935,7 +5937,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
               </div>
 
               <a
-                href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')}?text=Halo%20Admin%20${encodeURIComponent(currentBranchInfo.name)},%20saya%20sudah%20membaca%20Disclaimer%20dan%20ingin%20konsultasi%20booking`}
+                href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6289524627688' : '6289524627688')}?text=Halo%20Admin%20${encodeURIComponent(currentBranchInfo.name)},%20saya%20sudah%20membaca%20Disclaimer%20dan%20ingin%20konsultasi%20booking`}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white font-sans font-bold text-xs rounded-xl transition-colors flex items-center justify-center gap-2 shrink-0 motion-press"

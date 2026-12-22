@@ -3112,6 +3112,23 @@
         border-radius: 18px !important;
       }
     }
+
+    /* Single-Studio Hamasa.Pict Mode: Hide unused Studio 2 (cabang-2) & MUA controls cleanly */
+    #tab-mua,
+    #btnMatrixC2,
+    #slotBranchFilter2,
+    #crFilterC2,
+    #secBranch2,
+    #promoBranchBtn_cabang-2,
+    button[onclick*="'cabang-2'"],
+    option[value="cabang-2"],
+    label:has(#qsCardMua),
+    label:has(#bgBranch2),
+    label:has(#addonBranch2),
+    label:has(input[name="crPasteBranchRadio"][value="cabang-2"]),
+    .form-row:has(#invMuaSummaryInput) {
+      display: none !important;
+    }
   </style>
 </head>
 
@@ -3290,9 +3307,6 @@
       </button>
       <button class="tab-btn" onclick="switchTab('tab-gallery-sections', this)">
         🖼️ Foto & Galeri Web <span class="tab-badge" id="galleryCountBadge">0</span>
-      </button>
-      <button class="tab-btn" onclick="switchTab('tab-mua', this)">
-        💄 MUA & Hairdo <span class="tab-badge" id="muaCountBadge">4</span>
       </button>
       <button class="tab-btn" onclick="switchTab('tab-addons', this)">
         ✨ Add-Ons & Tambahan <span class="tab-badge" id="addonsCountBadge">0</span>
@@ -5495,8 +5509,7 @@
               <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label">Lokasi Studio *</label>
                 <select id="invBranchSelect" class="form-control" onchange="renderAdminInvoicePreview()">
-                  <option value="cabang-1">Hamasa.Pict — Studio 1 (Junrejo)</option>
-                  <option value="cabang-2">Hamasa.Pict — Studio 2 (Dinoyo)</option>
+                  <option value="cabang-1">Hamasa.Pict</option>
                 </select>
               </div>
             </div>
@@ -14107,14 +14120,14 @@
           <div class="form-group">
             <label class="form-label">Nomor WhatsApp Admin (Format: 628...)</label>
             <div style="display: flex; gap: 0.5rem;">
-              <input type="text" id="branch_${idx}_whatsappNumber" class="form-control" value="${b.whatsappNumber || ''}" placeholder="6287777538164">
+              <input type="text" id="branch_${idx}_whatsappNumber" class="form-control" value="${b.whatsappNumber || ''}" placeholder="6289524627688">
               <a href="https://wa.me/${b.whatsappNumber}" target="_blank" class="btn btn-preview" style="padding: 0.5rem 0.8rem; font-size: 0.76rem;" title="Test chat ke nomor ini">💬 Test</a>
             </div>
           </div>
 
           <div class="form-group">
             <label class="form-label">Tampilan Nomor WA (Formatted)</label>
-            <input type="text" id="branch_${idx}_whatsappDisplay" class="form-control" value="${b.whatsappDisplay || ''}" placeholder="0877-7753-8164">
+            <input type="text" id="branch_${idx}_whatsappDisplay" class="form-control" value="${b.whatsappDisplay || ''}" placeholder="0895-2462-7688">
           </div>
 
           <div class="form-group">
@@ -14534,7 +14547,7 @@
             cetakBingkai: document.getElementById('qsCardCetakBingkai') ? document.getElementById('qsCardCetakBingkai').checked : true,
             wedding: document.getElementById('qsCardWedding') ? document.getElementById('qsCardWedding').checked : true,
             event: document.getElementById('qsCardEvent') ? document.getElementById('qsCardEvent').checked : true,
-            mua: document.getElementById('qsCardMua') ? document.getElementById('qsCardMua').checked : true
+            mua: false
           };
         }
         // 5A. Teks Hero, Keunggulan & Footer Halaman Depan (landingEditorial)
@@ -20207,7 +20220,7 @@
         cetakBingkai: document.getElementById('qsCardCetakBingkai') ? document.getElementById('qsCardCetakBingkai').checked : true,
         wedding: document.getElementById('qsCardWedding') ? document.getElementById('qsCardWedding').checked : true,
         event: document.getElementById('qsCardEvent') ? document.getElementById('qsCardEvent').checked : true,
-        mua: document.getElementById('qsCardMua') ? document.getElementById('qsCardMua').checked : true
+        mua: false
       };
 
       renderQuickServicesConfig();
@@ -23532,7 +23545,7 @@
         studioAddress: isStudio2
           ? 'Ruko Gajayana, Jl. Simpang Gajayana No.Kav.P, Dinoyo, Kec. Lowokwaru, Kota Malang'
           : 'Ruko Hijau, Jl. Ir. Soekarno No.2, Dadaprejo, Kec. Junrejo, Kota Batu',
-        studioWhatsappDisplay: isStudio2 ? '0851-6887-9214' : '0877-7753-8164',
+        studioWhatsappDisplay: isStudio2 ? '0895-2462-7688' : '0895-2462-7688',
         customerName: (document.getElementById('invCustomerNameInput')?.value || '').trim() || 'Nama Pemesan',
         customerPhone: (document.getElementById('invCustomerPhoneInput')?.value || '').trim() || '-',
         instagram: (document.getElementById('invCustomerIgInput')?.value || '').trim().replace(/^@/, ''),

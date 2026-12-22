@@ -11,8 +11,6 @@ const ALLOWED_UPLOAD_FOLDERS = new Set([
   'banners',
   'albums',
   'gallery',
-  'mua',
-  'kebaya',
   'frames',
   'reviews',
   'categories',

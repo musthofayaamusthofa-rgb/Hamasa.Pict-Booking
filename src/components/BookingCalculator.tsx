@@ -3991,7 +3991,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
     }
 
     const message = generateWhatsAppMessageText();
-    const studioWaNumber = currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164');
+    const studioWaNumber = currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6289524627688' : '6289524627688');
     const waUrl = `https://api.whatsapp.com/send?phone=${studioWaNumber}&text=${encodeURIComponent(message)}`;
     const bookingId = getBookingId();
 
@@ -4219,7 +4219,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
       studioAddress: currentBranchInfo.address || (selectedBranch === 'cabang-2'
         ? 'Ruko Gajayana, Jl. Simpang Gajayana No.Kav.P, Dinoyo, Kota Malang'
         : 'Ruko Hijau, Jl. Ir. Soekarno No.2, Dadaprejo, Junrejo, Kota Batu'),
-      studioWhatsappDisplay: selectedBranch === 'cabang-2' ? '0851-6887-9214' : '0877-7753-8164',
+      studioWhatsappDisplay: selectedBranch === 'cabang-2' ? '0895-2462-7688' : '0895-2462-7688',
       packageName: currentPackage.name,
       scheduleText: `${formatIndonesianDate(bookingDate)} • ${formattedSessionTime} WIB`,
       durationLabel: formatDurationLabel(sessionDurationMinutes),
@@ -4506,23 +4506,25 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 w-full sm:w-auto shrink-0">
-                    {branches.map((b: any) => (
-                      <button
-                        key={b.id}
-                        type="button"
-                        onClick={() => {
-                          if (onSelectBranch) onSelectBranch(b.id);
-                        }}
-                        className={`min-h-[40px] px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl text-[11px] font-serif font-bold uppercase tracking-wider transition-colors cursor-pointer border text-center flex items-center justify-center truncate ${selectedBranch === b.id
-                          ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-xs'
-                          : 'bg-[#F2E9E4]/60 text-stone-700 border-[#E8DDD6] hover:border-[#3A3A3A]'
-                          }`}
-                      >
-                        {b.shortName.replace(/^(Alviero Studio|Hamasa\.Pict)\s*[—–-]\s*/i, '')}
-                      </button>
-                    ))}
-                  </div>
+                  {branches.length > 1 && (
+                    <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 w-full sm:w-auto shrink-0">
+                      {branches.map((b: any) => (
+                        <button
+                          key={b.id}
+                          type="button"
+                          onClick={() => {
+                            if (onSelectBranch) onSelectBranch(b.id);
+                          }}
+                          className={`min-h-[40px] px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl text-[11px] font-serif font-bold uppercase tracking-wider transition-colors cursor-pointer border text-center flex items-center justify-center truncate ${selectedBranch === b.id
+                            ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] shadow-xs'
+                            : 'bg-[#F2E9E4]/60 text-stone-700 border-[#E8DDD6] hover:border-[#3A3A3A]'
+                            }`}
+                        >
+                          {b.shortName.replace(/^(Alviero Studio|Hamasa\.Pict)\s*[—–-]\s*/i, '')}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* 1. Pilih Paket Utama */}

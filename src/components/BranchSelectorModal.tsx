@@ -387,8 +387,8 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
               >
                 <MapPin className="w-4 h-4 text-[#D8B994] shrink-0" aria-hidden="true" />
                 <div>
-                  <div className="font-serif font-bold text-xs sm:text-sm text-white leading-tight">2 Studio</div>
-                  <div className="text-[10.5px] font-sans text-[#C9BAAC]">Junrejo &amp; Dinoyo</div>
+                  <div className="font-serif font-bold text-xs sm:text-sm text-white leading-tight">Hamasa.Pict</div>
+                  <div className="text-[10.5px] font-sans text-[#C9BAAC]">Info &amp; Lokasi</div>
                 </div>
               </button>
 
@@ -711,78 +711,26 @@ export const ClientReviewCarousel: React.FC = () => {
         </p>
       </div>
 
-      {/* Rating Summary + Filter Tabs Row */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-3">
-        <div className="flex items-center gap-2 flex-wrap justify-center">
-          {([
-            { id: 'all', label: `Semua (${allReviews.length})` },
-            { id: 'cabang-1', label: 'Studio 1' },
-            { id: 'cabang-2', label: 'Studio 2' },
-          ] as const).map((tab) => {
-            const isTabActive = activeBranchFilter === tab.id;
-            return (
-              <motion.button
-                key={tab.id}
-                type="button"
-                whileTap={{ scale: 0.96 }}
-                onClick={() => handleFilterChange(tab.id)}
-                className={`relative z-0 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-sans font-bold transition-colors border ${isTabActive
-                    ? 'text-[#14110F] border-[#D8B994]'
-                    : 'bg-white hover:bg-[#F4ECE4] text-[#3A3531] border-[#E5D9D1]'
-                  }`}
-              >
-                {isTabActive && (
-                  <motion.span
-                    layoutId="reviews-branch-filter-pill"
-                    transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.3 }}
-                    className="absolute inset-0 rounded-full bg-[#D8B994] -z-10"
-                  />
-                )}
-                {tab.label}
-              </motion.button>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center gap-2 flex-wrap justify-center">
-          {reviewSummary.branch1ReviewUrl ? (
-            <a
-              href={reviewSummary.branch1ReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#F5EFE8] text-[#1E1A17] border border-[#E5D9D1] text-xs font-sans transition-colors"
-            >
-              <span className="font-bold">Studio 1</span>
-              <span className="font-bold text-[#9A7A56]">{reviewSummary.branch1Rating} ★</span>
-              <span className="text-[#6B625B]">({reviewSummary.branch1ReviewCount})</span>
-            </a>
-          ) : (
-            <div className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#1E1A17] border border-[#E5D9D1] text-xs font-sans">
-              <span className="font-bold">Studio 1</span>
-              <span className="font-bold text-[#9A7A56]">{reviewSummary.branch1Rating} ★</span>
-              <span className="text-[#6B625B]">({reviewSummary.branch1ReviewCount})</span>
-            </div>
-          )}
-
-          {reviewSummary.branch2ReviewUrl ? (
-            <a
-              href={reviewSummary.branch2ReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#F5EFE8] text-[#1E1A17] border border-[#E5D9D1] text-xs font-sans transition-colors"
-            >
-              <span className="font-bold">Studio 2</span>
-              <span className="font-bold text-[#9A7A56]">{reviewSummary.branch2Rating} ★</span>
-              <span className="text-[#6B625B]">({reviewSummary.branch2ReviewCount})</span>
-            </a>
-          ) : (
-            <div className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#1E1A17] border border-[#E5D9D1] text-xs font-sans">
-              <span className="font-bold">Studio 2</span>
-              <span className="font-bold text-[#9A7A56]">{reviewSummary.branch2Rating} ★</span>
-              <span className="text-[#6B625B]">({reviewSummary.branch2ReviewCount})</span>
-            </div>
-          )}
-        </div>
+      {/* Rating Summary (Single Studio Hamasa.Pict) */}
+      <div className="flex items-center justify-center">
+        {reviewSummary.branch1ReviewUrl ? (
+          <a
+            href={reviewSummary.branch1ReviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[38px] inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white hover:bg-[#F5EFE8] text-[#1E1A17] border border-[#E5D9D1] text-xs font-sans transition-colors"
+          >
+            <span className="font-bold">Hamasa.Pict</span>
+            <span className="font-bold text-[#9A7A56]">{reviewSummary.branch1Rating} ★</span>
+            <span className="text-[#6B625B]">({reviewSummary.branch1ReviewCount})</span>
+          </a>
+        ) : (
+          <div className="min-h-[38px] inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-[#1E1A17] border border-[#E5D9D1] text-xs font-sans">
+            <span className="font-bold">Hamasa.Pict</span>
+            <span className="font-bold text-[#9A7A56]">{reviewSummary.branch1Rating} ★</span>
+            <span className="text-[#6B625B]">({allReviews.length} Ulasan)</span>
+          </div>
+        )}
       </div>
 
       {/* Review Cards Row with Circular Edge Arrows (Lenscraft Style) */}
@@ -1821,10 +1769,7 @@ export const PromoSpecialSection: React.FC<{
     return list.filter(p => (p as any)?.active !== false);
   }, [studioConfig]);
 
-  const hasBranchRestrictedPromo = useMemo(
-    () => allActivePromos.some(p => Boolean(getPromoBranchRestrictionLabel(p))),
-    [allActivePromos]
-  );
+  const hasBranchRestrictedPromo = false;
 
   const displayPromos = useMemo(() => {
     if (branchFilter === 'all') return allActivePromos;
@@ -2173,7 +2118,7 @@ export const PromoDetailModal: React.FC<{
   const exclusivePromoBranch: StudioBranch | undefined =
     rawPromoBranch === 'cabang-1' ? 'cabang-1' : (rawPromoBranch === 'cabang-2' ? 'cabang-2' : undefined);
   const effectivePromoBranch: StudioBranch = exclusivePromoBranch || selectedBranch;
-  const whatsappPhone = effectivePromoBranch === 'cabang-2' ? '6285168879214' : '6287777538164';
+  const whatsappPhone = effectivePromoBranch === 'cabang-2' ? '6289524627688' : '6289524627688';
   const whatsappUrl = `https://wa.me/${whatsappPhone}?text=Halo%20Admin%20Hamasa.Pict,%20saya%20tertarik%20dengan%20promo:%20${encodeURIComponent(promo.title)}%20(Kode%20Promo:%20${promo.code}).%20Bagaimana%20cara%20klaimnya?`;
 
   return (
@@ -3050,7 +2995,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
       },
       onPickStudio2: () => {
         localStorage.setItem('hamasapict_expanded_service', 'studio-foto');
-        onSelectBranch('cabang-2');
+        onSelectBranch('cabang-1');
       },
     },
     {
@@ -3070,8 +3015,8 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
       },
       onPickStudio2: () => {
         localStorage.setItem('hamasapict_expanded_service', 'selfstudio');
-        if (onSelectCategory) onSelectCategory('selfstudio', 'cabang-2');
-        else onSelectBranch('cabang-2');
+        if (onSelectCategory) onSelectCategory('selfstudio', 'cabang-1');
+        else onSelectBranch('cabang-1');
       },
     },
     {
@@ -3091,8 +3036,8 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
       },
       onPickStudio2: () => {
         localStorage.setItem('hamasapict_expanded_service', 'cetak');
-        if (onSelectCategory) onSelectCategory('bingkai-album', 'cabang-2');
-        else onSelectBranch('cabang-2');
+        if (onSelectCategory) onSelectCategory('bingkai-album', 'cabang-1');
+        else onSelectBranch('cabang-1');
       },
     },
     {
@@ -3112,8 +3057,8 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
       },
       onPickStudio2: () => {
         localStorage.setItem('hamasapict_expanded_service', 'wedding');
-        if (onSelectCategory) onSelectCategory('wedding-package', 'cabang-2');
-        else onSelectBranch('cabang-2');
+        if (onSelectCategory) onSelectCategory('wedding-package', 'cabang-1');
+        else onSelectBranch('cabang-1');
       },
     },
     {
@@ -3133,29 +3078,8 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
       },
       onPickStudio2: () => {
         localStorage.setItem('hamasapict_expanded_service', 'event');
-        if (onSelectCategory) onSelectCategory('event-dokumentasi', 'cabang-2');
-        else onSelectBranch('cabang-2');
-      },
-    },
-    {
-      key: 'mua',
-      visible: isMuaVisible,
-      expanded: isMuaCardExpanded,
-      toggle: toggleMua,
-      icon: Palette,
-      title: 'MUA, Kebaya & Hairdo',
-      tag: 'Rias & Busana',
-      desc: 'Makeup, kebaya, hairdo, dan hijabdo siap sesi foto',
-      surface: 'bg-[#F2E9E4]',
-      onPickStudio1: () => {
-        localStorage.setItem('hamasapict_expanded_service', 'mua');
-        onOpenBeautyModal?.('Studio 1');
-        setIsMuaCardExpanded(false);
-      },
-      onPickStudio2: () => {
-        localStorage.setItem('hamasapict_expanded_service', 'mua');
-        onOpenBeautyModal?.('Studio 2');
-        setIsMuaCardExpanded(false);
+        if (onSelectCategory) onSelectCategory('event-dokumentasi', 'cabang-1');
+        else onSelectBranch('cabang-1');
       },
     },
   ].filter((item) => item.visible);
@@ -3210,139 +3134,48 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                 </span>
                 <span className="text-white/20 hidden sm:inline">•</span>
                 <p className="text-xs font-sans text-[#D6CBC0] truncate">
-                  {(quickServicesConfig?.title || 'Pilih layanan di bawah untuk membuka Studio 1 atau Studio 2').replace(/\s*—\s*/g, ': ')}
+                  {(quickServicesConfig?.title || 'Pilih layanan fotografi di bawah untuk melihat pricelist & jadwal').replace(/\s*—\s*/g, ': ')}
                 </p>
               </div>
               <span className="text-[11px] font-sans text-[#A9BCA7] shrink-0">
-                Klik kategori untuk memilih studio
+                Klik kategori untuk melihat paket
               </span>
             </div>
 
-            {/* 6-Column Horizontal Service Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
-              {serviceItems.map((item) => {
+            {/* 5-Column Direct Service Strip (Single Studio — Instant 1-Click Navigation) */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+              {serviceItems.map((item, idx) => {
                 const IconComponent = item.icon;
-                const isActive = item.expanded;
                 return (
                   <motion.button
                     key={item.key}
                     type="button"
+                    whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
-                    onClick={item.toggle}
-                    aria-expanded={isActive}
-                    className={`relative group px-3.5 py-4 sm:px-4 sm:py-5 flex flex-col items-center text-center gap-2 transition-colors ${
-                      isActive ? 'bg-[#1D1713]' : 'hover:bg-white/[0.04]'
+                    onClick={() => item.onPickStudio1()}
+                    className={`relative group px-3.5 py-5 sm:px-5 sm:py-6 flex flex-col items-center text-center gap-2.5 hover:bg-white/[0.05] transition-colors ${
+                      idx === serviceItems.length - 1 && serviceItems.length % 2 === 1 ? 'col-span-2 sm:col-span-1' : ''
                     }`}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="active-service-strip-accent"
-                        transition={{ type: 'spring', bounce: 0.18, visualDuration: 0.3 }}
-                        className="absolute top-0 inset-x-0 h-[2.5px] bg-[#D8B994]"
-                      />
-                    )}
-                    <div
-                      className={`w-10 h-10 rounded-full flex items-center justify-center border transition-colors ${
-                        isActive
-                          ? 'bg-[#D8B994] text-[#14110F] border-[#D8B994]'
-                          : 'bg-white/[0.04] text-[#D8B994] border-[#E5C9A8]/20 group-hover:border-[#D8B994]/60'
-                      }`}
-                    >
+                    <div className="w-10 h-10 rounded-full flex items-center justify-center border bg-white/[0.04] text-[#D8B994] border-[#E5C9A8]/20 group-hover:bg-[#D8B994] group-hover:text-[#14110F] group-hover:border-[#D8B994] transition-colors">
                       <IconComponent className="w-4 h-4 stroke-[1.7]" aria-hidden="true" />
                     </div>
-                    <div className="space-y-0.5">
-                      <h3 className="font-serif font-bold text-xs sm:text-[13px] tracking-wider uppercase text-white group-hover:text-[#E6CCA9] transition-colors">
+                    <div className="space-y-1">
+                      <h3 className="font-serif font-bold text-xs sm:text-[13.5px] tracking-wider uppercase text-white group-hover:text-[#E6CCA9] transition-colors">
                         {item.title}
                       </h3>
                       <p className="text-[11px] font-sans text-[#AFA398] line-clamp-2 leading-snug">
                         {item.desc}
                       </p>
                     </div>
-                    <span
-                      className={`mt-auto inline-flex items-center gap-1 text-[10px] font-sans font-bold uppercase tracking-widest ${
-                        isActive ? 'text-[#D8B994]' : 'text-white/45 group-hover:text-[#D8B994]'
-                      }`}
-                    >
-                      <span>{isActive ? 'Tutup' : 'Pilih'}</span>
-                      <ChevronDown
-                        className={`w-3 h-3 transition-transform duration-200 ${isActive ? 'rotate-180' : ''}`}
-                        aria-hidden="true"
-                      />
+                    <span className="mt-auto inline-flex items-center gap-1 text-[10px] font-sans font-bold uppercase tracking-widest text-[#D8B994]/80 group-hover:text-[#D8B994]">
+                      <span>Lihat Paket</span>
+                      <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>
                   </motion.button>
                 );
               })}
             </div>
-
-            {/* Integrated Expandable Studio 1 / Studio 2 Selector Drawer */}
-            <AnimatePresence initial={false}>
-              {activeExpandedService && (
-                <motion.div
-                  key={`drawer-${activeExpandedService.key}`}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
-                  style={{ overflow: 'hidden' }}
-                  className="border-t border-[#D8B994]/25 bg-[#1B1612]"
-                >
-                  <div className="p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div className="text-left space-y-1 max-w-md">
-                      <span className="text-[10.5px] font-sans font-bold uppercase tracking-[0.18em] text-[#D8B994] block">
-                        Pilih Lokasi untuk {activeExpandedService.title}
-                      </span>
-                      <p className="text-xs sm:text-sm font-sans text-[#D6CBC0]">
-                        {activeExpandedService.desc}
-                      </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 max-w-2xl">
-                      <motion.button
-                        type="button"
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => activeExpandedService.onPickStudio1()}
-                        className="min-h-[60px] p-3.5 rounded-xl bg-white/[0.06] hover:bg-[#D8B994] text-white hover:text-[#14110F] border border-[#E5C9A8]/22 hover:border-[#D8B994] transition-colors flex items-center justify-between gap-3 group/s1 text-left"
-                      >
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="text-[10.5px] font-sans font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#A9BCA7]/20 text-[#A9BCA7] group-hover/s1:bg-[#14110F] group-hover/s1:text-[#D8B994]">
-                              Studio 1
-                            </span>
-                            <span className="font-serif font-bold text-sm">Junrejo</span>
-                          </div>
-                          <p className="text-[11px] text-[#C9BAAC] group-hover/s1:text-[#14110F]/80 truncate mt-1">
-                            {studio1Branch.address || 'Junrejo, Kota Batu'}
-                          </p>
-                        </div>
-                        <ArrowRight className="w-4 h-4 text-[#D8B994] group-hover/s1:text-[#14110F] shrink-0" aria-hidden="true" />
-                      </motion.button>
-
-                      <motion.button
-                        type="button"
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => activeExpandedService.onPickStudio2()}
-                        className="min-h-[60px] p-3.5 rounded-xl bg-white/[0.06] hover:bg-[#D8B994] text-white hover:text-[#14110F] border border-[#E5C9A8]/22 hover:border-[#D8B994] transition-colors flex items-center justify-between gap-3 group/s2 text-left"
-                      >
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="text-[10.5px] font-sans font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#D8B994]/20 text-[#D8B994] group-hover/s2:bg-[#14110F] group-hover/s2:text-[#D8B994]">
-                              Studio 2
-                            </span>
-                            <span className="font-serif font-bold text-sm">Dinoyo</span>
-                          </div>
-                          <p className="text-[11px] text-[#C9BAAC] group-hover/s2:text-[#14110F]/80 truncate mt-1">
-                            {studio2Branch.address || 'Dinoyo, Kota Malang'}
-                          </p>
-                        </div>
-                        <ArrowRight className="w-4 h-4 text-[#D8B994] group-hover/s2:text-[#14110F] shrink-0" aria-hidden="true" />
-                      </motion.button>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
           </div>
         </section>
       )}
@@ -3646,7 +3479,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <a
-                href={`https://wa.me/${studio1Branch.whatsappNumber || '6287777538164'}?text=Halo%20Admin%20Hamasa.Pict`}
+                href={`https://wa.me/${studio1Branch.whatsappNumber || '6289524627688'}?text=Halo%20Admin%20Hamasa.Pict`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#D8B994] hover:bg-[#E6CCA9] text-[#14110F] font-sans font-bold text-xs inline-flex items-center gap-1.5 transition-colors"

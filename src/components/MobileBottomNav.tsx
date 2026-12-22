@@ -40,10 +40,11 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   useMobileBackButton(isHelpOpen, () => setIsHelpOpen(false), 'bottom-nav-help');
   useEscapeKey(isHelpOpen, () => setIsHelpOpen(false));
 
-  const openWhatsApp = (branchId: string) => {
-    const branch = branches.find((item: any) => item.id === branchId) || branches[0];
-    const message = `Halo Admin ${branch.name}, saya ingin bertanya mengenai jadwal dan layanan Hamasa.Pict.`;
-    window.open(`https://api.whatsapp.com/send?phone=${branch.whatsappNumber}&text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  const openWhatsApp = (branchId?: string) => {
+    const branch = (branchId ? branches.find((item: any) => item.id === branchId) : branches[0]) || branches[0];
+    const phone = branch?.whatsappNumber || '6289524627688';
+    const message = `Halo Admin Hamasa.Pict, saya ingin bertanya mengenai jadwal dan layanan fotografi.`;
+    window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     setIsHelpOpen(false);
   };
 
@@ -184,8 +185,14 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         <motion.button
           type="button"
           whileTap={{ scale: 0.94 }}
-          onClick={() => setIsHelpOpen((previous) => !previous)}
-          aria-expanded={isHelpOpen}
+          onClick={() => {
+            if (branches.length <= 1) {
+              openWhatsApp();
+            } else {
+              setIsHelpOpen((previous) => !previous);
+            }
+          }}
+          aria-expanded={branches.length > 1 ? isHelpOpen : undefined}
           className={`min-h-[48px] rounded-xl flex flex-col items-center justify-center py-1.5 px-1 transition-colors ${
             isHelpOpen
               ? 'bg-[#25D366] text-[#0E1E13] font-bold'

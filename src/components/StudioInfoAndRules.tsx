@@ -85,8 +85,8 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
       address: branch.address || '',
       mapsUrl: branch.mapsUrl || '',
       reviewUrl: branch.reviewUrl || '',
-      whatsappNumber: branch.whatsappNumber || (branch.id === 'cabang-2' ? '6285168879214' : '6287777538164'),
-      whatsappDisplay: branch.whatsappDisplay || (branch.id === 'cabang-2' ? '0851-6887-9214' : '0877-7753-8164'),
+      whatsappNumber: branch.whatsappNumber || (branch.id === 'cabang-2' ? '6289524627688' : '6289524627688'),
+      whatsappDisplay: branch.whatsappDisplay || (branch.id === 'cabang-2' ? '0895-2462-7688' : '0895-2462-7688'),
       operationalHours: opHours,
       backdrops: backdropsList,
       featuredFacilities: branchFacilities.slice(0, 3)
@@ -98,15 +98,15 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
       {/* 1. Editorial Header (Asymmetric Left-Aligned, No Eyebrow Pill) */}
       <MotionReveal className="border-b border-[#E5D9D1] pb-4 sm:pb-6 space-y-2 max-w-3xl">
         <h1 className="text-[20px] sm:text-3xl md:text-4xl font-serif font-bold text-[#2A2A2A] leading-snug">
-          Lokasi &amp; Tata Tertib Studio
+          Lokasi &amp; Tata Tertib Hamasa.Pict
         </h1>
         <p className="text-[12.5px] sm:text-sm text-[#57534E] font-sans leading-[1.6]">
-          Hamasa.Pict melayani pemotretan di <strong>Studio 1 Junrejo</strong> (Kota Batu) dan <strong>Studio 2 Dinoyo</strong> (Kota Malang). Kedua studio buka setiap hari pukul 08:00 - 21:00 WIB.
+          Informasi alamat, jam operasional, pilihan background, serta tata tertib reservasi Hamasa.Pict. Buka setiap hari pukul 08:00 - 21:00 WIB.
         </p>
       </MotionReveal>
 
-      {/* 2. Grid Dua Lokasi Studio Side-by-Side (Flattened containers, no nested icon boxes) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-stretch">
+      {/* 2. Kartu Lokasi Studio */}
+      <div className={`grid grid-cols-1 ${studios.length > 1 ? 'lg:grid-cols-2' : 'max-w-3xl'} gap-4 sm:gap-6 items-stretch`}>
         {studios.map((studio, index) => {
           const isSelected = selectedBranch === studio.id;
           const isCopied = copiedBranch === studio.id;

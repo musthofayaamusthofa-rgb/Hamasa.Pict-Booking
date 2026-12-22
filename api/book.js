@@ -234,6 +234,8 @@ export default async function handler(req, res) {
           qs.set(field, String(req.query[field]).slice(0, 64));
         }
       }
+      // Single-studio Hamasa.Pict backend normalization
+      qs.set('branch', 'cabang-1');
       const cacheKey = qs.toString();
       const bypassMicroCache = req.query?.nocache === '1' || req.query?.fresh === '1';
 
@@ -301,7 +303,7 @@ export default async function handler(req, res) {
         return res.status(400).json({ status: 'ERROR', code: 'SPAM_REJECTED', message: 'Permintaan tidak valid.' });
       }
 
-      const action = String(payload.action || (String(payload.jenisPesanan || '').includes('EXTRA/MUA') ? 'extra_booking' : '')).trim();
+      const action = String(payload.action || (String(payload.jenisPesanan || '').includes('EXTRA') ? 'extra_booking' : '')).trim();
       if (!ALLOWED_ACTIONS.has(action)) {
         return res.status(400).json({ status: 'ERROR', code: 'INVALID_ACTION', message: 'Action booking tidak valid.' });
       }
@@ -366,7 +368,12 @@ export default async function handler(req, res) {
         }
       }
 
-      const forwardPayload = proxySecret ? { ...payload, proxy_secret: proxySecret } : payload;
+      const normalizedPayload = {
+        ...payload,
+        branch: 'cabang-1',
+        cabang: 'Hamasa.Pict'
+      };
+      const forwardPayload = proxySecret ? { ...normalizedPayload, proxy_secret: proxySecret } : normalizedPayload;
       const upstream = await fetch(targetUrl, {
         method: 'POST',
         redirect: 'follow',

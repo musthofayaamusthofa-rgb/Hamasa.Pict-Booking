@@ -130,7 +130,7 @@ function checkPhoneBurstGuard(rawPhone, bookingId) {
     if (!digits || digits.length < 6) return { allowed: true };
     var cache = CacheService.getScriptCache();
     if (!cache) return { allowed: true };
-    var key = 'alv_rl_' + digits.slice(-12);
+    var key = 'hamasa_rl_' + digits.slice(-12);
     var raw = cache.get(key);
     var ids = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(ids)) ids = [];
@@ -176,7 +176,7 @@ function handleRequest(e) {
 
     // Proteksi opsional BOOKING_PROXY_SECRET untuk seluruh endpoint tulis
     if (
-      (action === 'book_slot' || action === 'upload_proof' || action === 'extra_booking' || String(params.jenisPesanan || '').indexOf('EXTRA/MUA') !== -1) &&
+      (action === 'book_slot' || action === 'upload_proof' || action === 'extra_booking' || String(params.jenisPesanan || '').indexOf('EXTRA') !== -1) &&
       !isProxyAuthorized(params)
     ) {
       return jsonResponse({

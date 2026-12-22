@@ -190,13 +190,13 @@ export const Header: React.FC<HeaderProps> = ({
             )}
 
             <a
-              href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')}?text=Halo%20Admin%20${encodeURIComponent(currentBranchInfo.name)},%20saya%20mau%20tanya%20jadwal%20slot%20kosong`}
+              href={`https://wa.me/${currentBranchInfo.whatsappNumber || '6289524627688'}?text=Halo%20Admin%20Hamasa.Pict,%20saya%20mau%20tanya%20jadwal%20slot%20kosong`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#E6DDD5] hover:text-[#D8B994] flex items-center gap-1.5 transition-colors font-semibold"
             >
               <MessageCircle className="w-3.5 h-3.5 text-[#D8B994]" aria-hidden="true" />
-              <span>Admin WA ({currentBranchInfo.badge}): +62 {currentBranchInfo.whatsappDisplay?.replace(/^0/, '') || (selectedBranch === 'cabang-2' ? '851-6887-9214' : '877-7753-8164')}</span>
+              <span>Admin WA: {currentBranchInfo.whatsappDisplay || '0895-2462-7688'}</span>
             </a>
           </div>
         </div>
@@ -299,9 +299,9 @@ export const Header: React.FC<HeaderProps> = ({
             </motion.button>
           </nav>
 
-          {/* Right Controls: Studio Switcher + Champagne Gold Booking CTA */}
+          {/* Right Controls: Champagne Gold Booking CTA */}
           <div className="flex items-center gap-2.5">
-            {onOpenBranchModal && (
+            {onOpenBranchModal && branches.length > 1 && (
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.97 }}

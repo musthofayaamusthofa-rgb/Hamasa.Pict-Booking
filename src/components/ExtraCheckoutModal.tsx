@@ -89,8 +89,8 @@ export interface ExtraCartItem {
   qty: number;
 }
 
-const ADMIN_STUDIO_1_WA = '6287777538164';
-const ADMIN_STUDIO_2_WA = '6285168879214';
+const ADMIN_STUDIO_1_WA = '6289524627688';
+const ADMIN_STUDIO_2_WA = '6289524627688';
 
 const FORM_STORAGE_KEY = 'hamasapict_extra_checkout_form';
 
@@ -691,7 +691,7 @@ export const ExtraCheckoutModal: React.FC<ExtraCheckoutModalProps> = ({
         ? 'Ruko Gajayana, Jl. Simpang Gajayana No.Kav.P, Dinoyo, Kota Malang'
         : 'Ruko Hijau, Jl. Ir. Soekarno No.2, Dadaprejo, Junrejo, Kota Batu';
     const studioWhatsappDisplay =
-      selectedStudio === 'Studio 2' ? '0851-6887-9214' : '0877-7753-8164';
+      selectedStudio === 'Studio 2' ? '0895-2462-7688' : '0895-2462-7688';
 
     const formattedSchedule = `${formatIndonesianExtraDate(selectedDate)} • ${selectedTime} WIB`;
     const appliedQrisFee = paymentMethod === 'qris' ? Math.round(qrisFee) : 0;
@@ -1244,44 +1244,13 @@ Apakah slot dan layanan di atas tersedia?`
                   </div>
                 </div>
 
-                {/* Studio Hamasa.Pict Tujuan */}
-                <div>
-                  <label className="mb-1.5 block text-[10px] font-mono font-bold uppercase tracking-wider text-stone-600">
-                    Pilih Studio Hamasa.Pict Tujuan
-                  </label>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleStudioChange('Studio 1')}
-                      className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
-                        selectedStudio === 'Studio 1'
-                          ? 'border-[#2D2D2D] bg-[#F2E9E4] ring-1 ring-[#2D2D2D] shadow-2xs'
-                          : 'border-[#E8DDD6] bg-[#FDFBF7] hover:bg-stone-50'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-serif text-xs font-bold text-[#2E2E2E]">Studio 1 (Junrejo)</span>
-                        {selectedStudio === 'Studio 1' && <span className="text-[10px] text-[#2D452B] font-bold">✓</span>}
-                      </div>
-                      <span className="text-[10px] text-stone-600 font-mono block mt-0.5">WA: 0877-7753-8164</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => handleStudioChange('Studio 2')}
-                      className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
-                        selectedStudio === 'Studio 2'
-                          ? 'border-[#2D2D2D] bg-[#F2E9E4] ring-1 ring-[#2D2D2D] shadow-2xs'
-                          : 'border-[#E8DDD6] bg-[#FDFBF7] hover:bg-stone-50'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-serif text-xs font-bold text-[#2E2E2E]">Studio 2 (Dinoyo)</span>
-                        {selectedStudio === 'Studio 2' && <span className="text-[10px] text-[#2D452B] font-bold">✓</span>}
-                      </div>
-                      <span className="text-[10px] text-stone-600 font-mono block mt-0.5">WA: 0851-6887-9214</span>
-                    </button>
+                {/* Studio Hamasa.Pict Tujuan (Single Vendor) */}
+                <div className="p-3 rounded-xl border border-[#2D2D2D]/20 bg-[#FAF6F1] flex items-center justify-between gap-2">
+                  <div>
+                    <span className="font-serif text-xs font-bold text-[#2E2E2E] block">Hamasa.Pict</span>
+                    <span className="text-[10.5px] text-stone-600 font-mono block mt-0.5">WhatsApp Admin: 0895-2462-7688</span>
                   </div>
+                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#EDF3EC] text-[#2D452B]">Aktif ✓</span>
                 </div>
 
                 {/* Pilih Tanggal & Jam */}
@@ -1373,7 +1342,7 @@ Apakah slot dan layanan di atas tersedia?`
                               Jadwal Dikonfirmasi ke WA Admin
                             </p>
                             <p className="text-[10px] text-emerald-800 font-mono truncate">
-                              Admin {selectedStudio} ({selectedStudio === 'Studio 2' ? '0851-6887-9214' : '0877-7753-8164'})
+                              Admin {selectedStudio} ({selectedStudio === 'Studio 2' ? '0895-2462-7688' : '0895-2462-7688'})
                             </p>
                           </div>
                         </div>

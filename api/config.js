@@ -130,6 +130,24 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Struktur konfigurasi tidak valid.' });
       }
 
+      // Single-studio Hamasa.Pict backend guard: pastikan hanya 1 studio utama & fitur MUA nonaktif
+      if (Array.isArray(newConfig.branches) && newConfig.branches.length > 0) {
+        const primary = newConfig.branches.find((b) => b && b.id === 'cabang-1') || newConfig.branches[0];
+        newConfig.branches = [
+          {
+            ...primary,
+            id: 'cabang-1',
+            whatsappNumber: primary.whatsappNumber || '6289524627688',
+            whatsappDisplay: primary.whatsappDisplay || '0895-2462-7688'
+          }
+        ];
+      }
+      if (newConfig.landingQuickServices && newConfig.landingQuickServices.visibleCards) {
+        newConfig.landingQuickServices.visibleCards.mua = false;
+      }
+      newConfig.muaVendors = [];
+      newConfig.kebayaColorCatalog = [];
+
       newConfig.lastUpdated = new Date().toISOString();
       const contentStr = JSON.stringify(newConfig, null, 2);
       const commitMsg = `Update studioConfig.json via Hamasa.Pict Cloud Dashboard [${new Date().toLocaleTimeString('id-ID')}]`;

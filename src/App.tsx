@@ -50,13 +50,12 @@ const PhotoStripCustomizer = lazyWithRetry(() => import('./components/PhotoStrip
 const StudioInfoAndRules = lazyWithRetry(() => import('./components/StudioInfoAndRules').then(m => ({ default: m.StudioInfoAndRules })), 'rules');
 const BookingCalculator = lazyWithRetry(loadBookingCalculator, 'booking');
 const DisclaimerModal = lazyWithRetry(() => import('./components/DisclaimerModal').then(m => ({ default: m.DisclaimerModal })), 'disclaimer');
-const MUAPricelistModal = lazyWithRetry(() => import('./components/MUAPricelistModal').then(m => ({ default: m.MUAPricelistModal })), 'mua');
 const ExtraCheckoutModal = lazyWithRetry(() => import('./components/ExtraCheckoutModal').then(m => ({ default: m.ExtraCheckoutModal })), 'extra');
 const ClientInvoiceHistoryModal = lazyWithRetry(() => import('./components/ClientInvoiceHistoryModal').then(m => ({ default: m.ClientInvoiceHistoryModal })), 'client-invoice');
 
-// Nomor WhatsApp Admin Studio 1 dalam format internasional tanpa tanda plus.
-const ADMIN_STUDIO_1_WA = '6287777538164';
-const ADMIN_STUDIO_2_WA = '6285168879214';
+// Nomor WhatsApp Admin Hamasa.Pict dalam format internasional tanpa tanda plus.
+const ADMIN_STUDIO_1_WA = '6289524627688';
+const ADMIN_STUDIO_2_WA = '6289524627688';
 
 export default function App() {
   const studioConfig = useStudioConfig();
@@ -109,20 +108,10 @@ export default function App() {
 
   // Scroll reset pada perpindahan tab / halaman kini ditangani terpusat oleh SmoothScrollProvider (Lenis + ScrollTrigger.refresh)
 
-  // Studio Branch Selection State
-  const [selectedBranch, setSelectedBranch] = useState<StudioBranch>(() => {
-    const saved = localStorage.getItem('hamasapict_selected_branch');
-    return (saved === 'cabang-2' ? 'cabang-2' : 'cabang-1') as StudioBranch;
-  });
-
+  // Single-Studio Mode (Hamasa.Pict hanya 1 studio utama)
+  const [selectedBranch, setSelectedBranch] = useState<StudioBranch>('cabang-1');
   const [isBranchModalOpen, setIsBranchModalOpen] = useState<boolean>(false);
-  const [isBeautyModalOpen, setIsBeautyModalOpen] = useState<boolean>(false);
-  const [selectedMuaStudio, setSelectedMuaStudio] = useState<'Studio 1' | 'Studio 2'>(() => {
-    const saved = localStorage.getItem('hamasapict_selected_mua_studio');
-    if (saved === 'Studio 2' || saved === 'Studio 1') return saved;
-    const savedBranch = localStorage.getItem('hamasapict_selected_branch');
-    return savedBranch === 'cabang-2' ? 'Studio 2' : 'Studio 1';
-  });
+  const [selectedMuaStudio, setSelectedMuaStudio] = useState<'Studio 1' | 'Studio 2'>('Studio 1');
 
   const [extraCart, setExtraCart] = useState<ExtraCartItem[]>(() => {
     try {
@@ -214,7 +203,7 @@ export default function App() {
     const targetWaNumber = targetStudio === 'Studio 2' ? studio2Wa : studio1Wa;
 
     const lines: string[] = [];
-    lines.push(`Halo Admin ${targetStudio} Hamasa.Pict, saya ingin memproses pesanan layanan ekstra (MUA, Kebaya, Hairdo / Cetak).`);
+    lines.push(`Halo Admin Hamasa.Pict, saya ingin memproses pesanan layanan tambahan (Cetak / Bingkai / Album).`);
     if (payload.invoiceNo) {
       lines.push(`*NO. INVOICE:* *${payload.invoiceNo}*`);
     }
@@ -243,7 +232,6 @@ export default function App() {
     const encodedText = encodeURIComponent(lines.join('\n'));
     const whatsappUrl = `https://api.whatsapp.com/send?phone=${targetWaNumber}&text=${encodedText}`;
     setExtraCart([]);
-    setIsBeautyModalOpen(false);
     // JANGAN tutup isExtraCheckoutOpen di sini agar pop-up E-Invoice (wajib unduh sebelum buka WA) tetap tampil!
     try {
       localStorage.removeItem('hamasapict_extra_cart');
@@ -381,20 +369,17 @@ export default function App() {
   // =========================================================================
   // INTEGRASI HARDWARE BACK BUTTON / SWIPE BACK MOBILE (NATIVE PWA EXPERIENCE)
   // =========================================================================
-  // 1. Jika modal MUA / Beauty aktif, tutup modal saat ditekan Back
-  useMobileBackButton(isBeautyModalOpen, () => setIsBeautyModalOpen(false), 'mua-modal');
-  // 2. Jika modal Extra Checkout aktif, tutup modal saat ditekan Back
+  // 1. Jika modal Extra Checkout aktif, tutup modal saat ditekan Back
   useMobileBackButton(isExtraCheckoutOpen, () => setIsExtraCheckoutOpen(false), 'extra-checkout-modal');
-  // 3. Jika user sedang membuka katalog cabang, kembali ke halaman utama pemilihan studio
+  // 2. Jika user sedang membuka katalog, kembali ke halaman utama
   useMobileBackButton(hasEnteredBranch, () => handleBackToLanding(), 'branch-catalog');
-  // 4. Jika user sedang membuka tab selain 'katalog' (Strip / Lokasi), kembali ke tab utama katalog
+  // 3. Jika user sedang membuka tab selain 'katalog' (Strip / Lokasi), kembali ke tab utama katalog
   useMobileBackButton(activeTab !== 'katalog', () => setActiveTab('katalog'), 'main-tab');
 
   const isAnyModalOpen =
     isBookingOpen ||
     isDisclaimerModalOpen ||
     isBranchModalOpen ||
-    isBeautyModalOpen ||
     isExtraCheckoutOpen ||
     isInvoiceHistoryOpen;
 
@@ -413,7 +398,6 @@ export default function App() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         selectedBranch={selectedBranch}
-        onOpenBranchModal={handleOpenBranchModal}
         onOpenBooking={handleDirectOpenBooking}
         onBackToLanding={handleBackToLanding}
         onNavigateToPricelist={handleNavigateToPricelist}
@@ -449,10 +433,6 @@ export default function App() {
                   onSelectBranch={handleSelectBranch}
                   onSelectCategory={handleSelectCategoryFromLanding}
                   onOpenBooking={handleOpenBookingWithPromo}
-                  onOpenBeautyModal={(studio) => {
-                    setSelectedMuaStudio(studio);
-                    setIsBeautyModalOpen(true);
-                  }}
                   onNavigateToLocation={() => {
                     setActiveTab('rules');
                     smoothScrollTo(0, { immediate: true });
@@ -463,7 +443,6 @@ export default function App() {
                   selectedBranch={selectedBranch}
                   initialTab={initialCatalogTab}
                   initialCategory={initialMenuCategory}
-                  onOpenBranchModal={handleOpenBranchModal}
                   onBackToLanding={handleBackToLanding}
                   onSelectPackageForBooking={handleOpenBookingWithPackage}
                   onNavigateToRules={() => {
@@ -476,7 +455,6 @@ export default function App() {
                     smoothScrollTo(0, { immediate: true });
                   }}
                   onOpenBooking={handleDirectOpenBooking}
-                  onOpenBeautyModal={() => setIsBeautyModalOpen(true)}
                 />
               )
             )}
@@ -574,20 +552,6 @@ export default function App() {
         canDismiss={true}
       />
 
-      {isBeautyModalOpen && (
-        <Suspense fallback={null}>
-          <MUAPricelistModal
-            isOpen={isBeautyModalOpen}
-            onClose={() => setIsBeautyModalOpen(false)}
-            cartItems={extraCart}
-            onAddExtraItem={handleAddExtraItem}
-            onRemoveExtraItem={handleRemoveExtraItem}
-            onUpdateQty={handleUpdateExtraQty}
-            onOpenExtraCheckout={() => setIsExtraCheckoutOpen(true)}
-          />
-        </Suspense>
-      )}
-
       {isExtraCheckoutOpen && (
         <Suspense fallback={null}>
           <ExtraCheckoutModal
@@ -614,7 +578,7 @@ export default function App() {
 
       {/* Quick Access Saved E-Invoice */}
       <AnimatePresence>
-        {savedInvoiceCount > 0 && !isBookingOpen && !isExtraCheckoutOpen && !isBeautyModalOpen && !isInvoiceHistoryOpen && (
+        {savedInvoiceCount > 0 && !isBookingOpen && !isExtraCheckoutOpen && !isInvoiceHistoryOpen && (
           <motion.button
             key="floating-einvoice-btn"
             type="button"
