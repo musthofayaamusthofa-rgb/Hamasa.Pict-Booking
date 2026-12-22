@@ -3138,8 +3138,16 @@
     #topTabSelfStudioBtn,
     #topTabPhotoStripBtn,
     #secBtnFacility,
+    button[onclick*="filterPackagesCategory('grad-indoor'"],
+    button[onclick*="filterPackagesCategory('grad-bundling'"],
+    button[onclick*="filterPackagesCategory('pass-foto'"],
     button[onclick*="filterPackagesCategory('self-studio'"],
     button[onclick*="filterPackagesCategory('sewa-studio'"],
+    option[value="grad-indoor"],
+    option[value="grad-bundling"],
+    option[value="pass-foto"],
+    option[value="self-studio"],
+    option[value="sewa-studio"],
     #btnMatrixC2,
     #slotBranchFilter2,
     #crFilterC2,
@@ -4143,7 +4151,7 @@
           </button>
           <button type="button" class="pill-btn" id="indoorSubBtnCategories"
             onclick="switchIndoorSubView('categories', this)" style="font-weight: 800; padding: 0.5rem 1rem;">
-            🗂️ <span id="categoriesMenuSubTabCount">22</span> Kategori Menu Paket (Thumbnail &amp; Badge)
+            🗂️ <span id="categoriesMenuSubTabCount">18</span> Kategori Menu Paket (Thumbnail &amp; Badge)
           </button>
           <button type="button" class="pill-btn" id="indoorSubBtnLabFrame"
             onclick="switchIndoorSubView('labframe', this)" style="font-weight: 800; padding: 0.5rem 1rem;">
@@ -4162,7 +4170,7 @@
                   id="catCountIndoor">0</span>)</button>
               <button class="pill-btn" onclick="filterPackagesCategory('grad-bundling', this)">🎒 Bundling (<span
                   id="catCountBundling">0</span>)</button>
-              <button class="pill-btn" onclick="filterPackagesCategory('grad-outdoor', this)">🌳 Outdoor Kampus (<span
+              <button class="pill-btn" onclick="filterPackagesCategory('grad-outdoor', this)">🎓 Wisuda Outdoor (<span
                   id="catCountOutdoor">0</span>)</button>
               <button class="pill-btn" onclick="filterPackagesCategory('self-studio', this)">📸 Self Studio (<span
                   id="catCountSelf">0</span>)</button>

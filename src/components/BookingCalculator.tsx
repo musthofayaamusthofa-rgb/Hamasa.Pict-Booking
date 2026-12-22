@@ -2749,12 +2749,13 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
     return list;
   }, [studioConfig, selectedBranch, isSelfStudio, isOutdoorOnly, isTwoSlotIndoor, currentPackage?.id, currentPackage?.category, bookingDate, isBookingDateClosed]);
 
-  // Filter paket aktif (mode Vendor Fotografi Freelance: sembunyikan paket Self Studio & Sewa Studio)
+  // Filter paket aktif (mode Vendor Fotografi Freelance: sembunyikan paket studio fisik)
   const filteredPackages = useMemo(() => {
+    const studioOnlyCats = new Set(['self-studio', 'selfstudio', 'sewa-studio', 'grad-indoor', 'grad-bundling', 'pass-foto']);
     return activePackages.filter(pkg => {
       const cat = String(pkg?.category || '').toLowerCase();
       const pid = String(pkg?.id || '').toLowerCase();
-      const isStudioOnly = cat === 'self-studio' || cat === 'selfstudio' || cat === 'sewa-studio' || pid.startsWith('self-') || pid.startsWith('sewa-studio');
+      const isStudioOnly = studioOnlyCats.has(cat) || pid.startsWith('self-') || pid.startsWith('sewa-studio') || pid.startsWith('passfoto') || pid.startsWith('grad-indoor') || pid.startsWith('grad-bundling');
       return !isStudioOnly;
     });
   }, [activePackages]);

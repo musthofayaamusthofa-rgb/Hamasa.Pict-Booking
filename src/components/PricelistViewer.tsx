@@ -335,12 +335,12 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
   onBackToLanding,
   onOpenBeautyModal
 }) => {
-  // Helper to normalize category keys
+  // Helper to normalize category keys (Freelance Photography Mode)
   const normalizeMenuCategory = (cat: string | null | undefined): string => {
-    if (!cat) return 'grad-indoor';
+    if (!cat) return 'grad-outdoor';
     const c = cat.toLowerCase().trim();
     if (c === 'self-studio' || c === 'selfstudio' || c === 'self_studio' || c === 'self-photo' || c === 'selfphoto') {
-      return 'selfstudio';
+      return 'grad-outdoor';
     }
     if (c === 'wedding-package' || c === 'wedding') {
       return 'wedding-package';
@@ -354,11 +354,8 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
     if (c === 'bingkai-album' || c === 'cetak' || c === 'bingkai') {
       return 'bingkai-album';
     }
-    if (c === 'graduation-outdoor' || c === 'grad-outdoor' || c === 'wisuda-outdoor') {
+    if (c === 'graduation-outdoor' || c === 'grad-outdoor' || c === 'wisuda-outdoor' || c === 'graduation-indoor' || c === 'grad-indoor' || c === 'graduation' || c === 'wisuda' || c === 'wisuda-indoor' || c === 'wisuda-wisudawan') {
       return 'grad-outdoor';
-    }
-    if (c === 'graduation-indoor' || c === 'grad-indoor' || c === 'graduation' || c === 'wisuda' || c === 'wisuda-indoor' || c === 'wisuda-wisudawan') {
-      return 'grad-indoor';
     }
     if (c === 'kebaya-gaun' || c === 'kebayak-gaun') {
       return 'kebayak-gaun';
@@ -1219,7 +1216,8 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
   const photoStudioGridItems = useMemo(() => {
     const raw = getActiveCategories(studioConfig, defaultPhotoStudioGridItems);
-    return raw.filter((c: any) => c && c.id !== 'selfstudio' && c.id !== 'self-studio' && c.id !== 'selfphoto' && c.id !== 'sewa-studio');
+    const hiddenIds = new Set(['selfstudio', 'self-studio', 'selfphoto', 'sewa-studio', 'grad-indoor', 'pass-foto']);
+    return raw.filter((c: any) => c && !hiddenIds.has(String(c.id || '').toLowerCase()));
   }, [studioConfig]);
 
   const selfStudioGridItem = useMemo(() => {
@@ -3421,48 +3419,16 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
-                        Pricelist Prewedding Studio & Bundling
+                        Pricelist Prewedding Outdoor &amp; On-Location
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
-                        Rangkaian sesi prewedding impian dengan konsep studio megah, gaun eksklusif, sentuhan riasan MUA profesional, dan cetak bingkai premium.
+                        Rangkaian sesi prewedding impian di lokasi outdoor, cafe, maupun destinasi alam pilihan bersama fotografer Hamasa.Pict.
                       </p>
-                    </div>
-
-                    {/* Sub-Kategori Navigation Pills */}
-                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scroll-mask-x no-scrollbar">
-                      {[
-                        { id: 'all', label: '💍 Semua Paket Prewed' },
-                        { id: 'studio', label: '🏛️ Prewedding Studio' },
-                        { id: 'bundling', label: '💄 Bundling Prewed + MUA' }
-                      ].map((tab) => {
-                        const isSelected = selectedPrewedSubTab === tab.id;
-                        return (
-                          <button
-                            key={tab.id}
-                            onClick={() => setSelectedPrewedSubTab(tab.id as any)}
-                            className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold font-century transition-all shrink-0 cursor-pointer active:scale-95 whitespace-nowrap flex items-center gap-1.5 shadow-2xs ${isSelected
-                              ? 'bg-[#2A2A2A] text-white shadow-sm'
-                              : 'bg-[#F2E9E4] text-[#3A3A3A] hover:bg-[#E8DDD6]'
-                              }`}
-                          >
-                            <span>{tab.label}</span>
-                          </button>
-                        );
-                      })}
                     </div>
 
                     <div className="space-y-4">
                       {(() => {
-                        const allPrewed = getPackagesForCategory(['prewed', 'prewedding', 'prewed-paket']);
-                        const filtered = allPrewed.filter((pkg: any) => {
-                          if (selectedPrewedSubTab === 'studio') {
-                            return !pkg.id.includes('bundling') && !pkg.name.toLowerCase().includes('mua');
-                          }
-                          if (selectedPrewedSubTab === 'bundling') {
-                            return pkg.id.includes('bundling') || pkg.name.toLowerCase().includes('mua');
-                          }
-                          return true;
-                        });
+                        const filtered = getPackagesForCategory(['prewed', 'prewedding', 'prewed-paket']);
 
                         return (
                           <>
@@ -3470,7 +3436,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                               <div className="flex items-center gap-2">
                                 <span className="w-2 h-2 rounded-full bg-[#5C725A]"></span>
                                 <h4 className="font-serif font-bold text-sm sm:text-base text-[#2A2A2A] tracking-wide uppercase">
-                                  {selectedPrewedSubTab === 'bundling' ? 'Prewedding + MUA Bundling' : 'Prewedding Studio Packages'}
+                                  Prewedding Outdoor Packages
                                 </h4>
                               </div>
                               <span className="text-[11px] font-medium text-slate-500 font-century">
@@ -3661,48 +3627,16 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
-                        Pricelist Birthday Celebration Studio
+                        Pricelist Birthday &amp; Party Documentation
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
-                        Rayakan pertambahan usia penuh suka cita, dekorasi balon, kue ulang tahun, dan pencahayaan spotlight studio yang memukau.
+                        Dokumentasikan momen ulang tahun dan perayaan bersama keluarga &amp; sahabat di rumah, cafe, restoran, maupun venue acara pilihan.
                       </p>
-                    </div>
-
-                    {/* Sub-Kategori Navigation Pills */}
-                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scroll-mask-x no-scrollbar">
-                      {[
-                        { id: 'all', label: '🎂 Semua Paket Birthday' },
-                        { id: 'sweet', label: '🎈 Sweet Celebration (1-3 Org)' },
-                        { id: 'spotlight', label: '💡 Spotlight Party (4-12 Org)' }
-                      ].map((tab) => {
-                        const isSelected = selectedBirthdaySubTab === tab.id;
-                        return (
-                          <button
-                            key={tab.id}
-                            onClick={() => setSelectedBirthdaySubTab(tab.id as any)}
-                            className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold font-century transition-all shrink-0 cursor-pointer active:scale-95 whitespace-nowrap flex items-center gap-1.5 shadow-2xs ${isSelected
-                              ? 'bg-[#2A2A2A] text-white shadow-sm'
-                              : 'bg-[#F2E9E4] text-[#3A3A3A] hover:bg-[#E8DDD6]'
-                              }`}
-                          >
-                            <span>{tab.label}</span>
-                          </button>
-                        );
-                      })}
                     </div>
 
                     <div className="space-y-4">
                       {(() => {
-                        const allBday = getPackagesForCategory(['birthday', 'event']);
-                        const filtered = allBday.filter((pkg: any) => {
-                          if (selectedBirthdaySubTab === 'sweet') {
-                            return pkg.id.includes('celebration') || pkg.id.includes('glow');
-                          }
-                          if (selectedBirthdaySubTab === 'spotlight') {
-                            return pkg.id.includes('light') || pkg.id.includes('ultimate');
-                          }
-                          return true;
-                        });
+                        const filtered = getPackagesForCategory(['birthday', 'event']);
 
                         return (
                           <>
@@ -3710,7 +3644,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                               <div className="flex items-center gap-2">
                                 <span className="w-2 h-2 rounded-full bg-[#5C725A]"></span>
                                 <h4 className="font-serif font-bold text-sm sm:text-base text-[#2A2A2A] tracking-wide uppercase">
-                                  Birthday Studio Packages
+                                  Birthday Documentation Packages
                                 </h4>
                               </div>
                               <span className="text-[11px] font-medium text-slate-500 font-century">
@@ -3719,7 +3653,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                             </div>
 
                             {filtered.map((pkg: any, idx: number) =>
-                              renderLuxuryPackageCard(pkg, idx, '*Bebas membawa kue tart, balon, dan dekorasi ulang tahun sendiri')
+                              renderLuxuryPackageCard(pkg, idx, '*Liputan on-location di rumah, cafe, resto, atau venue acara')
                             )}
                           </>
                         );
@@ -3826,53 +3760,16 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
                       <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
-                        Pricelist Group Photo Studio
+                        Pricelist Group Outdoor &amp; On-Location
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
-                        Rayakan kebersamaan tak terlupakan bersama geng, teman sekelas, sahabat, dan rekan kerja dengan sesi studio eksklusif.
+                        Rayakan kebersamaan tak terlupakan bersama sahabat, komunitas, teman sekelas, dan rekan kerja di lokasi pilihan Anda.
                       </p>
-                    </div>
-
-                    {/* Sub-Kategori Navigation Pills */}
-                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scroll-mask-x no-scrollbar">
-                      {[
-                        { id: 'all', label: '👥 Semua Paket Group' },
-                        { id: 'small', label: '👭 3 - 20 Orang (Friendly & Squad)' },
-                        { id: 'large', label: '👑 21 - 35 Orang (Royal & Imperial)' }
-                      ].map((tab) => {
-                        const isSelected = selectedGroupSubTab === tab.id;
-                        return (
-                          <button
-                            key={tab.id}
-                            onClick={() => setSelectedGroupSubTab(tab.id as any)}
-                            className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold font-century transition-all shrink-0 cursor-pointer active:scale-95 whitespace-nowrap flex items-center gap-1.5 shadow-2xs ${isSelected
-                              ? 'bg-[#2A2A2A] text-white shadow-sm'
-                              : 'bg-[#F2E9E4] text-[#3A3A3A] hover:bg-[#E8DDD6]'
-                              }`}
-                          >
-                            <span>{tab.label}</span>
-                          </button>
-                        );
-                      })}
                     </div>
 
                     <div className="space-y-4">
                       {(() => {
-                        const allGroup = getPackagesForCategory(['group', 'group-paket']);
-                        const filtered = allGroup.filter((pkg: any) => {
-                          const pId = String(pkg.id || '').toLowerCase();
-                          const pName = String(pkg.name || '').toLowerCase();
-                          if (pId.includes('outdoor') || pId.includes('wisuda') || pName.includes('outdoor')) {
-                            return false;
-                          }
-                          if (selectedGroupSubTab === 'small') {
-                            return pkg.id.includes('friendly') || pkg.id.includes('signature');
-                          }
-                          if (selectedGroupSubTab === 'large') {
-                            return pkg.id.includes('royal') || pkg.id.includes('imperial');
-                          }
-                          return true;
-                        });
+                        const filtered = getPackagesForCategory(['group', 'group-paket']);
 
                         return (
                           <>
@@ -3880,7 +3777,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                               <div className="flex items-center gap-2">
                                 <span className="w-2 h-2 rounded-full bg-[#5C725A]"></span>
                                 <h4 className="font-serif font-bold text-sm sm:text-base text-[#2A2A2A] tracking-wide uppercase">
-                                  Group Studio Packages
+                                  Group Outdoor Packages
                                 </h4>
                               </div>
                               <span className="text-[11px] font-medium text-slate-500 font-century">
@@ -3996,32 +3893,29 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                       </p>
                     </div>
 
-                    {/* Sub-Kategori Navigation Pills */}
-                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scroll-mask-x no-scrollbar">
-                      {(activeMenuCategory === 'grad-outdoor' ? [
-                        { id: 'all', label: '🎓 Semua Paket' },
-                        { id: 'outdoor', label: '🌳 Outdoor Kampus' },
-                        { id: 'bundling', label: '👑 Bundling Hemat ⭐' }
-                      ] : [
-                        { id: 'all', label: '🎓 Semua Paket' },
-                        { id: 'indoor', label: '🏛️ Studio Indoor' },
-                        { id: 'bundling', label: '👑 Bundling Hemat ⭐' }
-                      ]).map((tab) => {
-                        const isSelected = selectedGradSubTab === tab.id;
-                        return (
-                          <button
-                            key={tab.id}
-                            onClick={() => setSelectedGradSubTab(tab.id as any)}
-                            className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold font-century transition-all shrink-0 cursor-pointer active:scale-95 whitespace-nowrap flex items-center gap-1.5 shadow-2xs ${isSelected
-                              ? 'bg-[#2A2A2A] text-white shadow-sm'
-                              : 'bg-[#F2E9E4] text-[#3A3A3A] hover:bg-[#E8DDD6]'
-                              }`}
-                          >
-                            <span>{tab.label}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                    {/* Sub-Kategori Navigation Pills (Freelance Graduation Outdoor Only) */}
+                    {activeMenuCategory !== 'grad-outdoor' && (
+                      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scroll-mask-x no-scrollbar">
+                        {[
+                          { id: 'all', label: '🎓 Semua Paket' },
+                          { id: 'outdoor', label: '🌳 Outdoor Kampus' }
+                        ].map((tab) => {
+                          const isSelected = selectedGradSubTab === tab.id;
+                          return (
+                            <button
+                              key={tab.id}
+                              onClick={() => setSelectedGradSubTab(tab.id as any)}
+                              className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold font-century transition-all shrink-0 cursor-pointer active:scale-95 whitespace-nowrap flex items-center gap-1.5 shadow-2xs ${isSelected
+                                ? 'bg-[#2A2A2A] text-white shadow-sm'
+                                : 'bg-[#F2E9E4] text-[#3A3A3A] hover:bg-[#E8DDD6]'
+                                }`}
+                            >
+                              <span>{tab.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
 
                     {/* SECTION: STUDIO INDOOR */}
                     {activeMenuCategory !== 'grad-outdoor' && (selectedGradSubTab === 'indoor' || selectedGradSubTab === 'all') && (
@@ -4216,8 +4110,9 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                       </div>
                     )}
 
-                    {/* SECTION: BUNDLING INDOOR + OUTDOOR */}
-                    {(selectedGradSubTab === 'bundling' || selectedGradSubTab === 'all') && (
+                    {/* SECTION: BUNDLING INDOOR + OUTDOOR (hanya tampil jika ada paket bundling aktif) */}
+                    {(selectedGradSubTab === 'bundling' || selectedGradSubTab === 'all') &&
+                      studioPackagesList.some((p: any) => p.category === 'grad-bundling' && p.active !== false) && (
                       <div className="space-y-4 pt-2">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">

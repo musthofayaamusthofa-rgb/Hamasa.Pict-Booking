@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-22T09:36:26.909Z",
+  "lastUpdated": "2026-12-22T10:03:11.728Z",
   "operationalHours": "Buka Setiap Hari: 08:00 - 21:00 WIB",
   "announcement": "",
   "landingQuickServices": {
@@ -1317,3329 +1317,1063 @@
       }
     ]
   },
-  "indoorPackages": [
-    {
-      "id": "grad-indoor-elegant-scholar",
-      "category": "grad-indoor",
-      "categoryLabel": "Studio Indoor",
-      "subtitle": "Graduation Indoor 1",
-      "badge": "Favorit",
-      "name": "Elegant Scholar",
-      "originalPrice": "400K",
-      "price": "310K",
-      "priceUnit": "per sesi • all-in",
-      "duration": "unlimited foto 25 Menit",
-      "background": "1 Background Studio",
-      "people": "Maximal 10 Orang/Frame (additional orang 15K/org)",
-      "edit": "Editing 6 Foto High-Res",
-      "print": "free 2 Cetak 10Rs",
-      "fileDelivery": "All fille G drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Kapasitas",
-          "text": "1 wisudawan + Family"
-        },
-        {
-          "icon": "👥",
-          "label": "Batas Orang",
-          "text": "Maximal 10 Orang/Frame (additional orang 15K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "unlimited foto 25 Menit"
-        },
-        {
-          "icon": "✨",
-          "label": "Background",
-          "text": "1 Background Studio"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak",
-          "text": "free 2 Cetak 10Rs"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All fille G drive"
-        },
-        {
-          "icon": "✏️",
-          "label": "Editing Foto",
-          "text": "Editing 6 Foto High-Res"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum & Toga",
-          "text": "Maksimal 1 kostum (Wisudawan boleh Lepas Pasang Toga)"
-        }
-      ],
-      "specificAddOnIds": [
-        "grad-indoor-extra-bg",
-        "grad-indoor-color-spotlight",
-        "grad-indoor-extra-time",
-        "grad-indoor-edit",
-        "grad-indoor-kostum",
-        "grad-indoor-makeup",
-        "grad-indoor-extra-person",
-        "grad-indoor-wisudawan-saudara"
-      ],
-      "note": "*Maksimal 1 kostum wisuda (boleh lepas pasang toga)",
-      "imageUrl": "/images/packages/elegant_scholar_foto1_1793878813028.jpg",
-      "imageUrls": [
-        "/images/packages/elegant_scholar_foto1_1793878813028.jpg",
-        "/images/packages/elegant_scholar_foto2_1793878818946.jpg"
-      ],
-      "_origIndex": 0
-    },
-    {
-      "id": "grad-indoor-supreme-scholar",
-      "category": "grad-indoor",
-      "categoryLabel": "Studio Indoor",
-      "subtitle": "Graduation Indoor 2",
-      "badge": "2 Background",
-      "name": "Supreme Scholar",
-      "originalPrice": "480K",
-      "price": "415K",
-      "priceUnit": "per sesi • all-in",
-      "duration": "40 Menit Unlimited Foto",
-      "background": "2 Background Studio",
-      "people": "Maximal 10 Orang/Frame (additional orang 15K/org)",
-      "edit": "Edit 8 Foto High-Res",
-      "print": "Cetak 2 Uk 10Rs",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "1 Wisudawan + Family"
-        },
-        {
-          "icon": "👥",
-          "label": "Batas Orang",
-          "text": "Maximal 10 Orang/Frame (additional orang 15K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "40 Menit Unlimited Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "2 Background Studio"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 8 Foto High-Res"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 2 Uk 10Rs"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum & Toga",
-          "text": "Maksimal 1 kostum (Wisudawan boleh Lepas Pasang Toga)"
-        }
-      ],
-      "specificAddOnIds": [
-        "grad-indoor-extra-bg",
-        "grad-indoor-color-spotlight",
-        "grad-indoor-extra-time",
-        "grad-indoor-edit",
-        "grad-indoor-kostum",
-        "grad-indoor-makeup",
-        "grad-indoor-extra-person",
-        "grad-indoor-wisudawan-saudara"
-      ],
-      "note": "*Maksimal 1 kostum wisuda (disediakan oleh klien)",
-      "imageUrl": "/images/packages/supreme_scholar_foto1_1794032091262.jpg",
-      "imageUrls": [
-        "/images/packages/supreme_scholar_foto1_1794032091262.jpg",
-        "/images/packages/supreme_scholar_foto2_1794032105097.jpg"
-      ],
-      "_origIndex": 1
-    },
-    {
-      "id": "grad-indoor-infinity-scholar",
-      "category": "grad-indoor",
-      "categoryLabel": "Studio Indoor",
-      "subtitle": "Graduation Indoor 3",
-      "badge": "2 Wisudawan",
-      "name": "Infinity Scholar",
-      "originalPrice": "600K",
-      "price": "595K",
-      "priceUnit": "per sesi • all-in",
-      "duration": "45 Menit Unlimited Foto",
-      "background": "2 Background Studio",
-      "people": "Maximal 10 Orang/Frame (additional orang 15K/org)",
-      "edit": "Edit 12 Foto High-Res",
-      "print": "Cetak 4 Uk 10Rs",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "2 Wisudawan + Family"
-        },
-        {
-          "icon": "👥",
-          "label": "Batas Orang",
-          "text": "Maximal 10 Orang/Frame (additional orang 15K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "45 Menit Unlimited Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "2 Background Studio"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 12 Foto High-Res"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 4 Uk 10Rs"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum & Toga",
-          "text": "Maksimal 1 Kostum Wisudawan"
-        }
-      ],
-      "specificAddOnIds": [
-        "grad-indoor-extra-bg",
-        "grad-indoor-color-spotlight",
-        "grad-indoor-extra-time",
-        "grad-indoor-edit",
-        "grad-indoor-kostum",
-        "grad-indoor-makeup",
-        "grad-indoor-extra-person",
-        "grad-indoor-wisudawan-saudara"
-      ],
-      "note": "*Maksimal 1 kostum wisuda (disediakan oleh klien)",
-      "imageUrl": "/images/packages/infinity_scholar_foto1_1794032119978.jpg",
-      "imageUrls": [
-        "/images/packages/infinity_scholar_foto1_1794032119978.jpg",
-        "/images/packages/infinity_scholar_foto2_1794032147681.jpg"
-      ],
-      "_origIndex": 2
-    }
-  ],
+  "indoorPackages": [],
   "studioPackages": [
-    {
-      "id": "grad-indoor-elegant-scholar",
-      "category": "grad-indoor",
-      "categoryLabel": "Studio Indoor",
-      "subtitle": "Graduation Indoor 1",
-      "badge": "Favorit",
-      "name": "Elegant Scholar",
-      "originalPrice": "400K",
-      "price": "310K",
-      "priceUnit": "per sesi • all-in",
-      "duration": "unlimited foto 25 Menit",
-      "background": "1 Background Studio",
-      "people": "Maximal 10 Orang/Frame (additional orang 15K/org)",
-      "edit": "Editing 6 Foto High-Res",
-      "print": "free 2 Cetak 10Rs",
-      "fileDelivery": "All fille G drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Kapasitas",
-          "text": "1 wisudawan + Family"
-        },
-        {
-          "icon": "👥",
-          "label": "Batas Orang",
-          "text": "Maximal 10 Orang/Frame (additional orang 15K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "unlimited foto 25 Menit"
-        },
-        {
-          "icon": "✨",
-          "label": "Background",
-          "text": "1 Background Studio"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak",
-          "text": "free 2 Cetak 10Rs"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All fille G drive"
-        },
-        {
-          "icon": "✏️",
-          "label": "Editing Foto",
-          "text": "Editing 6 Foto High-Res"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum & Toga",
-          "text": "Maksimal 1 kostum (Wisudawan boleh Lepas Pasang Toga)"
-        }
-      ],
-      "specificAddOnIds": [
-        "grad-indoor-extra-bg",
-        "grad-indoor-color-spotlight",
-        "grad-indoor-extra-time",
-        "grad-indoor-edit",
-        "grad-indoor-kostum",
-        "grad-indoor-makeup",
-        "grad-indoor-extra-person",
-        "grad-indoor-wisudawan-saudara"
-      ],
-      "note": "*Maksimal 1 kostum wisuda (boleh lepas pasang toga)",
-      "imageUrl": "/images/packages/elegant_scholar_foto1_1793878813028.jpg",
-      "imageUrls": [
-        "/images/packages/elegant_scholar_foto1_1793878813028.jpg",
-        "/images/packages/elegant_scholar_foto2_1793878818946.jpg"
-      ],
-      "_origIndex": 0
-    },
-    {
-      "id": "grad-indoor-supreme-scholar",
-      "category": "grad-indoor",
-      "categoryLabel": "Studio Indoor",
-      "subtitle": "Graduation Indoor 2",
-      "badge": "2 Background",
-      "name": "Supreme Scholar",
-      "originalPrice": "480K",
-      "price": "415K",
-      "priceUnit": "per sesi • all-in",
-      "duration": "40 Menit Unlimited Foto",
-      "background": "2 Background Studio",
-      "people": "Maximal 10 Orang/Frame (additional orang 15K/org)",
-      "edit": "Edit 8 Foto High-Res",
-      "print": "Cetak 2 Uk 10Rs",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "1 Wisudawan + Family"
-        },
-        {
-          "icon": "👥",
-          "label": "Batas Orang",
-          "text": "Maximal 10 Orang/Frame (additional orang 15K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "40 Menit Unlimited Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "2 Background Studio"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 8 Foto High-Res"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 2 Uk 10Rs"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum & Toga",
-          "text": "Maksimal 1 kostum (Wisudawan boleh Lepas Pasang Toga)"
-        }
-      ],
-      "specificAddOnIds": [
-        "grad-indoor-extra-bg",
-        "grad-indoor-color-spotlight",
-        "grad-indoor-extra-time",
-        "grad-indoor-edit",
-        "grad-indoor-kostum",
-        "grad-indoor-makeup",
-        "grad-indoor-extra-person",
-        "grad-indoor-wisudawan-saudara"
-      ],
-      "note": "*Maksimal 1 kostum wisuda (disediakan oleh klien)",
-      "imageUrl": "/images/packages/supreme_scholar_foto1_1794032091262.jpg",
-      "imageUrls": [
-        "/images/packages/supreme_scholar_foto1_1794032091262.jpg",
-        "/images/packages/supreme_scholar_foto2_1794032105097.jpg"
-      ],
-      "_origIndex": 1
-    },
-    {
-      "id": "grad-indoor-infinity-scholar",
-      "category": "grad-indoor",
-      "categoryLabel": "Studio Indoor",
-      "subtitle": "Graduation Indoor 3",
-      "badge": "2 Wisudawan",
-      "name": "Infinity Scholar",
-      "originalPrice": "600K",
-      "price": "595K",
-      "priceUnit": "per sesi • all-in",
-      "duration": "45 Menit Unlimited Foto",
-      "background": "2 Background Studio",
-      "people": "Maximal 10 Orang/Frame (additional orang 15K/org)",
-      "edit": "Edit 12 Foto High-Res",
-      "print": "Cetak 4 Uk 10Rs",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "2 Wisudawan + Family"
-        },
-        {
-          "icon": "👥",
-          "label": "Batas Orang",
-          "text": "Maximal 10 Orang/Frame (additional orang 15K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "45 Menit Unlimited Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "2 Background Studio"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 12 Foto High-Res"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 4 Uk 10Rs"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum & Toga",
-          "text": "Maksimal 1 Kostum Wisudawan"
-        }
-      ],
-      "specificAddOnIds": [
-        "grad-indoor-extra-bg",
-        "grad-indoor-color-spotlight",
-        "grad-indoor-extra-time",
-        "grad-indoor-edit",
-        "grad-indoor-kostum",
-        "grad-indoor-makeup",
-        "grad-indoor-extra-person",
-        "grad-indoor-wisudawan-saudara"
-      ],
-      "note": "*Maksimal 1 kostum wisuda (disediakan oleh klien)",
-      "imageUrl": "/images/packages/infinity_scholar_foto1_1794032119978.jpg",
-      "imageUrls": [
-        "/images/packages/infinity_scholar_foto1_1794032119978.jpg",
-        "/images/packages/infinity_scholar_foto2_1794032147681.jpg"
-      ],
-      "_origIndex": 2
-    },
-    {
-      "id": "grad-bundling-ultimate-1",
-      "category": "grad-bundling",
-      "categoryLabel": "Bundling",
-      "subtitle": "Bundling 1 • Best Seller",
-      "badge": "Rekomendasi",
-      "name": "Bundling Smart 1",
-      "originalPrice": "Rp 700.000",
-      "price": "625K",
-      "priceUnit": "Paket Bundling Hemat",
-      "duration": "25 Menit Studio Indoor (1 Background)",
-      "background": "60 Menit Sesi Kampus Malang",
-      "people": "1 Wisudawan + Keluarga / Sahabat",
-      "edit": "Edit 10 Foto High-Res Pilihan",
-      "print": "Cetak 2 Uk 10Rs + 3 Uk 4R",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "🏛️",
-          "label": "Sesi Indoor",
-          "text": "25 Menit Studio Indoor (1 Background)"
-        },
-        {
-          "icon": "🌳",
-          "label": "Sesi Outdoor",
-          "text": "60 Menit Sesi Kampus Malang"
-        },
-        {
-          "icon": "👥",
-          "label": "Kapasitas",
-          "text": "1 Wisudawan + Keluarga / Sahabat"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 10 Foto High-Res Pilihan"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak",
-          "text": "Cetak 2 Uk 10Rs + 3 Uk 4R"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "🚗",
-          "label": "Transportasi",
-          "text": "Free Transport Fotografer"
-        }
-      ],
-      "specificAddOnIds": [
-        "grad-indoor-extra-bg",
-        "grad-indoor-color-spotlight",
-        "grad-indoor-extra-time",
-        "grad-indoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-indoor-kostum",
-        "grad-indoor-makeup",
-        "grad-outdoor-makeup",
-        "grad-indoor-extra-person",
-        "grad-outdoor-extra-time",
-        "grad-indoor-wisudawan-saudara"
-      ],
-      "note": "✓ Jadwal sesi indoor & outdoor dapat diatur berurutan atau berbeda jam (min. selisih 90m)",
-      "imageUrl": "/images/packages/bundling_smart_1_foto1_1794058763281.jpg",
-      "imageUrls": [
-        "/images/packages/bundling_smart_1_foto1_1794058763281.jpg",
-        "/images/packages/bundling_smart_1_foto2_1794058826585.jpg"
-      ],
-      "_origIndex": 3
-    },
-    {
-      "id": "grad-bundling-ultimate-2",
-      "category": "grad-bundling",
-      "categoryLabel": "Bundling",
-      "subtitle": "Bundling 2 • Supreme",
-      "badge": "Paling Lengkap",
-      "name": "Bundling Smart 2",
-      "originalPrice": "Rp 820.000",
-      "price": "745K",
-      "priceUnit": "Paket Bundling Hemat",
-      "duration": "40 Menit Studio Indoor (2 Background)",
-      "background": "60 Menit Sesi Kampus Malang",
-      "people": "1 Wisudawan + Keluarga / Sahabat",
-      "edit": "Edit 14 Foto High-Res Pilihan",
-      "print": "Cetak 2 Uk 10Rs + 6 Uk 4R",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "🏛️",
-          "label": "Sesi Indoor",
-          "text": "40 Menit Studio Indoor (2 Background)"
-        },
-        {
-          "icon": "🌳",
-          "label": "Sesi Outdoor",
-          "text": "60 Menit Sesi Kampus Malang"
-        },
-        {
-          "icon": "👥",
-          "label": "Kapasitas",
-          "text": "1 Wisudawan + Keluarga / Sahabat"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 14 Foto High-Res Pilihan"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak",
-          "text": "Cetak 2 Uk 10Rs + 6 Uk 4R"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        }
-      ],
-      "specificAddOnIds": [
-        "grad-indoor-extra-bg",
-        "grad-indoor-color-spotlight",
-        "grad-indoor-extra-time",
-        "grad-indoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-indoor-kostum",
-        "grad-indoor-makeup",
-        "grad-outdoor-makeup",
-        "grad-indoor-extra-person",
-        "grad-outdoor-extra-time",
-        "grad-indoor-wisudawan-saudara"
-      ],
-      "note": "✓ Jadwal sesi indoor & outdoor dapat diatur berurutan atau berbeda jam (min. selisih 90m)",
-      "terms": "",
-      "hasTerms": false,
-      "imageUrl": "/images/packages/bundling_smart_2_foto1_1794068326174.jpg",
-      "imageUrls": [
-        "/images/packages/bundling_smart_2_foto1_1794068326174.jpg",
-        "/images/packages/bundling_smart_2_foto2_1794068309829.jpg"
-      ],
-      "_origIndex": 4
-    },
     {
       "id": "grad-outdoor-smart-30",
       "category": "grad-outdoor",
-      "categoryLabel": "Outdoor Kampus",
-      "subtitle": "Graduation Outdoor 1 (30M)",
-      "badge": "Fleksibel",
-      "name": "Smart Outdoor 30 Menit",
-      "originalPrice": "",
-      "price": "295K",
-      "priceUnit": "30 Menit Sesi Foto",
-      "duration": "30 Menit Unlimited Shoots",
-      "background": "Area Kampus Universitas (Spot Ikonik) / By Request",
+      "subtitle": "Wisuda Solo 1",
+      "name": "Wisuda Outdoor 30 Menit",
+      "badge": "Praktis",
+      "price": 250000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "30 Menit Unlimited Foto",
+      "durationMinutes": 30,
       "people": "1 Wisudawan + Keluarga / Teman",
-      "edit": "Edit 10 Foto High-Res Pilihan",
+      "background": "Area Kampus / Taman (By Request)",
+      "edit": "10 Foto Edit High-Res",
       "print": "",
-      "fileDelivery": "All File via Google Drive",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi foto wisuda cepat di spot ikonik kampus atau lokasi pilihan bersama fotografer Hamasa.Pict.",
       "facilities": [
         {
-          "icon": "🌳",
-          "label": "Lokasi Sesi",
-          "text": "Area Kampus Universitas (Spot Ikonik) / By Request"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Sesi",
-          "text": "30 Menit Unlimited Shoots"
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "30 Menit Unlimited Foto"
         },
         {
           "icon": "👥",
-          "label": "Kapasitas",
-          "text": "1 Wisudawan + Keluarga / Teman"
+          "label": "Subjek",
+          "text": "1 Wisudawan + Keluarga / Sahabat"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 10 Foto High-Res Pilihan"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Area Kampus / Outdoor By Request"
         },
         {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All File via Google Drive"
+          "icon": "✨",
+          "label": "Editing",
+          "text": "10 Foto Edit Tone & Retouch"
+        },
+        {
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "specificAddOnIds": [
-        "grad-outdoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-outdoor-kostum",
-        "grad-outdoor-makeup",
-        "grad-outdoor-extra-person",
-        "grad-outdoor-extra-time"
-      ],
-      "note": "",
-      "imageUrl": "/images/packages/smart_outdoor_30_menit_foto1_1794141785446.jpg",
-      "imageUrls": [
-        "/images/packages/smart_outdoor_30_menit_foto1_1794141785446.jpg",
-        "/images/packages/smart_outdoor_30_menit_foto2_1794141247088.jpg"
-      ],
-      "_origIndex": 5
+      ]
     },
     {
       "id": "grad-outdoor-smart-60",
       "category": "grad-outdoor",
-      "categoryLabel": "Outdoor Kampus",
-      "subtitle": "Graduation Outdoor 1 (60M)",
-      "badge": "Populer",
-      "name": "Smart Outdoor 60 Menit",
-      "originalPrice": "",
-      "price": "375K",
-      "priceUnit": "60 Menit Sesi Foto",
-      "duration": "60 Menit Unlimited Shoots",
-      "background": "Area Kampus Universitas (Spot Ikonik) / By Request",
+      "subtitle": "Wisuda Solo 2",
+      "name": "Wisuda Outdoor 60 Menit",
+      "badge": "Best Seller",
+      "price": 350000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "60 Menit Unlimited Foto",
+      "durationMinutes": 60,
       "people": "1 Wisudawan + Keluarga / Teman",
-      "edit": "Edit 10 Foto High-Res Pilihan",
+      "background": "Multi-Spot Area Kampus / Outdoor",
+      "edit": "20 Foto Edit High-Res",
       "print": "",
-      "fileDelivery": "All File via Google Drive",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Paket wisuda outdoor terfavorit dengan waktu lebih leluasa untuk foto solo, keluarga, dan sahabat.",
       "facilities": [
         {
-          "icon": "🌳",
-          "label": "Lokasi Sesi",
-          "text": "Area Kampus Universitas (Spot Ikonik) / By Request"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Sesi",
-          "text": "60 Menit Unlimited Shoots"
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "60 Menit Unlimited Foto"
         },
         {
           "icon": "👥",
-          "label": "Kapasitas",
-          "text": "1 Wisudawan + Keluarga / Teman"
+          "label": "Subjek",
+          "text": "1 Wisudawan + Keluarga / Sahabat"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 10 Foto High-Res Pilihan"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Unlimited Spot Area Kampus / Outdoor"
         },
         {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All File via Google Drive"
+          "icon": "✨",
+          "label": "Editing",
+          "text": "20 Foto Edit Tone & Retouch"
+        },
+        {
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "specificAddOnIds": [
-        "grad-outdoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-outdoor-kostum",
-        "grad-outdoor-makeup",
-        "grad-outdoor-extra-person",
-        "grad-outdoor-extra-time"
-      ],
-      "note": "*Fotografer siap datang langsung ke kampus pilihan Anda di Malang",
-      "imageUrl": "/images/packages/smart_outdoor_60_menit_foto1_1794141363474.jpg",
-      "imageUrls": [
-        "/images/packages/smart_outdoor_60_menit_foto1_1794141363474.jpg",
-        "/images/packages/smart_outdoor_60_menit_foto2_1794141406611.jpg"
-      ],
-      "_origIndex": 6
+      ]
     },
     {
       "id": "grad-outdoor-cumlaude",
       "category": "grad-outdoor",
-      "categoryLabel": "Outdoor Kampus",
-      "subtitle": "Graduation Outdoor 2",
-      "badge": "Include Video",
-      "name": "Cumlaude (Foto + Video)",
-      "originalPrice": "Rp 850.000",
-      "price": "750K",
-      "priceUnit": "75 Menit • Full Package",
-      "duration": "75 Menit Sesi Foto & Video",
-      "background": "Area Kampus Universitas (Spot Ikonik) / By Request",
-      "people": "1 Wisudawan + Keluarga / Pendamping",
-      "edit": "Edit 10 Foto High-Res + Video HD",
+      "subtitle": "Wisuda Foto + Video",
+      "name": "Wisuda Cumlaude (Foto + Video)",
+      "badge": "Foto + Reels",
+      "price": 700000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "75 Menit Foto & Video",
+      "durationMinutes": 75,
+      "people": "1 Wisudawan + Keluarga / Teman",
+      "background": "Area Kampus / Outdoor Pilihan",
+      "edit": "25 Foto Edit + 1 Video Cinematic (30–60 Detik)",
       "print": "",
-      "fileDelivery": "All File Foto & Video via Google Drive",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Paket lengkap dokumentasi wisuda outdoor termasuk video cinematic reels siap unggah.",
       "facilities": [
         {
-          "icon": "🌳",
-          "label": "Lokasi Sesi",
-          "text": "Area Kampus Universitas (Spot Ikonik) / By Request"
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "75 Menit Foto & Video"
         },
         {
           "icon": "🎬",
           "label": "Video",
-          "text": "Include Video Reels Max 1 menit"
+          "text": "1 Video Cinematic Reels (30–60 Detik)"
         },
         {
-          "icon": "⏰",
-          "label": "Durasi Sesi",
-          "text": "75 Menit Sesi Foto & Video"
-        },
-        {
-          "icon": "👥",
-          "label": "Kapasitas",
-          "text": "1 Wisudawan + Keluarga / Pendamping"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 10 Foto High-Res + Video HD"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All File Foto & Video via Google Drive"
-        }
-      ],
-      "specificAddOnIds": [
-        "grad-outdoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-outdoor-kostum",
-        "grad-outdoor-makeup",
-        "grad-outdoor-extra-person",
-        "grad-outdoor-extra-time"
-      ],
-      "note": "*Format video vertikal 9:16 siap posting ke Instagram Reels & TikTok",
-      "imageUrl": "",
-      "imageUrls": [],
-      "_origIndex": 7
-    },
-    {
-      "id": "group-friendly-frame",
-      "category": "group",
-      "categoryLabel": "Group",
-      "subtitle": "Group 1",
-      "badge": "Sahabat",
-      "name": "Friendly Frame",
-      "originalPrice": "",
-      "price": "310K",
-      "priceUnit": "per sesi",
-      "duration": "28 Menit Sesi Foto",
-      "background": "1 Background Studio",
-      "people": "Max. 3 - 5 Orang (6-10 People Additional 20K/org)",
-      "edit": "Edit 6 Foto Pilihan",
-      "print": "Cetak 4R Per Orang",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Max. 3 - 5 Orang (6-10 People Additional 20K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "28 Menit Sesi Foto"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Area Kampus / Outdoor By Request"
         },
         {
           "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
+          "label": "Editing",
+          "text": "25 Foto Edit High-Res"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 6 Foto Pilihan"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 4R Per Orang"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 2 Kostum"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "note": "*Bebas berganti gaya & properti foto studio",
-      "imageUrl": "/images/packages/friendly_frame_foto1_1794142010126.jpg",
-      "imageUrls": [
-        "/images/packages/friendly_frame_foto1_1794142010126.jpg",
-        "/images/packages/friendly_frame_foto2_1794142028271.jpg"
-      ],
-      "_origIndex": 8,
-      "specificAddOnIds": [
-        "group-extra-bg",
-        "group-kostum",
-        "group-edit",
-        "group-extra-person",
-        "group-foto-sendiri"
       ]
-    },
-    {
-      "id": "self-normal-narsis",
-      "category": "self-studio",
-      "categoryLabel": "Self Studio",
-      "subtitle": "Kategori Normal",
-      "badge": "Free Print",
-      "name": "Normal Narsis",
-      "originalPrice": "",
-      "price": "80K",
-      "priceUnit": "per sesi (1-2 Orang)",
-      "duration": "15 Menit Sesi Foto",
-      "background": "Pilihan Background Studio",
-      "people": "Maksimal 5 orang (Lebih dari 5 +15K/orang)",
-      "edit": "Template Kolase Siap Cetak",
-      "print": "Free 2 Lembar Cetak 3R / 4R",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "15 Menit Sesi Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "Pilihan Background Studio"
-        },
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Maksimal 5 orang (Lebih dari 5 +15K/orang)"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Template Kolase Siap Cetak"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Free 2 Lembar Cetak 3R / 4R"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        }
-      ],
-      "specificAddOnIds": [
-        "self-print-polaroid-grid4",
-        "self-print-grid3",
-        "self-pet",
-        "self-dino-single",
-        "self-spotlight-tirai",
-        "self-extra-person",
-        "self-extra-time"
-      ],
-      "note": "*Wireless remote shutter otomatis tanpa fotografer",
-      "imageUrl": "/images/packages/normal_narsis_1791787834137.jpg",
-      "imageUrls": [
-        "/images/packages/normal_narsis_1791787834137.jpg"
-      ],
-      "_origIndex": 9,
-      "active": false
-    },
-    {
-      "id": "self-normal-super-narsis",
-      "category": "self-studio",
-      "categoryLabel": "Self Studio",
-      "subtitle": "Kategori Normal",
-      "badge": "Free Print",
-      "name": "Normal Super Narsis",
-      "originalPrice": "",
-      "price": "95K",
-      "priceUnit": "per sesi (1-2 Orang)",
-      "duration": "20 Menit Sesi Foto",
-      "background": "Pilihan Background Studio",
-      "people": "Maksimal 5 orang (Lebih dari 5 +15K/orang)",
-      "edit": "Template Kolase Siap Cetak",
-      "print": "Free 2 Lembar Cetak 3R / 4R",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "20 Menit Sesi Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "Pilihan Background Studio"
-        },
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Maksimal 5 orang (Lebih dari 5 +15K/orang)"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Template Kolase Siap Cetak"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Free 2 Lembar Cetak 3R / 4R"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        }
-      ],
-      "specificAddOnIds": [
-        "self-print-polaroid-grid4",
-        "self-print-grid3",
-        "self-pet",
-        "self-dino-single",
-        "self-spotlight-tirai",
-        "self-extra-person",
-        "self-extra-time"
-      ],
-      "note": "*Waktu lebih puas untuk berekspresi bersama bestie / pasangan",
-      "imageUrl": "/images/packages/normal_super_narsis_1791787879710.jpg",
-      "imageUrls": [
-        "/images/packages/normal_super_narsis_1791787879710.jpg"
-      ],
-      "_origIndex": 10,
-      "active": false
-    },
-    {
-      "id": "self-special-spotlight",
-      "category": "self-studio",
-      "categoryLabel": "Self Studio",
-      "subtitle": "Colour Spotlight",
-      "badge": "Spotlight Lamp",
-      "name": "Special Colour Spotlight",
-      "originalPrice": "",
-      "price": "99K",
-      "priceUnit": "per sesi (1-2 Orang)",
-      "duration": "20 Menit Sesi Foto",
-      "background": "Pencahayaan Warna Spotlight",
-      "people": "Maksimal 5 orang (Lebih dari 5 +15K/orang)",
-      "edit": "Template Kolase Siap Cetak",
-      "print": "Free 2 Lembar Cetak 3R / 4R (sesuai SnK)",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "20 Menit Sesi Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "Pencahayaan Warna Spotlight"
-        },
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Maksimal 5 orang (Lebih dari 5 +15K/orang)"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Template Kolase Siap Cetak"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Free 2 Lembar Cetak 3R / 4R (sesuai SnK)"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        }
-      ],
-      "specificAddOnIds": [
-        "self-print-polaroid-grid4",
-        "self-print-grid3",
-        "self-pet",
-        "self-dino-single",
-        "self-spotlight-tirai",
-        "self-extra-person",
-        "self-extra-time"
-      ],
-      "note": "*Efek lampu proyektor warna artistik untuk nuansa sinematik",
-      "terms": "Follow salah satu akun Instagram kami (@hamasa.pict) — 1 akun untuk 1x booking.\nTag 3 temanmu di kolom komentar feed Instagram @hamasa.pict.\nShare di Instagram kamu (story/feed/reels) & tag @hamasa.pict, lalu like minimal 1 postingan kami.\nSimpan nomor WhatsApp Hamasa.Pict di kontak HP kamu.\nKonfirmasi ke admin WhatsApp setelah memenuhi syarat & ketentuan untuk klaim all file softfile Google Drive.\nBonus: Free cetak 1 lembar polaroid tambahan jika memberi rating bintang 5 dan ulasan positif di Google Maps Hamasa.Pict!",
-      "hasTerms": true,
-      "imageUrl": "/images/packages/special_colour_spotlight_1791787890705.jpg",
-      "imageUrls": [
-        "/images/packages/special_colour_spotlight_1791787890705.jpg"
-      ],
-      "_origIndex": 11,
-      "active": false
-    },
-    {
-      "id": "self-normal-spotlight",
-      "category": "self-studio",
-      "categoryLabel": "Self Studio",
-      "subtitle": "Colour Spotlight",
-      "badge": "Spotlight Lamp",
-      "name": "Normal Colour Spotlight",
-      "originalPrice": "",
-      "price": "115K",
-      "priceUnit": "per sesi (1-2 Orang)",
-      "duration": "20 Menit Sesi Foto",
-      "background": "Pencahayaan Spotlight + Background",
-      "people": "Maksimal 5 orang (Lebih dari 5 +15K/orang)",
-      "edit": "Template Kolase Siap Cetak",
-      "print": "Free 2 Lembar Cetak 3R / 4R",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "20 Menit Sesi Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "Pencahayaan Spotlight + Background"
-        },
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Maksimal 5 orang (Lebih dari 5 +15K/orang)"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Template Kolase Siap Cetak"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Free 2 Lembar Cetak 3R / 4R"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        }
-      ],
-      "specificAddOnIds": [
-        "self-print-polaroid-grid4",
-        "self-print-grid3",
-        "self-pet",
-        "self-dino-single",
-        "self-spotlight-tirai",
-        "self-extra-person",
-        "self-extra-time"
-      ],
-      "note": "*Kombinasi lampu spotlight dan background pilihan",
-      "imageUrl": "/images/packages/normal_colour_spotlight_1791787901644.jpg",
-      "imageUrls": [
-        "/images/packages/normal_colour_spotlight_1791787901644.jpg"
-      ],
-      "_origIndex": 12,
-      "active": false
-    },
-    {
-      "id": "self-special-narsis",
-      "category": "self-studio",
-      "categoryLabel": "Self Studio",
-      "subtitle": "Kategori Spesial Hemat",
-      "badge": "Hemat",
-      "name": "Spesial Narsis",
-      "originalPrice": "",
-      "price": "55K",
-      "priceUnit": "per sesi (1-2 Orang)",
-      "duration": "15 Menit Sesi Foto",
-      "background": "- Tag 3 temanmu di kolom komentar feed Instagram @hamasa.pict",
-      "people": "Maksimal 5 orang (Lebih dari 5 +15K/orang)",
-      "edit": "Template Kolase",
-      "print": "",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "15 Menit Sesi Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "Pilihan Background Studio"
-        },
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Maksimal 5 orang (Lebih dari 5 +15K/orang)"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Template Kolase"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Softfile Only (Cetak Opsional)"
-        }
-      ],
-      "specificAddOnIds": [
-        "self-print-polaroid-grid4",
-        "self-print-grid3",
-        "self-pet",
-        "self-dino-single",
-        "self-spotlight-tirai",
-        "self-extra-person",
-        "self-extra-time"
-      ],
-      "note": "*Wajib memenuhi Syarat & Ketentuan (S&K) Instagram untuk klaim paket promo ini",
-      "imageUrl": "/images/packages/spesial_narsis_1791787912728.jpg",
-      "imageUrls": [
-        "/images/packages/spesial_narsis_1791787912728.jpg"
-      ],
-      "_origIndex": 13,
-      "terms": "Follow salah satu akun Instagram kami (@hamasa.pict) — 1 akun untuk 1x booking.\nTag 3 temanmu di kolom komentar feed Instagram @hamasa.pict.\nShare di Instagram kamu (story/feed/reels) & tag @hamasa.pict, lalu like minimal 1 postingan kami.\nSimpan nomor WhatsApp Hamasa.Pict di kontak HP kamu.\nKonfirmasi ke admin WhatsApp setelah memenuhi syarat & ketentuan untuk klaim all file softfile Google Drive.\nFree cetak 1 lembar polaroid tambahan jika memberikan rating bintang 5 dan ulasan positif di Google Maps Hamasa.Pict!",
-      "hasTerms": true,
-      "active": false
-    },
-    {
-      "id": "self-special-super-narsis",
-      "category": "self-studio",
-      "categoryLabel": "Self Studio",
-      "subtitle": "Kategori Spesial Hemat",
-      "badge": "Hemat",
-      "name": "Spesial Super Narsis",
-      "originalPrice": "",
-      "price": "70K",
-      "priceUnit": "per sesi (1-2 Orang)",
-      "duration": "20 Menit Sesi Foto",
-      "background": "Pilihan Background Studio",
-      "people": "Maksimal 5 orang (Lebih dari 5 +15K/orang)",
-      "edit": "Template Kolase",
-      "print": "Free 2 Lembar Cetak 3R / 4R (sesuai SnK)",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "20 Menit Sesi Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "Pilihan Background Studio"
-        },
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Maksimal 5 orang (Lebih dari 5 +15K/orang)"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Template Kolase"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Free 2 Lembar Cetak 3R / 4R (sesuai S&K)"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        }
-      ],
-      "specificAddOnIds": [
-        "self-print-polaroid-grid4",
-        "self-print-grid3",
-        "self-pet",
-        "self-dino-single",
-        "self-spotlight-tirai",
-        "self-extra-person",
-        "self-extra-time"
-      ],
-      "note": "*Wajib memenuhi Syarat & Ketentuan (S&K) Instagram untuk klaim paket promo ini",
-      "imageUrl": "/images/packages/spesial_super_narsis_1791787926134.jpg",
-      "imageUrls": [
-        "/images/packages/spesial_super_narsis_1791787926134.jpg"
-      ],
-      "_origIndex": 14,
-      "terms": "Follow salah satu akun Instagram kami (@hamasa.pict) — 1 akun untuk 1x booking.\nTag 3 temanmu di kolom komentar feed Instagram @hamasa.pict.\nShare di Instagram kamu (story/feed/reels) & tag @hamasa.pict, lalu like minimal 1 postingan kami.\nSimpan nomor WhatsApp Hamasa.Pict di kontak HP kamu.\nKonfirmasi ke admin WhatsApp setelah memenuhi syarat & ketentuan untuk klaim all file softfile Google Drive.\nFree cetak 1 lembar polaroid tambahan jika memberikan rating bintang 5 dan ulasan positif di Google Maps Hamasa.Pict!",
-      "hasTerms": true,
-      "active": false
-    },
-    {
-      "id": "passfoto-1",
-      "category": "pass-foto",
-      "categoryLabel": "Pass Foto",
-      "subtitle": "Pass Foto 1",
-      "badge": "Kilat",
-      "name": "Pass Foto 1",
-      "originalPrice": "",
-      "price": "50K",
-      "priceUnit": "per orang",
-      "duration": "Setengah Badan",
-      "background": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)",
-      "people": "Setengah Badan",
-      "edit": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)",
-      "print": "Cetak 1 Ukuran Paket",
-      "fileDelivery": "Kirim File Edit via WhatsApp Dokumen",
-      "facilities": [
-        {
-          "icon": "🪪",
-          "label": "Kapasitas Orang",
-          "text": "Setengah Badan"
-        },
-        {
-          "icon": "✏️",
-          "label": "Edit & Retouch",
-          "text": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak",
-          "text": "Cetak 1 Ukuran Paket"
-        },
-        {
-          "icon": "📱",
-          "label": "Pengiriman File",
-          "text": "Kirim File Edit via WhatsApp Dokumen"
-        },
-        {
-          "icon": "👔",
-          "label": "Ketentuan Outfit",
-          "text": "Maksimal 1 Outfit Formal / Bebas (Free Jas, Dasi, dan Kemeja Putih)"
-        }
-      ],
-      "specificAddOnIds": [
-        "passfoto-print-2x3",
-        "passfoto-print-3x3",
-        "passfoto-print-3x4",
-        "passfoto-print-4x6",
-        "passfoto-print-6x9",
-        "passfoto-edit",
-        "passfoto-gandeng-1warna",
-        "passfoto-kostum-klien"
-      ],
-      "note": "",
-      "terms": "",
-      "hasTerms": false,
-      "imageUrl": "/images/packages/pass_foto_1_foto1_1796642056701.jpg",
-      "imageUrls": [
-        "/images/packages/pass_foto_1_foto1_1796642056701.jpg"
-      ],
-      "_origIndex": 15
-    },
-    {
-      "id": "passfoto-2",
-      "category": "pass-foto",
-      "categoryLabel": "Pass Foto",
-      "subtitle": "Pass Foto 2",
-      "badge": "Standar",
-      "name": "Pass Foto 2",
-      "originalPrice": "",
-      "price": "90K",
-      "priceUnit": "per orang",
-      "duration": "Setengah Badan & Full Badan",
-      "background": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)",
-      "people": "Setengah Badan & Full Badan",
-      "edit": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)",
-      "print": "Cetak 1 Ukuran Paket",
-      "fileDelivery": "Kirim File Edit via WhatsApp Dokumen",
-      "facilities": [
-        {
-          "icon": "🪪",
-          "label": "Kapasitas Orang",
-          "text": "Setengah Badan & Full Badan"
-        },
-        {
-          "icon": "✏️",
-          "label": "Edit",
-          "text": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak",
-          "text": "Cetak 1 Ukuran Paket"
-        },
-        {
-          "icon": "📱",
-          "label": "Pengiriman File",
-          "text": "Kirim File Edit via WhatsApp Dokumen"
-        },
-        {
-          "icon": "👔",
-          "label": "Ketentuan Outfit",
-          "text": "Maksimal 1 Outfit Formal / Bebas (Free Jas, Dasi, dan Kemeja Putih)"
-        }
-      ],
-      "specificAddOnIds": [
-        "passfoto-print-2x3",
-        "passfoto-print-3x3",
-        "passfoto-print-3x4",
-        "passfoto-print-4x6",
-        "passfoto-print-6x9",
-        "passfoto-edit",
-        "passfoto-gandeng-1warna",
-        "passfoto-kostum-klien"
-      ],
-      "note": "*Hasil foto halus natural",
-      "terms": "",
-      "hasTerms": false,
-      "imageUrl": "/images/packages/pass_foto_2_foto1_1796652325073.jpg",
-      "imageUrls": [
-        "/images/packages/pass_foto_2_foto1_1796652325073.jpg"
-      ],
-      "_origIndex": 16
-    },
-    {
-      "id": "passfoto-3",
-      "category": "pass-foto",
-      "categoryLabel": "Pass Foto",
-      "subtitle": "Pass Foto 3",
-      "badge": "Lengkap",
-      "name": "Pass Foto 3",
-      "originalPrice": "",
-      "price": "98K",
-      "priceUnit": "per orang",
-      "duration": "Paket Nikah 2 Orang",
-      "background": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)",
-      "people": "Paket Nikah 2 Orang",
-      "edit": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)",
-      "print": "Cetak 1 Ukuran Paket",
-      "fileDelivery": "Kirim File Resolusi Tinggi via WA",
-      "facilities": [
-        {
-          "icon": "🪪",
-          "label": "Kapasitas Orang",
-          "text": "Paket Nikah 2 Orang"
-        },
-        {
-          "icon": "✏️",
-          "label": "Edit",
-          "text": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak",
-          "text": "Cetak 1 Ukuran Paket"
-        },
-        {
-          "icon": "📱",
-          "label": "Pengiriman File",
-          "text": "Kirim File Resolusi Tinggi via WA"
-        },
-        {
-          "icon": "👔",
-          "label": "Ketentuan Outfit",
-          "text": "Maksimal 1 Outfit Formal / Bebas (Free Jas, Dasi, dan Kemeja Putih)"
-        }
-      ],
-      "specificAddOnIds": [
-        "passfoto-print-2x3",
-        "passfoto-print-3x3",
-        "passfoto-print-3x4",
-        "passfoto-print-4x6",
-        "passfoto-print-6x9",
-        "passfoto-edit",
-        "passfoto-gandeng-1warna",
-        "passfoto-kostum-klien"
-      ],
-      "note": "",
-      "terms": "",
-      "hasTerms": false,
-      "imageUrl": "/images/packages/pass_foto_3_foto1_1796652331512.jpg",
-      "imageUrls": [
-        "/images/packages/pass_foto_3_foto1_1796652331512.jpg"
-      ],
-      "_origIndex": 17
-    },
-    {
-      "id": "family-sweet-together",
-      "category": "family",
-      "categoryLabel": "Family",
-      "subtitle": "Family 1",
-      "badge": "Keluarga Kecil",
-      "name": "Sweet Together",
-      "originalPrice": "Rp 400.000",
-      "price": "310K",
-      "priceUnit": "per sesi",
-      "duration": "25Menit Unlimited Foto",
-      "background": "1 Background Studio",
-      "people": "Maximal 10 Orang/Frame (additional orang 15K/org)",
-      "edit": "Edit 6 Foto High-Res",
-      "print": "Cetak 2 Uk 10Rs",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Batas Orang",
-          "text": "Maximal 10 Orang/Frame (additional orang 15K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "25Menit Unlimited Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 2 Uk 10Rs"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 6 Foto High-Res"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 1 Kostum"
-        }
-      ],
-      "note": "*Fotografer profesional mengarahkan pose seluruh anggota keluarga",
-      "imageUrl": "/images/packages/sweet_together_foto1_1793946699919.jpg",
-      "imageUrls": [
-        "/images/packages/sweet_together_foto1_1793946699919.jpg",
-        "/images/packages/sweet_together_foto2_1793957382427.jpg"
-      ],
-      "_origIndex": 18,
-      "specificAddOnIds": [
-        "family-extra-bg",
-        "family-edit",
-        "family-extra-person",
-        "family-kostum",
-        "family-makeup",
-        "family-extra-time"
-      ]
-    },
-    {
-      "id": "family-happy-nest",
-      "category": "family",
-      "categoryLabel": "Family",
-      "subtitle": "Family 2",
-      "badge": "Keluarga Besar",
-      "name": "Happy Nest",
-      "originalPrice": "Rp 600.000",
-      "price": "415K",
-      "priceUnit": "per sesi",
-      "duration": "40 Menit Unlimited Foto",
-      "background": "2 Background Studio",
-      "people": "Maximal 10 Orang/Frame (additional orang 15K/org)",
-      "edit": "Edit 8 Foto High-Res",
-      "print": "Cetak 2 Uk 10Rs",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Maximal 10 Orang/Frame (additional orang 15K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "40 Menit Unlimited Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "2 Background Studio"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 2 Uk 10Rs"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 8 Foto High-Res"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 1 Kostum"
-        }
-      ],
-      "note": "*Ruangan studio lapang dan nyaman untuk keluarga besar",
-      "imageUrl": "/images/packages/happy_nest_foto1_1794143345623.jpg",
-      "imageUrls": [
-        "/images/packages/happy_nest_foto1_1794143345623.jpg",
-        "/images/packages/happy_nest_foto2_1794143266104.jpg"
-      ],
-      "_origIndex": 19,
-      "specificAddOnIds": [
-        "family-extra-bg",
-        "family-edit",
-        "family-extra-person",
-        "family-kostum",
-        "family-makeup",
-        "family-extra-time"
-      ]
-    },
-    {
-      "id": "group-signature-squad",
-      "category": "group",
-      "categoryLabel": "Group",
-      "subtitle": "Group 2",
-      "badge": "Squad",
-      "name": "Signature Squad",
-      "originalPrice": "500K",
-      "price": "435K",
-      "priceUnit": "per sesi",
-      "duration": "45 Menit Sesi Foto",
-      "background": "1 Background Studio",
-      "people": "Max. 11 - 15 Orang (16-20 People Additional 20K/org)",
-      "edit": "Edit 6 Foto Pilihan",
-      "print": "Cetak 4R Per Orang",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Max. 11 - 15 Orang (16-20 People Additional 20K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "45 Menit Sesi Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 6 Foto Pilihan"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 4R Per Orang"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 2 Kostum"
-        }
-      ],
-      "specificAddOnIds": [
-        "group-extra-bg",
-        "group-edit",
-        "group-foto-sendiri",
-        "group-kostum",
-        "group-extra-person"
-      ],
-      "note": "*Cocok untuk foto perpisahan kelas, organisasi, atau geng sahabat",
-      "terms": "",
-      "hasTerms": false,
-      "imageUrl": "/images/packages/signature_squad_foto1_1794142049116.jpg",
-      "imageUrls": [
-        "/images/packages/signature_squad_foto1_1794142049116.jpg",
-        "/images/packages/signature_squad_foto2_1794142094010.jpg"
-      ],
-      "_origIndex": 20
-    },
-    {
-      "id": "group-royal-ensemble",
-      "category": "group",
-      "categoryLabel": "Group",
-      "subtitle": "Group 3",
-      "badge": "Besar",
-      "name": "Royal Ensemble",
-      "originalPrice": "600K",
-      "price": "593K",
-      "priceUnit": "per sesi",
-      "duration": "55Menit Sesi Foto",
-      "background": "1 Background Studio",
-      "people": "Max. 21 - 30 Orang (31-35 People Additional 20K/org)",
-      "edit": "Edit 6 Foto Pilihan",
-      "print": "Cetak 4R Per Orang",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Max. 21 - 30 Orang (31-35 People Additional 20K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "55Menit Sesi Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 6 Foto Pilihan"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 4R Per Orang"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 2 Kostum"
-        }
-      ],
-      "specificAddOnIds": [
-        "group-extra-bg",
-        "group-edit",
-        "group-foto-sendiri",
-        "group-kostum",
-        "group-extra-person"
-      ],
-      "note": "*Termasuk sesi foto gabungan dan foto per sub-kelompok",
-      "terms": "",
-      "hasTerms": false,
-      "imageUrl": "/images/packages/royal_ensemble_foto1_1794142193621.jpg",
-      "imageUrls": [
-        "/images/packages/royal_ensemble_foto1_1794142193621.jpg",
-        "/images/packages/royal_ensemble_foto2_1794142212428.jpg"
-      ],
-      "_origIndex": 21
-    },
-    {
-      "id": "group-imperial-union",
-      "category": "group",
-      "categoryLabel": "Group",
-      "subtitle": "Group 4",
-      "badge": "Maksimal",
-      "name": "Imperial Union",
-      "originalPrice": "800K",
-      "price": "735K",
-      "priceUnit": "per sesi",
-      "duration": "55 Menit Sesi Foto",
-      "background": "1 Background Studio",
-      "people": "Max. 36 - 40 Orang (41-75 People Additional 20K/org)",
-      "edit": "Edit 6 Foto Pilihan",
-      "print": "Cetak 4R Per Orang",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Max. 36 - 40 Orang (41-75 People Additional 20K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "55 Menit Sesi Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 6 Foto Pilihan"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 4R Per Orang"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 2 Kostum"
-        }
-      ],
-      "specificAddOnIds": [
-        "group-extra-bg",
-        "group-edit",
-        "group-foto-sendiri",
-        "group-kostum",
-        "group-extra-person"
-      ],
-      "note": "*Kapasitas besar dengan arahan fotografer profesional",
-      "terms": "",
-      "hasTerms": false,
-      "imageUrl": "",
-      "imageUrls": [],
-      "_origIndex": 22
     },
     {
       "id": "grad-outdoor-group-2",
       "category": "grad-outdoor",
-      "categoryLabel": "Outdoor Kampus",
-      "subtitle": "Graduation Outdoor 3 (2 Wisudawan)",
-      "badge": "2 Wisudawan",
-      "name": "Group Outdoor 2 Wisudawan",
-      "originalPrice": "",
-      "price": "510K",
-      "priceUnit": "75 Menit • Rp 255.000 / wisudawan",
-      "duration": "75 Menit Sesi Foto",
-      "background": "Area Kampus Universitas (Spot Ikonik) / By Request",
-      "people": "2 Wisudawan + Keluarga / Teman",
-      "edit": "Edit 20 Foto High-Res Pilihan",
+      "subtitle": "Wisuda Group",
+      "name": "Group Outdoor (2 Wisudawan)",
+      "badge": "Hemat Berdua",
+      "price": 500000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "75 Menit Unlimited Foto",
+      "durationMinutes": 75,
+      "people": "2 Wisudawan + Keluarga / Sahabat",
+      "background": "Area Kampus / Outdoor Pilihan",
+      "edit": "25 Foto Edit High-Res",
       "print": "",
-      "fileDelivery": "All File via Google Drive",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi wisuda outdoor bersama sahabat (2 wisudawan) dengan foto solo masing-masing dan foto grup.",
       "facilities": [
         {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "75 Menit Unlimited Foto"
+        },
+        {
           "icon": "👥",
-          "label": "Kapasitas",
-          "text": "2 Wisudawan + Keluarga / Teman"
+          "label": "Subjek",
+          "text": "2 Wisudawan (Solo + Bersama)"
         },
         {
-          "icon": "⏰",
-          "label": "Durasi Sesi",
-          "text": "75 Menit Sesi Foto"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Area Kampus / Outdoor By Request"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit",
-          "text": "Edit 20 Foto High-Res Pilihan"
+          "icon": "✨",
+          "label": "Editing",
+          "text": "25 Foto Edit High-Res"
         },
         {
-          "icon": "💰",
-          "label": "Biaya Satuan",
-          "text": "Rp 255.000 / wisudawan"
-        },
-        {
-          "icon": "🌳",
-          "label": "Lokasi Sesi",
-          "text": "Area Kampus Universitas (Spot Ikonik) / By Request"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All File via Google Drive"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "specificAddOnIds": [
-        "grad-outdoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-outdoor-kostum",
-        "grad-outdoor-makeup",
-        "grad-outdoor-extra-person",
-        "grad-outdoor-extra-time"
-      ],
-      "note": "*Sesi wisuda bersama sahabat satu jurusan/geng di area kampus (termasuk foto bersama keluarga)",
-      "imageUrl": "/images/packages/group_wisuda_outdoor_foto1_1794142529157.jpg",
-      "imageUrls": [
-        "/images/packages/group_wisuda_outdoor_foto1_1794142529157.jpg"
-      ],
-      "_origIndex": 23
+      ]
     },
     {
       "id": "grad-outdoor-group-3",
       "category": "grad-outdoor",
-      "categoryLabel": "Outdoor Kampus",
-      "subtitle": "Graduation Outdoor 3 (3 Wisudawan)",
-      "badge": "3 Wisudawan",
-      "name": "Group Outdoor 3 Wisudawan",
-      "originalPrice": "",
-      "price": "630K",
-      "priceUnit": "90 Menit • Rp 210.000 / wisudawan",
-      "duration": "90 Menit Sesi Foto",
-      "background": "Area Kampus Universitas (Spot Ikonik) / By Request",
-      "people": "3 Wisudawan + Keluarga / Teman",
-      "edit": "Edit 30 Foto High-Res Pilihan",
+      "subtitle": "Wisuda Group",
+      "name": "Group Outdoor (3 Wisudawan)",
+      "badge": "Best Value",
+      "price": 650000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "90 Menit Unlimited Foto",
+      "durationMinutes": 90,
+      "people": "3 Wisudawan + Keluarga / Sahabat",
+      "background": "Area Kampus / Outdoor Pilihan",
+      "edit": "35 Foto Edit High-Res",
       "print": "",
-      "fileDelivery": "All File via Google Drive",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi foto wisuda outdoor untuk 3 wisudawan lengkap dengan potret solo dan kebersamaan.",
       "facilities": [
         {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "90 Menit Unlimited Foto"
+        },
+        {
           "icon": "👥",
-          "label": "Kapasitas",
-          "text": "3 Wisudawan + Keluarga / Teman"
+          "label": "Subjek",
+          "text": "3 Wisudawan (Solo + Bersama)"
         },
         {
-          "icon": "⏰",
-          "label": "Durasi Sesi",
-          "text": "90 Menit Sesi Foto"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Area Kampus / Outdoor By Request"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit",
-          "text": "Edit 30 Foto High-Res Pilihan"
+          "icon": "✨",
+          "label": "Editing",
+          "text": "35 Foto Edit High-Res"
         },
         {
-          "icon": "💰",
-          "label": "Biaya Satuan",
-          "text": "Rp 210.000 / wisudawan"
-        },
-        {
-          "icon": "🌳",
-          "label": "Lokasi Sesi",
-          "text": "Area Kampus Universitas (Spot Ikonik) / By Request"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All File via Google Drive"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "specificAddOnIds": [
-        "grad-outdoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-outdoor-kostum",
-        "grad-outdoor-makeup",
-        "grad-outdoor-extra-person",
-        "grad-outdoor-extra-time"
-      ],
-      "note": "*Sesi wisuda bersama sahabat satu jurusan/geng di area kampus (termasuk foto bersama keluarga)",
-      "imageUrl": "",
-      "imageUrls": [],
-      "_origIndex": 24
+      ]
     },
     {
       "id": "grad-outdoor-group-4-5",
       "category": "grad-outdoor",
-      "categoryLabel": "Outdoor Kampus",
-      "subtitle": "Graduation Outdoor 3 (4-5 Wisudawan)",
-      "badge": "4-5 Wisudawan",
-      "name": "Group Outdoor 4-5 Wisudawan",
-      "originalPrice": "",
-      "price": "900K",
-      "priceUnit": "120 Menit • Rp 180.000 / wisudawan",
-      "duration": "120 Menit Sesi Foto",
-      "background": "Area Kampus Universitas (Spot Ikonik) / By Request",
-      "people": "4-5 Wisudawan + Keluarga / Teman",
-      "edit": "Edit 40 Foto High-Res Pilihan",
+      "subtitle": "Wisuda Rombongan",
+      "name": "Group Outdoor (4–5 Wisudawan)",
+      "badge": "Rombongan",
+      "price": 900000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "120 Menit Unlimited Foto",
+      "durationMinutes": 120,
+      "people": "4–5 Wisudawan + Sahabat",
+      "background": "Area Kampus / Outdoor Pilihan",
+      "edit": "50 Foto Edit High-Res",
       "print": "",
-      "fileDelivery": "All File via Google Drive",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Dokumentasi wisuda rame-rame hingga 5 wisudawan dengan durasi panjang 2 jam penuh.",
       "facilities": [
+        {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "120 Menit Unlimited Foto"
+        },
+        {
+          "icon": "👥",
+          "label": "Subjek",
+          "text": "4–5 Wisudawan (Solo + Grup)"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Area Kampus / Outdoor By Request"
+        },
+        {
+          "icon": "✨",
+          "label": "Editing",
+          "text": "50 Foto Edit High-Res"
+        },
+        {
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
+        }
+      ]
+    },
+    {
+      "id": "prewed-casual-outdoor",
+      "category": "prewed",
+      "subtitle": "Prewedding 1",
+      "name": "Prewedding Casual Outdoor",
+      "badge": "Favorit",
+      "price": 650000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "2 Jam Sesi Foto",
+      "durationMinutes": 120,
+      "people": "1 Pasangan (2 Orang)",
+      "background": "1 Lokasi Outdoor / Cafe / Alam",
+      "edit": "25 Foto Edit Color Grading",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi prewedding santai & natural di 1 lokasi pilihan dengan arahan pose candid & editorial.",
+      "facilities": [
+        {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "2 Jam Sesi On-Location"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "1 Spot Outdoor / Cafe / Villa"
+        },
+        {
+          "icon": "📷",
+          "label": "Tim",
+          "text": "1 Fotografer Profesional"
+        },
+        {
+          "icon": "✨",
+          "label": "Editing",
+          "text": "25 Foto Edit Color Grading"
+        },
+        {
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
+        }
+      ]
+    },
+    {
+      "id": "prewed-signature-outdoor",
+      "category": "prewed",
+      "subtitle": "Prewedding 2",
+      "name": "Prewedding Signature Outdoor",
+      "badge": "Exclusive",
+      "price": 1150000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "4 Jam Sesi Foto",
+      "durationMinutes": 240,
+      "people": "1 Pasangan (2 Orang)",
+      "background": "Maks. 2 Lokasi Outdoor / Wisata",
+      "edit": "45 Foto Edit Color Grading",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi prewedding eksploratif di 2 lokasi berbeda dengan variasi busana & konsep foto penuh cerita.",
+      "facilities": [
+        {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "4 Jam Sesi On-Location"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Maks. 2 Lokasi Outdoor / Alam"
+        },
+        {
+          "icon": "📷",
+          "label": "Tim",
+          "text": "1 Fotografer + Asisten Lighting"
+        },
+        {
+          "icon": "✨",
+          "label": "Editing",
+          "text": "45 Foto Edit Color Grading"
+        },
+        {
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
+        }
+      ]
+    },
+    {
+      "id": "family-intimate-outdoor",
+      "category": "family",
+      "subtitle": "Family 1",
+      "name": "Family Intimate (Home / Outdoor)",
+      "badge": "Hangat",
+      "price": 350000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "60 Menit Unlimited Foto",
+      "durationMinutes": 60,
+      "people": "Maks. 6 Orang",
+      "background": "Rumah Klien / Taman / Outdoor",
+      "edit": "15 Foto Edit High-Res",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi foto keluarga hangat di rumah Anda sendiri atau taman outdoor tanpa repot berpindah tempat.",
+      "facilities": [
+        {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "60 Menit Unlimited Foto"
+        },
+        {
+          "icon": "👨‍👩‍👧‍👦",
+          "label": "Kapasitas",
+          "text": "Hingga 6 Anggota Keluarga"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Home Service / Taman / Outdoor"
+        },
+        {
+          "icon": "✨",
+          "label": "Editing",
+          "text": "15 Foto Edit High-Res"
+        },
+        {
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
+        }
+      ]
+    },
+    {
+      "id": "family-gathering-outdoor",
+      "category": "family",
+      "subtitle": "Family 2",
+      "name": "Family Gathering (Keluarga Besar)",
+      "badge": "Keluarga Besar",
+      "price": 550000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "90 Menit Unlimited Foto",
+      "durationMinutes": 90,
+      "people": "7–15 Orang",
+      "background": "Rumah / Villa / Outdoor Pilihan",
+      "edit": "25 Foto Edit High-Res",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Dokumentasi kumpul keluarga besar, acara lebaran, atau liburan villa bersama fotografer Hamasa.Pict.",
+      "facilities": [
+        {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "90 Menit Unlimited Foto"
+        },
+        {
+          "icon": "👨‍👩‍👧‍👦",
+          "label": "Kapasitas",
+          "text": "7–15 Anggota Keluarga"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Rumah / Villa / Wisata Outdoor"
+        },
+        {
+          "icon": "✨",
+          "label": "Editing",
+          "text": "25 Foto Edit High-Res"
+        },
+        {
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
+        }
+      ]
+    },
+    {
+      "id": "group-squad-outdoor",
+      "category": "group",
+      "subtitle": "Group 1",
+      "name": "Group Squad Outdoor (3–6 Orang)",
+      "badge": "Sahabat",
+      "price": 350000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "60 Menit Unlimited Foto",
+      "durationMinutes": 60,
+      "people": "3–6 Orang",
+      "background": "Outdoor / Cafe / Taman Pilihan",
+      "edit": "20 Foto Edit High-Res",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Abadikan keseruan bersama circle sahabat dengan gaya candid & pose kekinian di lokasi outdoor.",
+      "facilities": [
+        {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "60 Menit Unlimited Foto"
+        },
         {
           "icon": "👥",
           "label": "Kapasitas",
-          "text": "4-5 Wisudawan + Keluarga / Teman"
+          "text": "3–6 Orang"
         },
         {
-          "icon": "⏰",
-          "label": "Durasi Sesi",
-          "text": "120 Menit Sesi Foto"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Taman / Cafe / Outdoor Pilihan"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit",
-          "text": "Edit 40 Foto High-Res Pilihan"
+          "icon": "✨",
+          "label": "Editing",
+          "text": "20 Foto Edit High-Res"
         },
         {
-          "icon": "💰",
-          "label": "Biaya Satuan",
-          "text": "Rp 180.000 / wisudawan"
-        },
-        {
-          "icon": "🌳",
-          "label": "Lokasi Sesi",
-          "text": "Area Kampus Universitas (Spot Ikonik) / By Request"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All File via Google Drive"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "specificAddOnIds": [
-        "grad-outdoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-outdoor-kostum",
-        "grad-outdoor-makeup",
-        "grad-outdoor-extra-person",
-        "grad-outdoor-extra-time"
-      ],
-      "note": "*Sesi wisuda bersama sahabat satu jurusan/geng di area kampus (termasuk foto bersama keluarga)",
-      "imageUrl": "",
-      "imageUrls": [],
-      "_origIndex": 25
+      ]
     },
     {
-      "id": "couple-eternal-love",
+      "id": "group-big-team-outdoor",
+      "category": "group",
+      "subtitle": "Group 2",
+      "name": "Group Big Team (7–15 Orang)",
+      "badge": "Komunitas / Kelas",
+      "price": 550000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "90 Menit Unlimited Foto",
+      "durationMinutes": 90,
+      "people": "7–15 Orang",
+      "background": "Kampus / Outdoor / Villa",
+      "edit": "30 Foto Edit High-Res",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Cocok untuk foto organisasi, komunitas, angkatan kelas, maupun tim kantor di lokasi pilihan.",
+      "facilities": [
+        {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "90 Menit Unlimited Foto"
+        },
+        {
+          "icon": "👥",
+          "label": "Kapasitas",
+          "text": "7–15 Orang"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Kampus / Outdoor / Venue Pilihan"
+        },
+        {
+          "icon": "✨",
+          "label": "Editing",
+          "text": "30 Foto Edit High-Res"
+        },
+        {
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
+        }
+      ]
+    },
+    {
+      "id": "couple-casual-outdoor",
       "category": "couple",
-      "categoryLabel": "Couple",
       "subtitle": "Couple 1",
+      "name": "Couple Casual Outdoor",
       "badge": "Romantis",
-      "name": "Eternal Love",
-      "originalPrice": "300K",
-      "price": "285K",
-      "priceUnit": "per sesi (2 Orang)",
-      "duration": "25 Menit Sesi Foto",
-      "background": "1 Background Studio",
-      "people": "2 Orang (Pasangan Romantis)",
-      "edit": "Edit 6 Foto Pilihan",
-      "print": "Cetak 2 Uk 10Rs / 3 Uk 4R",
-      "fileDelivery": "All File via Google Drive",
+      "price": 300000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "60 Menit Unlimited Foto",
+      "durationMinutes": 60,
+      "people": "2 Orang (Pasangan)",
+      "background": "1 Spot Outdoor / Cafe",
+      "edit": "15 Foto Edit Tone",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi foto pasangan dengan suasana santai, natural, dan arahan pose candid.",
       "facilities": [
         {
-          "icon": "💑",
-          "label": "Kapasitas Orang",
-          "text": "2 Orang (Pasangan Romantis)"
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "60 Menit Unlimited Foto"
         },
         {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "25 Menit Sesi Foto"
+          "icon": "💑",
+          "label": "Subjek",
+          "text": "1 Pasangan (2 Orang)"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "1 Spot Outdoor / Cafe"
         },
         {
           "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
+          "label": "Editing",
+          "text": "15 Foto Edit Tone"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 6 Foto Pilihan"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 2 Uk 10Rs / 3 Uk 4R"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 1 Kostum"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "note": "*Pose romantis & intim diarahkan langsung oleh fotografer",
-      "imageUrl": "/images/packages/eternal_love_foto1_1794218498417.jpg",
-      "imageUrls": [
-        "/images/packages/eternal_love_foto1_1794218498417.jpg",
-        "/images/packages/eternal_love_foto2_1794218651534.jpg"
-      ],
-      "_origIndex": 26,
-      "specificAddOnIds": [
-        "couple-extra-bg",
-        "couple-kostum",
-        "couple-makeup",
-        "couple-edit",
-        "couple-spotlight",
-        "couple-color-spotlight"
       ]
     },
     {
-      "id": "couple-sweet-memories",
+      "id": "couple-romantic-session",
       "category": "couple",
-      "categoryLabel": "Couple",
       "subtitle": "Couple 2",
-      "badge": "Favorit Pasangan",
-      "name": "Sweet Memories",
-      "originalPrice": "",
-      "price": "350K",
-      "priceUnit": "per sesi (2 Orang)",
-      "duration": "40 Menit Sesi Foto",
-      "background": "2 Background Studio",
-      "people": "2 Orang (Pasangan Romantis)",
-      "edit": "Edit 6 Foto Pilihan",
-      "print": "Cetak 2 Uk 10Rs / 6 Uk 4R",
-      "fileDelivery": "All File via Google Drive",
+      "name": "Couple Romantic Session",
+      "badge": "Best Seller",
+      "price": 450000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "90 Menit Unlimited Foto",
+      "durationMinutes": 90,
+      "people": "2 Orang (Pasangan)",
+      "background": "2 Spot Outdoor / Golden Hour",
+      "edit": "25 Foto Edit Tone",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi foto couple lebih eksploratif cocok untuk anniversary atau golden hour outdoor.",
       "facilities": [
+        {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "90 Menit Unlimited Foto"
+        },
         {
           "icon": "💑",
-          "label": "Kapasitas Orang",
-          "text": "2 Orang (Pasangan Romantis)"
+          "label": "Subjek",
+          "text": "1 Pasangan (2 Orang)"
         },
         {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "40 Menit Sesi Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "2 Background Studio"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 6 Foto Pilihan"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 2 Uk 10Rs / 6 Uk 4R"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 1 Kostum"
-        }
-      ],
-      "note": "*Bisa berganti 2 kostum berbeda selama durasi sesi",
-      "imageUrl": "/images/packages/sweet_memories_foto1_1794218883186.jpg",
-      "imageUrls": [
-        "/images/packages/sweet_memories_foto1_1794218883186.jpg",
-        "/images/packages/sweet_memories_foto2_1794220647489.jpg"
-      ],
-      "_origIndex": 27,
-      "specificAddOnIds": [
-        "couple-extra-bg",
-        "couple-kostum",
-        "couple-makeup",
-        "couple-edit",
-        "couple-spotlight",
-        "couple-color-spotlight"
-      ]
-    },
-    {
-      "id": "prewed-sweet-promise",
-      "category": "prewed",
-      "categoryLabel": "Prewedding",
-      "subtitle": "Prewedding Studio 1",
-      "badge": "Studio Prewed",
-      "name": "Sweet Promise",
-      "originalPrice": "650K",
-      "price": "550K",
-      "priceUnit": "per sesi",
-      "duration": "40 Menit Sesi Studio",
-      "background": "1 Background Studio",
-      "people": "Pasangan (2 Orang Pengantin)",
-      "edit": "Edit 10 Foto High-Res Cinematic",
-      "print": "Cetak 1 Uk 12R + Frame Minimalis",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "💍",
-          "label": "Kapasitas Orang",
-          "text": "Pasangan (2 Orang Pengantin)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "40 Menit Sesi Studio"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Maks. 2 Spot Outdoor"
         },
         {
           "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
+          "label": "Editing",
+          "text": "25 Foto Edit Tone"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 10 Foto High-Res Cinematic"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 1 Uk 12R + Frame Minimalis"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 2 Kostum (Dari Klien)"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "note": "*Konsep indoor elegan dengan lighting studio profesional",
-      "imageUrl": "/images/packages/sweet_promise_foto1_1791967530403.jpg",
-      "imageUrls": [
-        "/images/packages/sweet_promise_foto1_1791967530403.jpg",
-        "/images/packages/sweet_promise_foto2_1791967534228.jpg"
-      ],
-      "_origIndex": 28,
-      "specificAddOnIds": [
-        "prewed-extra-bg",
-        "prewed-hairdo",
-        "prewed-makeup",
-        "prewed-edit",
-        "prewed-spotlight",
-        "prewed-color-spotlight"
       ]
     },
     {
-      "id": "prewed-velvet-romance",
-      "category": "prewed",
-      "categoryLabel": "Prewedding",
-      "subtitle": "Prewedding Studio 2",
-      "badge": "Lengkap",
-      "name": "Velvet Romance",
-      "originalPrice": "715K",
-      "price": "615K",
-      "priceUnit": "per sesi",
-      "duration": "55 Menit Sesi Studio",
-      "background": "2 Background Studio",
-      "people": "Pasangan (2 Orang Pengantin)",
-      "edit": "Edit 13 Foto High-Res",
-      "print": "Cetak 1 Uk 12R + Frame Minimalis",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "💍",
-          "label": "Kapasitas Orang",
-          "text": "Pasangan (2 Orang Pengantin)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "55 Menit Sesi Studio"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "2 Background Studio"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 13 Foto High-Res"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 1 Uk 12R + Frame Minimalis"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 2 Kostum Berbeda"
-        }
-      ],
-      "note": "*Bebas ganti 3 konsep baju dengan hasil cinematic",
-      "imageUrl": "/images/packages/velvet_romance_foto1_1794230216825.jpg",
-      "imageUrls": [
-        "/images/packages/velvet_romance_foto1_1794230216825.jpg"
-      ],
-      "_origIndex": 29,
-      "specificAddOnIds": [
-        "prewed-extra-bg",
-        "prewed-hairdo",
-        "prewed-makeup",
-        "prewed-edit",
-        "prewed-spotlight",
-        "prewed-color-spotlight"
-      ]
-    },
-    {
-      "id": "prewed-bundling-1",
-      "category": "prewed",
-      "categoryLabel": "Prewedding",
-      "subtitle": "Prewedding + MUA 1",
-      "badge": "Paket Make Up",
-      "name": "Prewed Bundling 1",
-      "originalPrice": "",
-      "price": "1.400K",
-      "priceUnit": "Paket All-in Studio & MUA (Paket Aditonal Request konsep untuk harga bisa langsung whatsapp admin)",
-      "duration": "40 Menit Sesi Studio",
-      "background": "1 Background Studio",
-      "people": "Pasangan (2 Orang Pengantin)",
-      "edit": "Edit 10 Foto High-Res",
-      "print": "Cetak 1 Uk 12R + Frame Minimalis",
-      "fileDelivery": "",
-      "facilities": [
-        {
-          "icon": "💍",
-          "label": "Kapasitas Orang",
-          "text": "Pasangan (2 Orang Pengantin)"
-        },
-        {
-          "icon": "💄",
-          "label": "MUA & Hairdo",
-          "text": "Make Up Prewedding Profesional Sepasang"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "40 Menit Sesi Studio"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 10 Foto High-Res"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 1 Uk 12R + Frame Minimalis"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum Prewed",
-          "text": "Free Peminjaman 1 Pasang Gaun / Jas"
-        }
-      ],
-      "note": "*Termasuk Make Up, Hijab Do / Hair Do, Softlens & Sepasang Kostum",
-      "imageUrl": "",
-      "imageUrls": [],
-      "_origIndex": 30,
-      "specificAddOnIds": [
-        "prewed-extra-bg",
-        "prewed-hairdo",
-        "prewed-makeup",
-        "prewed-edit",
-        "prewed-spotlight",
-        "prewed-color-spotlight"
-      ]
-    },
-    {
-      "id": "prewed-bundling-2",
-      "category": "prewed",
-      "categoryLabel": "Prewedding",
-      "subtitle": "Prewedding + MUA 2",
-      "badge": "Super Komplit",
-      "name": "Prewed Bundling 2",
-      "originalPrice": "",
-      "price": "1.800K",
-      "priceUnit": "Paket All-in Studio & MUA (Paket Aditonal Request konsep untuk harga bisa langsung whatsapp admin)",
-      "duration": "55 Menit Sesi Studio",
-      "background": "2 Background Studio",
-      "people": "Pasangan (2 Orang Pengantin)",
-      "edit": "Edit 13 Foto High-Res",
-      "print": "Cetak 1 Uk 12R + Frame Minimalis Eksklusif",
-      "fileDelivery": "",
-      "facilities": [
-        {
-          "icon": "💍",
-          "label": "Kapasitas Orang",
-          "text": "Pasangan (2 Orang Pengantin)"
-        },
-        {
-          "icon": "💄",
-          "label": "MUA & Hairdo",
-          "text": "Make Up Eksklusif Touch-up Sepasang"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "55 Menit Sesi Studio"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "2 Background Studio"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 13 Foto High-Res"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 1 Uk 12R + Frame Minimalis Eksklusif"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum Prewed",
-          "text": "Free Peminjaman 1 Pasang Gaun / Jas"
-        }
-      ],
-      "note": "*Termasuk Make Up, Hijab Do / Hair Do, Softlens & Sepasang Kostum",
-      "imageUrl": "",
-      "imageUrls": [],
-      "_origIndex": 31,
-      "specificAddOnIds": [
-        "prewed-extra-bg",
-        "prewed-hairdo",
-        "prewed-makeup",
-        "prewed-edit",
-        "prewed-spotlight",
-        "prewed-color-spotlight"
-      ]
-    },
-    {
-      "id": "personal-bold-statement",
+      "id": "personal-portrait-outdoor",
       "category": "personal",
-      "categoryLabel": "Personal",
       "subtitle": "Personal 1",
-      "badge": "Portofolio",
-      "name": "Bold Statement",
-      "originalPrice": "300K",
-      "price": "200K",
-      "priceUnit": "per orang",
-      "duration": "25 Menit Sesi Foto",
-      "background": "1 Background Studio",
-      "people": "1 Orang (Personal Portrait)",
-      "edit": "Edit 6 Foto High-Res",
-      "print": "Cetak 1 Uk 10Rs / 3 Uk 4R",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👤",
-          "label": "Kapasitas Orang",
-          "text": "1 Orang (Personal Portrait)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "25 Menit Sesi Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 6 Foto High-Res"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 1 Uk 10Rs / 3 Uk 4R"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 1 Kostum"
-        }
-      ],
-      "note": "*Cocok untuk foto profile, CV profesional, dan konten medsos",
-      "imageUrl": "/images/packages/bold_statement_foto1_1794218066896.jpg",
-      "imageUrls": [
-        "/images/packages/bold_statement_foto1_1794218066896.jpg",
-        "/images/packages/bold_statement_foto2_1794218186801.jpg"
-      ],
-      "_origIndex": 32,
-      "specificAddOnIds": [
-        "personal-extra-bg",
-        "personal-kostum",
-        "personal-makeup",
-        "personal-spotlight",
-        "personal-color-spotlight",
-        "personal-extra-time",
-        "personal-edit"
-      ]
-    },
-    {
-      "id": "personal-opulent-shot",
-      "category": "personal",
-      "categoryLabel": "Personal",
-      "subtitle": "Personal 2",
-      "badge": "Premium",
-      "name": "Opulent Shot",
-      "originalPrice": "350K",
-      "price": "315K",
-      "priceUnit": "per orang",
-      "duration": "40 Menit Sesi Foto",
-      "background": "2 Background Studio",
-      "people": "1 Orang (Personal Studio)",
-      "edit": "Edit 8 Foto High-Res",
-      "print": "Cetak 2 Uk 10Rs / 6 Uk 4R",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👤",
-          "label": "Kapasitas Orang",
-          "text": "1 Orang (Personal Studio)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "40 Menit Sesi Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "2 Background Studio"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 8 Foto High-Res"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 2 Uk 10Rs / 6 Uk 4R"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 1 Kostum"
-        }
-      ],
-      "note": "*Dua konsep gaya berbeda dengan arahan lighting profesional",
-      "imageUrl": "/images/packages/opulent_shot_foto1_1794218316793.jpg",
-      "imageUrls": [
-        "/images/packages/opulent_shot_foto1_1794218316793.jpg",
-        "/images/packages/opulent_shot_foto2_1794218250066.jpg"
-      ],
-      "_origIndex": 33,
-      "specificAddOnIds": [
-        "personal-extra-bg",
-        "personal-kostum",
-        "personal-makeup",
-        "personal-spotlight",
-        "personal-color-spotlight",
-        "personal-extra-time",
-        "personal-edit"
-      ]
-    },
-    {
-      "id": "maternity-warm-embrace",
-      "category": "maternity",
-      "categoryLabel": "Maternity",
-      "subtitle": "Maternity 1",
-      "badge": "Kehamilan",
-      "name": "Warm Embrace",
-      "originalPrice": "300K",
-      "price": "285K",
-      "priceUnit": "per sesi",
-      "duration": "25 Menit Unlimited Foto",
-      "background": "1 Background Studio",
-      "people": "Bumil + Suami, Max 4 Orang  (additional orang 15K/org)",
-      "edit": "Edit 6 Foto High-Res",
-      "print": "Cetak 2 Uk 10Rs",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Bumil + Suami, Max 4 Orang  (additional orang 15K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "25 Menit Unlimited Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 6 Foto High-Res"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 2 Uk 10Rs"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 1 Kostum"
-        }
-      ],
-      "note": "*Mengabadikan momen kehamilan yang hangat & berkesan",
-      "imageUrl": "/images/packages/warm_embrace_foto1_1794145971419.jpg",
-      "imageUrls": [
-        "/images/packages/warm_embrace_foto1_1794145971419.jpg",
-        "/images/packages/warm_embrace_foto2_1794217804512.jpg"
-      ],
-      "_origIndex": 34,
-      "specificAddOnIds": [
-        "maternity-extra-bg",
-        "maternity-edit",
-        "maternity-extra-person",
-        "maternity-kostum",
-        "maternity-makeup",
-        "maternity-extra-time"
-      ]
-    },
-    {
-      "id": "maternity-golden-motherhood",
-      "category": "maternity",
-      "categoryLabel": "Maternity",
-      "subtitle": "Maternity 2",
-      "badge": "Lengkap",
-      "name": "Golden Motherhood",
-      "originalPrice": "450K",
-      "price": "400K",
-      "priceUnit": "per sesi",
+      "name": "Personal Portrait Outdoor",
+      "badge": "Favorit Solo",
+      "price": 250000,
+      "priceUnit": "per sesi • all-in",
       "duration": "45 Menit Unlimited Foto",
-      "background": "2 Background Studio",
-      "people": "Maximal 4 orang (additional orang 15K/org)",
-      "edit": "Edit 8 Foto High-Res",
-      "print": "Cetak 2 Uk 10Rs",
-      "fileDelivery": "All File via Google Drive",
+      "durationMinutes": 45,
+      "people": "1 Orang",
+      "background": "1 Lokasi Outdoor / Cafe",
+      "edit": "12 Foto Edit Retouch",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi portrait personal untuk profil profesional, konten media sosial, maupun portofolio pribadi.",
       "facilities": [
         {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Maximal 4 orang (additional orang 15K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
+          "icon": "⏱️",
+          "label": "Durasi",
           "text": "45 Menit Unlimited Foto"
         },
         {
+          "icon": "👤",
+          "label": "Subjek",
+          "text": "1 Orang (Solo)"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "1 Lokasi Outdoor / Cafe"
+        },
+        {
           "icon": "✨",
-          "label": "Background Studio",
-          "text": "2 Background Studio"
+          "label": "Editing",
+          "text": "12 Foto Edit Retouch"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 8 Foto High-Res"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 2 Uk 10Rs"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Ganti Kostum",
-          "text": "Maksimal 2 Kostum"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "note": "*Termasuk sesi foto bersama anak dan ganti 2 kostum",
-      "imageUrl": "/images/packages/golden_motherhood_foto1_1794217835320.jpg",
-      "imageUrls": [
-        "/images/packages/golden_motherhood_foto1_1794217835320.jpg",
-        "/images/packages/golden_motherhood_foto2_1794217888133.jpg"
-      ],
-      "_origIndex": 35,
-      "specificAddOnIds": [
-        "maternity-extra-bg",
-        "maternity-edit",
-        "maternity-extra-person",
-        "maternity-kostum",
-        "maternity-makeup",
-        "maternity-extra-time"
       ]
     },
     {
-      "id": "birthday-sweet-light",
+      "id": "personal-branding-editorial",
+      "category": "personal",
+      "subtitle": "Personal 2",
+      "name": "Personal Branding & Editorial",
+      "badge": "Editorial",
+      "price": 400000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "90 Menit Unlimited Foto",
+      "durationMinutes": 90,
+      "people": "1 Orang",
+      "background": "Maks. 2 Lokasi / Konsep Outfit",
+      "edit": "25 Foto Edit Retouch",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Paket personal branding lengkap untuk kreator, pebisnis, maupun kebutuhan lookbook editorial.",
+      "facilities": [
+        {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "90 Menit Unlimited Foto"
+        },
+        {
+          "icon": "👤",
+          "label": "Subjek",
+          "text": "1 Orang (Multi Outfit)"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Maks. 2 Lokasi / Konsep"
+        },
+        {
+          "icon": "✨",
+          "label": "Editing",
+          "text": "25 Foto Edit Retouch"
+        },
+        {
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
+        }
+      ]
+    },
+    {
+      "id": "maternity-home-outdoor",
+      "category": "maternity",
+      "subtitle": "Maternity 1",
+      "name": "Maternity Home / Outdoor",
+      "badge": "Nyaman di Rumah",
+      "price": 350000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "60 Menit Unlimited Foto",
+      "durationMinutes": 60,
+      "people": "Ibu Hamil + Suami / Anak",
+      "background": "Rumah Klien / Taman Outdoor",
+      "edit": "15 Foto Edit Halus",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi maternity yang nyaman dilakukan di rumah sendiri atau area taman bernuansa tenang.",
+      "facilities": [
+        {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "60 Menit Unlimited Foto"
+        },
+        {
+          "icon": "🤰",
+          "label": "Subjek",
+          "text": "Bunda + Suami / Anak"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Home Service / Taman Outdoor"
+        },
+        {
+          "icon": "✨",
+          "label": "Editing",
+          "text": "15 Foto Edit Halus"
+        },
+        {
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
+        }
+      ]
+    },
+    {
+      "id": "maternity-signature-session",
+      "category": "maternity",
+      "subtitle": "Maternity 2",
+      "name": "Maternity Signature Session",
+      "badge": "Exclusive",
+      "price": 500000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "90 Menit Unlimited Foto",
+      "durationMinutes": 90,
+      "people": "Ibu Hamil + Keluarga Inti",
+      "background": "Rumah / Villa / Outdoor Pilihan",
+      "edit": "25 Foto Edit Halus",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi maternity lebih leluasa dengan variasi 2 kostum & konsep pencahayaan lembut.",
+      "facilities": [
+        {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "90 Menit Unlimited Foto"
+        },
+        {
+          "icon": "🤰",
+          "label": "Subjek",
+          "text": "Bunda + Keluarga Inti"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Rumah / Villa / Outdoor"
+        },
+        {
+          "icon": "✨",
+          "label": "Editing",
+          "text": "25 Foto Edit Halus"
+        },
+        {
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
+        }
+      ]
+    },
+    {
+      "id": "birthday-intimate-coverage",
       "category": "birthday",
-      "categoryLabel": "Birthday",
       "subtitle": "Birthday 1",
-      "badge": "Ulang Tahun",
-      "name": "Sweet Light",
-      "originalPrice": "300K",
-      "price": "195K",
-      "priceUnit": "per sesi",
-      "duration": "20 Menit Sesi Foto",
-      "background": "1 Background Studio",
-      "people": "1 Person  (additional orang 20K/org)",
-      "edit": "Edit 6 Foto High-Res",
-      "print": "Cetak 1 Uk 10Rs",
-      "fileDelivery": "All File via Google Drive",
+      "name": "Birthday Intimate Coverage",
+      "badge": "Favorit",
+      "price": 400000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "2 Jam Liputan Acara",
+      "durationMinutes": 120,
+      "people": "Tamu Acara & Keluarga",
+      "background": "Rumah / Cafe / Resto",
+      "edit": "25 Foto Edit High-Res",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Liputan dokumentasi acara ulang tahun anak maupun dewasa di rumah, cafe, atau restoran.",
       "facilities": [
         {
-          "icon": "🎂",
-          "label": "Kapasitas Orang",
-          "text": "1 Person  (additional orang 20K/org)"
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "2 Jam Liputan Acara"
         },
         {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "20 Menit Sesi Foto"
+          "icon": "🎂",
+          "label": "Liputan",
+          "text": "Candid, Potong Kue & Foto Tamu"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Rumah / Cafe / Resto"
         },
         {
           "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
+          "label": "Editing",
+          "text": "25 Foto Edit High-Res"
         },
         {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 1 Uk 10Rs"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 6 Foto High-Res"
-        },
-        {
-          "icon": "🎈",
-          "label": "Properti Ulang Tahun",
-          "text": "Properti Birthday dari Klien"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum & Toga",
-          "text": "Maksimal 1 kostum (dari client)"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "note": "*Boleh membawa kue tart, balon, dan dekorasi ulang tahun sendiri",
-      "imageUrl": "/images/packages/sweet_celebration_foto1_1794734112668.jpg",
-      "imageUrls": [
-        "/images/packages/sweet_celebration_foto1_1794734112668.jpg",
-        "/images/packages/sweet_celebration_foto2_1794734247926.jpg"
-      ],
-      "_origIndex": 36,
-      "specificAddOnIds": [
-        "birthday-extra-bg",
-        "birthday-kostum",
-        "birthday-edit",
-        "birthday-extra-person",
-        "birthday-makeup",
-        "birthday-extra-time",
-        "birthday-balon-latex",
-        "birthday-balon-hewan",
-        "birthday-balon-angka",
-        "birthday-petasan-kertas",
-        "birthday-spotlight",
-        "birthday-color-spotlight"
       ]
     },
     {
-      "id": "birthday-sweet-celebration",
+      "id": "birthday-party-full",
       "category": "birthday",
-      "categoryLabel": "Birthday",
       "subtitle": "Birthday 2",
-      "badge": "Seru",
-      "name": "Sweet Celebration",
-      "originalPrice": "350K",
-      "price": "295K",
-      "priceUnit": "per sesi",
-      "duration": "25 Menit Sesi Foto",
-      "background": "1 Background Studio",
-      "people": "1 Person  (additional orang 20K/org)",
-      "edit": "Edit 6 Foto High-Res",
-      "print": "Cetak 2 Uk 10Rs",
-      "fileDelivery": "All File via Google Drive",
+      "name": "Birthday Party Full Coverage",
+      "badge": "Full Event",
+      "price": 700000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "4 Jam Liputan Acara",
+      "durationMinutes": 240,
+      "people": "Seluruh Tamu Acara",
+      "background": "Hotel / Ballroom / Villa / Resto",
+      "edit": "45 Foto Edit High-Res",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Dokumentasi penuh pesta ulang tahun, sweet seventeen, atau syukuran keluarga hingga 4 jam.",
       "facilities": [
         {
-          "icon": "🎂",
-          "label": "Kapasitas Orang",
-          "text": "1 Person  (additional orang 20K/org)"
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "4 Jam Liputan Acara"
         },
         {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "25 Menit Sesi Foto"
+          "icon": "🎂",
+          "label": "Liputan",
+          "text": "Full Rundown, Dekorasi & Tamu"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Hotel / Ballroom / Venue Acara"
         },
         {
           "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
+          "label": "Editing",
+          "text": "45 Foto Edit High-Res"
         },
         {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 2 Uk 10Rs"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 6 Foto High-Res"
-        },
-        {
-          "icon": "🎈",
-          "label": "Properti Ulang Tahun",
-          "text": "Free Birthday Decoration:  Tulisan Birthday, 12 Balon, 1 Balon Angka"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum & Toga",
-          "text": "Maksimal 1 kostum (dari client)"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "note": "*Boleh membawa kue tart, balon, dan dekorasi ulang tahun sendiri",
-      "imageUrl": "/images/packages/glow_sweet_celebration_foto1_1794734187849.jpg",
-      "imageUrls": [
-        "/images/packages/glow_sweet_celebration_foto1_1794734187849.jpg",
-        "/images/packages/glow_sweet_celebration_foto2_1794734210836.jpg"
-      ],
-      "_origIndex": 37,
-      "specificAddOnIds": [
-        "birthday-extra-bg",
-        "birthday-kostum",
-        "birthday-edit",
-        "birthday-extra-person",
-        "birthday-makeup",
-        "birthday-extra-time",
-        "birthday-balon-latex",
-        "birthday-balon-hewan",
-        "birthday-balon-angka",
-        "birthday-petasan-kertas",
-        "birthday-spotlight",
-        "birthday-color-spotlight"
       ]
     },
     {
-      "id": "birthday-sweet-luxe",
-      "category": "birthday",
-      "categoryLabel": "Birthday",
-      "subtitle": "Birthday 3",
-      "badge": "Spotlight",
-      "name": "Sweet Luxe",
-      "originalPrice": "495K",
-      "price": "395K",
-      "priceUnit": "per sesi",
-      "duration": "40 Menit Sesi Foto",
-      "background": "2 Background Studio",
-      "people": "Maximal 1 Orang/Frame (additional orang 20K/org)",
-      "edit": "Edit 8 Foto High-Res",
-      "print": "Cetak 2 Uk 10Rs",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "🎂",
-          "label": "Kapasitas Orang",
-          "text": "Maximal 1 Orang/Frame (additional orang 20K/org)"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "40 Menit Sesi Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "2 Background Studio"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 8 Foto High-Res"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 2 Uk 10Rs"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum & Toga",
-          "text": "Maksimal 2 kostum (dari client)"
-        },
-        {
-          "icon": "🎈",
-          "label": "Properti Ulang Tahun",
-          "text": "Free Birthday Decoration: Tulisan Birthday, 12 Balon, 1 Balon Angka 80 cm"
-        }
-      ],
-      "note": "*Boleh membawa kue tart, balon, dan dekorasi ulang tahun sendiri",
-      "imageUrl": "/images/packages/sweet_light_birthday_foto1_1794734351163.jpg",
-      "imageUrls": [
-        "/images/packages/sweet_light_birthday_foto1_1794734351163.jpg",
-        "/images/packages/sweet_light_birthday_foto2_1794734360676.jpg"
-      ],
-      "_origIndex": 38,
-      "specificAddOnIds": [
-        "birthday-extra-bg",
-        "birthday-kostum",
-        "birthday-edit",
-        "birthday-extra-person",
-        "birthday-makeup",
-        "birthday-extra-time",
-        "birthday-balon-latex",
-        "birthday-balon-hewan",
-        "birthday-balon-angka",
-        "birthday-petasan-kertas",
-        "birthday-spotlight",
-        "birthday-color-spotlight"
-      ]
-    },
-    {
-      "id": "birthday-sweet-exclusive",
-      "category": "birthday",
-      "categoryLabel": "Birthday",
-      "subtitle": "Birthday 4",
-      "badge": "Super Lengkap",
-      "name": "Sweet Exclusive",
-      "originalPrice": "",
-      "price": "Hubungi Admin",
-      "priceUnit": "per sesi (Paket Request Konsepan untuk harga bisa langsung whatsapp admin)",
-      "duration": "25 Menit Unlimited Foto",
-      "background": "1 Background Studio",
-      "people": "1 Person (additional orang 20K/org)",
-      "edit": "Edit 6 Foto High-Res",
-      "print": "Cetak 2 Uk 10Rs / 3 Uk 4R",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "25 Menit Unlimited Foto"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
-        },
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "1 Person (additional orang 20K/org)"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 6 Foto High-Res"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 2 Uk 10Rs / 3 Uk 4R"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        }
-      ],
-      "specificAddOnIds": [
-        "birthday-extra-bg",
-        "birthday-balon-angka",
-        "birthday-balon-hewan",
-        "birthday-balon-latex",
-        "birthday-color-spotlight",
-        "birthday-extra-time",
-        "birthday-edit",
-        "birthday-kostum",
-        "birthday-makeup",
-        "birthday-petasan-kertas",
-        "birthday-spotlight",
-        "birthday-extra-person"
-      ],
-      "note": "Untuk harga & konsep sesuai kebutuhan, silakan hubungi Admin melalui WhatsApp.",
-      "terms": "",
-      "hasTerms": false,
-      "imageUrl": "/images/packages/sweet_exclusive_foto1_1796390870872.jpg",
-      "imageUrls": [
-        "/images/packages/sweet_exclusive_foto1_1796390870872.jpg"
-      ],
-      "_origIndex": 39
-    },
-    {
-      "id": "sewa-studio-hourly-1",
-      "category": "sewa-studio",
-      "categoryLabel": "Sewa Studio",
-      "subtitle": "Sewa Studio 1",
-      "badge": "Studio Only",
-      "name": "Sewa Studio Hourly",
-      "originalPrice": "",
-      "price": "195K",
-      "priceUnit": "per jam (Studio & Lighting)",
-      "duration": "30 Menit per Jam Sewa",
-      "background": "1 Background Studio",
-      "people": "2 Studio Flash Godox MS300 + Standing Lighting + Softbox + Trigger (universal)",
-      "edit": "",
-      "print": "",
-      "fileDelivery": "",
-      "facilities": [
-        {
-          "icon": "⏰",
-          "label": "Durasi Sewa",
-          "text": "30 Menit per Jam Sewa"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
-        },
-        {
-          "icon": "💡",
-          "label": "Fasilitas Lighting",
-          "text": "2 Studio Flash Godox MS300 + Standing Lighting + Softbox + Trigger (universal)"
-        }
-      ],
-      "note": "*Termasuk penggunaan lighting studio Godox, trigger, dan ruang ganti",
-      "imageUrl": "/images/packages/sewa_studio_hourly_foto1_1796004676612.jpg",
-      "imageUrls": [
-        "/images/packages/sewa_studio_hourly_foto1_1796004676612.jpg"
-      ],
-      "_origIndex": 40,
-      "specificAddOnIds": [
-        "sewa-spotlight",
-        "sewa-lighting-upgrade",
-        "sewa-softbox",
-        "sewa-extra-bg",
-        "sewa-extra-time-30m",
-        "sewa-extra-time-60m"
-      ],
-      "active": false
-    },
-    {
-      "id": "undangan-paket-1",
+      "id": "undangan-mini-session",
       "category": "undangan",
-      "categoryLabel": "Undangan Digital",
-      "subtitle": "Undangan Digital 1",
-      "badge": "Web Undangan",
-      "name": "Paket Lite 1",
-      "originalPrice": "",
-      "price": "95K",
-      "priceUnit": "Web Undangan Siap Sebar",
-      "duration": "5 Gaya",
-      "background": "1 Background Studio",
-      "people": "Maximal 2 Orang/Frame",
-      "edit": "",
-      "print": "",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Ketentuan Orang",
-          "text": "Maximal 2 Orang/Frame"
-        },
-        {
-          "icon": "⏳",
-          "label": "Durasi",
-          "text": "5 Gaya"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum & Toga",
-          "text": "Maksimal 1 kostum (dari client)"
-        }
-      ],
-      "specificAddOnIds": [
-        "undangan-edit",
-        "undangan-extra-bg",
-        "undangan-color-spotlight",
-        "undangan-extra-time",
-        "undangan-kostum",
-        "undangan-makeup",
-        "undangan-spotlight"
-      ],
-      "note": "",
-      "terms": "",
-      "hasTerms": false,
-      "imageUrl": "/images/packages/paket_lite_1_foto1_1797160447660.jpg",
-      "imageUrls": [
-        "/images/packages/paket_lite_1_foto1_1797160447660.jpg"
-      ],
-      "_origIndex": 41
-    },
-    {
-      "id": "undangan-paket-2",
-      "category": "undangan",
-      "categoryLabel": "Undangan Digital",
-      "subtitle": "Undangan Digital 2",
-      "badge": "Custom Tema",
-      "name": "Paket Lite 2",
-      "originalPrice": "",
-      "price": "155K",
-      "priceUnit": "Web Undangan Premium Custom",
-      "duration": "5 Gaya",
-      "background": "1 Background Studio",
-      "people": "Maximal 4 Orang/Frame",
-      "edit": "",
-      "print": "",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Ketentuan Orang",
-          "text": "Maximal 4 Orang/Frame"
-        },
-        {
-          "icon": "⏳",
-          "label": "Durasi",
-          "text": "5 Gaya"
-        },
-        {
-          "icon": "✨",
-          "label": "Background Studio",
-          "text": "1 Background Studio"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum & Toga",
-          "text": "Maksimal 1 kostum (dari client)"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        }
-      ],
-      "specificAddOnIds": [
-        "undangan-edit",
-        "undangan-extra-bg",
-        "undangan-color-spotlight",
-        "undangan-extra-time",
-        "undangan-kostum",
-        "undangan-makeup",
-        "undangan-spotlight"
-      ],
-      "note": "",
-      "terms": "",
-      "hasTerms": false,
-      "imageUrl": "/images/packages/paket_lite_2_foto1_1797160712750.jpg",
-      "imageUrls": [
-        "/images/packages/paket_lite_2_foto1_1797160712750.jpg"
-      ],
-      "_origIndex": 42
-    },
-    {
-      "id": "family-1793957045916",
-      "category": "family",
-      "categoryLabel": "Family",
-      "subtitle": "FamilyGroup1",
-      "badge": "Keluarga Besar",
-      "name": "Family Group 1",
-      "originalPrice": "700K",
-      "price": "675K",
-      "priceUnit": "per sesi foto",
+      "subtitle": "Undangan 1",
+      "name": "Mini Session Undangan",
+      "badge": "Hemat & Cepat",
+      "price": 250000,
+      "priceUnit": "per sesi • all-in",
       "duration": "45 Menit Sesi Foto",
-      "background": "1 Background Studio",
-      "people": "Bisa foto perkeluarga kecil",
-      "edit": "Edit 8 Foto High-Res",
-      "print": "Cetak Foto 12Rs",
-      "fileDelivery": "All File via Google Drive",
+      "durationMinutes": 45,
+      "people": "1 Pasangan (2 Orang)",
+      "background": "1 Spot Outdoor / Taman / Cafe",
+      "edit": "10 Foto Edit Siap Undangan Digital",
+      "print": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi singkat khusus kebutuhan foto undangan digital, save the date, dan profil pasangan.",
       "facilities": [
         {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Min 21-30 Orang/Family (additional orang 15K/org)"
-        },
-        {
-          "icon": "👥",
-          "label": "Ketentuan Orang",
-          "text": "Bisa foto perkeluarga kecil"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
+          "icon": "⏱️",
+          "label": "Durasi",
           "text": "45 Menit Sesi Foto"
         },
         {
-          "icon": "✨",
-          "label": "Background / Lokasi",
-          "text": "1 Background Studio"
+          "icon": "💌",
+          "label": "Cocok Untuk",
+          "text": "Undangan Digital & Save The Date"
         },
         {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak Foto 12Rs"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 8 Foto High-Res"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum & Toga",
-          "text": "Maksimal 1 kostum"
-        }
-      ],
-      "note": "*Potongan Rp 50.000 jika hanya 3 orang keluarga",
-      "imageUrl": "/images/packages/family_group_1_foto1_1794217665449.jpg",
-      "imageUrls": [
-        "/images/packages/family_group_1_foto1_1794217665449.jpg",
-        "/images/packages/family_group_1_foto2_1794217692437.jpg"
-      ],
-      "_origIndex": 43,
-      "specificAddOnIds": [
-        "family-extra-bg",
-        "family-edit",
-        "family-extra-person",
-        "family-kostum",
-        "family-makeup",
-        "family-extra-time"
-      ]
-    },
-    {
-      "id": "family-1793957134052",
-      "category": "family",
-      "categoryLabel": "Family",
-      "subtitle": "FamilyGroup2",
-      "badge": "Keluarga Besar",
-      "name": "Family Group 2",
-      "originalPrice": "975K",
-      "price": "875K",
-      "priceUnit": "per sesi foto",
-      "duration": "55 Menit Sesi Foto",
-      "background": "2 Background Studio",
-      "people": "Bisa foto perkeluarga kecil",
-      "edit": "Edit 10 Foto High-Res",
-      "print": "Cetak Foto 12Rs",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "👥",
-          "label": "Kapasitas Orang",
-          "text": "Min 21-30 Orang/Family (additional orang 15K/org)"
-        },
-        {
-          "icon": "👥",
-          "label": "Ketentuan Orang",
-          "text": "Bisa foto perkeluarga kecil"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "55 Menit Sesi Foto"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "1 Spot Outdoor / Cafe"
         },
         {
           "icon": "✨",
-          "label": "Background / Lokasi",
-          "text": "2 Background Studio"
+          "label": "Editing",
+          "text": "10 Foto Edit High-Res"
         },
         {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak Foto 12Rs"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 10 Foto High-Res"
-        },
-        {
-          "icon": "👗",
-          "label": "Kostum & Toga",
-          "text": "Maksimal 1 kostum"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "note": "*Potongan Rp 50.000 jika hanya 3 orang keluarga",
-      "imageUrl": "",
-      "imageUrls": [],
-      "_origIndex": 44,
-      "specificAddOnIds": [
-        "family-extra-bg",
-        "family-edit",
-        "family-extra-person",
-        "family-kostum",
-        "family-makeup",
-        "family-extra-time"
       ]
     },
     {
-      "id": "sewa-studio-hourly-2",
-      "category": "sewa-studio",
-      "categoryLabel": "Sewa Studio",
-      "subtitle": "Sewa Studio 2",
-      "badge": "Studio Only",
-      "name": "Sewa Studio Hourly 2",
-      "originalPrice": "",
-      "price": "235K",
-      "priceUnit": "per jam (Studio & Lighting)",
-      "duration": "60 Menit per Jam Sewa",
-      "background": "2 Background Studio",
-      "people": "Lighting 2 Studio Flash Godox MS300 + Standing Lighting + Softbox + Trigger (universal)",
-      "edit": "",
+      "id": "undangan-signature-session",
+      "category": "undangan",
+      "subtitle": "Undangan 2",
+      "name": "Signature Undangan Digital",
+      "badge": "Lengkap",
+      "price": 400000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "90 Menit Sesi Foto",
+      "durationMinutes": 90,
+      "people": "1 Pasangan (2 Orang)",
+      "background": "1–2 Spot Outdoor Pilihan",
+      "edit": "20 Foto Edit Siap Undangan Digital",
       "print": "",
-      "fileDelivery": "",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi foto pasangan lebih variatif (2 outfit) untuk galeri lengkap undangan digital & cetak.",
       "facilities": [
         {
-          "icon": "⏰",
-          "label": "Durasi Foto",
-          "text": "60 Menit per Jam Sewa"
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "90 Menit Sesi Foto"
+        },
+        {
+          "icon": "💌",
+          "label": "Cocok Untuk",
+          "text": "Galeri Undangan Digital & Cetak"
+        },
+        {
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "1–2 Spot Outdoor Pilihan"
         },
         {
           "icon": "✨",
-          "label": "Background / Lokasi",
-          "text": "2 Background Studio"
+          "label": "Editing",
+          "text": "20 Foto Edit High-Res"
         },
         {
-          "icon": "💡",
-          "label": "Fasilitas Lighting",
-          "text": "Lighting 2 Studio Flash Godox MS300 + Standing Lighting + Softbox + Trigger (universal)"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "note": "",
-      "imageUrl": "/images/packages/sewa_studio_hourly_2_foto1_1796004942943.jpg",
-      "imageUrls": [
-        "/images/packages/sewa_studio_hourly_2_foto1_1796004942943.jpg"
-      ],
-      "_origIndex": 45,
-      "specificAddOnIds": [
-        "sewa-spotlight",
-        "sewa-lighting-upgrade",
-        "sewa-softbox",
-        "sewa-extra-bg",
-        "sewa-extra-time-30m",
-        "sewa-extra-time-60m"
-      ],
-      "active": false
+      ]
     },
     {
       "id": "wedding-akad-1",
@@ -4691,7 +2425,10 @@
       "imageUrls": [
         "/images/packages/paket_1___lamaran___akad_foto1_1796363264287.jpg"
       ],
-      "_origIndex": 46
+      "_origIndex": 46,
+      "active": true,
+      "maxBackdrops": 1,
+      "description": ""
     },
     {
       "id": "wedding-akad-2",
@@ -4743,7 +2480,10 @@
       "imageUrls": [
         "/images/packages/paket_2___lamaran___akad_foto1_1796390698549.jpg"
       ],
-      "_origIndex": 47
+      "_origIndex": 47,
+      "active": true,
+      "maxBackdrops": 1,
+      "description": ""
     },
     {
       "id": "wedding-akad-3",
@@ -4800,7 +2540,10 @@
       "imageUrls": [
         "/images/packages/paket_3___lamaran___akad_foto1_1796390727418.jpg"
       ],
-      "_origIndex": 48
+      "_origIndex": 48,
+      "active": true,
+      "maxBackdrops": 1,
+      "description": ""
     },
     {
       "id": "wedding-akad-4",
@@ -4860,7 +2603,10 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 49
+      "_origIndex": 49,
+      "active": true,
+      "maxBackdrops": 1,
+      "description": ""
     },
     {
       "id": "wedding-resepsi-1",
@@ -4918,7 +2664,10 @@
         "/images/packages/paket_1___resepsi_foto1_1796363996430.jpg",
         "/images/packages/paket_1___resepsi_foto2_1796391058033.jpg"
       ],
-      "_origIndex": 50
+      "_origIndex": 50,
+      "active": true,
+      "maxBackdrops": 1,
+      "description": ""
     },
     {
       "id": "wedding-resepsi-2",
@@ -4986,7 +2735,10 @@
         "/images/packages/paket_2___resepsi__foto___video__foto1_1796390738483.jpg",
         "/images/packages/paket_2___resepsi__foto___video__foto2_1796390980467.jpg"
       ],
-      "_origIndex": 51
+      "_origIndex": 51,
+      "active": true,
+      "maxBackdrops": 1,
+      "description": ""
     },
     {
       "id": "wedding-akad-resepsi-1",
@@ -5044,7 +2796,10 @@
         "/images/packages/paket_1___akad___resepsi_foto1_1796364223958.jpg",
         "/images/packages/paket_1___akad___resepsi_foto2_1796391002712.jpg"
       ],
-      "_origIndex": 52
+      "_origIndex": 52,
+      "active": true,
+      "maxBackdrops": 1,
+      "description": ""
     },
     {
       "id": "wedding-akad-resepsi-2",
@@ -5112,7 +2867,10 @@
         "/images/packages/paket_2___akad___resepsi__foto___video__foto1_1796390786463.jpg",
         "/images/packages/paket_2___akad___resepsi__foto___video__foto2_1796391093733.jpg"
       ],
-      "_origIndex": 53
+      "_origIndex": 53,
+      "active": true,
+      "maxBackdrops": 1,
+      "description": ""
     },
     {
       "id": "wedding-prewed-outdoor-1",
@@ -5165,7 +2923,10 @@
         "/images/packages/paket_1___prewedding_outdoor_foto1_1796391131043.jpg",
         "/images/packages/paket_1___prewedding_outdoor_foto2_1796391135975.jpg"
       ],
-      "_origIndex": 54
+      "_origIndex": 54,
+      "active": true,
+      "maxBackdrops": 1,
+      "description": ""
     },
     {
       "id": "wedding-prewed-outdoor-2",
@@ -5209,7 +2970,7 @@
         {
           "icon": "🏛️",
           "label": "Bonus Studio",
-          "text": "Free Foto Studio"
+          "text": "Bonus Sesi Portrait Outdoor"
         },
         {
           "icon": "✨",
@@ -5220,7 +2981,7 @@
       "specificAddOnIds": [
         "wedding-drone"
       ],
-      "note": "*Sudah termasuk Free Foto Studio, 40 Foto Edit & Free Flashdisk.",
+      "note": "*Sudah termasuk Bonus Sesi Portrait Outdoor, 40 Foto Edit & Free Flashdisk.",
       "terms": "",
       "hasTerms": false,
       "imageUrl": "/images/packages/paket_2___prewedding_outdoor_foto1_1796390808334.jpg",
@@ -5228,7 +2989,10 @@
         "/images/packages/paket_2___prewedding_outdoor_foto1_1796390808334.jpg",
         "/images/packages/paket_2___prewedding_outdoor_foto2_1796390816107.jpg"
       ],
-      "_origIndex": 55
+      "_origIndex": 55,
+      "active": true,
+      "maxBackdrops": 1,
+      "description": ""
     },
     {
       "id": "wedding-prewed-outdoor-3",
@@ -5277,7 +3041,7 @@
         {
           "icon": "🏛️",
           "label": "Bonus Studio",
-          "text": "Free Foto Studio"
+          "text": "Bonus Sesi Portrait Outdoor"
         },
         {
           "icon": "✨",
@@ -5288,12 +3052,15 @@
       "specificAddOnIds": [
         "wedding-drone"
       ],
-      "note": "*Lengkap dengan Video Cinematic 3–5 Menit, Free Foto Studio, 40 Foto Edit & Free Flashdisk.",
+      "note": "*Lengkap dengan Video Cinematic 3–5 Menit, Bonus Sesi Portrait Outdoor, 40 Foto Edit & Free Flashdisk.",
       "terms": "",
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 56
+      "_origIndex": 56,
+      "active": true,
+      "maxBackdrops": 1,
+      "description": ""
     },
     {
       "id": "event-personal-1",
@@ -5343,7 +3110,9 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 57
+      "_origIndex": 57,
+      "active": true,
+      "maxBackdrops": 1
     },
     {
       "id": "event-personal-2",
@@ -5393,7 +3162,9 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 58
+      "_origIndex": 58,
+      "active": true,
+      "maxBackdrops": 1
     },
     {
       "id": "event-personal-3",
@@ -5443,7 +3214,9 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 59
+      "_origIndex": 59,
+      "active": true,
+      "maxBackdrops": 1
     },
     {
       "id": "event-group-outdoor-1",
@@ -5495,7 +3268,9 @@
       "imageUrls": [
         "/images/packages/paket_1___group_outdoor_foto1_1796390590138.jpg"
       ],
-      "_origIndex": 60
+      "_origIndex": 60,
+      "active": true,
+      "maxBackdrops": 1
     },
     {
       "id": "event-group-outdoor-2",
@@ -5547,7 +3322,9 @@
       "imageUrls": [
         "/images/packages/paket_2___group_outdoor_foto1_1796390601584.jpg"
       ],
-      "_origIndex": 61
+      "_origIndex": 61,
+      "active": true,
+      "maxBackdrops": 1
     },
     {
       "id": "event-travel-foto-1",
@@ -5599,7 +3376,9 @@
       "imageUrls": [
         "/images/packages/paket_1___travel___trip__foto__foto1_1796390507920.jpg"
       ],
-      "_origIndex": 62
+      "_origIndex": 62,
+      "active": true,
+      "maxBackdrops": 1
     },
     {
       "id": "event-travel-foto-2",
@@ -5649,7 +3428,9 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 63
+      "_origIndex": 63,
+      "active": true,
+      "maxBackdrops": 1
     },
     {
       "id": "event-travel-foto-3",
@@ -5699,7 +3480,9 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 64
+      "_origIndex": 64,
+      "active": true,
+      "maxBackdrops": 1
     },
     {
       "id": "event-travel-fv-1",
@@ -5756,7 +3539,9 @@
       "imageUrls": [
         "/images/packages/paket_1___travel___trip__foto___video__foto1_1796390535781.jpg"
       ],
-      "_origIndex": 65
+      "_origIndex": 65,
+      "active": true,
+      "maxBackdrops": 1
     },
     {
       "id": "event-travel-fv-2",
@@ -5811,7 +3596,9 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 66
+      "_origIndex": 66,
+      "active": true,
+      "maxBackdrops": 1
     },
     {
       "id": "event-travel-fv-3",
@@ -5866,580 +3653,300 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 67
-    },
-    {
-      "id": "pass-foto-bundling",
-      "category": "pass-foto",
-      "categoryLabel": "Pass Foto",
-      "subtitle": "Pass Foto Bundling",
-      "badge": "Pass Foto X MUA Aya Cantik",
-      "name": "Pass Foto Bundling",
-      "originalPrice": "200K",
-      "price": "135K",
-      "priceUnit": "per sesi",
-      "duration": "Setengah Badan",
-      "background": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)",
-      "people": "Setengah Badan",
-      "edit": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)",
-      "print": "Cetak 1 Ukuran Paket",
-      "fileDelivery": "Kirim File Edit via WhatsApp Dokumen",
-      "facilities": [
-        {
-          "icon": "🪪",
-          "label": "Kapasitas",
-          "text": "Setengah Badan"
-        },
-        {
-          "icon": "✏️",
-          "label": "Edit",
-          "text": "1 Edit Foto (Basic Retouch Wajah) dengan edit warna background (Merah / Biru / Hitam Putih)"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak Foto",
-          "text": "Cetak 1 Ukuran Paket"
-        },
-        {
-          "icon": "📱",
-          "label": "Pengiriman File",
-          "text": "Kirim File Edit via WhatsApp Dokumen"
-        },
-        {
-          "icon": "👔",
-          "label": "Ketentuan Outfit",
-          "text": "Maksimal 1 Outfit Formal / Bebas (Free Jas, Dasi, dan Kemeja Putih)"
-        }
-      ],
-      "specificAddOnIds": [
-        "passfoto-print-2x3",
-        "passfoto-print-3x3",
-        "passfoto-print-3x4",
-        "passfoto-print-4x6",
-        "passfoto-edit"
-      ],
-      "note": "",
-      "terms": "",
-      "hasTerms": false,
-      "imageUrl": "/images/packages/pass_foto_bundling__foto1_1797159042131.jpg",
-      "imageUrls": [
-        "/images/packages/pass_foto_bundling__foto1_1797159042131.jpg",
-        "/images/packages/pass_foto_bundling__foto2_1797159090830.jpg"
-      ],
-      "_origIndex": 68
+      "_origIndex": 67,
+      "active": true,
+      "maxBackdrops": 1
     }
   ],
-  "bundlingPackages": [
-    {
-      "id": "grad-bundling-ultimate-1",
-      "category": "grad-bundling",
-      "categoryLabel": "Bundling",
-      "subtitle": "Bundling 1 • Best Seller",
-      "badge": "Rekomendasi",
-      "name": "Bundling Smart 1",
-      "originalPrice": "Rp 700.000",
-      "price": "625K",
-      "priceUnit": "Paket Bundling Hemat",
-      "duration": "25 Menit Studio Indoor (1 Background)",
-      "background": "60 Menit Sesi Kampus Malang",
-      "people": "1 Wisudawan + Keluarga / Sahabat",
-      "edit": "Edit 10 Foto High-Res Pilihan",
-      "print": "Cetak 2 Uk 10Rs + 3 Uk 4R",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "🏛️",
-          "label": "Sesi Indoor",
-          "text": "25 Menit Studio Indoor (1 Background)"
-        },
-        {
-          "icon": "🌳",
-          "label": "Sesi Outdoor",
-          "text": "60 Menit Sesi Kampus Malang"
-        },
-        {
-          "icon": "👥",
-          "label": "Kapasitas",
-          "text": "1 Wisudawan + Keluarga / Sahabat"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 10 Foto High-Res Pilihan"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak",
-          "text": "Cetak 2 Uk 10Rs + 3 Uk 4R"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        },
-        {
-          "icon": "🚗",
-          "label": "Transportasi",
-          "text": "Free Transport Fotografer"
-        }
-      ],
-      "specificAddOnIds": [
-        "grad-indoor-extra-bg",
-        "grad-indoor-color-spotlight",
-        "grad-indoor-extra-time",
-        "grad-indoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-indoor-kostum",
-        "grad-indoor-makeup",
-        "grad-outdoor-makeup",
-        "grad-indoor-extra-person",
-        "grad-outdoor-extra-time",
-        "grad-indoor-wisudawan-saudara"
-      ],
-      "note": "✓ Jadwal sesi indoor & outdoor dapat diatur berurutan atau berbeda jam (min. selisih 90m)",
-      "imageUrl": "/images/packages/bundling_smart_1_foto1_1794058763281.jpg",
-      "imageUrls": [
-        "/images/packages/bundling_smart_1_foto1_1794058763281.jpg",
-        "/images/packages/bundling_smart_1_foto2_1794058826585.jpg"
-      ],
-      "_origIndex": 3
-    },
-    {
-      "id": "grad-bundling-ultimate-2",
-      "category": "grad-bundling",
-      "categoryLabel": "Bundling",
-      "subtitle": "Bundling 2 • Supreme",
-      "badge": "Paling Lengkap",
-      "name": "Bundling Smart 2",
-      "originalPrice": "Rp 820.000",
-      "price": "745K",
-      "priceUnit": "Paket Bundling Hemat",
-      "duration": "40 Menit Studio Indoor (2 Background)",
-      "background": "60 Menit Sesi Kampus Malang",
-      "people": "1 Wisudawan + Keluarga / Sahabat",
-      "edit": "Edit 14 Foto High-Res Pilihan",
-      "print": "Cetak 2 Uk 10Rs + 6 Uk 4R",
-      "fileDelivery": "All File via Google Drive",
-      "facilities": [
-        {
-          "icon": "🏛️",
-          "label": "Sesi Indoor",
-          "text": "40 Menit Studio Indoor (2 Background)"
-        },
-        {
-          "icon": "🌳",
-          "label": "Sesi Outdoor",
-          "text": "60 Menit Sesi Kampus Malang"
-        },
-        {
-          "icon": "👥",
-          "label": "Kapasitas",
-          "text": "1 Wisudawan + Keluarga / Sahabat"
-        },
-        {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 14 Foto High-Res Pilihan"
-        },
-        {
-          "icon": "🖼️",
-          "label": "Jatah Cetak",
-          "text": "Cetak 2 Uk 10Rs + 6 Uk 4R"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman Softfile",
-          "text": "All File via Google Drive"
-        }
-      ],
-      "specificAddOnIds": [
-        "grad-indoor-extra-bg",
-        "grad-indoor-color-spotlight",
-        "grad-indoor-extra-time",
-        "grad-indoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-indoor-kostum",
-        "grad-indoor-makeup",
-        "grad-outdoor-makeup",
-        "grad-indoor-extra-person",
-        "grad-outdoor-extra-time",
-        "grad-indoor-wisudawan-saudara"
-      ],
-      "note": "✓ Jadwal sesi indoor & outdoor dapat diatur berurutan atau berbeda jam (min. selisih 90m)",
-      "terms": "",
-      "hasTerms": false,
-      "imageUrl": "/images/packages/bundling_smart_2_foto1_1794068326174.jpg",
-      "imageUrls": [
-        "/images/packages/bundling_smart_2_foto1_1794068326174.jpg",
-        "/images/packages/bundling_smart_2_foto2_1794068309829.jpg"
-      ],
-      "_origIndex": 4
-    }
-  ],
+  "bundlingPackages": [],
   "outdoorPackages": [
     {
       "id": "grad-outdoor-smart-30",
       "category": "grad-outdoor",
-      "categoryLabel": "Outdoor Kampus",
-      "subtitle": "Graduation Outdoor 1 (30M)",
-      "badge": "Fleksibel",
-      "name": "Smart Outdoor 30 Menit",
-      "originalPrice": "",
-      "price": "295K",
-      "priceUnit": "30 Menit Sesi Foto",
-      "duration": "30 Menit Unlimited Shoots",
-      "background": "Area Kampus Universitas (Spot Ikonik) / By Request",
+      "subtitle": "Wisuda Solo 1",
+      "name": "Wisuda Outdoor 30 Menit",
+      "badge": "Praktis",
+      "price": 250000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "30 Menit Unlimited Foto",
+      "durationMinutes": 30,
       "people": "1 Wisudawan + Keluarga / Teman",
-      "edit": "Edit 10 Foto High-Res Pilihan",
+      "background": "Area Kampus / Taman (By Request)",
+      "edit": "10 Foto Edit High-Res",
       "print": "",
-      "fileDelivery": "All File via Google Drive",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi foto wisuda cepat di spot ikonik kampus atau lokasi pilihan bersama fotografer Hamasa.Pict.",
       "facilities": [
         {
-          "icon": "🌳",
-          "label": "Lokasi Sesi",
-          "text": "Area Kampus Universitas (Spot Ikonik) / By Request"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Sesi",
-          "text": "30 Menit Unlimited Shoots"
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "30 Menit Unlimited Foto"
         },
         {
           "icon": "👥",
-          "label": "Kapasitas",
-          "text": "1 Wisudawan + Keluarga / Teman"
+          "label": "Subjek",
+          "text": "1 Wisudawan + Keluarga / Sahabat"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 10 Foto High-Res Pilihan"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Area Kampus / Outdoor By Request"
         },
         {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All File via Google Drive"
+          "icon": "✨",
+          "label": "Editing",
+          "text": "10 Foto Edit Tone & Retouch"
+        },
+        {
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "specificAddOnIds": [
-        "grad-outdoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-outdoor-kostum",
-        "grad-outdoor-makeup",
-        "grad-outdoor-extra-person",
-        "grad-outdoor-extra-time"
-      ],
-      "note": "",
-      "imageUrl": "/images/packages/smart_outdoor_30_menit_foto1_1794141785446.jpg",
-      "imageUrls": [
-        "/images/packages/smart_outdoor_30_menit_foto1_1794141785446.jpg",
-        "/images/packages/smart_outdoor_30_menit_foto2_1794141247088.jpg"
-      ],
-      "_origIndex": 5
+      ]
     },
     {
       "id": "grad-outdoor-smart-60",
       "category": "grad-outdoor",
-      "categoryLabel": "Outdoor Kampus",
-      "subtitle": "Graduation Outdoor 1 (60M)",
-      "badge": "Populer",
-      "name": "Smart Outdoor 60 Menit",
-      "originalPrice": "",
-      "price": "375K",
-      "priceUnit": "60 Menit Sesi Foto",
-      "duration": "60 Menit Unlimited Shoots",
-      "background": "Area Kampus Universitas (Spot Ikonik) / By Request",
+      "subtitle": "Wisuda Solo 2",
+      "name": "Wisuda Outdoor 60 Menit",
+      "badge": "Best Seller",
+      "price": 350000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "60 Menit Unlimited Foto",
+      "durationMinutes": 60,
       "people": "1 Wisudawan + Keluarga / Teman",
-      "edit": "Edit 10 Foto High-Res Pilihan",
+      "background": "Multi-Spot Area Kampus / Outdoor",
+      "edit": "20 Foto Edit High-Res",
       "print": "",
-      "fileDelivery": "All File via Google Drive",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Paket wisuda outdoor terfavorit dengan waktu lebih leluasa untuk foto solo, keluarga, dan sahabat.",
       "facilities": [
         {
-          "icon": "🌳",
-          "label": "Lokasi Sesi",
-          "text": "Area Kampus Universitas (Spot Ikonik) / By Request"
-        },
-        {
-          "icon": "⏰",
-          "label": "Durasi Sesi",
-          "text": "60 Menit Unlimited Shoots"
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "60 Menit Unlimited Foto"
         },
         {
           "icon": "👥",
-          "label": "Kapasitas",
-          "text": "1 Wisudawan + Keluarga / Teman"
+          "label": "Subjek",
+          "text": "1 Wisudawan + Keluarga / Sahabat"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 10 Foto High-Res Pilihan"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Unlimited Spot Area Kampus / Outdoor"
         },
         {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All File via Google Drive"
+          "icon": "✨",
+          "label": "Editing",
+          "text": "20 Foto Edit Tone & Retouch"
+        },
+        {
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "specificAddOnIds": [
-        "grad-outdoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-outdoor-kostum",
-        "grad-outdoor-makeup",
-        "grad-outdoor-extra-person",
-        "grad-outdoor-extra-time"
-      ],
-      "note": "*Fotografer siap datang langsung ke kampus pilihan Anda di Malang",
-      "imageUrl": "/images/packages/smart_outdoor_60_menit_foto1_1794141363474.jpg",
-      "imageUrls": [
-        "/images/packages/smart_outdoor_60_menit_foto1_1794141363474.jpg",
-        "/images/packages/smart_outdoor_60_menit_foto2_1794141406611.jpg"
-      ],
-      "_origIndex": 6
+      ]
     },
     {
       "id": "grad-outdoor-cumlaude",
       "category": "grad-outdoor",
-      "categoryLabel": "Outdoor Kampus",
-      "subtitle": "Graduation Outdoor 2",
-      "badge": "Include Video",
-      "name": "Cumlaude (Foto + Video)",
-      "originalPrice": "Rp 850.000",
-      "price": "750K",
-      "priceUnit": "75 Menit • Full Package",
-      "duration": "75 Menit Sesi Foto & Video",
-      "background": "Area Kampus Universitas (Spot Ikonik) / By Request",
-      "people": "1 Wisudawan + Keluarga / Pendamping",
-      "edit": "Edit 10 Foto High-Res + Video HD",
+      "subtitle": "Wisuda Foto + Video",
+      "name": "Wisuda Cumlaude (Foto + Video)",
+      "badge": "Foto + Reels",
+      "price": 700000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "75 Menit Foto & Video",
+      "durationMinutes": 75,
+      "people": "1 Wisudawan + Keluarga / Teman",
+      "background": "Area Kampus / Outdoor Pilihan",
+      "edit": "25 Foto Edit + 1 Video Cinematic (30–60 Detik)",
       "print": "",
-      "fileDelivery": "All File Foto & Video via Google Drive",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Paket lengkap dokumentasi wisuda outdoor termasuk video cinematic reels siap unggah.",
       "facilities": [
         {
-          "icon": "🌳",
-          "label": "Lokasi Sesi",
-          "text": "Area Kampus Universitas (Spot Ikonik) / By Request"
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "75 Menit Foto & Video"
         },
         {
           "icon": "🎬",
           "label": "Video",
-          "text": "Include Video Reels Max 1 menit"
+          "text": "1 Video Cinematic Reels (30–60 Detik)"
         },
         {
-          "icon": "⏰",
-          "label": "Durasi Sesi",
-          "text": "75 Menit Sesi Foto & Video"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Area Kampus / Outdoor By Request"
         },
         {
-          "icon": "👥",
-          "label": "Kapasitas",
-          "text": "1 Wisudawan + Keluarga / Pendamping"
+          "icon": "✨",
+          "label": "Editing",
+          "text": "25 Foto Edit High-Res"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit Foto",
-          "text": "Edit 10 Foto High-Res + Video HD"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All File Foto & Video via Google Drive"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "specificAddOnIds": [
-        "grad-outdoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-outdoor-kostum",
-        "grad-outdoor-makeup",
-        "grad-outdoor-extra-person",
-        "grad-outdoor-extra-time"
-      ],
-      "note": "*Format video vertikal 9:16 siap posting ke Instagram Reels & TikTok",
-      "imageUrl": "",
-      "imageUrls": [],
-      "_origIndex": 7
+      ]
     },
     {
       "id": "grad-outdoor-group-2",
       "category": "grad-outdoor",
-      "categoryLabel": "Outdoor Kampus",
-      "subtitle": "Graduation Outdoor 3 (2 Wisudawan)",
-      "badge": "2 Wisudawan",
-      "name": "Group Outdoor 2 Wisudawan",
-      "originalPrice": "",
-      "price": "510K",
-      "priceUnit": "75 Menit • Rp 255.000 / wisudawan",
-      "duration": "75 Menit Sesi Foto",
-      "background": "Area Kampus Universitas (Spot Ikonik) / By Request",
-      "people": "2 Wisudawan + Keluarga / Teman",
-      "edit": "Edit 20 Foto High-Res Pilihan",
+      "subtitle": "Wisuda Group",
+      "name": "Group Outdoor (2 Wisudawan)",
+      "badge": "Hemat Berdua",
+      "price": 500000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "75 Menit Unlimited Foto",
+      "durationMinutes": 75,
+      "people": "2 Wisudawan + Keluarga / Sahabat",
+      "background": "Area Kampus / Outdoor Pilihan",
+      "edit": "25 Foto Edit High-Res",
       "print": "",
-      "fileDelivery": "All File via Google Drive",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi wisuda outdoor bersama sahabat (2 wisudawan) dengan foto solo masing-masing dan foto grup.",
       "facilities": [
         {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "75 Menit Unlimited Foto"
+        },
+        {
           "icon": "👥",
-          "label": "Kapasitas",
-          "text": "2 Wisudawan + Keluarga / Teman"
+          "label": "Subjek",
+          "text": "2 Wisudawan (Solo + Bersama)"
         },
         {
-          "icon": "⏰",
-          "label": "Durasi Sesi",
-          "text": "75 Menit Sesi Foto"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Area Kampus / Outdoor By Request"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit",
-          "text": "Edit 20 Foto High-Res Pilihan"
+          "icon": "✨",
+          "label": "Editing",
+          "text": "25 Foto Edit High-Res"
         },
         {
-          "icon": "💰",
-          "label": "Biaya Satuan",
-          "text": "Rp 255.000 / wisudawan"
-        },
-        {
-          "icon": "🌳",
-          "label": "Lokasi Sesi",
-          "text": "Area Kampus Universitas (Spot Ikonik) / By Request"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All File via Google Drive"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "specificAddOnIds": [
-        "grad-outdoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-outdoor-kostum",
-        "grad-outdoor-makeup",
-        "grad-outdoor-extra-person",
-        "grad-outdoor-extra-time"
-      ],
-      "note": "*Sesi wisuda bersama sahabat satu jurusan/geng di area kampus (termasuk foto bersama keluarga)",
-      "imageUrl": "/images/packages/group_wisuda_outdoor_foto1_1794142529157.jpg",
-      "imageUrls": [
-        "/images/packages/group_wisuda_outdoor_foto1_1794142529157.jpg"
-      ],
-      "_origIndex": 23
+      ]
     },
     {
       "id": "grad-outdoor-group-3",
       "category": "grad-outdoor",
-      "categoryLabel": "Outdoor Kampus",
-      "subtitle": "Graduation Outdoor 3 (3 Wisudawan)",
-      "badge": "3 Wisudawan",
-      "name": "Group Outdoor 3 Wisudawan",
-      "originalPrice": "",
-      "price": "630K",
-      "priceUnit": "90 Menit • Rp 210.000 / wisudawan",
-      "duration": "90 Menit Sesi Foto",
-      "background": "Area Kampus Universitas (Spot Ikonik) / By Request",
-      "people": "3 Wisudawan + Keluarga / Teman",
-      "edit": "Edit 30 Foto High-Res Pilihan",
+      "subtitle": "Wisuda Group",
+      "name": "Group Outdoor (3 Wisudawan)",
+      "badge": "Best Value",
+      "price": 650000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "90 Menit Unlimited Foto",
+      "durationMinutes": 90,
+      "people": "3 Wisudawan + Keluarga / Sahabat",
+      "background": "Area Kampus / Outdoor Pilihan",
+      "edit": "35 Foto Edit High-Res",
       "print": "",
-      "fileDelivery": "All File via Google Drive",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Sesi foto wisuda outdoor untuk 3 wisudawan lengkap dengan potret solo dan kebersamaan.",
       "facilities": [
         {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "90 Menit Unlimited Foto"
+        },
+        {
           "icon": "👥",
-          "label": "Kapasitas",
-          "text": "3 Wisudawan + Keluarga / Teman"
+          "label": "Subjek",
+          "text": "3 Wisudawan (Solo + Bersama)"
         },
         {
-          "icon": "⏰",
-          "label": "Durasi Sesi",
-          "text": "90 Menit Sesi Foto"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Area Kampus / Outdoor By Request"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit",
-          "text": "Edit 30 Foto High-Res Pilihan"
+          "icon": "✨",
+          "label": "Editing",
+          "text": "35 Foto Edit High-Res"
         },
         {
-          "icon": "💰",
-          "label": "Biaya Satuan",
-          "text": "Rp 210.000 / wisudawan"
-        },
-        {
-          "icon": "🌳",
-          "label": "Lokasi Sesi",
-          "text": "Area Kampus Universitas (Spot Ikonik) / By Request"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All File via Google Drive"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "specificAddOnIds": [
-        "grad-outdoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-outdoor-kostum",
-        "grad-outdoor-makeup",
-        "grad-outdoor-extra-person",
-        "grad-outdoor-extra-time"
-      ],
-      "note": "*Sesi wisuda bersama sahabat satu jurusan/geng di area kampus (termasuk foto bersama keluarga)",
-      "imageUrl": "",
-      "imageUrls": [],
-      "_origIndex": 24
+      ]
     },
     {
       "id": "grad-outdoor-group-4-5",
       "category": "grad-outdoor",
-      "categoryLabel": "Outdoor Kampus",
-      "subtitle": "Graduation Outdoor 3 (4-5 Wisudawan)",
-      "badge": "4-5 Wisudawan",
-      "name": "Group Outdoor 4-5 Wisudawan",
-      "originalPrice": "",
-      "price": "900K",
-      "priceUnit": "120 Menit • Rp 180.000 / wisudawan",
-      "duration": "120 Menit Sesi Foto",
-      "background": "Area Kampus Universitas (Spot Ikonik) / By Request",
-      "people": "4-5 Wisudawan + Keluarga / Teman",
-      "edit": "Edit 40 Foto High-Res Pilihan",
+      "subtitle": "Wisuda Rombongan",
+      "name": "Group Outdoor (4–5 Wisudawan)",
+      "badge": "Rombongan",
+      "price": 900000,
+      "priceUnit": "per sesi • all-in",
+      "duration": "120 Menit Unlimited Foto",
+      "durationMinutes": 120,
+      "people": "4–5 Wisudawan + Sahabat",
+      "background": "Area Kampus / Outdoor Pilihan",
+      "edit": "50 Foto Edit High-Res",
       "print": "",
-      "fileDelivery": "All File via Google Drive",
+      "fileDelivery": "All File Asli via Google Drive",
+      "maxBackdrops": 1,
+      "hasOutdoorSession": true,
+      "active": true,
+      "note": "*Harga template — sesuaikan kembali di Dashboard Admin Hamasa.Pict",
+      "description": "Dokumentasi wisuda rame-rame hingga 5 wisudawan dengan durasi panjang 2 jam penuh.",
       "facilities": [
         {
+          "icon": "⏱️",
+          "label": "Durasi",
+          "text": "120 Menit Unlimited Foto"
+        },
+        {
           "icon": "👥",
-          "label": "Kapasitas",
-          "text": "4-5 Wisudawan + Keluarga / Teman"
+          "label": "Subjek",
+          "text": "4–5 Wisudawan (Solo + Grup)"
         },
         {
-          "icon": "⏰",
-          "label": "Durasi Sesi",
-          "text": "120 Menit Sesi Foto"
+          "icon": "📍",
+          "label": "Lokasi",
+          "text": "Area Kampus / Outdoor By Request"
         },
         {
-          "icon": "✏️",
-          "label": "Jatah Edit",
-          "text": "Edit 40 Foto High-Res Pilihan"
+          "icon": "✨",
+          "label": "Editing",
+          "text": "50 Foto Edit High-Res"
         },
         {
-          "icon": "💰",
-          "label": "Biaya Satuan",
-          "text": "Rp 180.000 / wisudawan"
-        },
-        {
-          "icon": "🌳",
-          "label": "Lokasi Sesi",
-          "text": "Area Kampus Universitas (Spot Ikonik) / By Request"
-        },
-        {
-          "icon": "📁",
-          "label": "Pengiriman File",
-          "text": "All File via Google Drive"
+          "icon": "☁️",
+          "label": "File Asli",
+          "text": "All File Asli via Google Drive"
         }
-      ],
-      "specificAddOnIds": [
-        "grad-outdoor-edit",
-        "grad-outdoor-hairdo",
-        "grad-outdoor-kostum",
-        "grad-outdoor-makeup",
-        "grad-outdoor-extra-person",
-        "grad-outdoor-extra-time"
-      ],
-      "note": "*Sesi wisuda bersama sahabat satu jurusan/geng di area kampus (termasuk foto bersama keluarga)",
-      "imageUrl": "",
-      "imageUrls": [],
-      "_origIndex": 25
+      ]
     }
   ],
   "operationalHoursByBranch": {
@@ -10179,26 +7686,16 @@
   },
   "categories": [
     {
-      "id": "grad-indoor",
-      "name": "Graduation",
-      "title": "PRICELIST GRADUATION",
-      "subtitle": "Elegant Scholar, Supreme Scholar, Bundling & Outdoor",
-      "badgeText": "Favorit Wisuda",
-      "icon": "🎓",
-      "thumbnailImage": "/images/categories/graduation.jpg",
-      "active": true
-    },
-    {
       "id": "grad-outdoor",
-      "name": "Grad Outdoor",
-      "title": "PRICELIST WISUDA OUTDOOR",
-      "subtitle": "Smart Outdoor",
+      "name": "Graduation",
+      "title": "PRICELIST GRADUATION OUTDOOR",
+      "subtitle": "Wisuda Solo, Foto + Video & Group Outdoor Kampus",
       "badgeText": "Outdoor Kampus",
       "icon": "🌳",
       "thumbnailImage": "/images/categories/grad-outdoor.jpg",
       "active": true,
-      "label": "Grad Outdoor",
-      "badge": "Outdoor Kampus",
+      "label": "Graduation",
+      "badge": "Wisuda Outdoor",
       "tagline": "Smart Outdoor",
       "image": "/images/categories/grad-outdoor.jpg"
     },
@@ -10206,7 +7703,7 @@
       "id": "group-paket",
       "name": "Group",
       "title": "PRICELIST GROUP",
-      "subtitle": "Friendly Frame, Signature Squad, Royal & Imperial",
+      "subtitle": "Group Squad & Big Team Outdoor (3–15 Orang)",
       "badgeText": "3 - 75 Orang",
       "icon": "👥",
       "thumbnailImage": "/images/categories/group.jpg",
@@ -10216,7 +7713,7 @@
       "id": "family-paket",
       "name": "Family",
       "title": "PRICELIST FAMILY",
-      "subtitle": "Sweet Together (1 BG) & Happy Nest (2 BG)",
+      "subtitle": "Family Intimate (Home/Outdoor) & Keluarga Besar",
       "badgeText": "Keluarga Hangat",
       "icon": "👨‍👩‍👧‍👦",
       "thumbnailImage": "/images/categories/family.jpg",
@@ -10280,49 +7777,11 @@
       "id": "prewed-paket",
       "name": "Prewedding",
       "title": "PRICELIST PREWEDD",
-      "subtitle": "Sweet Promise, Velvet Romance & Bundling 1-2",
+      "subtitle": "Prewedding Casual & Signature Outdoor On-Location",
       "badgeText": "Prewed Hot",
       "icon": "💍",
       "thumbnailImage": "/images/categories/prewedding.jpg",
       "active": true
-    },
-    {
-      "id": "pass-foto",
-      "name": "Pass photo",
-      "title": "PRICELIST PASS FOTO",
-      "subtitle": "Paket 1, Paket 2 & Paket Nikah 2 Orang",
-      "badgeText": "Kilat & Resmi",
-      "icon": "🪪",
-      "thumbnailImage": "/images/categories/cat_1797159389905_1797159391133.jpg",
-      "active": true,
-      "label": "Pass photo",
-      "badge": "Kilat & Resmi",
-      "tagline": "Paket 1, Paket 2 & Paket Nikah 2 Orang",
-      "image": "/images/categories/cat_1797159389905_1797159391133.jpg"
-    },
-    {
-      "id": "sewa-studio",
-      "name": "Sewa Studio",
-      "title": "PRICELIST SEWA STUDIO",
-      "subtitle": "2 Background, Maks 60 Menit, 2 Lighting & Trigger",
-      "badgeText": "Rental 175K",
-      "icon": "🏛️",
-      "thumbnailImage": "/images/categories/cat_1796309841726_1796309841983.jpg",
-      "active": false,
-      "label": "Sewa Studio",
-      "badge": "Rental 175K",
-      "tagline": "2 Background, Maks 60 Menit, 2 Lighting & Trigger",
-      "image": "/images/categories/cat_1796309841726_1796309841983.jpg"
-    },
-    {
-      "id": "selfstudio",
-      "name": "SelfStudio",
-      "title": "PRICELIST SELFSTUDIO",
-      "subtitle": "Special Narsis, Normal Narsis & Spotlight (Studio 1 & 2)",
-      "badgeText": "Best Seller",
-      "icon": "✨",
-      "thumbnailImage": "/images/categories/selfphoto.jpg",
-      "active": false
     },
     {
       "id": "wedding-sub-akad-engagement",
