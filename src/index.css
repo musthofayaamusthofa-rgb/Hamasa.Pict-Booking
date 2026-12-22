@@ -77,28 +77,30 @@ img {
   --studio-charcoal-muted: #57534E;
   --studio-charcoal-subtle: #66625E;
 
-  /* Editorial Obsidian, Smoked Bronze Glass & Warm Champagne Gold Accents */
-  --editorial-obsidian: #13100E;
-  --editorial-espresso: #1B1613;
-  --editorial-gold: #D8B994;
-  --editorial-gold-bright: #E6CCA9;
-  --editorial-gold-deep: #B5926B;
-  --editorial-ivory-warm: #FAF6F1;
-  --glass-bronze-bg: rgba(26, 21, 17, 0.66);
-  --glass-bronze-border: rgba(229, 201, 168, 0.22);
+  /* Amore Editorial Palette: Alabaster Ivory, Warm Linen Sand, Soft Taupe & Matte Charcoal */
+  --editorial-obsidian: #262422;
+  --editorial-espresso: #34312E;
+  --editorial-gold: #B5A695;
+  --editorial-gold-bright: #CBBFAC;
+  --editorial-gold-deep: #8A7B6A;
+  --editorial-ivory-warm: #FBF9F5;
+  --editorial-sand: #EDE7DD;
+  --editorial-sand-soft: #F3EFE8;
+  --glass-bronze-bg: rgba(251, 249, 245, 0.9);
+  --glass-bronze-border: rgba(181, 166, 149, 0.36);
 
-  --studio-primary: #A9BCA7;
-  --studio-primary-dark: #465B45;
-  --studio-primary-light: #EDF3EC;
-  --studio-secondary: #F2E9E4;
-  --studio-secondary-dark: #DFCFC5;
-  --studio-secondary-light: #FAF6F3;
-  --studio-dark: #3A3A3A;
-  --studio-body: #3A3A3A;
-  --studio-subtle: #57534E;
-  --studio-bg: #FDFBF7;
+  --studio-primary: #8A7B6A;
+  --studio-primary-dark: #262422;
+  --studio-primary-light: #EFEAE1;
+  --studio-secondary: #EDE7DD;
+  --studio-secondary-dark: #DDD4C7;
+  --studio-secondary-light: #FBF9F5;
+  --studio-dark: #262422;
+  --studio-body: #33302D;
+  --studio-subtle: #665F57;
+  --studio-bg: #FBF9F5;
   --studio-bg-card: #FFFFFF;
-  --studio-border: #E5D9D1;
+  --studio-border: #E4DDD2;
 
   /* Motion Design System (Emil Kowalski Philosophy: GPU-composited, ease-out, responsive) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -290,21 +292,21 @@ img {
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 16px, black calc(100% - 16px), transparent 100%);
 }
 
-/* Warm Smoked-Bronze Glassmorphism (Rooms of Light × ArtVista Fusion) */
+/* Soft Alabaster & Warm Linen Glassmorphism (Amore Editorial Palette) */
 .glass-bronze {
-  background: var(--glass-bronze-bg);
+  background: rgba(251, 249, 245, 0.9);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--glass-bronze-border);
-  box-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 220, 0.12);
+  border: 1px solid rgba(181, 166, 149, 0.38);
+  box-shadow: 0 20px 48px -18px rgba(38, 36, 34, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .glass-bronze-soft {
-  background: rgba(24, 19, 15, 0.52);
+  background: rgba(251, 249, 245, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(229, 201, 168, 0.18);
-  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 220, 0.1);
+  border: 1px solid rgba(226, 218, 206, 0.75);
+  box-shadow: 0 12px 30px -14px rgba(38, 36, 34, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
 .perspective-stage {

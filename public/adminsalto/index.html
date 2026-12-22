@@ -2636,29 +2636,29 @@
     }
 
     :root {
-      --obsidian: #13100E;
-      --obsidian-deep: #0C0A08;
-      --espresso: #1B1612;
-      --gold: #D8B994;
-      --gold-bright: #E6CCA9;
-      --gold-deep: #9A7A56;
-      --glass-bronze: rgba(24, 19, 15, 0.72);
-      --glass-border: rgba(229, 201, 168, 0.22);
+      --obsidian: #262422;
+      --obsidian-deep: #1E1C1A;
+      --espresso: #34312E;
+      --gold: #B5A695;
+      --gold-bright: #CBBFAC;
+      --gold-deep: #8A7B6A;
+      --glass-bronze: rgba(251, 249, 245, 0.92);
+      --glass-border: rgba(181, 166, 149, 0.35);
       --sage-primary: #465B45;
       --sage-light: #5C725A;
       --sage-subtle: #A9BCA7;
       --sage-bg: #EEF3ED;
-      --charcoal: #1E1A17;
-      --charcoal-light: #57534E;
-      --champagne: #F4ECE4;
-      --ivory: #FDFBF7;
-      --body-bg: #FAF6F1;
+      --charcoal: #262422;
+      --charcoal-light: #5E5850;
+      --champagne: #EFEAE1;
+      --ivory: #FBF9F5;
+      --body-bg: #FBF9F5;
       --card-bg: #FFFFFF;
-      --border: #E6DBD0;
-      --border-light: #F0E7DE;
-      --shadow-sm: 0 4px 18px -6px rgba(20, 16, 12, 0.06);
-      --shadow-md: 0 12px 32px -12px rgba(20, 16, 12, 0.1);
-      --shadow-lg: 0 24px 60px -18px rgba(14, 10, 7, 0.22);
+      --border: #E4DDD2;
+      --border-light: #EFEAE1;
+      --shadow-sm: 0 4px 18px -6px rgba(38, 36, 34, 0.06);
+      --shadow-md: 0 12px 32px -12px rgba(38, 36, 34, 0.1);
+      --shadow-lg: 0 24px 60px -18px rgba(38, 36, 34, 0.16);
     }
 
     html {
@@ -2668,8 +2668,8 @@
 
     body {
       font-family: 'Century Gothic', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--body-bg);
-      background-image: radial-gradient(circle at 100% 0%, rgba(216, 185, 148, 0.12), transparent 36%);
+      background-color: #FBF9F5;
+      background-image: radial-gradient(circle at 100% 0%, rgba(237, 231, 221, 0.75), transparent 42%);
       color: var(--charcoal);
       -webkit-font-smoothing: antialiased;
     }
@@ -2679,107 +2679,112 @@
       letter-spacing: 0.01em;
     }
 
-    /* 1. Smoked-Bronze Glass Login Gate (Rooms of Light × ArtVista) */
+    /* 1. Soft Alabaster & Warm Linen Login Gate (Amore Editorial Style) */
     .login-gate-overlay {
       background:
-        radial-gradient(circle at 50% 18%, rgba(216, 185, 148, 0.2) 0%, rgba(19, 16, 14, 0.94) 54%, #0C0A08 100%) !important;
+        radial-gradient(circle at 50% 20%, #FBF9F5 0%, #EDE7DD 58%, #E1D8CB 100%) !important;
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
     }
 
     .login-card {
-      background: rgba(24, 19, 15, 0.78) !important;
+      background: rgba(251, 249, 245, 0.94) !important;
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(229, 201, 168, 0.28) !important;
-      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 240, 220, 0.14) !important;
+      border: 1px solid #DDD4C7 !important;
+      box-shadow: 0 28px 70px -22px rgba(38, 36, 34, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
       border-radius: 26px !important;
       padding: 40px 34px !important;
+      color: #262422 !important;
     }
 
     .login-logo {
       width: auto !important;
       height: 54px !important;
-      padding: 8px 16px;
-      border-radius: 14px;
-      background: #FDFBF7;
-      border: 1px solid rgba(216, 185, 148, 0.45);
-      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
       filter: none !important;
-      margin-bottom: 16px !important;
+      margin-bottom: 14px !important;
     }
 
     .login-title {
       font-size: 24px !important;
       letter-spacing: 0.16em !important;
-      color: #FFFFFF !important;
+      color: #262422 !important;
     }
 
     .login-badge {
-      background: rgba(216, 185, 148, 0.14) !important;
-      color: #E6CCA9 !important;
-      border: 1px solid rgba(216, 185, 148, 0.34) !important;
+      background: #EFEAE1 !important;
+      color: #7D7164 !important;
+      border: 1px solid #DDD4C7 !important;
       letter-spacing: 0.16em !important;
     }
 
     .login-desc {
-      color: #CFC3B8 !important;
+      color: #5E5850 !important;
     }
 
     .login-form label {
-      color: #E6DDD5 !important;
+      color: #262422 !important;
     }
 
     .input-field-wrap input {
-      background: rgba(12, 10, 8, 0.72) !important;
-      border: 1px solid rgba(229, 201, 168, 0.22) !important;
+      background: #FFFFFF !important;
+      border: 1px solid #DDD4C7 !important;
       border-radius: 14px !important;
-      color: #FFFFFF !important;
+      color: #262422 !important;
     }
 
     .input-field-wrap input:focus {
-      border-color: #D8B994 !important;
-      box-shadow: 0 0 0 3px rgba(216, 185, 148, 0.22) !important;
-      background: rgba(18, 14, 11, 0.9) !important;
+      border-color: #262422 !important;
+      box-shadow: 0 0 0 3px rgba(181, 166, 149, 0.28) !important;
+      background: #FFFFFF !important;
+    }
+
+    .eye-btn {
+      color: #8A7B6A !important;
     }
 
     .remember-label {
-      color: #CFC3B8 !important;
+      color: #5E5850 !important;
     }
 
     .remember-label input[type="checkbox"] {
-      accent-color: #D8B994 !important;
+      accent-color: #262422 !important;
     }
 
     .btn-login-submit {
-      background: linear-gradient(135deg, #D8B994 0%, #C5A075 100%) !important;
-      color: #14110F !important;
-      border: 1px solid rgba(255, 245, 232, 0.35) !important;
+      background: #262422 !important;
+      color: #FBF9F5 !important;
+      border: 1px solid #262422 !important;
       border-radius: 999px !important;
       font-weight: 800 !important;
-      letter-spacing: 0.08em !important;
+      letter-spacing: 0.1em !important;
       text-transform: uppercase;
       font-size: 12.5px !important;
-      box-shadow: 0 12px 28px -10px rgba(216, 185, 148, 0.55) !important;
+      box-shadow: 0 12px 26px -12px rgba(38, 36, 34, 0.45) !important;
     }
 
     .btn-login-submit:hover {
-      background: linear-gradient(135deg, #E6CCA9 0%, #D8B994 100%) !important;
-      box-shadow: 0 16px 34px -10px rgba(216, 185, 148, 0.7) !important;
+      background: #3A3632 !important;
+      box-shadow: 0 16px 32px -12px rgba(38, 36, 34, 0.55) !important;
     }
 
     .login-footer {
-      color: rgba(216, 185, 148, 0.65) !important;
+      color: #8A7B6A !important;
     }
 
-    /* 2. Obsidian Editorial Sticky Header (Lenscraft × ArtVista) */
+    /* 2. Alabaster Ivory Sticky Header (Amore Editorial Style) */
     header {
-      background: rgba(19, 16, 14, 0.95) !important;
+      background: rgba(251, 249, 245, 0.96) !important;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(216, 185, 148, 0.2) !important;
-      box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.65) !important;
-      color: #F2E9E4;
+      border-bottom: 1px solid #E4DDD2 !important;
+      box-shadow: 0 10px 28px -18px rgba(38, 36, 34, 0.14) !important;
+      color: #262422;
     }
 
     .header-inner {
@@ -2787,28 +2792,28 @@
     }
 
     .brand-logo-img {
-      height: 36px !important;
-      background: #FDFBF7;
-      padding: 4px 10px;
-      border-radius: 11px;
-      border: 1px solid rgba(216, 185, 148, 0.35);
+      height: 38px !important;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      border: none;
     }
 
     .brand-title {
-      color: #FFFFFF !important;
+      color: #262422 !important;
       font-size: 1.24rem !important;
       letter-spacing: 0.02em !important;
     }
 
     .brand-tag {
-      background: rgba(216, 185, 148, 0.14) !important;
-      color: #D8B994 !important;
-      border: 1px solid rgba(216, 185, 148, 0.32) !important;
+      background: #EFEAE1 !important;
+      color: #7D7164 !important;
+      border: 1px solid #DDD4C7 !important;
       letter-spacing: 0.14em !important;
     }
 
     .brand-sub {
-      color: #AFA398 !important;
+      color: #6E675E !important;
     }
 
     .admin-scroll-progress {
@@ -2817,7 +2822,7 @@
       right: 0;
       bottom: 0;
       height: 2px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(226, 218, 206, 0.6);
       pointer-events: none;
       overflow: hidden;
     }
@@ -2825,13 +2830,13 @@
     .admin-scroll-progress-bar {
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, #B5926B 0%, #D8B994 55%, #A9BCA7 100%);
+      background: linear-gradient(90deg, #B5A695 0%, #8A7B6A 55%, #262422 100%);
       transform: scaleX(0);
       transform-origin: left center;
       will-change: transform;
     }
 
-    /* Pill Action Buttons in Obsidian Header */
+    /* Editorial Pill Action Buttons */
     .btn {
       border-radius: 999px !important;
       font-weight: 700;
@@ -2844,33 +2849,33 @@
     }
 
     header .btn-preview {
-      background: rgba(255, 255, 255, 0.06) !important;
-      border: 1px solid rgba(229, 201, 168, 0.22) !important;
-      color: #F2E9E4 !important;
+      background: #FFFFFF !important;
+      border: 1px solid #DDD4C7 !important;
+      color: #262422 !important;
     }
 
     header .btn-preview:hover {
-      background: rgba(255, 255, 255, 0.13) !important;
-      border-color: rgba(216, 185, 148, 0.55) !important;
-      color: #FFFFFF !important;
+      background: #EFEAE1 !important;
+      border-color: #B5A695 !important;
+      color: #262422 !important;
     }
 
     #btnGitHubCloud {
-      background: rgba(216, 185, 148, 0.12) !important;
-      color: #E6CCA9 !important;
-      border: 1px solid rgba(216, 185, 148, 0.38) !important;
+      background: #EFEAE1 !important;
+      color: #262422 !important;
+      border: 1px solid #D4C8B8 !important;
     }
 
     #btnGitHubCloud:hover {
-      background: rgba(216, 185, 148, 0.22) !important;
-      color: #FFFFFF !important;
+      background: #E5DDD0 !important;
+      color: #262422 !important;
     }
 
     .btn-save-local {
       background: #465B45 !important;
-      color: #FFFFFF !important;
-      border: 1px solid rgba(169, 188, 167, 0.35) !important;
-      box-shadow: 0 6px 18px -6px rgba(70, 91, 69, 0.45) !important;
+      color: #FBF9F5 !important;
+      border: 1px solid #465B45 !important;
+      box-shadow: 0 6px 16px -6px rgba(70, 91, 69, 0.32) !important;
     }
 
     .btn-save-local:hover {
@@ -2878,97 +2883,109 @@
     }
 
     .btn-publish {
-      background: linear-gradient(135deg, #D8B994 0%, #C5A075 100%) !important;
-      color: #14110F !important;
-      border: 1px solid rgba(255, 245, 232, 0.38) !important;
-      box-shadow: 0 8px 22px -8px rgba(216, 185, 148, 0.6) !important;
+      background: #262422 !important;
+      color: #FBF9F5 !important;
+      border: 1px solid #262422 !important;
+      box-shadow: 0 8px 20px -8px rgba(38, 36, 34, 0.42) !important;
     }
 
     .btn-publish:hover {
-      background: linear-gradient(135deg, #E6CCA9 0%, #D8B994 100%) !important;
-      box-shadow: 0 10px 26px -8px rgba(216, 185, 148, 0.78) !important;
+      background: #3A3632 !important;
+      box-shadow: 0 10px 24px -8px rgba(38, 36, 34, 0.52) !important;
     }
 
     .btn-add {
-      background: #1B1612 !important;
-      color: #E6CCA9 !important;
-      border: 1px solid rgba(216, 185, 148, 0.35) !important;
+      background: #262422 !important;
+      color: #FBF9F5 !important;
+      border: 1px solid #262422 !important;
     }
 
     .btn-add:hover {
-      background: #2A221C !important;
+      background: #3A3632 !important;
       color: #FFFFFF !important;
     }
 
-    /* 3. Obsidian Status Utility Strip */
+    .btn-logout {
+      background: #FEF2F2 !important;
+      border: 1px solid #FECACA !important;
+      color: #B91C1C !important;
+    }
+
+    .btn-logout:hover {
+      background: #DC2626 !important;
+      border-color: #DC2626 !important;
+      color: #FFFFFF !important;
+    }
+
+    /* 3. Warm Linen Sand Status Utility Strip */
     .status-banner {
-      background: #0D0B09 !important;
-      border-bottom: 1px solid rgba(216, 185, 148, 0.14) !important;
-      color: #CFC3B8;
+      background: #EFEAE1 !important;
+      border-bottom: 1px solid #E2DACE !important;
+      color: #5E5850;
       padding: 0.55rem 1.5rem !important;
     }
 
     .status-badge {
-      background: rgba(255, 255, 255, 0.05) !important;
-      color: #E6DDD5 !important;
-      border: 1px solid rgba(229, 201, 168, 0.18) !important;
+      background: #FBF9F5 !important;
+      color: #262422 !important;
+      border: 1px solid #DDD4C7 !important;
     }
 
     .status-badge.online {
-      background: rgba(169, 188, 167, 0.14) !important;
-      color: #A9BCA7 !important;
-      border-color: rgba(169, 188, 167, 0.34) !important;
+      background: #EEF3ED !important;
+      color: #2F422E !important;
+      border-color: #C6D8C4 !important;
     }
 
     .status-badge.changed {
-      background: rgba(216, 185, 148, 0.16) !important;
-      color: #E6CCA9 !important;
-      border-color: rgba(216, 185, 148, 0.42) !important;
+      background: #FEF9EC !important;
+      color: #92400E !important;
+      border-color: #FDE68A !important;
     }
 
     .status-banner button[onclick*="refreshConfigFromCloudIfNewer"] {
-      background: rgba(255, 255, 255, 0.07) !important;
-      color: #E6CCA9 !important;
-      border: 1px solid rgba(216, 185, 148, 0.28) !important;
+      background: #FBF9F5 !important;
+      color: #262422 !important;
+      border: 1px solid #D4C8B8 !important;
       transition: all 0.2s ease;
     }
 
     .status-banner button[onclick*="refreshConfigFromCloudIfNewer"]:hover {
-      background: rgba(216, 185, 148, 0.18) !important;
-      color: #FFFFFF !important;
+      background: #262422 !important;
+      color: #FBF9F5 !important;
     }
 
     .commit-text {
-      color: #AFA398 !important;
+      color: #6E675E !important;
     }
 
     #cloudModeBanner {
-      background: rgba(27, 22, 18, 0.92) !important;
-      border: 1px solid rgba(169, 188, 167, 0.35) !important;
-      color: #E6DDD5 !important;
+      background: #FBF9F5 !important;
+      border: 1px solid #C6D8C4 !important;
+      color: #262422 !important;
       border-radius: 14px !important;
-      box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.5) !important;
+      box-shadow: 0 8px 20px -12px rgba(38, 36, 34, 0.1) !important;
     }
 
     #cloudModeBanner strong,
     #cloudTokenBadge {
-      color: #A9BCA7 !important;
+      color: #2F422E !important;
     }
 
-    /* 4. Floating Obsidian Navigation Dock (Rooms of Light × Lenscraft) */
+    /* 4. Warm Sand Navigation Dock (Amore Events Alternating Band Rhythm) */
     .tabs-wrapper {
-      background: #14110E !important;
-      border: 1px solid rgba(216, 185, 148, 0.22) !important;
+      background: #EDE7DD !important;
+      border: 1px solid #DDD4C7 !important;
       border-radius: 20px !important;
       padding: 0.6rem !important;
-      box-shadow: 0 20px 44px -20px rgba(14, 10, 7, 0.45) !important;
+      box-shadow: 0 12px 30px -18px rgba(38, 36, 34, 0.12) !important;
       gap: 0.4rem !important;
     }
 
     .tab-btn {
-      color: #D6CBC0 !important;
-      background: rgba(255, 255, 255, 0.03) !important;
-      border: 1px solid rgba(229, 201, 168, 0.1) !important;
+      color: #5E5850 !important;
+      background: rgba(251, 249, 245, 0.72) !important;
+      border: 1px solid #DFD6C8 !important;
       border-radius: 999px !important;
       padding: 0.55rem 1.05rem !important;
       font-size: 0.8rem !important;
@@ -2977,55 +2994,55 @@
     }
 
     .tab-btn:hover {
-      background: rgba(255, 255, 255, 0.09) !important;
-      border-color: rgba(216, 185, 148, 0.35) !important;
-      color: #FFFFFF !important;
+      background: #FBF9F5 !important;
+      border-color: #B5A695 !important;
+      color: #262422 !important;
     }
 
     .tab-btn.active {
-      background: #D8B994 !important;
-      color: #14110F !important;
-      border-color: #D8B994 !important;
-      box-shadow: 0 8px 20px -8px rgba(216, 185, 148, 0.6) !important;
+      background: #262422 !important;
+      color: #FBF9F5 !important;
+      border-color: #262422 !important;
+      box-shadow: 0 8px 20px -10px rgba(38, 36, 34, 0.4) !important;
     }
 
     .tab-badge {
-      background: rgba(216, 185, 148, 0.18) !important;
-      color: #E6CCA9 !important;
+      background: #EFEAE1 !important;
+      color: #6E675E !important;
     }
 
     .tab-btn.active .tab-badge {
-      background: #14110F !important;
-      color: #D8B994 !important;
+      background: rgba(251, 249, 245, 0.18) !important;
+      color: #FBF9F5 !important;
     }
 
-    /* 5. Warm Editorial Ivory Cards, Forms & Modals */
+    /* 5. Warm Alabaster Ivory Cards, Forms & Modals */
     .card {
       background: #FFFFFF !important;
-      border: 1px solid #E6DBD0 !important;
+      border: 1px solid #E4DDD2 !important;
       border-radius: 22px !important;
       padding: 1.65rem !important;
       box-shadow: var(--shadow-sm) !important;
     }
 
     .card-header {
-      border-bottom: 1px solid #F0E7DE;
+      border-bottom: 1px solid #EFEAE1;
       padding-bottom: 1rem;
       margin-bottom: 1.35rem !important;
     }
 
     .card-title {
       font-size: 1.35rem !important;
-      color: #1E1A17 !important;
+      color: #262422 !important;
     }
 
     .card-desc {
-      color: #6B625B !important;
+      color: #6E675E !important;
     }
 
     .preset-box {
       border-radius: 18px !important;
-      border-color: #E6DBD0 !important;
+      border-color: #E4DDD2 !important;
     }
 
     .form-control,
@@ -3035,17 +3052,17 @@
     select.form-control,
     textarea.form-control {
       border-radius: 12px !important;
-      border: 1px solid #DFD3C7 !important;
-      background-color: #FDFBF7;
-      color: #1E1A17;
+      border: 1px solid #DDD4C7 !important;
+      background-color: #FBF9F5;
+      color: #262422;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
     }
 
     .form-control:focus {
       outline: none !important;
-      border-color: #B5926B !important;
+      border-color: #262422 !important;
       background-color: #FFFFFF !important;
-      box-shadow: 0 0 0 3px rgba(216, 185, 148, 0.24) !important;
+      box-shadow: 0 0 0 3px rgba(181, 166, 149, 0.26) !important;
     }
 
     .pill-btn {
@@ -3055,13 +3072,13 @@
     }
 
     .pill-btn.active {
-      background: #14110F !important;
-      color: #D8B994 !important;
-      border-color: #14110F !important;
+      background: #262422 !important;
+      color: #FBF9F5 !important;
+      border-color: #262422 !important;
     }
 
     .modal-overlay {
-      background: rgba(12, 10, 8, 0.72) !important;
+      background: rgba(38, 36, 34, 0.56) !important;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
@@ -3070,18 +3087,18 @@
     .modal-box,
     .modal-dialog {
       border-radius: 24px !important;
-      border: 1px solid #E6DBD0 !important;
-      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.55) !important;
+      border: 1px solid #E4DDD2 !important;
+      box-shadow: 0 30px 70px -20px rgba(38, 36, 34, 0.35) !important;
     }
 
     /* Refined Toast Notification */
     #toastContainer .toast,
     .toast {
-      background: #14110E !important;
-      color: #F2E9E4 !important;
-      border: 1px solid rgba(216, 185, 148, 0.35) !important;
+      background: #262422 !important;
+      color: #FBF9F5 !important;
+      border: 1px solid rgba(203, 191, 172, 0.35) !important;
       border-radius: 999px !important;
-      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55) !important;
+      box-shadow: 0 18px 40px -12px rgba(38, 36, 34, 0.35) !important;
     }
 
     /* Custom subtle scrollbar */

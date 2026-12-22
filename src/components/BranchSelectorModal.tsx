@@ -219,27 +219,25 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
     <section
       ref={heroSectionRef}
       aria-label="Hero Hamasa.Pict"
-      className="relative w-full overflow-hidden select-none bg-[#120F0D] text-white flex flex-col"
+      className="relative w-full overflow-hidden select-none bg-[#FBF9F5] text-white flex flex-col"
       onMouseEnter={() => setIsHoverPaused(true)}
       onMouseLeave={() => setIsHoverPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      {/* 1. Mobile Top Obsidian Brand Bar */}
-      <div className="w-full bg-[#120F0D]/95 backdrop-blur-md px-4 py-2.5 flex lg:hidden items-center justify-between gap-3 border-b border-[#D8B994]/18 z-30">
-        <div className="bg-[#FDFBF7] px-2.5 py-1 rounded-xl border border-[#D8B994]/30">
-          <img
-            src="/images/hamasa-logo-official.png"
-            alt="Hamasa.Pict"
-            width={150}
-            height={66}
-            className="h-7 w-auto object-contain"
-          />
-        </div>
+      {/* 1. Mobile Top Alabaster Ivory Brand Bar (Amore Events Style) */}
+      <div className="w-full bg-[#FBF9F5]/95 backdrop-blur-md px-4 py-2.5 flex lg:hidden items-center justify-between gap-3 border-b border-[#E4DDD2] z-30">
+        <img
+          src="/images/hamasa-logo-official.png"
+          alt="Hamasa.Pict"
+          width={150}
+          height={66}
+          className="h-8 w-auto object-contain"
+        />
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] border border-[#E5C9A8]/18 text-[10.5px] font-sans font-semibold text-[#E6DDD5]">
-            <span className={`w-1.5 h-1.5 rounded-full ${isOpen ? 'bg-[#A9BCA7]' : 'bg-rose-400'}`} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFEAE1] border border-[#DDD4C7] text-[10.5px] font-sans font-semibold text-[#262422]">
+            <span className={`w-1.5 h-1.5 rounded-full ${isOpen ? 'bg-[#5C725A]' : 'bg-rose-500'}`} aria-hidden="true" />
             <span>{isOpen ? 'Buka' : 'Tutup'}</span>
           </span>
           {onOpenBooking && (
@@ -247,7 +245,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
               type="button"
               whileTap={{ scale: 0.95 }}
               onClick={onOpenBooking}
-              className="min-h-[34px] px-3 py-1 rounded-full bg-[#D8B994] text-[#14110F] text-[11px] font-sans font-bold tracking-wide"
+              className="min-h-[34px] px-3.5 py-1 rounded-full bg-[#262422] text-[#FBF9F5] text-[11px] font-sans font-bold tracking-wide"
             >
               Booking
             </motion.button>
@@ -255,8 +253,8 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
         </div>
       </div>
 
-      {/* 2. Full-Bleed Cinematic Stage */}
-      <div className="relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[670px] flex flex-col justify-between overflow-hidden">
+      {/* 2. Full-Bleed Soft Editorial Photographic Stage */}
+      <div className="relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] flex flex-col justify-between overflow-hidden bg-[#38332E]">
         {/* Parallax Photographic Backdrop */}
         <div ref={parallaxRef} className="absolute inset-0 w-full h-full pointer-events-none">
           <AnimatePresence mode="popLayout" initial={false}>
@@ -276,26 +274,26 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
           </AnimatePresence>
         </div>
 
-        {/* Directional Warm Obsidian Editorial Scrims */}
+        {/* Soft Warm Taupe-Charcoal Editorial Scrim (Airy & Bright like Amore Events) */}
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(100deg, rgba(14,11,9,0.92) 0%, rgba(14,11,9,0.74) 44%, rgba(14,11,9,0.34) 76%, rgba(14,11,9,0.52) 100%)',
+              'linear-gradient(100deg, rgba(38,34,30,0.78) 0%, rgba(44,39,34,0.52) 48%, rgba(44,39,34,0.18) 80%, rgba(38,34,30,0.34) 100%)',
           }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#120F0D] via-transparent to-[#120F0D]/40 pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-t from-[#262422]/70 via-transparent to-[#262422]/25 pointer-events-none"
         />
 
         {/* Hero Inner Content Container */}
         <div className="relative z-20 w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-16 lg:pt-20 pb-20 sm:pb-24 lg:pb-28 flex-1 flex flex-col justify-between gap-10">
-          {/* Top-Right Active Slide Ambient Tag (Desktop) */}
+          {/* Top Row: Frosted Ivory Eyebrow + Active Slide Tag */}
           <div className="flex items-start justify-between gap-4">
-            <div className="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-bronze-soft text-[11px] font-sans font-semibold tracking-[0.16em] uppercase text-[#E6CCA9]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D8B994]" aria-hidden="true" />
+            <div className="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FBF9F5]/88 backdrop-blur-md border border-white/60 text-[11px] font-sans font-bold tracking-[0.16em] uppercase text-[#262422] shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8A7B6A]" aria-hidden="true" />
               <span>Hamasa.Pict • Photography &amp; Studio</span>
             </div>
 
@@ -306,12 +304,12 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-                className="hidden md:flex flex-col items-end text-right px-4 py-2 rounded-2xl glass-bronze-soft"
+                className="hidden md:flex flex-col items-end text-right px-4 py-2 rounded-2xl bg-[#FBF9F5]/86 backdrop-blur-md border border-white/60 shadow-xs"
               >
-                <span className="text-[10px] font-sans font-bold uppercase tracking-[0.16em] text-[#D8B994]">
+                <span className="text-[10px] font-sans font-bold uppercase tracking-[0.16em] text-[#8A7B6A]">
                   {currentItem.theme}
                 </span>
-                <span className="text-xs font-serif font-bold text-white mt-0.5">
+                <span className="text-xs font-serif font-bold text-[#262422] mt-0.5">
                   {currentItem.title}
                 </span>
               </motion.div>
@@ -320,18 +318,18 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
 
           {/* Center-Left Editorial Display Typography + Pill CTAs */}
           <div className="max-w-2xl space-y-5 sm:space-y-6 text-left my-auto">
-            <h1 className="hero-stagger font-serif font-bold text-[34px] sm:text-5xl lg:text-[62px] text-white leading-[1.08] tracking-tight">
+            <h1 className="hero-stagger font-serif font-bold text-[34px] sm:text-5xl lg:text-[62px] text-[#FBF9F5] leading-[1.08] tracking-tight drop-shadow-[0_2px_18px_rgba(0,0,0,0.28)]">
               {heroTitleLead ? (
                 <>
                   <span>{heroTitleLead} </span>
-                  <span className="text-[#D8B994] italic font-normal">{heroTitleAccent}</span>
+                  <span className="text-[#EAE0D2] italic font-normal">{heroTitleAccent}</span>
                 </>
               ) : (
-                <span className="text-[#D8B994]">{heroTitleAccent}</span>
+                <span className="text-[#FBF9F5]">{heroTitleAccent}</span>
               )}
             </h1>
 
-            <p className="hero-stagger font-sans text-sm sm:text-base lg:text-[17px] text-[#E6DDD5]/90 leading-[1.68] max-w-xl">
+            <p className="hero-stagger font-sans text-sm sm:text-base lg:text-[17px] text-[#FBF9F5]/92 leading-[1.68] max-w-xl drop-shadow-[0_1px_10px_rgba(0,0,0,0.25)]">
               {heroSubtitle}
             </p>
 
@@ -342,7 +340,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={onViewPlans}
-                  className="min-h-[48px] px-6 sm:px-7 py-3 rounded-full bg-[#D8B994] hover:bg-[#E6CCA9] text-[#14110F] text-xs sm:text-sm font-sans font-bold tracking-wider uppercase inline-flex items-center gap-2 shadow-[0_12px_30px_-10px_rgba(216,185,148,0.6)] transition-colors"
+                  className="min-h-[48px] px-6 sm:px-7 py-3 rounded-full bg-[#FBF9F5] hover:bg-[#EFEAE1] text-[#262422] text-xs sm:text-sm font-sans font-bold tracking-wider uppercase inline-flex items-center gap-2 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.35)] transition-colors"
                 >
                   <span>{heroPrimaryCta}</span>
                   <ArrowRight className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
@@ -355,7 +353,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={onOpenAbout}
-                  className="min-h-[48px] px-6 py-3 rounded-full glass-bronze-soft hover:bg-white/[0.14] text-white text-xs sm:text-sm font-sans font-semibold tracking-wider uppercase inline-flex items-center gap-2 transition-colors"
+                  className="min-h-[48px] px-6 py-3 rounded-full bg-[#262422]/65 hover:bg-[#262422]/85 backdrop-blur-md border border-[#FBF9F5]/45 text-[#FBF9F5] text-xs sm:text-sm font-sans font-semibold tracking-wider uppercase inline-flex items-center gap-2 transition-colors"
                 >
                   <span>{heroSecondaryCta}</span>
                 </motion.button>
@@ -363,48 +361,48 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
             </div>
           </div>
 
-          {/* Bottom Row: Smoked-Bronze Glass Dock (ArtVista × Rooms of Light) + Carousel Controls */}
+          {/* Bottom Row: Frosted Alabaster Ivory Dock + Carousel Controls */}
           <div className="hero-stagger flex flex-col md:flex-row md:items-end justify-between gap-4 pt-2">
-            {/* Floating Smoked-Glass Trust & Open-Today Bar */}
-            <div className="glass-bronze rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 inline-flex flex-wrap sm:flex-nowrap items-center divide-x divide-[#E5C9A8]/18 max-w-full">
+            {/* Floating Alabaster-Ivory Trust & Open-Today Bar */}
+            <div className="glass-bronze rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 inline-flex flex-wrap sm:flex-nowrap items-center divide-x divide-[#DDD4C7] max-w-full text-[#262422]">
               <div className="pr-4 sm:pr-5 flex items-center gap-2.5">
                 <span
-                  className={`w-2 h-2 rounded-full shrink-0 ${isOpen ? 'bg-[#A9BCA7]' : 'bg-rose-400'}`}
+                  className={`w-2 h-2 rounded-full shrink-0 ${isOpen ? 'bg-[#5C725A]' : 'bg-rose-500'}`}
                   aria-hidden="true"
                 />
                 <div className="text-left">
-                  <div className="font-serif font-bold text-xs sm:text-sm text-white leading-tight">
+                  <div className="font-serif font-bold text-xs sm:text-sm text-[#262422] leading-tight">
                     {isOpen ? 'Buka Hari Ini' : 'Buka Besok'}
                   </div>
-                  <div className="text-[10.5px] font-sans text-[#D8B994]">08:00 - 21:00 WIB</div>
+                  <div className="text-[10.5px] font-sans text-[#7D7164]">08:00 - 21:00 WIB</div>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={onNavigateToLocation || onViewPlans}
-                className="px-4 sm:px-5 flex items-center gap-2 text-left hover:text-[#D8B994] transition-colors"
+                className="px-4 sm:px-5 flex items-center gap-2 text-left hover:text-[#8A7B6A] transition-colors"
               >
-                <MapPin className="w-4 h-4 text-[#D8B994] shrink-0" aria-hidden="true" />
+                <MapPin className="w-4 h-4 text-[#8A7B6A] shrink-0" aria-hidden="true" />
                 <div>
-                  <div className="font-serif font-bold text-xs sm:text-sm text-white leading-tight">Hamasa.Pict</div>
-                  <div className="text-[10.5px] font-sans text-[#C9BAAC]">Info &amp; Lokasi</div>
+                  <div className="font-serif font-bold text-xs sm:text-sm text-[#262422] leading-tight">Hamasa.Pict</div>
+                  <div className="text-[10.5px] font-sans text-[#7D7164]">Info &amp; Lokasi</div>
                 </div>
               </button>
 
               <div className="pl-4 sm:pl-5 hidden sm:flex items-center gap-2 text-left">
-                <CheckCircle2 className="w-4 h-4 text-[#A9BCA7] shrink-0" aria-hidden="true" />
+                <CheckCircle2 className="w-4 h-4 text-[#5C725A] shrink-0" aria-hidden="true" />
                 <div>
-                  <div className="font-serif font-bold text-xs sm:text-sm text-white leading-tight">All File Asli</div>
-                  <div className="text-[10.5px] font-sans text-[#C9BAAC]">Via Google Drive</div>
+                  <div className="font-serif font-bold text-xs sm:text-sm text-[#262422] leading-tight">All File Asli</div>
+                  <div className="text-[10.5px] font-sans text-[#7D7164]">Via Google Drive</div>
                 </div>
               </div>
             </div>
 
-            {/* ArtVista Pill Dots + Minimalist Slide Controls */}
+            {/* Minimalist Ivory Pill Dots & Controls */}
             {bannerSlides.length > 1 && (
               <div className="flex items-center justify-between md:justify-end gap-3">
-                <div className="flex items-center gap-1.5 px-3 py-2 rounded-full glass-bronze-soft">
+                <div className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBF9F5]/88 backdrop-blur-md border border-white/60 shadow-xs">
                   {bannerSlides.map((slide, idx) => (
                     <button
                       key={slide.id || idx}
@@ -412,7 +410,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
                       onClick={() => setCurrentIdx(idx)}
                       aria-label={`Pilih slide ${idx + 1}`}
                       className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
-                        safeIdx === idx ? 'w-7 bg-[#D8B994]' : 'w-1.5 bg-white/35 hover:bg-white/65'
+                        safeIdx === idx ? 'w-7 bg-[#262422]' : 'w-1.5 bg-[#B5A695]/65 hover:bg-[#8A7B6A]'
                       }`}
                     />
                   ))}
@@ -424,7 +422,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
                     whileTap={{ scale: 0.92 }}
                     onClick={handlePrev}
                     aria-label="Slide sebelumnya"
-                    className="w-10 h-10 rounded-full glass-bronze-soft hover:bg-white/[0.15] text-white flex items-center justify-center transition-colors"
+                    className="w-10 h-10 rounded-full bg-[#FBF9F5]/88 hover:bg-[#FBF9F5] backdrop-blur-md border border-white/60 text-[#262422] flex items-center justify-center transition-colors shadow-xs"
                   >
                     <ChevronLeft className="w-4 h-4 stroke-[2]" aria-hidden="true" />
                   </motion.button>
@@ -433,7 +431,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
                     whileTap={{ scale: 0.92 }}
                     onClick={handleNext}
                     aria-label="Slide berikutnya"
-                    className="w-10 h-10 rounded-full glass-bronze-soft hover:bg-white/[0.15] text-white flex items-center justify-center transition-colors"
+                    className="w-10 h-10 rounded-full bg-[#FBF9F5]/88 hover:bg-[#FBF9F5] backdrop-blur-md border border-white/60 text-[#262422] flex items-center justify-center transition-colors shadow-xs"
                   >
                     <ChevronRight className="w-4 h-4 stroke-[2]" aria-hidden="true" />
                   </motion.button>
@@ -442,7 +440,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
                     whileTap={{ scale: 0.92 }}
                     onClick={() => setIsPaused((p) => !p)}
                     aria-label={isPaused ? 'Putar otomatis galeri hero' : 'Jeda galeri hero'}
-                    className="w-10 h-10 rounded-full glass-bronze-soft hover:bg-white/[0.15] text-[#D8B994] flex items-center justify-center transition-colors"
+                    className="w-10 h-10 rounded-full bg-[#FBF9F5]/88 hover:bg-[#FBF9F5] backdrop-blur-md border border-white/60 text-[#262422] flex items-center justify-center transition-colors shadow-xs"
                   >
                     {isPaused ? <Play className="w-3.5 h-3.5" aria-hidden="true" /> : <Pause className="w-3.5 h-3.5" aria-hidden="true" />}
                   </motion.button>
@@ -1825,17 +1823,17 @@ export const PromoSpecialSection: React.FC<{
 
   return (
     <div
-      className="relative rounded-3xl bg-[#15110E] border border-[#D8B994]/22 overflow-hidden px-4 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-14 text-white shadow-[0_28px_70px_-24px_rgba(14,10,7,0.65)] select-none"
+      className="relative rounded-3xl bg-[#EDE7DD] border border-[#DDD4C7] overflow-hidden px-4 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-14 text-[#262422] shadow-[0_20px_50px_-24px_rgba(38,36,34,0.12)] select-none"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Ambient Blurred Exhibition Backdrop (Rooms of Light Atmosphere) */}
+      {/* Subtle Ambient Warm Linen Veil */}
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
           key={`ambient-${activePromo?.id}`}
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.24 }}
+          animate={{ opacity: 0.12 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6 }}
           aria-hidden="true"
@@ -1850,55 +1848,24 @@ export const PromoSpecialSection: React.FC<{
       </AnimatePresence>
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#15110E]/80 via-[#15110E]/55 to-[#15110E]/92 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-b from-[#EDE7DD]/85 via-[#EDE7DD]/70 to-[#EDE7DD]/92 pointer-events-none"
       />
 
-      {/* Top Header + Filter Pill Bar */}
+      {/* Top Header */}
       <div className="relative z-20 flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 sm:mb-10">
         <div className="space-y-1.5 text-left">
-          <span className="text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#D8B994] block">
+          <span className="text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#8A7B6A] block">
             Kurasi Promo &amp; Cerita Studio
           </span>
-          <h2 className="font-serif font-bold text-2xl sm:text-3xl lg:text-[34px] text-white leading-tight">
+          <h2 className="font-serif font-bold text-2xl sm:text-3xl lg:text-[34px] text-[#262422] leading-tight">
             {(studioConfig as any)?.promoSection?.title || 'Promo & Informasi Terbaru'}
           </h2>
-          <p className="text-xs sm:text-sm text-[#D6CBC0] font-sans max-w-xl">
+          <p className="text-xs sm:text-sm text-[#5E5850] font-sans max-w-xl">
             {(studioConfig as any)?.promoSection?.subtitle || 'Pilih kartu di samping untuk menggeser, atau klik kartu utama untuk membuka detail lengkap.'}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {hasBranchRestrictedPromo && (
-            <div className="inline-flex items-center gap-1 p-1 rounded-full glass-bronze-soft">
-              {([
-                { id: 'all', label: 'Semua' },
-                { id: 'cabang-1', label: 'Studio 1' },
-                { id: 'cabang-2', label: 'Studio 2' },
-              ] as const).map((tab) => {
-                const isAct = branchFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setBranchFilter(tab.id)}
-                    className={`relative z-0 px-3.5 py-1.5 rounded-full text-xs font-sans font-bold transition-colors ${
-                      isAct ? 'text-[#14110F]' : 'text-[#E6DDD5] hover:text-white'
-                    }`}
-                  >
-                    {isAct && (
-                      <motion.span
-                        layoutId="promo-deck-branch-pill"
-                        transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.3 }}
-                        className="absolute inset-0 rounded-full bg-[#D8B994] -z-10"
-                      />
-                    )}
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
           {total > 1 && (
             <div className="flex items-center gap-2">
               <motion.button
@@ -1906,7 +1873,7 @@ export const PromoSpecialSection: React.FC<{
                 whileTap={{ scale: 0.92 }}
                 onClick={handlePrev}
                 aria-label="Kartu sebelumnya"
-                className="w-10 h-10 rounded-full glass-bronze-soft hover:bg-white/[0.16] text-white flex items-center justify-center transition-colors"
+                className="w-10 h-10 rounded-full bg-[#FBF9F5] hover:bg-[#262422] text-[#262422] hover:text-[#FBF9F5] border border-[#DDD4C7] flex items-center justify-center transition-colors shadow-xs"
               >
                 <ChevronLeft className="w-4 h-4 stroke-[2]" aria-hidden="true" />
               </motion.button>
@@ -1915,7 +1882,7 @@ export const PromoSpecialSection: React.FC<{
                 whileTap={{ scale: 0.92 }}
                 onClick={handleNext}
                 aria-label="Kartu selanjutnya"
-                className="w-10 h-10 rounded-full glass-bronze-soft hover:bg-white/[0.16] text-white flex items-center justify-center transition-colors"
+                className="w-10 h-10 rounded-full bg-[#FBF9F5] hover:bg-[#262422] text-[#262422] hover:text-[#FBF9F5] border border-[#DDD4C7] flex items-center justify-center transition-colors shadow-xs"
               >
                 <ChevronRight className="w-4 h-4 stroke-[2]" aria-hidden="true" />
               </motion.button>
@@ -1924,7 +1891,7 @@ export const PromoSpecialSection: React.FC<{
         </div>
       </div>
 
-      {/* Spatial 3D Fanned Glass Card Deck (Rooms of Light Signature) */}
+      {/* Spatial 3D Fanned Alabaster-Ivory Card Deck */}
       <div className="relative z-20 perspective-stage min-h-[430px] sm:min-h-[460px] flex items-center justify-center overflow-visible">
         {displayPromos.map((promo, idx) => {
           const offset = getCircularOffset(idx);
@@ -1940,7 +1907,7 @@ export const PromoSpecialSection: React.FC<{
           const xShift = offset * 255;
           const scaleVal = isCenter ? 1 : absOffset === 1 ? 0.86 : 0.74;
           const rotateYVal = offset * -14;
-          const opacityVal = isCenter ? 1 : absOffset === 1 ? 0.72 : 0.36;
+          const opacityVal = isCenter ? 1 : absOffset === 1 ? 0.78 : 0.42;
           const zIndexVal = 30 - absOffset * 10;
 
           return (
@@ -1973,12 +1940,12 @@ export const PromoSpecialSection: React.FC<{
               }}
               className={`absolute w-[92%] max-w-[380px] sm:w-[410px] sm:max-w-none rounded-3xl overflow-hidden cursor-pointer ${
                 isCenter
-                  ? 'glass-bronze ring-1 ring-[#E5C9A8]/35'
-                  : 'glass-bronze-soft hidden sm:block hover:opacity-90'
+                  ? 'bg-[#FBF9F5] border border-[#D8CEC0] shadow-[0_24px_56px_-20px_rgba(38,36,34,0.22)]'
+                  : 'bg-[#FBF9F5]/85 border border-[#E2DACE] shadow-md hidden sm:block hover:opacity-95'
               }`}
             >
               {/* Card Image Header */}
-              <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-[#1E1915]">
+              <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-[#EFEAE1]">
                 <img
                   src={imgSrc}
                   alt={promo.title}
@@ -1994,16 +1961,16 @@ export const PromoSpecialSection: React.FC<{
                     }
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1A1511] via-[#1A1511]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#262422]/75 via-[#262422]/15 to-transparent" />
 
                 <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#15110E]/80 backdrop-blur-md text-[#D8B994] border border-[#E5C9A8]/30 text-[10.5px] font-sans font-bold uppercase tracking-wider">
-                    <Tag className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF9F5]/92 backdrop-blur-md text-[#262422] border border-[#DDD4C7] text-[10.5px] font-sans font-bold uppercase tracking-wider">
+                    <Tag className="w-3 h-3 text-[#8A7B6A] shrink-0" aria-hidden="true" />
                     <span>{promo.badge}</span>
                   </span>
                   {branchRestrictionLabel && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/90 text-[#14110F] text-[10.5px] font-sans font-bold truncate max-w-[50%]">
-                      <MapPin className="w-3 h-3 text-[#465B45] shrink-0" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/90 text-[#262422] text-[10.5px] font-sans font-bold truncate max-w-[50%]">
+                      <MapPin className="w-3 h-3 text-[#8A7B6A] shrink-0" aria-hidden="true" />
                       <span className="truncate">{branchRestrictionLabel.replace(/\s*\([^)]*\)/, '')}</span>
                     </span>
                   )}
@@ -2011,12 +1978,12 @@ export const PromoSpecialSection: React.FC<{
 
                 {promo.discountHighlight && (
                   <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
-                    <span className="text-xs font-serif italic text-[#E6CCA9] truncate">
+                    <span className="text-xs font-serif italic text-[#FBF9F5] truncate">
                       {promo.discountHighlight}
                     </span>
                     {promo.images && promo.images.length > 1 && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/65 border border-white/20 text-[10.5px] font-sans font-semibold text-white shrink-0">
-                        <Images className="w-3 h-3 text-[#D8B994]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#262422]/75 border border-white/20 text-[10.5px] font-sans font-semibold text-white shrink-0">
+                        <Images className="w-3 h-3 text-[#EAE0D2]" aria-hidden="true" />
                         <span>{promo.images.length}</span>
                       </span>
                     )}
@@ -2028,25 +1995,25 @@ export const PromoSpecialSection: React.FC<{
               <div className="p-5 sm:p-6 space-y-4 text-left">
                 <div className="space-y-1.5">
                   {promo.period && (
-                    <span className="text-[10.5px] font-sans font-semibold uppercase tracking-[0.14em] text-[#D8B994] block">
+                    <span className="text-[10.5px] font-sans font-semibold uppercase tracking-[0.14em] text-[#8A7B6A] block">
                       {promo.period}
                     </span>
                   )}
-                  <h3 className="font-serif font-bold text-lg sm:text-xl text-white leading-snug line-clamp-2">
+                  <h3 className="font-serif font-bold text-lg sm:text-xl text-[#262422] leading-snug line-clamp-2">
                     {promo.title}
                   </h3>
-                  <p className="text-xs sm:text-[13px] font-sans text-[#D6CBC0] leading-relaxed line-clamp-2">
+                  <p className="text-xs sm:text-[13px] font-sans text-[#5E5850] leading-relaxed line-clamp-2">
                     {promo.shortDesc}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#E5C9A8]/15 flex items-center justify-between gap-3">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] border border-[#E5C9A8]/20 text-[11px] font-sans font-bold text-[#E6DDD5]">
+                <div className="pt-3 border-t border-[#E6DFD5] flex items-center justify-between gap-3">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFEAE1] border border-[#DDD4C7] text-[11px] font-sans font-bold text-[#262422]">
                     <span>{promo.kind === 'promo' ? 'Kode:' : promo.kind === 'berita' ? 'Info:' : 'Profil:'}</span>
-                    <span className="text-[#D8B994]">{promo.code}</span>
+                    <span className="text-[#8A7B6A]">{promo.code}</span>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#D8B994] text-[#14110F] text-xs font-sans font-bold tracking-wide">
+                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#262422] text-[#FBF9F5] text-xs font-sans font-bold tracking-wide">
                     <span>{isCenter ? 'Lihat Detail' : 'Pilih'}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>
@@ -2057,10 +2024,10 @@ export const PromoSpecialSection: React.FC<{
         })}
       </div>
 
-      {/* Bottom Floating Exhibition Dock Indicator */}
+      {/* Bottom Pill Indicator */}
       {total > 1 && (
         <div className="relative z-20 flex items-center justify-center gap-2 pt-6">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-bronze-soft">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FBF9F5]/90 border border-[#DDD4C7]">
             {displayPromos.map((p, dotIdx) => (
               <button
                 key={p.id || dotIdx}
@@ -2068,7 +2035,7 @@ export const PromoSpecialSection: React.FC<{
                 onClick={() => setActivePromoIdx(dotIdx)}
                 aria-label={`Pilih kartu ${dotIdx + 1}`}
                 className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
-                  safeActiveIdx === dotIdx ? 'w-7 bg-[#D8B994]' : 'w-2 bg-white/30 hover:bg-white/60'
+                  safeActiveIdx === dotIdx ? 'w-7 bg-[#262422]' : 'w-2 bg-[#B5A695]/60 hover:bg-[#8A7B6A]'
                 }`}
               />
             ))}
@@ -3095,8 +3062,8 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
   }, [studioConfig]);
 
   return (
-    <div className="w-full overflow-x-clip flex flex-col bg-[#FAF6F1] relative">
-      {/* 1. Full-Bleed Cinematic Hero (Lenscraft × ArtVista × Rooms of Light) */}
+    <div className="w-full overflow-x-clip flex flex-col bg-[#FBF9F5] relative">
+      {/* 1. Full-Bleed Soft Editorial Hero */}
       <BackgroundHeroSlider
         isOpen={isOpen}
         onViewPlans={() => {
@@ -3118,32 +3085,32 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
         }}
       />
 
-      {/* 2. Overlapping Obsidian 6-Service Interactive Strip (Lenscraft Signature Move) */}
+      {/* 2. Overlapping Alabaster Ivory 5-Service Strip (Amore Ivory × Warm Sand) */}
       {isQuickServicesActive && serviceItems.length > 0 && (
         <section
           id="section-services"
-          aria-label="Pilih Layanan & Studio"
+          aria-label="Pilih Layanan Hamasa.Pict"
           className="relative z-30 w-full max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-10 -mt-10 sm:-mt-14 scroll-mt-28"
         >
-          <div className="bg-[#13100E] text-white rounded-2xl border border-[#D8B994]/22 shadow-[0_28px_70px_-20px_rgba(10,8,6,0.65)] overflow-hidden">
-            {/* Compact Header Row inside Dark Strip */}
-            <div className="px-4 py-3 sm:px-6 sm:py-3.5 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#0F0C0A]/70">
+          <div className="bg-[#FBF9F5] text-[#262422] rounded-2xl border border-[#DDD4C7] shadow-[0_22px_54px_-22px_rgba(38,36,34,0.18)] overflow-hidden">
+            {/* Compact Header Row inside Alabaster Strip */}
+            <div className="px-4 py-3 sm:px-6 sm:py-3.5 border-b border-[#E6DFD5] flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#EFEAE1]/75">
               <div className="flex items-center gap-2.5 text-left min-w-0">
-                <span className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-[#D8B994] shrink-0">
+                <span className="text-[10px] font-sans font-bold uppercase tracking-[0.22em] text-[#8A7B6A] shrink-0">
                   {quickServicesConfig?.badgeText || 'LAYANAN KAMI'}
                 </span>
-                <span className="text-white/20 hidden sm:inline">•</span>
-                <p className="text-xs font-sans text-[#D6CBC0] truncate">
+                <span className="text-[#C8BEB0] hidden sm:inline">•</span>
+                <p className="text-xs font-sans text-[#5E5850] truncate">
                   {(quickServicesConfig?.title || 'Pilih layanan fotografi di bawah untuk melihat pricelist & jadwal').replace(/\s*—\s*/g, ': ')}
                 </p>
               </div>
-              <span className="text-[11px] font-sans text-[#A9BCA7] shrink-0">
+              <span className="text-[11px] font-sans font-semibold text-[#6E675E] shrink-0">
                 Klik kategori untuk melihat paket
               </span>
             </div>
 
-            {/* 5-Column Direct Service Strip (Single Studio — Instant 1-Click Navigation) */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+            {/* 5-Column Direct Service Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#EAE3D8]">
               {serviceItems.map((item, idx) => {
                 const IconComponent = item.icon;
                 return (
@@ -3153,22 +3120,22 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => item.onPickStudio1()}
-                    className={`relative group px-3.5 py-5 sm:px-5 sm:py-6 flex flex-col items-center text-center gap-2.5 hover:bg-white/[0.05] transition-colors ${
+                    className={`relative group px-3.5 py-5 sm:px-5 sm:py-6 flex flex-col items-center text-center gap-2.5 hover:bg-[#F3EFE8] transition-colors ${
                       idx === serviceItems.length - 1 && serviceItems.length % 2 === 1 ? 'col-span-2 sm:col-span-1' : ''
                     }`}
                   >
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center border bg-white/[0.04] text-[#D8B994] border-[#E5C9A8]/20 group-hover:bg-[#D8B994] group-hover:text-[#14110F] group-hover:border-[#D8B994] transition-colors">
+                    <div className="w-10 h-10 rounded-full flex items-center justify-center border bg-[#EFEAE1] text-[#262422] border-[#DDD4C7] group-hover:bg-[#262422] group-hover:text-[#FBF9F5] group-hover:border-[#262422] transition-colors">
                       <IconComponent className="w-4 h-4 stroke-[1.7]" aria-hidden="true" />
                     </div>
                     <div className="space-y-1">
-                      <h3 className="font-serif font-bold text-xs sm:text-[13.5px] tracking-wider uppercase text-white group-hover:text-[#E6CCA9] transition-colors">
+                      <h3 className="font-serif font-bold text-xs sm:text-[13.5px] tracking-wider uppercase text-[#262422] group-hover:text-[#000000] transition-colors">
                         {item.title}
                       </h3>
-                      <p className="text-[11px] font-sans text-[#AFA398] line-clamp-2 leading-snug">
+                      <p className="text-[11px] font-sans text-[#6E675E] line-clamp-2 leading-snug">
                         {item.desc}
                       </p>
                     </div>
-                    <span className="mt-auto inline-flex items-center gap-1 text-[10px] font-sans font-bold uppercase tracking-widest text-[#D8B994]/80 group-hover:text-[#D8B994]">
+                    <span className="mt-auto inline-flex items-center gap-1 text-[10px] font-sans font-bold uppercase tracking-widest text-[#8A7B6A] group-hover:text-[#262422]">
                       <span>Lihat Paket</span>
                       <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>
@@ -3180,18 +3147,22 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
         </section>
       )}
 
-      {/* Main Warm Ivory Editorial Sections Container */}
-      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 lg:py-20 space-y-16 sm:space-y-24 flex-1">
-        {/* 3. Portfolio Gallery ("Moments We've Captured" — 5-Card Cinematic Grid) */}
-        <MotionReveal as="section">
-          <StudioTourAndEducationShowcase
-            selectedBranch={selectedBranch}
-            onSelectBranch={onSelectBranch}
-            onSelectCategory={onSelectCategory}
-          />
-        </MotionReveal>
+      {/* 3. Alternating Warm Linen Sand Portfolio Band (Signature Amore Events Band) */}
+      <div className="w-full bg-[#EDE7DD] border-y border-[#E2DACE] mt-12 sm:mt-16 py-12 sm:py-16 lg:py-20">
+        <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+          <MotionReveal as="section">
+            <StudioTourAndEducationShowcase
+              selectedBranch={selectedBranch}
+              onSelectBranch={onSelectBranch}
+              onSelectCategory={onSelectCategory}
+            />
+          </MotionReveal>
+        </div>
+      </div>
 
-        {/* 4. Dark Atmospheric Highlights & Package Banner (Lenscraft Dark Showcase + Dynamic Dashboard Editorial) */}
+      {/* Main Alabaster Ivory Editorial Sections Container */}
+      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 lg:py-20 space-y-16 sm:space-y-24 flex-1">
+        {/* 4. Soft Warm Linen Editorial Highlights Section (Dynamic Dashboard Editorial) */}
         {((studioConfig as any)?.landingEditorial?.highlightsActive !== false) && (() => {
           const le = (studioConfig as any)?.landingEditorial || {};
           const defaultHighlights = [
@@ -3226,34 +3197,34 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
 
           return (
             <MotionReveal as="section">
-              <div className="relative rounded-3xl bg-[#13100E] border border-[#D8B994]/22 overflow-hidden shadow-[0_28px_70px_-24px_rgba(14,10,7,0.55)]">
-                {/* Warm Atmospheric Background Image Fade on Right */}
-                <div aria-hidden="true" className="hidden lg:block absolute inset-y-0 right-0 w-[34%] pointer-events-none">
+              <div className="relative rounded-3xl bg-[#F3EFE8] border border-[#DDD4C7] overflow-hidden shadow-[0_18px_48px_-24px_rgba(38,36,34,0.12)]">
+                {/* Soft Blended Editorial Photo Accent on Right */}
+                <div aria-hidden="true" className="hidden lg:block absolute inset-y-0 right-0 w-[30%] pointer-events-none">
                   <img
                     src={bannerAccentPhoto}
                     alt=""
                     loading="lazy"
-                    className="w-full h-full object-cover object-center opacity-45"
+                    className="w-full h-full object-cover object-center opacity-25"
                   />
                   <div
                     className="absolute inset-0"
                     style={{
-                      background: 'linear-gradient(90deg, #13100E 0%, rgba(19,16,14,0.68) 45%, rgba(19,16,14,0.22) 100%)',
+                      background: 'linear-gradient(90deg, #F3EFE8 0%, rgba(243,239,232,0.82) 48%, rgba(243,239,232,0.35) 100%)',
                     }}
                   />
                 </div>
 
                 <div className="relative z-10 p-6 sm:p-9 lg:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
-                  {/* Left Editorial Headline + Champagne CTA */}
+                  {/* Left Editorial Headline + Matte Charcoal CTA */}
                   <div className="lg:col-span-4 space-y-4 lg:pr-4">
-                    <span className="text-[10.5px] font-sans font-bold uppercase tracking-[0.22em] text-[#D8B994] block">
+                    <span className="text-[10.5px] font-sans font-bold uppercase tracking-[0.22em] text-[#8A7B6A] block">
                       Standar Pelayanan Hamasa.Pict
                     </span>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#262422] leading-tight">
                       {highlightsTitle}
                     </h2>
                     {highlightsSubtitle && (
-                      <p className="text-xs sm:text-sm font-sans text-[#D6CBC0] leading-relaxed">
+                      <p className="text-xs sm:text-sm font-sans text-[#5E5850] leading-relaxed">
                         {highlightsSubtitle}
                       </p>
                     )}
@@ -3263,7 +3234,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.97 }}
                         onClick={() => onOpenBooking?.()}
-                        className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#D8B994] hover:bg-[#E6CCA9] text-[#14110F] text-xs font-sans font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+                        className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#262422] hover:bg-[#3A3632] text-[#FBF9F5] text-xs font-sans font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
                       >
                         <span>Booking Sekarang</span>
                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -3271,7 +3242,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onSelectBranch(selectedBranch)}
-                        className="min-h-[44px] px-4 py-2.5 rounded-full border border-[#E5C9A8]/25 hover:border-[#D8B994] text-[#F2E9E4] text-xs font-sans font-semibold transition-colors"
+                        className="min-h-[44px] px-4 py-2.5 rounded-full border border-[#262422]/30 hover:border-[#262422] bg-[#FBF9F5] text-[#262422] text-xs font-sans font-semibold transition-colors"
                       >
                         Lihat Paket
                       </button>
@@ -3282,20 +3253,20 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                   <dl
                     className={`lg:col-span-8 grid grid-cols-1 ${
                       highlightItems.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'
-                    } gap-6 lg:gap-0 lg:divide-x divide-white/10`}
+                    } gap-6 lg:gap-0 lg:divide-x divide-[#DDD4C7]`}
                   >
                     {highlightItems.map((item: { title?: string; description?: string }, idx: number) => (
                       <div key={`hl-${idx}`} className="lg:px-6 first:lg:pl-2 space-y-2">
-                        <div className="inline-flex items-center gap-2 text-[#D8B994]">
+                        <div className="inline-flex items-center gap-2 text-[#8A7B6A]">
                           <span className="text-[11px] font-sans font-bold tracking-[0.18em]">
                             0{idx + 1}
                           </span>
-                          <span className="w-5 h-px bg-[#D8B994]/50" aria-hidden="true" />
+                          <span className="w-5 h-px bg-[#B5A695]" aria-hidden="true" />
                         </div>
-                        <dt className="font-serif font-bold text-base text-white leading-snug">
+                        <dt className="font-serif font-bold text-base text-[#262422] leading-snug">
                           {item.title}
                         </dt>
-                        <dd className="text-xs sm:text-[13px] font-sans text-[#CFC3B8] leading-[1.62]">
+                        <dd className="text-xs sm:text-[13px] font-sans text-[#5E5850] leading-[1.62]">
                           {item.description}
                         </dd>
                       </div>
@@ -3307,7 +3278,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
           );
         })()}
 
-        {/* 5. Spatial Smoked-Bronze Glass Exhibition Deck (Rooms of Light — Promo, Berita & Tim) */}
+        {/* 5. Spatial Warm Linen Exhibition Deck (Promo, Berita & Tim) */}
         <MotionReveal as="section">
           <PromoSpecialSection
             selectedBranch={selectedBranch}
@@ -3315,14 +3286,14 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
           />
         </MotionReveal>
 
-        {/* 6. Kind Words — Client Testimonials */}
+        {/* 6. Testimonials on Alabaster Ivory */}
         <MotionReveal as="section">
           <ClientReviewCarousel />
         </MotionReveal>
       </div>
 
-      {/* 7. Dark Instagram Photo Strip (Lenscraft Footer Prelude) */}
-      <section aria-label="Galeri Instagram Hamasa.Pict" className="w-full bg-[#15120F] border-t border-[#D8B994]/18">
+      {/* 7. Warm Sand Instagram Photo Strip */}
+      <section aria-label="Galeri Instagram Hamasa.Pict" className="w-full bg-[#EFEAE1] border-t border-[#E2DACE]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-6 flex flex-col lg:flex-row items-center gap-5">
           <a
             href="https://instagram.com/hamasa.pict"
@@ -3330,11 +3301,11 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
             rel="noopener noreferrer"
             className="flex flex-col items-center lg:items-start text-center lg:text-left shrink-0 lg:w-52 group"
           >
-            <span className="text-[10px] font-sans font-bold uppercase tracking-[0.22em] text-[#D8B994]">
+            <span className="text-[10px] font-sans font-bold uppercase tracking-[0.22em] text-[#8A7B6A]">
               Ikuti Kami di Instagram
             </span>
-            <span className="font-serif font-bold text-base text-white group-hover:text-[#D8B994] transition-colors mt-0.5 inline-flex items-center gap-1.5">
-              <Instagram className="w-4 h-4 text-[#D8B994]" aria-hidden="true" />
+            <span className="font-serif font-bold text-base text-[#262422] group-hover:text-[#8A7B6A] transition-colors mt-0.5 inline-flex items-center gap-1.5">
+              <Instagram className="w-4 h-4 text-[#8A7B6A]" aria-hidden="true" />
               <span>@hamasa.pict</span>
             </span>
           </a>
@@ -3348,7 +3319,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                   href="https://instagram.com/hamasa.pict"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative aspect-square rounded-xl overflow-hidden bg-[#221D19] border border-white/10"
+                  className="group relative aspect-square rounded-xl overflow-hidden bg-[#E5DEC9] border border-[#DDD4C7]"
                 >
                   <img
                     src={src}
@@ -3358,7 +3329,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                     loading="lazy"
                     className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center">
+                  <div className="absolute inset-0 bg-[#262422]/0 group-hover:bg-[#262422]/35 transition-colors flex items-center justify-center">
                     <Instagram className="w-4 h-4 text-white opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
                   </div>
                 </a>
@@ -3368,8 +3339,8 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
         </div>
       </section>
 
-      {/* 8. Multi-Column Obsidian Editorial Footer (Lenscraft Style + Dynamic Dashboard Footer) */}
-      <footer className="w-full bg-[#0D0B0A] text-[#E6DDD5] border-t border-white/[0.08]">
+      {/* 8. Signature Matte Charcoal Footer (Amore Events Dark Contact Footer) */}
+      <footer className="w-full bg-[#262422] text-[#F2EDE6] border-t border-[#3A3632]">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 text-left">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
@@ -3379,26 +3350,26 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                 alt="Hamasa.Pict"
                 width={44}
                 height={44}
-                className="w-11 h-11 rounded-xl bg-[#FDFBF7] p-1 object-contain shrink-0"
+                className="w-11 h-11 rounded-xl bg-[#FBF9F5] p-1 object-contain shrink-0"
               />
               <div>
-                <span className="font-serif font-bold text-xl tracking-wide text-white block">
+                <span className="font-serif font-bold text-xl tracking-wide text-[#FBF9F5] block">
                   Hamasa.Pict
                 </span>
-                <span className="text-xs font-sans text-[#D8B994] block">
-                  {(studioConfig as any)?.landingEditorial?.footerTagline || 'Studio Foto & Self-Studio, Malang Raya'}
+                <span className="text-xs font-sans text-[#CBBFAC] block">
+                  {(studioConfig as any)?.landingEditorial?.footerTagline || 'Fotografi Profesional • Hamasa.Pict'}
                 </span>
               </div>
             </div>
-            <p className="text-xs font-sans text-[#AFA398] leading-relaxed max-w-sm">
-              {(studioConfig as any)?.landingEditorial?.footerLocationLine || 'Studio 1 Junrejo (Kota Batu) & Studio 2 Dinoyo (Kota Malang)'}
+            <p className="text-xs font-sans text-[#C4BCB2] leading-relaxed max-w-sm">
+              {(studioConfig as any)?.landingEditorial?.footerLocationLine || 'Layanan Foto Studio & Outdoor • WhatsApp Admin: 0895-2462-7688'}
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-[#E5C9A8]/18 text-xs">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-[#CBBFAC]/22 text-xs">
               <span
                 className={`w-2 h-2 rounded-full shrink-0 ${isOpen ? 'bg-[#A9BCA7]' : 'bg-rose-400'}`}
                 aria-hidden="true"
               />
-              <span className={isOpen ? 'text-[#A9BCA7] font-semibold' : 'text-rose-200 font-semibold'}>
+              <span className={isOpen ? 'text-[#E6DFD5] font-semibold' : 'text-rose-200 font-semibold'}>
                 {isOpen ? 'Buka hari ini • 08:00 - 21:00 WIB' : 'Tutup • Buka 08:00 WIB'}
               </span>
             </div>
@@ -3406,15 +3377,15 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
 
           {/* Quick Links Column */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#D8B994]">
+            <h3 className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#CBBFAC]">
               Navigasi
             </h3>
-            <ul className="space-y-2 text-xs font-sans text-[#CFC3B8]">
+            <ul className="space-y-2 text-xs font-sans text-[#DCD4C9]">
               <li>
                 <button
                   type="button"
                   onClick={() => smoothScrollTo(0, { duration: 0.8 })}
-                  className="hover:text-[#D8B994] transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Beranda
                 </button>
@@ -3423,7 +3394,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectBranch(selectedBranch)}
-                  className="hover:text-[#D8B994] transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Pricelist &amp; Katalog
                 </button>
@@ -3432,7 +3403,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAboutModalOpen(true)}
-                  className="hover:text-[#D8B994] transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Tentang Hamasa.Pict
                 </button>
@@ -3441,9 +3412,9 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                 <button
                   type="button"
                   onClick={() => (onNavigateToLocation ? onNavigateToLocation() : setIsModalOpen(true))}
-                  className="hover:text-[#D8B994] transition-colors"
+                  className="hover:text-white transition-colors"
                 >
-                  Lokasi Studio
+                  Lokasi &amp; Info
                 </button>
               </li>
             </ul>
@@ -3451,16 +3422,16 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
 
           {/* Services Column */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#D8B994]">
+            <h3 className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#CBBFAC]">
               Layanan Utama
             </h3>
-            <ul className="space-y-2 text-xs font-sans text-[#CFC3B8]">
+            <ul className="space-y-2 text-xs font-sans text-[#DCD4C9]">
               {serviceItems.slice(0, 5).map((srv) => (
                 <li key={`ft-${srv.key}`}>
                   <button
                     type="button"
                     onClick={() => srv.onPickStudio1()}
-                    className="hover:text-[#D8B994] transition-colors text-left"
+                    className="hover:text-white transition-colors text-left"
                   >
                     {srv.title}
                   </button>
@@ -3471,10 +3442,10 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
 
           {/* Contact & Social Column */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#D8B994]">
+            <h3 className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#CBBFAC]">
               Reservasi &amp; Kontak
             </h3>
-            <p className="text-xs font-sans text-[#AFA398] leading-relaxed">
+            <p className="text-xs font-sans text-[#C4BCB2] leading-relaxed">
               Buka setiap hari pukul 08:00 - 21:00 WIB. Konsultasi jadwal atau konsep sesi langsung via WhatsApp Admin.
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -3482,7 +3453,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                 href={`https://wa.me/${studio1Branch.whatsappNumber || '6289524627688'}?text=Halo%20Admin%20Hamasa.Pict`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#D8B994] hover:bg-[#E6CCA9] text-[#14110F] font-sans font-bold text-xs inline-flex items-center gap-1.5 transition-colors"
+                className="min-h-[38px] px-4 py-1.5 rounded-full bg-[#FBF9F5] hover:bg-[#EDE7DD] text-[#262422] font-sans font-bold text-xs inline-flex items-center gap-1.5 transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Chat WhatsApp</span>
@@ -3491,18 +3462,18 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                 href="https://instagram.com/hamasa.pict"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-[#E5C9A8]/20 text-white font-sans font-semibold text-xs inline-flex items-center gap-1.5 transition-colors"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-[#CBBFAC]/25 text-[#FBF9F5] font-sans font-semibold text-xs inline-flex items-center gap-1.5 transition-colors"
               >
-                <Instagram className="w-3.5 h-3.5 text-[#D8B994]" aria-hidden="true" />
+                <Instagram className="w-3.5 h-3.5 text-[#CBBFAC]" aria-hidden="true" />
                 <span>Instagram</span>
               </a>
               <a
                 href="https://tiktok.com/@hamasa.pict"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-[#E5C9A8]/20 text-white font-sans font-semibold text-xs inline-flex items-center gap-1.5 transition-colors"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-[#CBBFAC]/25 text-[#FBF9F5] font-sans font-semibold text-xs inline-flex items-center gap-1.5 transition-colors"
               >
-                <svg className="w-3.5 h-3.5 fill-[#D8B994] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="w-3.5 h-3.5 fill-[#CBBFAC] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.47 6.27 6.27 0 0 0 1.83-4.47V8.9a8.18 8.18 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-.83-.33z" />
                 </svg>
                 <span>TikTok</span>
@@ -3511,8 +3482,8 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
           </div>
         </div>
 
-        <div className="border-t border-white/[0.06]">
-          <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-sans text-[#8E8277]">
+        <div className="border-t border-white/[0.08]">
+          <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-sans text-[#A69E94]">
             <span>© {new Date().getFullYear()} Hamasa.Pict. Seluruh hak cipta dilindungi.</span>
             <span>Photography • Self-Studio • Creative Visuals</span>
           </div>
