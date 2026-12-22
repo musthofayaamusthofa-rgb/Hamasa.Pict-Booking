@@ -4,7 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hamasa.Pict Manager - Control Panel</title>
+  <title>Hamasa.Pict Manager — Control Hub</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon.png?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
+  <link rel="shortcut icon" href="/favicon.ico?v=3">
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -2594,6 +2601,517 @@
       border-color: rgba(239, 68, 68, 0.6) !important;
       color: #FFFFFF !important;
     }
+
+    /* =========================================================================
+     * HAMASA.PICT LUXURY EDITORIAL CONTROL HUB THEME
+     * Unified Obsidian × Smoked-Bronze Glass × Champagne Gold × Warm Ivory
+     * ========================================================================= */
+    @font-face {
+      font-family: 'Book Antiqua';
+      src: url('/fonts/bookantiqua.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Book Antiqua';
+      src: url('/fonts/bookantiqua_bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Century Gothic';
+      src: url('/fonts/centurygothic.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Century Gothic';
+      src: url('/fonts/centurygothic_bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --obsidian: #13100E;
+      --obsidian-deep: #0C0A08;
+      --espresso: #1B1612;
+      --gold: #D8B994;
+      --gold-bright: #E6CCA9;
+      --gold-deep: #9A7A56;
+      --glass-bronze: rgba(24, 19, 15, 0.72);
+      --glass-border: rgba(229, 201, 168, 0.22);
+      --sage-primary: #465B45;
+      --sage-light: #5C725A;
+      --sage-subtle: #A9BCA7;
+      --sage-bg: #EEF3ED;
+      --charcoal: #1E1A17;
+      --charcoal-light: #57534E;
+      --champagne: #F4ECE4;
+      --ivory: #FDFBF7;
+      --body-bg: #FAF6F1;
+      --card-bg: #FFFFFF;
+      --border: #E6DBD0;
+      --border-light: #F0E7DE;
+      --shadow-sm: 0 4px 18px -6px rgba(20, 16, 12, 0.06);
+      --shadow-md: 0 12px 32px -12px rgba(20, 16, 12, 0.1);
+      --shadow-lg: 0 24px 60px -18px rgba(14, 10, 7, 0.22);
+    }
+
+    html {
+      background-color: var(--body-bg);
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      font-family: 'Century Gothic', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--body-bg);
+      background-image: radial-gradient(circle at 100% 0%, rgba(216, 185, 148, 0.12), transparent 36%);
+      color: var(--charcoal);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .brand-title, .card-title, .login-title {
+      font-family: 'Book Antiqua', 'Playfair Display', Georgia, serif !important;
+      letter-spacing: 0.01em;
+    }
+
+    /* 1. Smoked-Bronze Glass Login Gate (Rooms of Light × ArtVista) */
+    .login-gate-overlay {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(216, 185, 148, 0.2) 0%, rgba(19, 16, 14, 0.94) 54%, #0C0A08 100%) !important;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .login-card {
+      background: rgba(24, 19, 15, 0.78) !important;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(229, 201, 168, 0.28) !important;
+      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 240, 220, 0.14) !important;
+      border-radius: 26px !important;
+      padding: 40px 34px !important;
+    }
+
+    .login-logo {
+      width: auto !important;
+      height: 54px !important;
+      padding: 8px 16px;
+      border-radius: 14px;
+      background: #FDFBF7;
+      border: 1px solid rgba(216, 185, 148, 0.45);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+      filter: none !important;
+      margin-bottom: 16px !important;
+    }
+
+    .login-title {
+      font-size: 24px !important;
+      letter-spacing: 0.16em !important;
+      color: #FFFFFF !important;
+    }
+
+    .login-badge {
+      background: rgba(216, 185, 148, 0.14) !important;
+      color: #E6CCA9 !important;
+      border: 1px solid rgba(216, 185, 148, 0.34) !important;
+      letter-spacing: 0.16em !important;
+    }
+
+    .login-desc {
+      color: #CFC3B8 !important;
+    }
+
+    .login-form label {
+      color: #E6DDD5 !important;
+    }
+
+    .input-field-wrap input {
+      background: rgba(12, 10, 8, 0.72) !important;
+      border: 1px solid rgba(229, 201, 168, 0.22) !important;
+      border-radius: 14px !important;
+      color: #FFFFFF !important;
+    }
+
+    .input-field-wrap input:focus {
+      border-color: #D8B994 !important;
+      box-shadow: 0 0 0 3px rgba(216, 185, 148, 0.22) !important;
+      background: rgba(18, 14, 11, 0.9) !important;
+    }
+
+    .remember-label {
+      color: #CFC3B8 !important;
+    }
+
+    .remember-label input[type="checkbox"] {
+      accent-color: #D8B994 !important;
+    }
+
+    .btn-login-submit {
+      background: linear-gradient(135deg, #D8B994 0%, #C5A075 100%) !important;
+      color: #14110F !important;
+      border: 1px solid rgba(255, 245, 232, 0.35) !important;
+      border-radius: 999px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.08em !important;
+      text-transform: uppercase;
+      font-size: 12.5px !important;
+      box-shadow: 0 12px 28px -10px rgba(216, 185, 148, 0.55) !important;
+    }
+
+    .btn-login-submit:hover {
+      background: linear-gradient(135deg, #E6CCA9 0%, #D8B994 100%) !important;
+      box-shadow: 0 16px 34px -10px rgba(216, 185, 148, 0.7) !important;
+    }
+
+    .login-footer {
+      color: rgba(216, 185, 148, 0.65) !important;
+    }
+
+    /* 2. Obsidian Editorial Sticky Header (Lenscraft × ArtVista) */
+    header {
+      background: rgba(19, 16, 14, 0.95) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(216, 185, 148, 0.2) !important;
+      box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.65) !important;
+      color: #F2E9E4;
+    }
+
+    .header-inner {
+      padding: 0.85rem 1.5rem !important;
+    }
+
+    .brand-logo-img {
+      height: 36px !important;
+      background: #FDFBF7;
+      padding: 4px 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(216, 185, 148, 0.35);
+    }
+
+    .brand-title {
+      color: #FFFFFF !important;
+      font-size: 1.24rem !important;
+      letter-spacing: 0.02em !important;
+    }
+
+    .brand-tag {
+      background: rgba(216, 185, 148, 0.14) !important;
+      color: #D8B994 !important;
+      border: 1px solid rgba(216, 185, 148, 0.32) !important;
+      letter-spacing: 0.14em !important;
+    }
+
+    .brand-sub {
+      color: #AFA398 !important;
+    }
+
+    .admin-scroll-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .admin-scroll-progress-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #B5926B 0%, #D8B994 55%, #A9BCA7 100%);
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    /* Pill Action Buttons in Obsidian Header */
+    .btn {
+      border-radius: 999px !important;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+
+    .btn:active {
+      transform: scale(0.97) !important;
+    }
+
+    header .btn-preview {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(229, 201, 168, 0.22) !important;
+      color: #F2E9E4 !important;
+    }
+
+    header .btn-preview:hover {
+      background: rgba(255, 255, 255, 0.13) !important;
+      border-color: rgba(216, 185, 148, 0.55) !important;
+      color: #FFFFFF !important;
+    }
+
+    #btnGitHubCloud {
+      background: rgba(216, 185, 148, 0.12) !important;
+      color: #E6CCA9 !important;
+      border: 1px solid rgba(216, 185, 148, 0.38) !important;
+    }
+
+    #btnGitHubCloud:hover {
+      background: rgba(216, 185, 148, 0.22) !important;
+      color: #FFFFFF !important;
+    }
+
+    .btn-save-local {
+      background: #465B45 !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(169, 188, 167, 0.35) !important;
+      box-shadow: 0 6px 18px -6px rgba(70, 91, 69, 0.45) !important;
+    }
+
+    .btn-save-local:hover {
+      background: #556E54 !important;
+    }
+
+    .btn-publish {
+      background: linear-gradient(135deg, #D8B994 0%, #C5A075 100%) !important;
+      color: #14110F !important;
+      border: 1px solid rgba(255, 245, 232, 0.38) !important;
+      box-shadow: 0 8px 22px -8px rgba(216, 185, 148, 0.6) !important;
+    }
+
+    .btn-publish:hover {
+      background: linear-gradient(135deg, #E6CCA9 0%, #D8B994 100%) !important;
+      box-shadow: 0 10px 26px -8px rgba(216, 185, 148, 0.78) !important;
+    }
+
+    .btn-add {
+      background: #1B1612 !important;
+      color: #E6CCA9 !important;
+      border: 1px solid rgba(216, 185, 148, 0.35) !important;
+    }
+
+    .btn-add:hover {
+      background: #2A221C !important;
+      color: #FFFFFF !important;
+    }
+
+    /* 3. Obsidian Status Utility Strip */
+    .status-banner {
+      background: #0D0B09 !important;
+      border-bottom: 1px solid rgba(216, 185, 148, 0.14) !important;
+      color: #CFC3B8;
+      padding: 0.55rem 1.5rem !important;
+    }
+
+    .status-badge {
+      background: rgba(255, 255, 255, 0.05) !important;
+      color: #E6DDD5 !important;
+      border: 1px solid rgba(229, 201, 168, 0.18) !important;
+    }
+
+    .status-badge.online {
+      background: rgba(169, 188, 167, 0.14) !important;
+      color: #A9BCA7 !important;
+      border-color: rgba(169, 188, 167, 0.34) !important;
+    }
+
+    .status-badge.changed {
+      background: rgba(216, 185, 148, 0.16) !important;
+      color: #E6CCA9 !important;
+      border-color: rgba(216, 185, 148, 0.42) !important;
+    }
+
+    .status-banner button[onclick*="refreshConfigFromCloudIfNewer"] {
+      background: rgba(255, 255, 255, 0.07) !important;
+      color: #E6CCA9 !important;
+      border: 1px solid rgba(216, 185, 148, 0.28) !important;
+      transition: all 0.2s ease;
+    }
+
+    .status-banner button[onclick*="refreshConfigFromCloudIfNewer"]:hover {
+      background: rgba(216, 185, 148, 0.18) !important;
+      color: #FFFFFF !important;
+    }
+
+    .commit-text {
+      color: #AFA398 !important;
+    }
+
+    #cloudModeBanner {
+      background: rgba(27, 22, 18, 0.92) !important;
+      border: 1px solid rgba(169, 188, 167, 0.35) !important;
+      color: #E6DDD5 !important;
+      border-radius: 14px !important;
+      box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    #cloudModeBanner strong,
+    #cloudTokenBadge {
+      color: #A9BCA7 !important;
+    }
+
+    /* 4. Floating Obsidian Navigation Dock (Rooms of Light × Lenscraft) */
+    .tabs-wrapper {
+      background: #14110E !important;
+      border: 1px solid rgba(216, 185, 148, 0.22) !important;
+      border-radius: 20px !important;
+      padding: 0.6rem !important;
+      box-shadow: 0 20px 44px -20px rgba(14, 10, 7, 0.45) !important;
+      gap: 0.4rem !important;
+    }
+
+    .tab-btn {
+      color: #D6CBC0 !important;
+      background: rgba(255, 255, 255, 0.03) !important;
+      border: 1px solid rgba(229, 201, 168, 0.1) !important;
+      border-radius: 999px !important;
+      padding: 0.55rem 1.05rem !important;
+      font-size: 0.8rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.01em;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.09) !important;
+      border-color: rgba(216, 185, 148, 0.35) !important;
+      color: #FFFFFF !important;
+    }
+
+    .tab-btn.active {
+      background: #D8B994 !important;
+      color: #14110F !important;
+      border-color: #D8B994 !important;
+      box-shadow: 0 8px 20px -8px rgba(216, 185, 148, 0.6) !important;
+    }
+
+    .tab-badge {
+      background: rgba(216, 185, 148, 0.18) !important;
+      color: #E6CCA9 !important;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: #14110F !important;
+      color: #D8B994 !important;
+    }
+
+    /* 5. Warm Editorial Ivory Cards, Forms & Modals */
+    .card {
+      background: #FFFFFF !important;
+      border: 1px solid #E6DBD0 !important;
+      border-radius: 22px !important;
+      padding: 1.65rem !important;
+      box-shadow: var(--shadow-sm) !important;
+    }
+
+    .card-header {
+      border-bottom: 1px solid #F0E7DE;
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem !important;
+    }
+
+    .card-title {
+      font-size: 1.35rem !important;
+      color: #1E1A17 !important;
+    }
+
+    .card-desc {
+      color: #6B625B !important;
+    }
+
+    .preset-box {
+      border-radius: 18px !important;
+      border-color: #E6DBD0 !important;
+    }
+
+    .form-control,
+    input[type="text"].form-control,
+    input[type="number"].form-control,
+    input[type="date"].form-control,
+    select.form-control,
+    textarea.form-control {
+      border-radius: 12px !important;
+      border: 1px solid #DFD3C7 !important;
+      background-color: #FDFBF7;
+      color: #1E1A17;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+    }
+
+    .form-control:focus {
+      outline: none !important;
+      border-color: #B5926B !important;
+      background-color: #FFFFFF !important;
+      box-shadow: 0 0 0 3px rgba(216, 185, 148, 0.24) !important;
+    }
+
+    .pill-btn {
+      border-radius: 999px !important;
+      font-weight: 700 !important;
+      transition: all 0.2s ease !important;
+    }
+
+    .pill-btn.active {
+      background: #14110F !important;
+      color: #D8B994 !important;
+      border-color: #14110F !important;
+    }
+
+    .modal-overlay {
+      background: rgba(12, 10, 8, 0.72) !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .modal-content,
+    .modal-box,
+    .modal-dialog {
+      border-radius: 24px !important;
+      border: 1px solid #E6DBD0 !important;
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    /* Refined Toast Notification */
+    #toastContainer .toast,
+    .toast {
+      background: #14110E !important;
+      color: #F2E9E4 !important;
+      border: 1px solid rgba(216, 185, 148, 0.35) !important;
+      border-radius: 999px !important;
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(181, 146, 107, 0.4);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(154, 122, 86, 0.75);
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        padding: 0.75rem 1rem !important;
+      }
+      main {
+        padding: 0 0.85rem !important;
+      }
+      .card {
+        padding: 1.15rem !important;
+        border-radius: 18px !important;
+      }
+    }
   </style>
 </head>
 
@@ -2690,13 +3208,15 @@
           🚀 Publikasikan ke Web Internet
         </button>
         <button class="btn btn-preview" id="btnGitHubCloud" onclick="openGitHubModal()"
-          title="Pengaturan Token GitHub untuk Akses Cloud Vercel (Edit dari HP/Device lain)"
-          style="background: #0284C7; color: #fff; border-color: #0369A1; font-weight: 700;">
+          title="Pengaturan Token GitHub untuk Akses Cloud Vercel (Edit dari HP/Device lain)">
           🔑 Akses Cloud
         </button>
         <button class="btn btn-logout" onclick="logoutAdmin()" title="Kunci Dashboard dan Keluar"
-          style="margin-left: 8px;">🔒 Logout</button>
+          style="margin-left: 4px;">🔒 Logout</button>
       </div>
+    </div>
+    <div class="admin-scroll-progress" aria-hidden="true">
+      <div class="admin-scroll-progress-bar" id="adminScrollProgressBar"></div>
     </div>
   </header>
 
@@ -2756,18 +3276,17 @@
       <button class="tab-btn" id="topTabIndoorBtn" onclick="switchTab('tab-indoor', this)">
         📸 Seluruh Paket Studio <span class="tab-badge" id="indoorCountBadge">0</span>
       </button>
-      <button class="tab-btn" id="topTabSelfStudioBtn" onclick="openSelfStudioPackagesTab(this)" style="background: rgba(126, 34, 206, 0.08); color: #7E22CE; border: 1px solid rgba(126, 34, 206, 0.25);">
-        ✨ Paket Self Studio <span class="tab-badge" id="selfCountTopBadge" style="background: #7E22CE; color: #FFFFFF;">6</span>
+      <button class="tab-btn" id="topTabSelfStudioBtn" onclick="openSelfStudioPackagesTab(this)">
+        ✨ Paket Self Studio <span class="tab-badge" id="selfCountTopBadge">6</span>
       </button>
-      <button class="tab-btn" id="topTabWeddingBtn" onclick="openWeddingPackagesTab(this)" style="background: rgba(168, 100, 82, 0.10); color: #7C4A3A; border: 1px solid rgba(168, 100, 82, 0.30);">
-        💐 Wedding &amp; Prewed <span class="tab-badge" id="weddingCountTopBadge" style="background: #7C4A3A; color: #FFFFFF;">11</span>
+      <button class="tab-btn" id="topTabWeddingBtn" onclick="openWeddingPackagesTab(this)">
+        💐 Wedding &amp; Prewed <span class="tab-badge" id="weddingCountTopBadge">11</span>
       </button>
-      <button class="tab-btn" id="topTabEventDocBtn" onclick="openEventDocPackagesTab(this)" style="background: rgba(92, 114, 90, 0.10); color: #2D452B; border: 1px solid rgba(92, 114, 90, 0.30);">
-        📅 Event Dokumentasi <span class="tab-badge" id="eventDocCountTopBadge" style="background: #3A5A38; color: #FFFFFF;">11</span>
+      <button class="tab-btn" id="topTabEventDocBtn" onclick="openEventDocPackagesTab(this)">
+        📅 Event Dokumentasi <span class="tab-badge" id="eventDocCountTopBadge">11</span>
       </button>
       <button class="tab-btn" id="topTabPhotoStripBtn" onclick="openPhotoStripManagerTab(this)">
-        🎞️ Photo Strip & Grid Cetak <span class="tab-badge" id="stripStatusTopBadge"
-          style="background:#DCFCE7; color:#166534;">AKTIF</span>
+        🎞️ Photo Strip &amp; Grid Cetak <span class="tab-badge" id="stripStatusTopBadge">AKTIF</span>
       </button>
       <button class="tab-btn" onclick="switchTab('tab-gallery-sections', this)">
         🖼️ Foto & Galeri Web <span class="tab-badge" id="galleryCountBadge">0</span>
@@ -14357,7 +14876,27 @@
       document.querySelectorAll('.tab-pane').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
       const targetPane = document.getElementById(tabId);
-      if (targetPane) targetPane.classList.add('active');
+      if (targetPane) {
+        targetPane.classList.add('active');
+        if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          window.gsap.fromTo(
+            targetPane,
+            { opacity: 0, y: 12 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.34,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              onComplete: function () {
+                if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+              }
+            }
+          );
+        } else if (window.ScrollTrigger) {
+          window.ScrollTrigger.refresh();
+        }
+      }
 
       let activeBtn = btn;
       if (!activeBtn) {
@@ -23546,6 +24085,87 @@
         renderAdminInvoicePreview();
       });
     }
+
+    // =========================================================================
+    // LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER POLISH FOR ADMIN DASHBOARD
+    // =========================================================================
+    (function initAdminMotionEngine() {
+      function boot() {
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Protect all modal overlays and scrollable dialogs so nested scroll always works natively
+        document.querySelectorAll('.modal-overlay, .modal-content, .modal-box, .modal-dialog, textarea').forEach(function (el) {
+          el.setAttribute('data-lenis-prevent', '');
+        });
+
+        if (window.gsap && window.ScrollTrigger) {
+          window.gsap.registerPlugin(window.ScrollTrigger);
+
+          // Scroll Progress Bar hairline in Obsidian Header
+          const bar = document.getElementById('adminScrollProgressBar');
+          if (bar) {
+            window.gsap.to(bar, {
+              scaleX: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: document.documentElement,
+                start: 0,
+                end: 'max',
+                scrub: 0.18
+              }
+            });
+          }
+
+          if (!prefersReduced) {
+            const loginCard = document.querySelector('#loginGate .login-card');
+            if (loginCard && getComputedStyle(document.getElementById('loginGate')).display !== 'none') {
+              window.gsap.fromTo(
+                loginCard,
+                { opacity: 0, y: 20, scale: 0.97 },
+                { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'power3.out', clearProps: 'transform,opacity' }
+              );
+            }
+          }
+        }
+
+        // Single-driver Lenis synced directly to GSAP ticker (per official Lenis skill)
+        if (window.Lenis && !prefersReduced && !window.__hamasaAdminLenis) {
+          try {
+            const lenis = new window.Lenis({
+              autoRaf: false,
+              lerp: 0.09,
+              smoothWheel: true,
+              allowNestedScroll: true,
+              respectReducedMotion: true
+            });
+            window.__hamasaAdminLenis = lenis;
+
+            if (window.ScrollTrigger) {
+              lenis.on('scroll', window.ScrollTrigger.update);
+            }
+
+            if (window.gsap) {
+              window.gsap.ticker.add(function (time) {
+                lenis.raf(time * 1000);
+              });
+              window.gsap.ticker.lagSmoothing(0);
+            } else {
+              function fallbackRaf(t) {
+                lenis.raf(t);
+                requestAnimationFrame(fallbackRaf);
+              }
+              requestAnimationFrame(fallbackRaf);
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
 
   </script>
 </body>
