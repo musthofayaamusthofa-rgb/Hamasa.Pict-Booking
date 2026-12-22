@@ -300,25 +300,25 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
       </div>
 
       {/* 3. Hero Editorial Content */}
-      <div className="w-full bg-[#FDFBF7] px-5 py-8 sm:py-10 md:py-12">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-6 text-left">
-          <div className="space-y-3 max-w-2xl">
-            <h1 className="hero-stagger font-serif font-bold text-2xl sm:text-4xl lg:text-[42px] text-[#2A2A2A] leading-[1.18]">
+      <div className="w-full bg-[#FDFBF7] px-4 py-5 sm:px-6 sm:py-10 md:py-12">
+        <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-4 sm:gap-6 text-left">
+          <div className="space-y-2 sm:space-y-3 max-w-2xl">
+            <h1 className="hero-stagger font-serif font-bold text-[20px] sm:text-3xl lg:text-[42px] text-[#2A2A2A] leading-[1.24] sm:leading-[1.18]">
               Studio Foto &amp; Self-Studio di Junrejo dan Dinoyo
             </h1>
-            <p className="hero-stagger font-sans text-sm sm:text-base text-[#57534E] leading-relaxed">
+            <p className="hero-stagger font-sans text-[12.5px] sm:text-base text-[#57534E] leading-[1.6]">
               Pilih paket wisuda, keluarga, pasangan, grup, hingga self-studio nirkabel. Cek jadwal kosong langsung dan dapatkan seluruh file asli via Google Drive.
             </p>
           </div>
 
-          <div className="hero-stagger flex flex-wrap items-center gap-3 shrink-0">
+          <div className="hero-stagger grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto shrink-0">
             {onViewPlans && (
               <motion.button
                 type="button"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={onViewPlans}
-                className="min-h-[46px] px-5 py-2.5 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white text-xs sm:text-sm font-sans font-bold tracking-wide transition-colors"
+                className="min-h-[44px] sm:min-h-[46px] px-3 sm:px-5 py-2.5 rounded-xl bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white text-[11.5px] sm:text-sm font-sans font-bold tracking-normal sm:tracking-wide transition-colors text-center"
               >
                 Pilih Studio &amp; Pricelist
               </motion.button>
@@ -329,7 +329,7 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({ onVi
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={onOpenAbout}
-                className="min-h-[46px] px-5 py-2.5 rounded-xl bg-[#F2E9E4] hover:bg-[#E5D9D1] text-[#2A2A2A] text-xs sm:text-sm font-sans font-bold tracking-wide border border-[#DFCFC5] transition-colors"
+                className="min-h-[44px] sm:min-h-[46px] px-3 sm:px-5 py-2.5 rounded-xl bg-[#F2E9E4] hover:bg-[#E5D9D1] text-[#2A2A2A] text-[11.5px] sm:text-sm font-sans font-bold tracking-normal sm:tracking-wide border border-[#DFCFC5] transition-colors text-center"
               >
                 Tentang Hamasa.Pict
               </motion.button>
@@ -579,7 +579,7 @@ export const ClientReviewCarousel: React.FC = () => {
       {/* Editorial Asymmetric Header: Left Title + Right Verified Rating Summary */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 text-left">
         <div className="space-y-1">
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#2A2A2A]">
+          <h2 className="font-serif text-[17.5px] sm:text-2xl font-bold text-[#2A2A2A]">
             Ulasan Klien Hamasa.Pict
           </h2>
           <p className="text-xs sm:text-sm font-sans text-[#57534E]">
@@ -722,21 +722,21 @@ export const ClientReviewCarousel: React.FC = () => {
             review.studioBadge || (review.branch === 'cabang-2' ? 'Studio 2 (Dinoyo)' : 'Studio 1 (Junrejo)');
 
           const cardBody = (
-            <div className="space-y-2.5">
-              <div className="flex items-start justify-between gap-2 flex-wrap">
-                <div>
-                  <h3 className="font-serif font-bold text-sm sm:text-base text-[#2A2A2A] leading-tight">
+            <div className="space-y-2">
+              <div className="flex items-start justify-between gap-2 flex-nowrap">
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-serif font-bold text-[13.5px] sm:text-base text-[#2A2A2A] leading-tight truncate">
                     {review.name}
                   </h3>
                   {review.reviewerMeta && (
-                    <p className="text-xs font-sans text-[#57534E] mt-0.5">
+                    <p className="text-[11px] sm:text-xs font-sans text-[#57534E] mt-0.5 truncate">
                       {review.reviewerMeta} {review.date ? `(${review.date})` : ''}
                     </p>
                   )}
                 </div>
 
                 <span
-                  className={`text-[11px] font-sans font-bold px-2.5 py-0.5 rounded-lg border shrink-0 ${
+                  className={`text-[10.5px] sm:text-[11px] font-sans font-bold px-2 py-0.5 rounded-lg border shrink-0 whitespace-nowrap ${
                     review.branch === 'cabang-2'
                       ? 'bg-[#F4EBE2] text-[#6B4E3B] border-[#E0CFC0]'
                       : 'bg-[#EDF3EC] text-[#465B45] border-[#C6D8C4]'
@@ -750,7 +750,7 @@ export const ClientReviewCarousel: React.FC = () => {
                 {'★'.repeat(starCount) + '☆'.repeat(5 - starCount)}
               </div>
 
-              <p className="text-xs sm:text-sm font-sans text-[#3A3A3A] leading-relaxed line-clamp-4">
+              <p className="text-[12px] sm:text-sm font-sans text-[#3A3A3A] leading-[1.58] line-clamp-4">
                 {review.text}
               </p>
             </div>
@@ -760,7 +760,7 @@ export const ClientReviewCarousel: React.FC = () => {
             return (
               <article
                 key={review.id}
-                className="bg-white p-5 sm:p-6 rounded-2xl border border-[#E5D9D1] flex flex-col justify-between gap-3 text-left animate-fade-in"
+                className="bg-white p-4 sm:p-6 rounded-2xl border border-[#E5D9D1] flex flex-col justify-between gap-2.5 text-left animate-fade-in"
               >
                 {cardBody}
               </article>
@@ -773,7 +773,7 @@ export const ClientReviewCarousel: React.FC = () => {
               href={cardReviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white p-5 sm:p-6 rounded-2xl border border-[#E5D9D1] hover:border-[#465B45] flex flex-col justify-between gap-3 text-left motion-card animate-fade-in"
+              className="bg-white p-4 sm:p-6 rounded-2xl border border-[#E5D9D1] hover:border-[#465B45] flex flex-col justify-between gap-2.5 text-left motion-card animate-fade-in"
               title={`Buka ulasan langsung di Google Maps (${studioBadgeText})`}
             >
               {cardBody}
@@ -1137,7 +1137,7 @@ export const StudioTourAndEducationShowcase: React.FC<{
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-left">
         <div className="space-y-1">
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#2A2A2A]">
+          <h2 className="font-serif text-[17.5px] sm:text-2xl font-bold text-[#2A2A2A]">
             Galeri Hasil Foto Studio
           </h2>
           <p className="text-xs sm:text-sm text-[#57534E] font-sans max-w-xl">
@@ -1798,22 +1798,26 @@ export const PromoSpecialSection: React.FC<{
                   </div>
                 </div>
 
-                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3 w-full">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
-                      <span className="text-[11px] font-sans font-bold text-[#465B45] truncate">
-                        {promo.category}
-                      </span>
-                      {promo.period && (
-                        <span className="text-[11px] font-sans font-medium text-[#57534E] bg-[#FAF6F2] border border-[#E5D9D1] px-2 py-0.5 rounded-lg truncate max-w-full">
-                          {promo.period}
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="font-serif font-bold text-base text-[#2A2A2A] group-hover:text-[#465B45] transition-colors leading-snug">
+                <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-3 w-full">
+                  <div className="space-y-1">
+                    {(promo.period || (promo.category && promo.category.trim().toLowerCase() !== String(promo.badge || '').trim().toLowerCase())) && (
+                      <div className="flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
+                        {promo.category && promo.category.trim().toLowerCase() !== String(promo.badge || '').trim().toLowerCase() && (
+                          <span className="text-[11px] font-sans font-bold text-[#465B45] truncate">
+                            {promo.category}
+                          </span>
+                        )}
+                        {promo.period && (
+                          <span className="text-[10.5px] sm:text-[11px] font-sans font-medium text-[#57534E] bg-[#FAF6F2] border border-[#E5D9D1] px-2 py-0.5 rounded-lg truncate max-w-full">
+                            {promo.period}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    <h3 className="font-serif font-bold text-[14.5px] sm:text-base text-[#2A2A2A] group-hover:text-[#465B45] transition-colors leading-snug">
                       {promo.title}
                     </h3>
-                    <p className="text-xs font-sans text-[#57534E] line-clamp-2 leading-relaxed">
+                    <p className="text-[11.5px] sm:text-xs font-sans text-[#57534E] line-clamp-2 leading-[1.55]">
                       {promo.shortDesc}
                     </p>
                   </div>
@@ -2879,25 +2883,25 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
         />
 
         {/* Main Content Flow (Varied Rhythm, Action First) */}
-        <div className="px-4 py-8 sm:p-6 md:p-8 lg:p-10 space-y-12 sm:space-y-16 bg-[#FDFBF7] flex-1">
+        <div className="px-3 py-5 sm:p-6 md:p-8 lg:p-10 space-y-8 sm:space-y-14 bg-[#FDFBF7] flex-1">
           {/* 1. Primary Destination: Pilih Layanan & Lokasi Studio */}
           {isQuickServicesActive && (
             <MotionReveal as="section" className="scroll-mt-24">
               <div
                 id="section-services"
-                className="w-full bg-[#2A2A2A] text-white p-5 sm:p-7 md:p-8 rounded-2xl border border-[#3A3A3A] space-y-6 text-left"
+                className="w-full bg-[#2A2A2A] text-white p-3.5 sm:p-7 md:p-8 rounded-2xl border border-[#3A3A3A] space-y-4 sm:space-y-6 text-left"
               >
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-5">
-                  <div className="space-y-1.5 max-w-2xl">
-                    <h2 className="font-serif font-bold text-xl sm:text-3xl text-white leading-snug">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 border-b border-white/10 pb-4 sm:pb-5">
+                  <div className="space-y-1 max-w-2xl">
+                    <h2 className="font-serif font-bold text-[17.5px] sm:text-2xl md:text-3xl text-white leading-snug">
                       {(quickServicesConfig?.title || 'Pilih Layanan & Studio').replace(/\s*—\s*/g, ': ')}
                     </h2>
-                    <p className="text-xs sm:text-sm text-[#F2E9E4]/85 font-sans">
+                    <p className="text-[11.5px] sm:text-sm text-[#F2E9E4]/85 font-sans leading-relaxed">
                       {quickServicesConfig?.subtitle || 'Pilih kategori di bawah lalu tentukan Studio 1 (Junrejo) atau Studio 2 (Dinoyo) untuk membuka pricelist.'}
                     </p>
                   </div>
 
-                  <div className="inline-flex items-center gap-2 self-start md:self-auto px-3 py-1.5 rounded-xl bg-[#1E1E1E] border border-white/15 text-xs font-sans font-semibold shrink-0">
+                  <div className="inline-flex items-center gap-2 self-start md:self-auto px-2.5 py-1.5 rounded-xl bg-[#1E1E1E] border border-white/15 text-[11px] sm:text-xs font-sans font-semibold shrink-0">
                     <span
                       className={`w-2 h-2 rounded-full shrink-0 ${isOpen ? 'bg-[#A9BCA7]' : 'bg-rose-400'}`}
                       aria-hidden="true"
@@ -2909,38 +2913,38 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                 </div>
 
                 {/* 6 Service Cards in Official Ivory & Champagne (WCAG AA Verified) */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 items-start">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 items-start">
                   {serviceItems.map((item) => {
                     const IconComponent = item.icon;
                     return (
                       <div
                         key={item.key}
-                        className={`flex w-full flex-col justify-between rounded-xl p-4 ${item.surface} text-[#2A2A2A] border border-[#E5D9D1] transition-colors text-left`}
+                        className={`flex w-full flex-col justify-between rounded-xl p-3.5 sm:p-4 ${item.surface} text-[#2A2A2A] border border-[#E5D9D1] transition-colors text-left`}
                       >
-                        <div className="flex items-start gap-3">
-                          <IconComponent className="w-5 h-5 stroke-[1.8] text-[#465B45] shrink-0 mt-0.5" aria-hidden="true" />
+                        <div className="flex items-start gap-2.5 sm:gap-3">
+                          <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.8] text-[#465B45] shrink-0 mt-0.5" aria-hidden="true" />
                           <div className="min-w-0 flex-1 space-y-1">
-                            <div className="flex items-center justify-between gap-2">
-                              <h3 className="font-serif font-bold text-sm sm:text-base text-[#2A2A2A] leading-tight">
+                            <div className="flex items-center justify-between gap-1.5">
+                              <h3 className="font-serif font-bold text-[13.5px] sm:text-base text-[#2A2A2A] leading-tight">
                                 {item.title}
                               </h3>
-                              <span className="text-[11px] font-sans font-bold text-[#465B45] bg-white px-2 py-0.5 rounded-md border border-[#E5D9D1] shrink-0">
+                              <span className="text-[10px] sm:text-[11px] font-sans font-bold text-[#465B45] bg-white px-1.5 sm:px-2 py-0.5 rounded-md border border-[#E5D9D1] shrink-0 whitespace-nowrap">
                                 {item.tag}
                               </span>
                             </div>
-                            <p className="text-xs font-sans text-[#57534E] leading-relaxed">
+                            <p className="text-[11.5px] sm:text-xs font-sans text-[#57534E] leading-[1.55]">
                               {item.desc}
                             </p>
                           </div>
                         </div>
 
-                        <div className="mt-3.5 pt-3 border-t border-[#E5D9D1]">
+                        <div className="mt-3 pt-2.5 sm:mt-3.5 sm:pt-3 border-t border-[#E5D9D1]">
                           <motion.button
                             type="button"
                             whileTap={{ scale: 0.98 }}
                             onClick={item.toggle}
                             aria-expanded={item.expanded}
-                            className={`w-full min-h-[44px] py-2 px-3.5 rounded-xl border text-xs font-sans font-bold flex items-center justify-between transition-colors ${
+                            className={`w-full min-h-[44px] py-2 px-3 sm:px-3.5 rounded-xl border text-xs font-sans font-bold flex items-center justify-between transition-colors ${
                               item.expanded
                                 ? 'bg-[#2A2A2A] text-white border-[#2A2A2A]'
                                 : 'bg-white hover:bg-[#FAF6F2] text-[#2A2A2A] border-[#D8C9BE] hover:border-[#2A2A2A]'
@@ -3027,7 +3031,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
           )}
 
           {/* 2. Galeri Hasil Foto Studio */}
-          <MotionReveal as="section" className="pt-2">
+          <MotionReveal as="section" className="pt-1">
             <StudioTourAndEducationShowcase
               selectedBranch={selectedBranch}
               onSelectBranch={onSelectBranch}
@@ -3036,7 +3040,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
           </MotionReveal>
 
           {/* 3. Promo & Informasi Terbaru */}
-          <MotionReveal as="section" className="pt-6 border-t border-[#E5D9D1]">
+          <MotionReveal as="section" className="pt-5 sm:pt-6 border-t border-[#E5D9D1]">
             <PromoSpecialSection
               selectedBranch={selectedBranch}
               onSelectPromo={(promo) => setSelectedPromoModal(promo)}
@@ -3044,50 +3048,50 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
           </MotionReveal>
 
           {/* 4. Asymmetric Editorial Studio Highlights (Real Verifiable Facts, Zero Fake Stats) */}
-          <MotionReveal as="section" className="pt-8 border-t border-[#E5D9D1]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start text-left">
-              <div className="lg:col-span-4 space-y-2.5">
-                <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#2A2A2A] leading-snug">
+          <MotionReveal as="section" className="pt-5 sm:pt-8 border-t border-[#E5D9D1]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-start text-left">
+              <div className="lg:col-span-4 space-y-1.5 sm:space-y-2.5">
+                <h2 className="font-serif text-[17.5px] sm:text-2xl font-bold text-[#2A2A2A] leading-snug">
                   Yang Anda Dapatkan di Setiap Sesi
                 </h2>
-                <p className="text-sm font-sans text-[#57534E] leading-relaxed">
+                <p className="text-[12.5px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
                   Ketentuan pemotretan yang jelas sejak awal agar sesi foto berjalan santai tanpa biaya kejutan.
                 </p>
               </div>
 
-              <dl className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
-                <div className="border-t border-[#E5D9D1] pt-3.5 space-y-1">
-                  <dt className="font-serif font-bold text-base text-[#2A2A2A]">
+              <dl className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 sm:gap-y-6">
+                <div className="border-t border-[#E5D9D1] pt-2.5 sm:pt-3.5 space-y-1">
+                  <dt className="font-serif font-bold text-[14px] sm:text-base text-[#2A2A2A]">
                     Seluruh File Asli via Google Drive
                   </dt>
-                  <dd className="text-xs sm:text-sm font-sans text-[#57534E] leading-relaxed">
+                  <dd className="text-[12px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
                     Semua foto hasil sesi dibagikan di hari yang sama (maksimal H+1 saat studio padat) tanpa biaya tambahan per file.
                   </dd>
                 </div>
 
-                <div className="border-t border-[#E5D9D1] pt-3.5 space-y-1">
-                  <dt className="font-serif font-bold text-base text-[#2A2A2A]">
+                <div className="border-t border-[#E5D9D1] pt-2.5 sm:pt-3.5 space-y-1">
+                  <dt className="font-serif font-bold text-[14px] sm:text-base text-[#2A2A2A]">
                     Dua Lokasi: Junrejo &amp; Dinoyo
                   </dt>
-                  <dd className="text-xs sm:text-sm font-sans text-[#57534E] leading-relaxed">
+                  <dd className="text-[12px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
                     Pilih Studio 1 (Kota Batu) untuk panggung limbo dan grup besar, atau Studio 2 (Kota Malang) untuk studio foto dan self-studio.
                   </dd>
                 </div>
 
-                <div className="border-t border-[#E5D9D1] pt-3.5 space-y-1">
-                  <dt className="font-serif font-bold text-base text-[#2A2A2A]">
+                <div className="border-t border-[#E5D9D1] pt-2.5 sm:pt-3.5 space-y-1">
+                  <dt className="font-serif font-bold text-[14px] sm:text-base text-[#2A2A2A]">
                     Arahan Gaya atau Foto Mandiri
                   </dt>
-                  <dd className="text-xs sm:text-sm font-sans text-[#57534E] leading-relaxed">
+                  <dd className="text-[12px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
                     Fotografer membantu arahan pose pada paket studio, atau kendalikan sendiri shutter nirkabel di sesi SelfStudio.
                   </dd>
                 </div>
 
-                <div className="border-t border-[#E5D9D1] pt-3.5 space-y-1">
-                  <dt className="font-serif font-bold text-base text-[#2A2A2A]">
+                <div className="border-t border-[#E5D9D1] pt-2.5 sm:pt-3.5 space-y-1">
+                  <dt className="font-serif font-bold text-[14px] sm:text-base text-[#2A2A2A]">
                     Reschedule Bebas Biaya
                   </dt>
-                  <dd className="text-xs sm:text-sm font-sans text-[#57534E] leading-relaxed">
+                  <dd className="text-[12px] sm:text-sm font-sans text-[#57534E] leading-[1.58]">
                     Jadwal bisa digeser ke hari atau jam lain tanpa biaya tambahan selama slot pengganti masih tersedia.
                   </dd>
                 </div>
@@ -3096,7 +3100,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
           </MotionReveal>
 
           {/* 5. Ulasan Klien di Google Maps */}
-          <MotionReveal as="section" className="pt-8 border-t border-[#E5D9D1]">
+          <MotionReveal as="section" className="pt-5 sm:pt-8 border-t border-[#E5D9D1]">
             <ClientReviewCarousel />
           </MotionReveal>
         </div>

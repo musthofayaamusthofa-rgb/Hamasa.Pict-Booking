@@ -2179,38 +2179,38 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                 </span>
               )}
             </div>
-            <h4 className="text-xl sm:text-3xl font-serif font-black text-[#2A2A2A] tracking-tight mt-0.5 leading-snug">
+            <h4 className="text-[17px] sm:text-2xl font-serif font-bold text-[#2A2A2A] tracking-tight mt-0.5 leading-snug">
               {pkg.name}
             </h4>
           </div>
           <div className="text-right shrink-0">
             {pkg.originalPrice && (
-              <span className="text-[10px] sm:text-[11px] text-slate-400 line-through font-century block">
+              <span className="text-[10.5px] sm:text-[11px] text-slate-400 line-through font-century block">
                 {pkg.originalPrice}
               </span>
             )}
-            <div className="text-xl sm:text-3xl font-serif font-black text-[#2A2A2A] tracking-tight leading-none">
+            <div className="text-[18px] sm:text-2xl font-serif font-bold text-[#465B45] tracking-tight leading-none">
               {pkg.price}
             </div>
-            <span className="text-[9.5px] sm:text-[10px] text-slate-500 font-century block mt-0.5">
+            <span className="text-[10px] text-[#57534E] font-century block mt-0.5">
               {pkg.priceUnit || 'per sesi • all-in'}
             </span>
           </div>
         </div>
 
         {/* Dynamic Specification Badges Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-0.5 font-century text-[11px] sm:text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2 pt-0.5 font-century text-[11.5px] sm:text-xs">
           {cleanFacilities && cleanFacilities.length > 0 ? (
             cleanFacilities.map((fac: any, fIdx: number) => (
-              <div key={fIdx} className="bg-[#FAF8F5] border border-[#EFE5DC] rounded-xl p-2 sm:p-2.5 flex items-start sm:items-center gap-1.5 sm:gap-2 hover:border-[#A9BCA7] transition-colors">
-                <span className="text-sm sm:text-base shrink-0 leading-none mt-0.5 sm:mt-0">{fac.icon || '✨'}</span>
+              <div key={fIdx} className="bg-[#FAF8F5] border border-[#EFE5DC] rounded-xl px-3 py-2 sm:p-2.5 flex items-start sm:items-center gap-2 hover:border-[#A9BCA7] transition-colors">
+                <span className="text-sm shrink-0 leading-none mt-0.5 sm:mt-0" aria-hidden="true">{fac.icon || '•'}</span>
                 <div className="min-w-0 flex-1">
                   {fac.label && (
-                    <span className="text-[9px] sm:text-[10px] text-stone-500 font-bold block leading-tight uppercase tracking-wider truncate">
+                    <span className="text-[10px] text-[#57534E] font-bold block leading-tight tracking-wide">
                       {fac.label}
                     </span>
                   )}
-                  <span className="text-[#3A3A3A] font-medium leading-snug block">
+                  <span className="text-[#2A2A2A] font-medium leading-snug block">
                     {fac.text}
                   </span>
                 </div>
@@ -2219,9 +2219,9 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
           ) : (
             <>
               {pkg.people && (
-                <div className="bg-[#FAF8F5] border border-[#EFE5DC] rounded-xl p-2 sm:p-2.5 flex items-center gap-1.5 sm:gap-2">
-                  <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#5C725A] shrink-0" />
-                  <span className="text-[#3A3A3A] font-medium leading-snug">{pkg.people}</span>
+                <div className="bg-[#FAF8F5] border border-[#EFE5DC] rounded-xl px-3 py-2 sm:p-2.5 flex items-center gap-2">
+                  <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#465B45] shrink-0" />
+                  <span className="text-[#2A2A2A] font-medium leading-snug">{pkg.people}</span>
                 </div>
               )}
               {pkg.duration && (
@@ -2743,7 +2743,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
               isDedicatedFullView
                 ? 'w-full block md:col-span-7 lg:col-span-8 xl:col-span-8 animate-fade-in'
                 : isMobilePopupOpen
-                  ? 'fixed inset-0 z-50 md:static md:col-span-7 lg:col-span-8 xl:col-span-8 bg-slate-950/80 md:bg-transparent flex items-end md:block justify-center p-0 md:p-0 overflow-y-auto md:overflow-visible animate-modal-backdrop'
+                  ? 'fixed inset-0 z-50 md:static md:z-auto md:col-span-7 lg:col-span-8 xl:col-span-8 bg-slate-950/80 md:bg-transparent flex items-end md:block justify-center p-0 md:p-0 overflow-y-auto md:overflow-visible animate-modal-backdrop'
                   : 'hidden md:block md:col-span-7 lg:col-span-8 xl:col-span-8'
             }
           >
@@ -3400,7 +3400,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <Sparkles className="w-4 h-4 text-[#5C725A]" />
                         <h5 className="font-serif font-bold text-sm text-[#2A2A2A]">Fasilitas Sewa Termasuk</h5>
                       </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-century text-[#3A3A3A]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2 text-xs font-century text-[#3A3A3A]">
                         <div className="p-2.5 rounded-xl bg-white border border-[#EFE5DC] flex items-center gap-2"><span>💡</span><span>2-3 Studio Flash Godox + Trigger</span></div>
                         <div className="p-2.5 rounded-xl bg-white border border-[#EFE5DC] flex items-center gap-2"><span>✨</span><span>Bebas Pakai Semua Background</span></div>
                         <div className="p-2.5 rounded-xl bg-white border border-[#EFE5DC] flex items-center gap-2"><span>❄️</span><span>Ruangan Full AC & Audio Musik</span></div>
@@ -3574,7 +3574,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         </span>
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
+                      <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
                         Pricelist Personal Portrait Studio
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
@@ -3624,7 +3624,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         </span>
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
+                      <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
                         Pricelist Maternity Studio
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
@@ -3674,7 +3674,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         </span>
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
+                      <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
                         Pricelist Birthday Celebration Studio
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
@@ -3774,7 +3774,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         </span>
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
+                      <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
                         Pricelist Family Photo Studio
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
@@ -3839,7 +3839,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         </span>
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
+                      <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
                         Pricelist Group Photo Studio
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
@@ -3934,7 +3934,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         </span>
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
+                      <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
                         Pricelist Pass Foto Studio
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
@@ -3965,7 +3965,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         <Sparkles className="w-4 h-4 text-[#5C725A]" />
                         <h5 className="font-serif font-bold text-sm text-[#2A2A2A]">Informasi Layanan Pass Foto</h5>
                       </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-century text-[#3A3A3A]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2 text-xs font-century text-[#3A3A3A]">
                         <div className="p-2.5 rounded-xl bg-white border border-[#EFE5DC] flex items-center gap-2"><span>🎨</span><span>Latar Merah / Biru / Putih</span></div>
                         <div className="p-2.5 rounded-xl bg-white border border-[#EFE5DC] flex items-center gap-2"><span>📲</span><span>File Dikirim via WA Dokumen</span></div>
                         <div className="p-2.5 rounded-xl bg-white border border-[#EFE5DC] flex items-center gap-2"><span>👔</span><span>Opsi Edit Jas & Dasi Digital</span></div>
@@ -4000,7 +4000,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         </span>
                         <span className="text-[11px] font-medium text-slate-400 font-serif">Hamasa.Pict</span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
+                      <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
                         {activeMenuCategory === 'grad-outdoor' ? 'Pricelist Wisuda Outdoor Kampus' : 'Pricelist Graduation Studio'}
                       </h3>
                       <p className="text-xs text-slate-600 font-century leading-relaxed">
@@ -4133,7 +4133,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                       </span>
                                     )}
                                   </div>
-                                  <h4 className="text-2xl sm:text-3xl font-serif font-black text-[#2A2A2A] tracking-tight mt-0.5">
+                                  <h4 className="text-[17px] sm:text-2xl font-serif font-bold text-[#2A2A2A] tracking-tight mt-0.5 leading-snug">
                                     {pkg.name}
                                   </h4>
                                 </div>
@@ -4143,7 +4143,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                       {pkg.originalPrice}
                                     </span>
                                   )}
-                                  <div className="text-2xl sm:text-3xl font-serif font-black text-[#2A2A2A] tracking-tight leading-none">
+                                  <div className="text-[18px] sm:text-2xl font-serif font-bold text-[#465B45] tracking-tight leading-none">
                                     {pkg.price}
                                   </div>
                                   <span className="text-[10px] text-slate-500 font-century">
@@ -4153,7 +4153,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                               </div>
 
                               {/* Specification Badges */}
-                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 font-century text-xs">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2 pt-1 font-century text-xs">
                                 {Array.isArray(pkg.facilities) && pkg.facilities.length > 0 ? (
                                   pkg.facilities.map((fac: any, fIdx: number) => (
                                     <div key={fIdx} className="bg-[#FAF8F5] border border-[#EFE5DC] rounded-xl p-2.5 flex items-start sm:items-center gap-2 hover:border-[#A9BCA7] transition-colors">
@@ -4351,7 +4351,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                         {idx === 0 ? '⭐' : '👑'} {badgeLabel}
                                       </span>
                                     </div>
-                                    <h4 className="text-2xl sm:text-3xl font-serif font-black text-[#2A2A2A] tracking-tight mt-0.5">
+                                    <h4 className="text-[17px] sm:text-2xl font-serif font-bold text-[#2A2A2A] tracking-tight mt-0.5 leading-snug">
                                       {pkg.name || `Bundling Smart ${idx + 1}`}
                                     </h4>
                                   </div>
@@ -4361,7 +4361,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                         {originalPriceDisplay}
                                       </span>
                                     )}
-                                    <div className="text-2xl sm:text-3xl font-serif font-black text-[#2A2A2A] tracking-tight leading-none">
+                                    <div className="text-[18px] sm:text-2xl font-serif font-bold text-[#465B45] tracking-tight leading-none">
                                       {promoPriceDisplay}
                                     </div>
                                     <span className="text-[10px] text-[#8A5A36] font-bold font-century">
@@ -4382,7 +4382,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 </div>
 
                                 {/* Specification Badges */}
-                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-century text-xs">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2 font-century text-xs">
                                   {Array.isArray(pkg.facilities) && pkg.facilities.length > 0 ? (
                                     pkg.facilities.map((fac: any, fIdx: number) => (
                                       <div key={fIdx} className="bg-white/90 border border-[#E8DDD6] rounded-xl p-2.5 flex items-center gap-2">
@@ -4483,7 +4483,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                   <span className="text-[11px] font-bold text-[#8A7D71] uppercase tracking-wider font-century">
                                     {smartSubtitle}
                                   </span>
-                                  <h4 className="text-2xl sm:text-3xl font-serif font-black text-[#2A2A2A] tracking-tight mt-0.5">
+                                  <h4 className="text-[17px] sm:text-2xl font-serif font-bold text-[#2A2A2A] tracking-tight mt-0.5 leading-snug">
                                     Smart Outdoor
                                   </h4>
                                 </div>
@@ -4495,7 +4495,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 </div>
                               </div>
 
-                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-century text-xs">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2 font-century text-xs">
                                 {facilities.map((fac: any, fIdx: number) => (
                                   <div key={fIdx} className="bg-[#FAF8F5] border border-[#EFE5DC] rounded-xl p-2.5 flex items-center gap-2">
                                     {renderPackageFacilityIcon(fac.icon, fac.label || fac.text)}
@@ -4556,7 +4556,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                       {pkgCumlaude?.badge || 'Include Video'}
                                     </span>
                                   </div>
-                                  <h4 className="text-2xl sm:text-3xl font-serif font-black text-[#2A2A2A] tracking-tight mt-0.5">
+                                  <h4 className="text-[17px] sm:text-2xl font-serif font-bold text-[#2A2A2A] tracking-tight mt-0.5 leading-snug">
                                     {pkgCumlaude?.name || 'Cumlaude (Foto + Video)'}
                                   </h4>
                                 </div>
@@ -4566,7 +4566,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                       {cumlaudeOrigPrice}
                                     </span>
                                   )}
-                                  <div className="text-2xl sm:text-3xl font-serif font-black text-[#2A2A2A] tracking-tight leading-none">
+                                  <div className="text-[18px] sm:text-2xl font-serif font-bold text-[#465B45] tracking-tight leading-none">
                                     {cumlaudePrice}
                                   </div>
                                   <span className="text-[10px] text-slate-500 font-century">
@@ -4575,7 +4575,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                 </div>
                               </div>
 
-                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-century text-xs">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2 font-century text-xs">
                                 {facilities.map((fac: any, fIdx: number) => (
                                   <div key={fIdx} className="bg-[#FAF8F5] border border-[#EFE5DC] rounded-xl p-2.5 flex items-center gap-2">
                                     {renderPackageFacilityIcon(fac.icon, fac.label || fac.text)}
@@ -4651,7 +4651,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                                     <span className="text-[11px] font-bold text-[#8A7D71] uppercase tracking-wider font-century">
                                       Graduation Outdoor 3
                                     </span>
-                                    <h4 className="text-2xl sm:text-3xl font-serif font-black text-[#2A2A2A] tracking-tight mt-0.5">
+                                    <h4 className="text-[17px] sm:text-2xl font-serif font-bold text-[#2A2A2A] tracking-tight mt-0.5 leading-snug">
                                       Group Wisuda Outdoor
                                     </h4>
                                     <p className="text-xs text-slate-600 font-century mt-0.5">
@@ -5090,7 +5090,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                             </div>
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                               <div>
-                                <h3 className="text-xl sm:text-2xl font-serif font-black text-[#2A2A2A] tracking-tight">
+                                <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] tracking-tight">
                                   {wHeader.title || 'Koleksi Kebaya Modern & Gaun Foto'}
                                 </h3>
                                 <p className="text-xs text-slate-600 font-century leading-relaxed mt-0.5">
@@ -5887,32 +5887,34 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
           </div>
 
           {/* 1. DISCLAIMER RESMI POSTER */}
-          <div className="bg-white rounded-2xl p-5 sm:p-8 border border-[#E8DDD6] shadow-xs space-y-6 relative overflow-hidden text-left">
+          <div className="bg-white rounded-2xl p-4 sm:p-8 border border-[#E8DDD6] shadow-xs space-y-5 relative overflow-hidden text-left">
             {/* Header Disclaimer */}
-            <div className="space-y-1.5 max-w-2xl pb-4 border-b border-[#E8DDD6]">
-              <p className="text-xs font-sans font-bold tracking-wider uppercase text-[#465B45]">
+            <div className="space-y-1 max-w-2xl pb-3.5 border-b border-[#E8DDD6]">
+              <p className="text-[11px] sm:text-xs font-sans font-bold tracking-wide text-[#465B45]">
                 Ketentuan &amp; Tata Tertib Resmi
               </p>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#2A2A2A] tracking-tight">
-                {activeDisclaimer.title}
+              <h2 className="text-[18px] sm:text-2xl font-serif font-bold text-[#2A2A2A] tracking-tight">
+                {String(activeDisclaimer.title || '').toUpperCase() === 'DISCLAIMER'
+                  ? 'Ketentuan & Tata Tertib Studio'
+                  : activeDisclaimer.title}
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 font-sans">
+              <p className="text-[12px] sm:text-sm text-[#57534E] font-sans leading-relaxed">
                 {activeDisclaimer.subtitle}
               </p>
             </div>
 
             {/* Disclaimer Sections */}
-            <div className="space-y-5 text-stone-800 text-xs sm:text-sm leading-relaxed max-w-3xl mx-auto pt-2">
+            <div className="space-y-4 text-[#3A3A3A] text-[12px] sm:text-sm leading-[1.6] max-w-3xl mx-auto pt-1">
               {activeDisclaimer.sections.map((sec: any, sIdx: number) => (
                 <div
                   key={sIdx}
-                  className={`space-y-2 ${sIdx < activeDisclaimer.sections.length - 1 ? 'border-b border-[#E8DDD6] pb-4' : ''}`}
+                  className={`space-y-1.5 ${sIdx < activeDisclaimer.sections.length - 1 ? 'border-b border-[#E8DDD6] pb-3.5' : ''}`}
                 >
-                  <h3 className="font-serif font-bold text-rose-600 text-sm sm:text-base flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-rose-600 inline-block"></span>
+                  <h3 className="font-serif font-bold text-[#9F1239] text-[13.5px] sm:text-base flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#9F1239] inline-block shrink-0" aria-hidden="true"></span>
                     <span>{sec.title}</span>
                   </h3>
-                  <ol className="space-y-2 pl-5 list-decimal text-stone-700 font-sans">
+                  <ol className="space-y-1.5 pl-4 list-decimal text-[#57534E] font-sans">
                     {(sec.items || []).map((itemText: string, iIdx: number) => (
                       <li key={iIdx}>{itemText}</li>
                     ))}
@@ -5922,12 +5924,12 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
             </div>
 
             {/* Quick CTA Box */}
-            <div className="bg-[#FDFBF7] border border-[#E8DDD6] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div className="bg-[#FDFBF7] border border-[#E8DDD6] rounded-2xl p-3.5 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
               <div className="space-y-0.5">
-                <div className="font-serif font-bold text-[#3A3A3A] text-xs sm:text-sm uppercase tracking-wide">
-                  Ada Pertanyaan Seputar Disclaimer & Booking?
+                <div className="font-serif font-bold text-[#2A2A2A] text-[13px] sm:text-sm">
+                  Ada Pertanyaan Seputar Ketentuan &amp; Booking?
                 </div>
-                <p className="text-xs text-stone-500 font-sans">
+                <p className="text-[11.5px] sm:text-xs text-[#57534E] font-sans">
                   Konsultasikan jadwal atau ketentuan foto langsung bersama admin {currentBranchInfo.name}.
                 </p>
               </div>
@@ -5936,49 +5938,50 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                 href={`https://wa.me/${currentBranchInfo.whatsappNumber || (selectedBranch === 'cabang-2' ? '6285168879214' : '6287777538164')}?text=Halo%20Admin%20${encodeURIComponent(currentBranchInfo.name)},%20saya%20sudah%20membaca%20Disclaimer%20dan%20ingin%20konsultasi%20booking`}
                 target="_blank"
                 rel="noreferrer"
-                className="px-5 py-2.5 bg-[#3A3A3A] hover:bg-[#2A2A2A] text-white font-serif font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer active:scale-95 shadow-2xs"
+                className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white font-sans font-bold text-xs rounded-xl transition-colors flex items-center justify-center gap-2 shrink-0 motion-press"
               >
-                <MessageCircle className="w-4 h-4 text-[#A9BCA7]" />
+                <MessageCircle className="w-4 h-4 text-[#A9BCA7]" aria-hidden="true" />
                 <span>Chat Admin WA ({currentBranchInfo.badge})</span>
               </a>
             </div>
           </div>
 
           {/* 2. PERTANYAAN UMUM (FAQ) */}
-          <div className="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#E8DDD6] shadow-sm space-y-5 text-left">
-            <div className="flex items-center gap-2 text-[#6E856C] font-mono font-bold text-xs uppercase tracking-wider">
-              <HelpCircle className="w-4 h-4" />
-              <span>Pertanyaan Umum (FAQ)</span>
-            </div>
-            <div>
-              <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#3A3A3A] uppercase tracking-wide">
-                Hal Yang Sering Ditanyakan
+          <div className="bg-white p-4 sm:p-8 rounded-2xl border border-[#E8DDD6] shadow-xs space-y-4 text-left">
+            <div className="space-y-1">
+              <div className="flex items-center gap-1.5 text-[#465B45] font-sans font-bold text-[11px] sm:text-xs">
+                <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Pertanyaan Umum (FAQ)</span>
+              </div>
+              <h3 className="text-[17px] sm:text-2xl font-serif font-bold text-[#2A2A2A] leading-snug">
+                Hal yang Sering Ditanyakan
               </h3>
-              <p className="text-xs text-stone-500 font-sans mt-1">
+              <p className="text-[11.5px] sm:text-xs text-[#57534E] font-sans">
                 Kumpulan jawaban atas pertanyaan yang paling sering diajukan seputar reservasi dan layanan studio.
               </p>
             </div>
 
-            <div className="space-y-2.5 pt-2">
+            <div className="space-y-2 pt-1">
               {faqs.map((faq, idx) => {
                 const isOpen = openFaqIdx === idx;
                 return (
-                  <div key={idx} className="border border-[#E8DDD6] rounded-2xl overflow-hidden bg-[#FDFBF7] transition-all">
+                  <div key={idx} className="border border-[#E8DDD6] rounded-xl overflow-hidden bg-[#FDFBF7] transition-all">
                     <button
                       type="button"
                       onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                      className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between text-left gap-3 hover:bg-[#F2E9E4]/60 transition-colors cursor-pointer"
+                      aria-expanded={isOpen}
+                      className="w-full min-h-[44px] px-3.5 sm:px-5 py-3 flex items-center justify-between text-left gap-3 hover:bg-[#F2E9E4]/60 transition-colors cursor-pointer"
                     >
-                      <span className="font-serif font-bold text-xs sm:text-sm text-[#3A3A3A] leading-snug">
+                      <span className="font-serif font-bold text-[12.5px] sm:text-sm text-[#2A2A2A] leading-snug">
                         {faq.q}
                       </span>
-                      <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 border transition-transform ${isOpen ? 'bg-[#3A3A3A] text-white border-[#3A3A3A] rotate-180' : 'bg-white text-stone-600 border-[#E8DDD6]'
+                      <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 border transition-transform ${isOpen ? 'bg-[#2A2A2A] text-white border-[#2A2A2A] rotate-180' : 'bg-white text-[#57534E] border-[#E8DDD6]'
                         }`}>
-                        <ChevronDown className="w-3.5 h-3.5" />
+                        <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
                       </div>
                     </button>
                     {isOpen && (
-                      <div className="px-4 sm:px-5 pb-4 pt-1 text-xs sm:text-sm text-stone-600 font-sans leading-relaxed border-t border-[#E8DDD6]/60 bg-white animate-in fade-in duration-200">
+                      <div className="px-3.5 sm:px-5 pb-3.5 pt-2 text-[12px] sm:text-sm text-[#57534E] font-sans leading-[1.6] border-t border-[#E8DDD6]/60 bg-white animate-fade-in">
                         {faq.a}
                       </div>
                     )}
@@ -5989,15 +5992,15 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
             {/* Direct WhatsApp Box */}
             <div className="pt-3 border-t border-[#E8DDD6] flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-              <span className="text-xs text-stone-500 font-sans">
+              <span className="text-[11.5px] sm:text-xs text-[#57534E] font-sans">
                 Pertanyaan Anda belum terjawab di sini? Hubungi kami langsung.
               </span>
               <button
                 type="button"
                 onClick={onOpenBooking}
-                className="px-5 py-2.5 bg-[#3A3A3A] hover:bg-[#2A2A2A] text-white font-serif font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer active:scale-95 shadow-2xs"
+                className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white font-sans font-bold text-xs rounded-xl transition-colors flex items-center justify-center gap-2 shrink-0 motion-press"
               >
-                <Calendar className="w-4 h-4 text-[#A9BCA7]" />
+                <Calendar className="w-4 h-4 text-[#A9BCA7]" aria-hidden="true" />
                 <span>Buka Form Reservasi</span>
               </button>
             </div>

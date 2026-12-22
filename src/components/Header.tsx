@@ -136,7 +136,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       <header
         ref={headerRef}
-        className={`hidden lg:block sticky top-0 z-40 relative transition-[background-color,box-shadow,border-color] duration-200 ${
+        className={`hidden lg:block sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-200 ${
           isScrolled
             ? 'bg-[#FDFBF7]/95 backdrop-blur-md border-b border-[#E5D9D1] shadow-xs'
             : 'bg-[#FDFBF7] border-b border-[#E5D9D1]'

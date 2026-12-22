@@ -12,7 +12,8 @@ import {
   Layers,
   Maximize2,
   Compass,
-  Ruler
+  Ruler,
+  Armchair
 } from 'lucide-react';
 import { DimensionPhotoOverlay, DimensionSpecCard } from './BackgroundDimensionVisual';
 
@@ -122,10 +123,10 @@ export const SynchronizedGalleryCarousel: React.FC<SynchronizedGalleryCarouselPr
               <span>{badgeLabel || 'Hamasa.Pict'}</span>
             </div>
           </div>
-          <h3 className="text-lg sm:text-xl md:text-2xl font-serif font-black text-[#3A3A3A] tracking-wide uppercase pt-0.5 sm:pt-1 leading-snug">
+          <h3 className="text-[16px] sm:text-xl font-serif font-bold text-[#2A2A2A] pt-0.5 leading-snug">
             {sectionTitle}
           </h3>
-          <p className="text-[11.5px] sm:text-sm text-stone-600 font-sans max-w-xl leading-relaxed">
+          <p className="text-[12px] sm:text-sm text-[#57534E] font-sans max-w-xl leading-[1.58]">
             {sectionSubtitle}
           </p>
         </div>
@@ -307,11 +308,11 @@ export const SynchronizedGalleryCarousel: React.FC<SynchronizedGalleryCarouselPr
             <div className="space-y-0.5 sm:space-y-1">
               <h4
                 key={`title-${activeItem.id}`}
-                className="font-serif font-bold text-lg sm:text-xl md:text-2xl text-[#3A3A3A] tracking-tight leading-snug animate-in fade-in slide-in-from-bottom-2 duration-300"
+                className="font-serif font-bold text-[15.5px] sm:text-xl text-[#2A2A2A] tracking-tight leading-snug animate-in fade-in slide-in-from-bottom-2 duration-300"
               >
                 {activeItem.title}
               </h4>
-              <p className="text-[11px] sm:text-xs text-[#6E856C] font-mono uppercase tracking-wider font-semibold">
+              <p className="text-[11px] sm:text-xs text-[#465B45] font-sans font-semibold">
                 {activeItem.badge || 'Standar Pelayanan Hamasa.Pict'}
               </p>
             </div>
@@ -936,17 +937,13 @@ export const StudioFacilityGallery: React.FC<StudioFacilityGalleryProps> = ({
     <div className="space-y-7 sm:space-y-10 animate-in fade-in duration-300">
 
       {/* Top Banner / Hero Overview Card */}
-      <div className="bg-white p-3.5 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl border border-[#E8DDD6] shadow-xs space-y-3.5 sm:space-y-4">
+      <div className="bg-white p-4 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl border border-[#E8DDD6] shadow-xs space-y-3.5 sm:space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4">
           <div className="space-y-1.5 text-left">
-            <div className="inline-flex items-center gap-1.5 bg-[#FAF6F0] text-[#5C725A] text-[10px] sm:text-[11px] font-mono font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-[#E8DDD6]">
-              <Camera className="w-3.5 h-3.5 text-[#5C725A]" />
-              <span>Tur Fasilitas &amp; Galeri Studio</span>
-            </div>
-            <h2 className="text-lg sm:text-2xl lg:text-3xl font-serif font-black text-[#3A3A3A] tracking-wide uppercase leading-snug">
+            <h2 className="text-[17px] sm:text-2xl lg:text-3xl font-serif font-bold text-[#2A2A2A] leading-snug">
               Fasilitas &amp; Background {branchBadgeLabel}
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 font-sans max-w-2xl leading-relaxed">
+            <p className="text-[12px] sm:text-sm text-[#57534E] font-sans max-w-2xl leading-[1.58]">
               Jelajahi kenyamanan fasilitas ruangan, perlengkapan studio profesional, serta aneka pilihan background foto resmi yang siap mendukung sesi pemotretan Anda.
             </p>
           </div>
@@ -954,48 +951,51 @@ export const StudioFacilityGallery: React.FC<StudioFacilityGalleryProps> = ({
           {/* Quick Stats Pill (Proportional 3-column Grid on Mobile) */}
           <div className="w-full md:w-auto grid grid-cols-3 divide-x divide-[#E8DDD6] bg-[#FAF8F5] p-2 sm:p-2.5 rounded-2xl border border-[#E8DDD6] text-center shrink-0">
             <div className="px-2 sm:px-3">
-              <span className="block text-sm sm:text-base font-serif font-bold text-[#3A3A3A]">
+              <span className="block text-sm sm:text-base font-serif font-bold text-[#2A2A2A]">
                 {dynamicFacilities.length}
               </span>
-              <span className="text-[9.5px] sm:text-[10px] font-mono text-stone-500 uppercase">Fasilitas</span>
+              <span className="text-[10.5px] sm:text-[11px] font-sans font-semibold text-[#57534E]">Fasilitas</span>
             </div>
             <div className="px-2 sm:px-3">
-              <span className="block text-sm sm:text-base font-serif font-bold text-[#3A3A3A]">
+              <span className="block text-sm sm:text-base font-serif font-bold text-[#2A2A2A]">
                 {dynamicEquipment.length}
               </span>
-              <span className="text-[9.5px] sm:text-[10px] font-mono text-stone-500 uppercase">Alat Studio</span>
+              <span className="text-[10.5px] sm:text-[11px] font-sans font-semibold text-[#57534E]">Alat Studio</span>
             </div>
             <div className="px-2 sm:px-3">
-              <span className="block text-sm sm:text-base font-serif font-bold text-[#5C725A]">
+              <span className="block text-sm sm:text-base font-serif font-bold text-[#465B45]">
                 {dynamicBackgrounds.length}
               </span>
-              <span className="text-[9.5px] sm:text-[10px] font-mono text-stone-500 uppercase">Background</span>
+              <span className="text-[10.5px] sm:text-[11px] font-sans font-semibold text-[#57534E]">Background</span>
             </div>
           </div>
         </div>
 
-        {/* Quick Jump Anchors Bar (Horizontally scrollable with no-scrollbar on Mobile) */}
-        <div className="pt-2 border-t border-[#E8DDD6]/80 flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap py-1">
-          <span className="text-[10.5px] sm:text-xs font-mono font-bold text-stone-500 uppercase tracking-wider shrink-0 mr-1">
+        {/* Quick Jump Anchors Bar (Clean wrap on mobile so nothing clips) */}
+        <div className="pt-2.5 border-t border-[#E8DDD6]/80 flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span className="text-[11px] sm:text-xs font-sans font-bold text-[#57534E] mr-1">
             Lompat ke:
           </span>
           <button
+            type="button"
             onClick={() => scrollToSection('section-fasilitas')}
-            className="shrink-0 px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#3A3A3A] text-stone-700 hover:text-white border border-[#E8DDD6] text-[11px] sm:text-xs font-serif font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"
+            className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#2A2A2A] text-[#3A3A3A] hover:text-white border border-[#E8DDD6] text-[11.5px] sm:text-xs font-sans font-bold transition-colors flex items-center gap-1.5 motion-press"
           >
-            <span>🛋️ 1. Fasilitas</span>
+            <span>1. Fasilitas</span>
           </button>
           <button
+            type="button"
             onClick={() => scrollToSection('section-alat')}
-            className="shrink-0 px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#3A3A3A] text-stone-700 hover:text-white border border-[#E8DDD6] text-[11px] sm:text-xs font-serif font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"
+            className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#2A2A2A] text-[#3A3A3A] hover:text-white border border-[#E8DDD6] text-[11.5px] sm:text-xs font-sans font-bold transition-colors flex items-center gap-1.5 motion-press"
           >
-            <span>💡 2. Alat Studio</span>
+            <span>2. Alat Studio</span>
           </button>
           <button
+            type="button"
             onClick={() => scrollToSection('section-background')}
-            className="shrink-0 px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#3A3A3A] text-stone-700 hover:text-white border border-[#E8DDD6] text-[11px] sm:text-xs font-serif font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"
+            className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#2A2A2A] text-[#3A3A3A] hover:text-white border border-[#E8DDD6] text-[11.5px] sm:text-xs font-sans font-bold transition-colors flex items-center gap-1.5 motion-press"
           >
-            <span>🎨 3. Background ({branchBadgeLabel})</span>
+            <span>3. Background ({branchBadgeLabel})</span>
           </button>
         </div>
       </div>
@@ -1008,7 +1008,7 @@ export const StudioFacilityGallery: React.FC<StudioFacilityGalleryProps> = ({
         sectionNumber="1"
         sectionTitle="Fasilitas Kenyamanan Studio"
         sectionSubtitle="Dukungan ruangan ber-AC, ruang rias privat, area tunggu keluarga, dan kebersihan yang dirawat maksimal demi kenyamanan sesi Anda."
-        sectionIcon={<span className="text-sm">🛋️</span>}
+        sectionIcon={<Armchair className="w-3.5 h-3.5 text-[#5C725A]" aria-hidden="true" />}
         badgeLabel="Section 1 · Fasilitas Ruangan"
         items={dynamicFacilities}
         onPhotoZoom={handlePhotoZoomWrapper}

@@ -135,6 +135,7 @@ img {
 
 @layer base {
   html {
+    font-size: 15px;
     scroll-padding-top: 88px;
     -webkit-tap-highlight-color: transparent;
     font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
@@ -143,12 +144,26 @@ img {
     overflow-x: clip;
   }
 
+  @media (min-width: 640px) {
+    html {
+      font-size: 16px;
+    }
+  }
+
   body {
     font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
     background-color: var(--studio-bg);
     color: var(--studio-body);
-    line-height: 1.6;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
     overflow-x: clip;
+  }
+
+  @media (min-width: 640px) {
+    body {
+      line-height: 1.6;
+      letter-spacing: 0;
+    }
   }
 
   h1,
@@ -159,7 +174,19 @@ img {
   h6 {
     font-family: 'Book Antiqua', Palatino, 'Palatino Linotype', Georgia, serif;
     color: var(--studio-dark);
-    letter-spacing: 0.015em;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 640px) {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      letter-spacing: 0.015em;
+    }
   }
 
   /* Accessible interaction affordances (R-39) */
