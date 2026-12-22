@@ -1,7 +1,6 @@
 import { applyCors, isAllowedOrigin } from './_auth.js';
 
-const DEFAULT_GOOGLE_SHEETS_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbx_RuTLV0Q0pMe3LRKvqGFELu4lV5j4cVx7YPuBdO6ux8ZWBmVONRs3g_qnN_5QXlL7-w/exec';
+const DEFAULT_GOOGLE_SHEETS_SCRIPT_URL = '';
 
 const ALLOWED_ACTIONS = new Set(['check_slots', 'book_slot', 'upload_proof', 'extra_booking']);
 const MAX_BODY_BYTES = 2.5 * 1024 * 1024; // 2.5 MB max (covers base64 proof image)
@@ -199,6 +198,15 @@ export default async function handler(req, res) {
   const targetUrl = String(process.env.GOOGLE_SHEETS_SCRIPT_URL || DEFAULT_GOOGLE_SHEETS_SCRIPT_URL).trim();
   const proxySecret = String(process.env.BOOKING_PROXY_SECRET || '').trim();
   const ip = getClientIp(req);
+
+  if (!targetUrl) {
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(503).json({
+      status: 'ERROR',
+      code: 'GOOGLE_SCRIPT_NOT_CONFIGURED',
+      message: 'Endpoint Google Apps Script belum dikonfigurasi pada environment variable GOOGLE_SHEETS_SCRIPT_URL.'
+    });
+  }
 
   try {
     // 1. GET: check_slots (dengan Vercel Edge micro-cache 2s + in-flight coalescing untuk menahan lonjakan ratusan user/detik)

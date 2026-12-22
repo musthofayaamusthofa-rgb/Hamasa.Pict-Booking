@@ -546,11 +546,16 @@ app.post('/api/sync-github', async (req, res) => {
 });
 
 // 4B. API: Local Dev Booking Proxy (/api/book -> Google Apps Script)
-const LOCAL_GAS_URL =
-  process.env.GOOGLE_SHEETS_SCRIPT_URL ||
-  'https://script.google.com/macros/s/AKfycbx_RuTLV0Q0pMe3LRKvqGFELu4lV5j4cVx7YPuBdO6ux8ZWBmVONRs3g_qnN_5QXlL7-w/exec';
+const LOCAL_GAS_URL = String(process.env.GOOGLE_SHEETS_SCRIPT_URL || '').trim();
 
 app.all('/api/book', express.text({ type: '*/*', limit: '4mb' }), async (req, res) => {
+  if (!LOCAL_GAS_URL) {
+    return res.status(503).json({
+      status: 'ERROR',
+      code: 'GOOGLE_SCRIPT_NOT_CONFIGURED',
+      message: 'GOOGLE_SHEETS_SCRIPT_URL belum dikonfigurasi.'
+    });
+  }
   try {
     if (req.method === 'GET') {
       const qs = new URLSearchParams(req.query || {}).toString();

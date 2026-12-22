@@ -283,11 +283,9 @@ export interface ClientReview {
   reviewUrl: string;
 }
 
-export const GOOGLE_MAPS_STUDIO_1_URL =
-  'https://www.google.com/maps/place/Alviero+Studio+Foto/@-7.8935471,112.5930502,17z/data=!4m18!1m9!3m8!1s0x2e788121b3705f25:0xed1add8fb06fdc8!2sAlviero+Studio+Foto!8m2!3d-7.8935471!4d112.5956251!9m1!1b1!16s%2Fg%2F11q9m93g86!3m7!1s0x2e788121b3705f25:0xed1add8fb06fdc8!8m2!3d-7.8935471!4d112.5956251!9m1!1b1!16s%2Fg%2F11q9m93g86?entry=ttu';
+export const GOOGLE_MAPS_STUDIO_1_URL = '';
 
-export const GOOGLE_MAPS_STUDIO_2_URL =
-  'https://www.google.com/maps/place/Alviero+Studio+Foto+2/@-7.9465117,112.6053447,17z/data=!3m1!4b1!4m6!3m5!1s0x2e78830048878fc5:0x90e97fc84d555935!8m2!3d-7.946517!4d112.6079196!16s%2Fg%2F11yqbx4j72?entry=ttu&g_ep=EgoyMDI2MDkyMy4wIKXMDSoASAFQAw%3D%3D';
+export const GOOGLE_MAPS_STUDIO_2_URL = '';
 
 // Default alias untuk kompatibilitas
 export const GOOGLE_MAPS_REVIEW_URL = GOOGLE_MAPS_STUDIO_1_URL;
@@ -501,47 +499,71 @@ export const ClientReviewCarousel: React.FC = () => {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Editorial Asymmetric Header: Left Title + Right Verified Google Maps Links */}
+      {/* Editorial Asymmetric Header: Left Title + Right Verified Rating Summary */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 text-left">
         <div className="space-y-1">
           <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#2A2A2A]">
-            Ulasan Klien di Google Maps
+            Ulasan Klien Hamasa.Pict
           </h2>
           <p className="text-xs sm:text-sm font-sans text-[#57534E]">
-            Klik kartu ulasan atau tautan studio di samping untuk membaca langsung di Google Maps.
+            {reviewSummary.branch1ReviewUrl || reviewSummary.branch2ReviewUrl
+              ? 'Klik kartu ulasan atau tautan studio di samping untuk membaca langsung di Google Maps.'
+              : 'Testimoni asli dari klien yang telah berfoto di Studio 1 Junrejo dan Studio 2 Dinoyo.'}
           </p>
         </div>
 
         <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 shrink-0">
-          <a
-            href={reviewSummary.branch1ReviewUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[44px] flex flex-col sm:flex-row sm:inline-flex items-center justify-center gap-1 sm:gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF6F2] text-[#2A2A2A] border border-[#E5D9D1] hover:border-[#2A2A2A] text-xs font-sans transition-colors"
-            title={`Buka ulasan Google Maps Hamasa.Pict Studio 1 (Junrejo)`}
-          >
-            <span className="font-bold text-[#2A2A2A] whitespace-nowrap">Studio 1</span>
-            <span className="flex items-center gap-1 text-xs">
-              <span className="font-bold text-[#2A2A2A]">{reviewSummary.branch1Rating}</span>
-              <span className="text-amber-700 font-bold leading-none" aria-hidden="true">★</span>
-              <span className="text-[#57534E] font-medium truncate">({reviewSummary.branch1ReviewCount})</span>
-            </span>
-          </a>
+          {reviewSummary.branch1ReviewUrl ? (
+            <a
+              href={reviewSummary.branch1ReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] flex flex-col sm:flex-row sm:inline-flex items-center justify-center gap-1 sm:gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF6F2] text-[#2A2A2A] border border-[#E5D9D1] hover:border-[#2A2A2A] text-xs font-sans transition-colors"
+              title="Buka ulasan Google Maps Hamasa.Pict Studio 1 (Junrejo)"
+            >
+              <span className="font-bold text-[#2A2A2A] whitespace-nowrap">Studio 1</span>
+              <span className="flex items-center gap-1 text-xs">
+                <span className="font-bold text-[#2A2A2A]">{reviewSummary.branch1Rating}</span>
+                <span className="text-amber-700 font-bold leading-none" aria-hidden="true">★</span>
+                <span className="text-[#57534E] font-medium truncate">({reviewSummary.branch1ReviewCount})</span>
+              </span>
+            </a>
+          ) : (
+            <div className="min-h-[44px] flex flex-col sm:flex-row sm:inline-flex items-center justify-center gap-1 sm:gap-2 px-3.5 py-2 rounded-xl bg-white text-[#2A2A2A] border border-[#E5D9D1] text-xs font-sans">
+              <span className="font-bold text-[#2A2A2A] whitespace-nowrap">Studio 1</span>
+              <span className="flex items-center gap-1 text-xs">
+                <span className="font-bold text-[#2A2A2A]">{reviewSummary.branch1Rating}</span>
+                <span className="text-amber-700 font-bold leading-none" aria-hidden="true">★</span>
+                <span className="text-[#57534E] font-medium truncate">({reviewSummary.branch1ReviewCount})</span>
+              </span>
+            </div>
+          )}
 
-          <a
-            href={reviewSummary.branch2ReviewUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[44px] flex flex-col sm:flex-row sm:inline-flex items-center justify-center gap-1 sm:gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF6F2] text-[#2A2A2A] border border-[#E5D9D1] hover:border-[#2A2A2A] text-xs font-sans transition-colors"
-            title={`Buka ulasan Google Maps Hamasa.Pict Studio 2 (Dinoyo)`}
-          >
-            <span className="font-bold text-[#2A2A2A] whitespace-nowrap">Studio 2</span>
-            <span className="flex items-center gap-1 text-xs">
-              <span className="font-bold text-[#2A2A2A]">{reviewSummary.branch2Rating}</span>
-              <span className="text-amber-700 font-bold leading-none" aria-hidden="true">★</span>
-              <span className="text-[#57534E] font-medium truncate">({reviewSummary.branch2ReviewCount})</span>
-            </span>
-          </a>
+          {reviewSummary.branch2ReviewUrl ? (
+            <a
+              href={reviewSummary.branch2ReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] flex flex-col sm:flex-row sm:inline-flex items-center justify-center gap-1 sm:gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF6F2] text-[#2A2A2A] border border-[#E5D9D1] hover:border-[#2A2A2A] text-xs font-sans transition-colors"
+              title="Buka ulasan Google Maps Hamasa.Pict Studio 2 (Dinoyo)"
+            >
+              <span className="font-bold text-[#2A2A2A] whitespace-nowrap">Studio 2</span>
+              <span className="flex items-center gap-1 text-xs">
+                <span className="font-bold text-[#2A2A2A]">{reviewSummary.branch2Rating}</span>
+                <span className="text-amber-700 font-bold leading-none" aria-hidden="true">★</span>
+                <span className="text-[#57534E] font-medium truncate">({reviewSummary.branch2ReviewCount})</span>
+              </span>
+            </a>
+          ) : (
+            <div className="min-h-[44px] flex flex-col sm:flex-row sm:inline-flex items-center justify-center gap-1 sm:gap-2 px-3.5 py-2 rounded-xl bg-white text-[#2A2A2A] border border-[#E5D9D1] text-xs font-sans">
+              <span className="font-bold text-[#2A2A2A] whitespace-nowrap">Studio 2</span>
+              <span className="flex items-center gap-1 text-xs">
+                <span className="font-bold text-[#2A2A2A]">{reviewSummary.branch2Rating}</span>
+                <span className="text-amber-700 font-bold leading-none" aria-hidden="true">★</span>
+                <span className="text-[#57534E] font-medium truncate">({reviewSummary.branch2ReviewCount})</span>
+              </span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -601,14 +623,61 @@ export const ClientReviewCarousel: React.FC = () => {
       {/* Review Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {visibleReviews.map((review) => {
-          const cardReviewUrl =
+          const cardReviewUrl = (
             review.reviewUrl ||
             (review.branch === 'cabang-2'
               ? reviewSummary.branch2ReviewUrl || GOOGLE_MAPS_STUDIO_2_URL
-              : reviewSummary.branch1ReviewUrl || GOOGLE_MAPS_STUDIO_1_URL);
+              : reviewSummary.branch1ReviewUrl || GOOGLE_MAPS_STUDIO_1_URL)
+          ).trim();
           const starCount = Math.max(1, Math.min(5, Math.round(Number(review.stars) || 5)));
           const studioBadgeText =
             review.studioBadge || (review.branch === 'cabang-2' ? 'Studio 2 (Dinoyo)' : 'Studio 1 (Junrejo)');
+
+          const cardBody = (
+            <div className="space-y-2.5">
+              <div className="flex items-start justify-between gap-2 flex-wrap">
+                <div>
+                  <h3 className="font-serif font-bold text-sm sm:text-base text-[#2A2A2A] leading-tight">
+                    {review.name}
+                  </h3>
+                  {review.reviewerMeta && (
+                    <p className="text-xs font-sans text-[#57534E] mt-0.5">
+                      {review.reviewerMeta} {review.date ? `(${review.date})` : ''}
+                    </p>
+                  )}
+                </div>
+
+                <span
+                  className={`text-[11px] font-sans font-bold px-2.5 py-0.5 rounded-lg border shrink-0 ${
+                    review.branch === 'cabang-2'
+                      ? 'bg-[#F4EBE2] text-[#6B4E3B] border-[#E0CFC0]'
+                      : 'bg-[#EDF3EC] text-[#465B45] border-[#C6D8C4]'
+                  }`}
+                >
+                  {studioBadgeText}
+                </span>
+              </div>
+
+              <div className="text-amber-700 text-xs tracking-wide" aria-label={`${starCount} dari 5 bintang`}>
+                {'★'.repeat(starCount) + '☆'.repeat(5 - starCount)}
+              </div>
+
+              <p className="text-xs sm:text-sm font-sans text-[#3A3A3A] leading-relaxed line-clamp-4">
+                {review.text}
+              </p>
+            </div>
+          );
+
+          if (!cardReviewUrl) {
+            return (
+              <article
+                key={review.id}
+                className="bg-white p-5 sm:p-6 rounded-2xl border border-[#E5D9D1] flex flex-col justify-between gap-3 text-left animate-fade-in"
+              >
+                {cardBody}
+              </article>
+            );
+          }
 
           return (
             <a
@@ -619,38 +688,7 @@ export const ClientReviewCarousel: React.FC = () => {
               className="bg-white p-5 sm:p-6 rounded-2xl border border-[#E5D9D1] hover:border-[#465B45] flex flex-col justify-between gap-3 text-left motion-card animate-fade-in"
               title={`Buka ulasan langsung di Google Maps (${studioBadgeText})`}
             >
-              <div className="space-y-2.5">
-                <div className="flex items-start justify-between gap-2 flex-wrap">
-                  <div>
-                    <h3 className="font-serif font-bold text-sm sm:text-base text-[#2A2A2A] leading-tight">
-                      {review.name}
-                    </h3>
-                    {review.reviewerMeta && (
-                      <p className="text-xs font-sans text-[#57534E] mt-0.5">
-                        {review.reviewerMeta} {review.date ? `(${review.date})` : ''}
-                      </p>
-                    )}
-                  </div>
-
-                  <span
-                    className={`text-[11px] font-sans font-bold px-2.5 py-0.5 rounded-lg border shrink-0 ${
-                      review.branch === 'cabang-2'
-                        ? 'bg-[#F4EBE2] text-[#6B4E3B] border-[#E0CFC0]'
-                        : 'bg-[#EDF3EC] text-[#465B45] border-[#C6D8C4]'
-                    }`}
-                  >
-                    {studioBadgeText}
-                  </span>
-                </div>
-
-                <div className="text-amber-700 text-xs tracking-wide" aria-label={`${starCount} dari 5 bintang`}>
-                  {'★'.repeat(starCount) + '☆'.repeat(5 - starCount)}
-                </div>
-
-                <p className="text-xs sm:text-sm font-sans text-[#3A3A3A] leading-relaxed line-clamp-4">
-                  {review.text}
-                </p>
-              </div>
+              {cardBody}
             </a>
           );
         })}
@@ -3268,26 +3306,30 @@ export const BranchSelectorModal: React.FC<BranchSelectorModalProps> = ({
                       {branch.address}
                     </p>
 
-                    <div className="flex items-center gap-4 pt-1 flex-wrap">
-                      <a
-                        href={branch.mapsUrl || '#'}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-sans font-semibold text-[#465B45] hover:text-[#2A2A2A] underline underline-offset-2 transition-colors"
-                      >
-                        Google Maps
-                      </a>
-                      {branch.reviewUrl && (
-                        <a
-                          href={branch.reviewUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs font-sans font-semibold text-[#6B4E3B] hover:text-[#2A2A2A] underline underline-offset-2 transition-colors"
-                        >
-                          Ulasan Klien
-                        </a>
-                      )}
-                    </div>
+                    {(branch.mapsUrl || branch.reviewUrl) && (
+                      <div className="flex items-center gap-4 pt-1 flex-wrap">
+                        {branch.mapsUrl && (
+                          <a
+                            href={branch.mapsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-sans font-semibold text-[#465B45] hover:text-[#2A2A2A] underline underline-offset-2 transition-colors"
+                          >
+                            Google Maps
+                          </a>
+                        )}
+                        {branch.reviewUrl && (
+                          <a
+                            href={branch.reviewUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-sans font-semibold text-[#6B4E3B] hover:text-[#2A2A2A] underline underline-offset-2 transition-colors"
+                          >
+                            Ulasan Klien
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   <button

@@ -47,11 +47,11 @@
  *
  * -------------------------------------------------------------------------
  * PANDUAN PEMASANGAN / UPDATE (HANYA 1 MENIT):
- * 1. Buka Spreadsheet Anda: https://docs.google.com/spreadsheets/d/1Wahcv51L357M1K_JtJozY6JcKwZfJzUQW-JAnFH6sKg/edit
+ * 1. Buka Google Spreadsheet Anda di https://docs.google.com/spreadsheets/
  * 2. Klik menu atas: "Ekstensi" (Extensions) > "Apps Script".
- * 3. Hapus SELURUH isi script lama (tekan Ctrl+A lalu Delete — pastikan kosong).
- * 4. Salin (Copy) & Tempel (Paste) seluruh kode file ini ke editor Apps Script.
- * 5. Klik ikon Simpan (Save 💾 / Ctrl+S).
+ * 3. Hapus SELURUH isi script lama (tekan Ctrl+A lalu Delete - pastikan kosong).
+ * 4. Salin (Copy) & Tempel (Paste) seluruh kode file ini ke editor Apps Script, lalu isi SPREADSHEET_ID Anda di bawah.
+ * 5. Klik ikon Simpan (Save / Ctrl+S).
  * 6. Klik tombol biru "Terapkan" (Deploy) > "Kelola penerapan" (Manage deployments).
  * 7. Klik ikon Pensil (Edit) di sebelah deployment yang aktif.
  * 8. Pada bagian "Versi" (Version), pilih: "Baru" (New version).
@@ -60,7 +60,7 @@
  * =========================================================================
  */
 
-var SPREADSHEET_ID = '1Wahcv51L357M1K_JtJozY6JcKwZfJzUQW-JAnFH6sKg';
+var SPREADSHEET_ID = 'GANTI_DENGAN_SPREADSHEET_ID_ANDA';
 var TIMEZONE = 'Asia/Jakarta';
 var PROOF_FOLDER_NAME = 'Bukti Pembayaran Hamasa.Pict';
 var OUTDOOR_MIN_LEAD_DAYS = 2;

@@ -589,7 +589,7 @@ export const ExtraCheckoutModal: React.FC<ExtraCheckoutModalProps> = ({
 
     if (saveRes.ok) {
       writePendingExtraQueue(readPendingExtraQueue().filter((q) => q && q.booking_id !== extraBookingId));
-    } else {
+    } else if (GOOGLE_APPS_SCRIPT_URL) {
       // Fallback darurat langsung ke Google Apps Script via sendBeacon / no-cors keepalive
       try {
         const blob = new Blob([JSON.stringify(lightPayload)], { type: 'text/plain;charset=utf-8' });

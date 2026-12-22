@@ -4167,7 +4167,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
         // Server menolak secara eksplisit (misal slot baru saja terisi detik ini) -> hentikan & beritahu user!
         serverRejectionMessage = phase1Res.message;
         dequeuePendingBooking(bookingId);
-      } else {
+      } else if (GOOGLE_SHEETS_SCRIPT_URL) {
         // Fallback darurat saat jaringan tersendat: kirim langsung ke Google Apps Script (no-cors keepalive)
         // sambil tetap membiarkan payload di localStorage retry queue!
         try {

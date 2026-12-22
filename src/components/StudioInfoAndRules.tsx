@@ -83,7 +83,7 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
       subtitle: branch.tagline || (branch.id === 'cabang-2' ? 'Dinoyo, Kota Malang' : 'Junrejo, Kota Batu'),
       badge: branch.badge || (branch.id === 'cabang-2' ? 'Studio 2' : 'Studio 1'),
       address: branch.address || '',
-      mapsUrl: branch.mapsUrl || '#',
+      mapsUrl: branch.mapsUrl || '',
       reviewUrl: branch.reviewUrl || '',
       whatsappNumber: branch.whatsappNumber || (branch.id === 'cabang-2' ? '6285168879214' : '6287777538164'),
       whatsappDisplay: branch.whatsappDisplay || (branch.id === 'cabang-2' ? '0851-6887-9214' : '0877-7753-8164'),
@@ -198,16 +198,18 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
 
               {/* Action CTA Buttons */}
               <div className="p-5 sm:px-7 bg-[#FAF6F2] border-t border-[#E5D9D1] space-y-2.5">
-                <div className="grid grid-cols-2 gap-2.5">
-                  <a
-                    href={studio.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[44px] py-2.5 px-3 bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white font-sans font-bold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5 motion-press"
-                  >
-                    <Navigation className="w-3.5 h-3.5 text-[#A9BCA7]" aria-hidden="true" />
-                    <span>Buka Maps</span>
-                  </a>
+                <div className={`grid gap-2.5 ${studio.mapsUrl ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                  {studio.mapsUrl && (
+                    <a
+                      href={studio.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[44px] py-2.5 px-3 bg-[#2A2A2A] hover:bg-[#1E1E1E] text-white font-sans font-bold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5 motion-press"
+                    >
+                      <Navigation className="w-3.5 h-3.5 text-[#A9BCA7]" aria-hidden="true" />
+                      <span>Buka Maps</span>
+                    </a>
+                  )}
 
                   <button
                     type="button"
@@ -228,7 +230,7 @@ export const StudioInfoAndRules: React.FC<StudioInfoAndRulesProps> = ({
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className={`grid gap-2.5 ${studio.reviewUrl ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
                   {studio.reviewUrl && (
                     <a
                       href={studio.reviewUrl}

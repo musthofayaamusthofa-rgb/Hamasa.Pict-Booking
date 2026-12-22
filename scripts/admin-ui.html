@@ -3320,7 +3320,7 @@
                     <span style="background: #EBF2EA; color: #5C725A; padding: 2px 7px; border-radius: 6px; font-size: 0.7rem; font-weight: 700;">Studio 1</span>
                     Junrejo (Kota Batu)
                   </span>
-                  <a id="gReviewBranch1LinkTest" href="https://maps.app.goo.gl/Jk52HH9ZxmBads9q6" target="_blank" rel="noopener noreferrer" style="font-size: 0.72rem; color: #6E856C; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 3px;">
+                  <a id="gReviewBranch1LinkTest" href="#" target="_blank" rel="noopener noreferrer" style="font-size: 0.72rem; color: #6E856C; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 3px;">
                     ↗ Buka Maps
                   </a>
                 </div>
@@ -3362,7 +3362,7 @@
                     <span style="background: #F4EBE2; color: #8C6D58; padding: 2px 7px; border-radius: 6px; font-size: 0.7rem; font-weight: 700;">Studio 2</span>
                     Dinoyo (Kota Malang)
                   </span>
-                  <a id="gReviewBranch2LinkTest" href="https://maps.app.goo.gl/W4Jojd1B9TBZxWWP9" target="_blank" rel="noopener noreferrer" style="font-size: 0.72rem; color: #8C6D58; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 3px;">
+                  <a id="gReviewBranch2LinkTest" href="#" target="_blank" rel="noopener noreferrer" style="font-size: 0.72rem; color: #8C6D58; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 3px;">
                     ↗ Buka Maps
                   </a>
                 </div>
@@ -19569,10 +19569,10 @@
         appConfig.googleReviewSummary = {
           branch1Rating: '4.9',
           branch1ReviewCount: '775+ Ulasan',
-          branch1ReviewUrl: 'https://maps.app.goo.gl/Jk52HH9ZxmBads9q6',
+          branch1ReviewUrl: '',
           branch2Rating: '5.0',
           branch2ReviewCount: 'Google Review',
-          branch2ReviewUrl: 'https://maps.app.goo.gl/W4Jojd1B9TBZxWWP9'
+          branch2ReviewUrl: ''
         };
       }
 
@@ -19589,13 +19589,13 @@
 
       if (b1RatingInput) b1RatingInput.value = s.branch1Rating || '4.9';
       if (b1CountInput) b1CountInput.value = s.branch1ReviewCount || '775+ Ulasan';
-      if (b1UrlInput) b1UrlInput.value = s.branch1ReviewUrl || 'https://maps.app.goo.gl/Jk52HH9ZxmBads9q6';
-      if (b1LinkTest) b1LinkTest.href = s.branch1ReviewUrl || 'https://maps.app.goo.gl/Jk52HH9ZxmBads9q6';
+      if (b1UrlInput) b1UrlInput.value = s.branch1ReviewUrl || '';
+      if (b1LinkTest) b1LinkTest.href = s.branch1ReviewUrl || '#';
 
       if (b2RatingInput) b2RatingInput.value = s.branch2Rating || '5.0';
       if (b2CountInput) b2CountInput.value = s.branch2ReviewCount || 'Google Review';
-      if (b2UrlInput) b2UrlInput.value = s.branch2ReviewUrl || 'https://maps.app.goo.gl/W4Jojd1B9TBZxWWP9';
-      if (b2LinkTest) b2LinkTest.href = s.branch2ReviewUrl || 'https://maps.app.goo.gl/W4Jojd1B9TBZxWWP9';
+      if (b2UrlInput) b2UrlInput.value = s.branch2ReviewUrl || '';
+      if (b2LinkTest) b2LinkTest.href = s.branch2ReviewUrl || '#';
 
       updateGoogleReviewLivePreview();
     }
@@ -19619,11 +19619,11 @@
 
       if (pR1) pR1.textContent = r1;
       if (pC1) pC1.textContent = c1;
-      if (b1Test && u1) b1Test.href = u1;
+      if (b1Test) b1Test.href = u1 || '#';
 
       if (pR2) pR2.textContent = r2;
       if (pC2) pC2.textContent = c2;
-      if (b2Test && u2) b2Test.href = u2;
+      if (b2Test) b2Test.href = u2 || '#';
     }
 
     function saveGoogleReviewSummary() {
@@ -19632,11 +19632,11 @@
 
       const b1Rating = document.getElementById('gReviewBranch1Rating')?.value?.trim() || '4.9';
       const b1Count = document.getElementById('gReviewBranch1Count')?.value?.trim() || '775+ Ulasan';
-      const b1Url = document.getElementById('gReviewBranch1Url')?.value?.trim() || 'https://maps.app.goo.gl/Jk52HH9ZxmBads9q6';
+      const b1Url = document.getElementById('gReviewBranch1Url')?.value?.trim() || '';
 
       const b2Rating = document.getElementById('gReviewBranch2Rating')?.value?.trim() || '5.0';
       const b2Count = document.getElementById('gReviewBranch2Count')?.value?.trim() || 'Google Review';
-      const b2Url = document.getElementById('gReviewBranch2Url')?.value?.trim() || 'https://maps.app.goo.gl/W4Jojd1B9TBZxWWP9';
+      const b2Url = document.getElementById('gReviewBranch2Url')?.value?.trim() || '';
 
       appConfig.googleReviewSummary.branch1Rating = b1Rating;
       appConfig.googleReviewSummary.branch1ReviewCount = b1Count;

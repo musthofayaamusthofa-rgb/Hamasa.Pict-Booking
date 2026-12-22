@@ -1,5 +1,10 @@
-export const GOOGLE_SHEETS_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbx_RuTLV0Q0pMe3LRKvqGFELu4lV5j4cVx7YPuBdO6ux8ZWBmVONRs3g_qnN_5QXlL7-w/exec';
+/// <reference types="vite/client" />
+
+export const GOOGLE_SHEETS_SCRIPT_URL = String(
+  (typeof import.meta !== 'undefined' && import.meta.env
+    ? import.meta.env.VITE_GOOGLE_SHEETS_SCRIPT_URL
+    : '') || ''
+).trim();
 
 export function isLocalDevHostname(): boolean {
   if (typeof window === 'undefined') return false;
@@ -15,10 +20,10 @@ export function isLocalDevHostname(): boolean {
 /**
  * Mengembalikan endpoint booking aktif:
  * - Di produksi Vercel: memakai proxy terlindungi `/api/book` (rate-limit + validasi + anti-spam).
- * - Di dev lokal: langsung ke Google Apps Script Web App.
+ * - Di dev lokal: langsung ke Google Apps Script Web App jika VITE_GOOGLE_SHEETS_SCRIPT_URL diisi, jika tidak tetap `/api/book`.
  */
 export function getBookingApiUrl(): string {
-  return isLocalDevHostname() ? GOOGLE_SHEETS_SCRIPT_URL : '/api/book';
+  return isLocalDevHostname() && GOOGLE_SHEETS_SCRIPT_URL ? GOOGLE_SHEETS_SCRIPT_URL : '/api/book';
 }
 
 function buildDirectGasInit(init?: RequestInit): RequestInit | undefined {
@@ -42,9 +47,8 @@ function buildProxyInit(init?: RequestInit): RequestInit | undefined {
 /**
  * Helper fetch dengan failover otomatis anti-gagal:
  * 1. Mencoba melalui `/api/book` (rate-limit + micro-cache + anti-spam).
- * 2. Jika `/api/book` mengembalikan status non-200 selain 429 (rate-limit) — misalnya kendala proxy,
- *    domain alias, body parser, atau timeout serverless — OTOMATIS failover langsung ke GOOGLE_SHEETS_SCRIPT_URL
- *    sehingga tidak ada 1 pun data booking klien yang gagal masuk ke Google Spreadsheet!
+ * 2. Jika `/api/book` mengalami gangguan dan VITE_GOOGLE_SHEETS_SCRIPT_URL dikonfigurasi,
+ *    otomatis failover langsung ke GOOGLE_SHEETS_SCRIPT_URL.
  */
 export async function fetchBookingApi(
   queryOrPath: string,
@@ -54,15 +58,15 @@ export async function fetchBookingApi(
   const suffix = queryOrPath ? (queryOrPath.startsWith('?') ? queryOrPath : `?${queryOrPath}`) : '';
   const directInit = buildDirectGasInit(init);
 
-  if (primaryBase === GOOGLE_SHEETS_SCRIPT_URL) {
+  if (GOOGLE_SHEETS_SCRIPT_URL && primaryBase === GOOGLE_SHEETS_SCRIPT_URL) {
     return fetch(`${GOOGLE_SHEETS_SCRIPT_URL}${suffix}`, directInit);
   }
 
   try {
     const res = await fetch(`${primaryBase}${suffix}`, buildProxyInit(init));
-    // Hormati 400 (Validasi bisnis server-side seperti QRIS DP<=500K / input) & 429 (Rate Limit);
-    // hanya failover langsung ke Apps Script jika proxy mengalami gangguan 5xx/404/405.
-    if (!res.ok && res.status !== 400 && res.status !== 429) {
+    // Hormati 400 (Validasi bisnis server-side seperti QRIS DP<=500K / input), 429 (Rate Limit), dan 503 (Belum dikonfigurasi);
+    // hanya failover langsung ke Apps Script jika URL direct tersedia dan proxy mengalami gangguan.
+    if (GOOGLE_SHEETS_SCRIPT_URL && !res.ok && res.status !== 400 && res.status !== 429 && res.status !== 503) {
       return fetch(`${GOOGLE_SHEETS_SCRIPT_URL}${suffix}`, directInit);
     }
     return res;
@@ -70,7 +74,10 @@ export async function fetchBookingApi(
     if (err && err.name === 'AbortError') {
       throw err;
     }
-    return fetch(`${GOOGLE_SHEETS_SCRIPT_URL}${suffix}`, directInit);
+    if (GOOGLE_SHEETS_SCRIPT_URL) {
+      return fetch(`${GOOGLE_SHEETS_SCRIPT_URL}${suffix}`, directInit);
+    }
+    throw err;
   }
 }
 
