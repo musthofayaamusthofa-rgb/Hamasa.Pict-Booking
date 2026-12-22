@@ -4,4 +4,4 @@ Disallow: /adminsalto
 Disallow: /adminsalto/
 Disallow: /api/
 
-Sitemap: https://hamasa-pict-booking.vercel.app/sitemap.xml
+Sitemap: https://hamasapict-booking.vercel.app/sitemap.xml

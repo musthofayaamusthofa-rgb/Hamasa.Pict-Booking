@@ -32,7 +32,7 @@ Dokumen ini berisi seluruh memori proyek, aturan desain, struktur data, dan inst
    - **Body, Paragraf & UI Elements (`body`, `p`, `.font-sans`, `.font-body`, `.font-century`, form, tombol, navigasi, tabel, badges)**: Menggunakan `Century Gothic` (Regular 400 & Bold 700) dimuat secara lokal via `@font-face` di `/fonts/centurygothic.ttf` dan `/fonts/centurygothic_bold.ttf`. Memberikan keterbacaan yang sangat jernih, modern, dan seimbang.
 3. **Standar Penamaan**:
    - **Wajib gunakan kata "Studio"** (bukan "Cabang"). Contoh: *Hamasa.Pict — Studio 1*, *Hamasa.Pict — Studio 2*.
-   - **Logo Resmi**: Wajib menggunakan Logo Vektor Resmi (`/images/alviero-logo-official.png`), bukan ikon kotak kamera generic.
+   - **Logo Resmi**: Wajib menggunakan Logo Vektor Resmi (`/images/hamasa-logo-official.png`), bukan ikon kotak kamera generic.
 
 ---
 

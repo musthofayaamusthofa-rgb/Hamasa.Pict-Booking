@@ -24,6 +24,7 @@ const ALLOWED_UPLOAD_FOLDERS = new Set([
 ]);
 
 const ALLOWED_ORIGIN_PATTERNS = [
+  /^https:\/\/hamasapict-booking\.vercel\.app$/i,
   /^https:\/\/hamasa-pict-booking\.vercel\.app$/i,
   /^https:\/\/[a-z0-9.-]*hamasa[a-z0-9.-]*\.vercel\.app$/i,
   /^https:\/\/(www\.)?hamasa[a-z0-9-]*\.[a-z.]+$/i,
