@@ -4956,9 +4956,9 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">✨ Manajemen Add-Ons & Layanan Tambahan</h2>
-            <p class="card-desc">Kelola opsi tambahan seperti Tambahan Orang, Durasi Waktu, Cetak & Frame, Kostum Dino,
-              Properti, Google Drive, MUA, serta atur harga dan paket yang berhak memesan.</p>
+            <h2 class="card-title">✨ Manajemen Add-Ons &amp; Layanan Tambahan Freelance</h2>
+            <p class="card-desc">Kelola opsi tambahan fotografer freelance seperti Tambahan Durasi, Editing &amp; Video Reels,
+              Drone &amp; Crew Tambahan, Lokasi/Transport, serta Cetak Lab, Bingkai &amp; Penyimpanan Google Drive.</p>
           </div>
           <button class="btn btn-add" onclick="openAddAddonModal()">
             + Tambah Add-On Baru
@@ -4976,32 +4976,36 @@
             <span class="addon-metric-lbl">Aktif di Web</span>
           </div>
           <div class="addon-metric-card">
-            <span class="addon-metric-val" id="addonMetricPerson">0</span>
-            <span class="addon-metric-lbl">Orang & Kostum</span>
-          </div>
-          <div class="addon-metric-card">
-            <span class="addon-metric-val" id="addonMetricFrame">0</span>
-            <span class="addon-metric-lbl">Cetak & Frame</span>
-          </div>
-          <div class="addon-metric-card">
             <span class="addon-metric-val" id="addonMetricTime">0</span>
             <span class="addon-metric-lbl">Waktu / Durasi</span>
           </div>
           <div class="addon-metric-card">
+            <span class="addon-metric-val" id="addonMetricProp">0</span>
+            <span class="addon-metric-lbl">Crew &amp; Drone</span>
+          </div>
+          <div class="addon-metric-card">
+            <span class="addon-metric-val" id="addonMetricPerson">0</span>
+            <span class="addon-metric-lbl">Peserta &amp; Lokasi</span>
+          </div>
+          <div class="addon-metric-card">
             <span class="addon-metric-val" id="addonMetricFile">0</span>
-            <span class="addon-metric-lbl">File & Storage</span>
+            <span class="addon-metric-lbl">Edit, Video &amp; File</span>
+          </div>
+          <div class="addon-metric-card">
+            <span class="addon-metric-val" id="addonMetricFrame">0</span>
+            <span class="addon-metric-lbl">Cetak &amp; Frame</span>
           </div>
         </div>
 
-        <!-- PANEL ATUR ADD-ON KHUSUS PER PAKET STUDIO -->
+        <!-- PANEL ATUR ADD-ON KHUSUS PER PAKET LAYANAN -->
         <div class="card" style="background: #FFFFFF; border: 1.5px solid #E8DDD6; border-radius: 14px; padding: 1.25rem; margin-bottom: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem;">
             <div>
               <h3 style="font-size: 0.98rem; font-weight: 800; color: var(--charcoal); margin: 0; display: flex; align-items: center; gap: 0.45rem;">
-                <span>⭐</span> Atur Add-On Khusus per Paket Studio (Prioritas Urutan Teratas di Web)
+                <span>⭐</span> Atur Add-On Khusus per Paket Layanan (Prioritas Urutan Teratas di Web)
               </h3>
               <p style="font-size: 0.75rem; color: #8A7D71; margin: 0.2rem 0 0 0;">
-                Pilih paket studio di bawah ini untuk melihat dan mengatur langsung add-ons mana saja yang diprioritaskan di bagian atas formulir reservasi klien.
+                Pilih paket fotografi freelance di bawah ini untuk melihat dan mengatur langsung add-ons mana saja yang diprioritaskan di bagian atas formulir reservasi klien.
               </p>
             </div>
             <button class="btn btn-save-local" style="font-size: 0.8rem; padding: 0.45rem 0.95rem; display: flex; align-items: center; gap: 0.35rem;" onclick="saveQuickPackageAddOns()">
@@ -5010,7 +5014,7 @@
           </div>
 
           <div style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.85rem; background: #FAF9F6; padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid #E8DDD6;">
-            <label style="font-size: 0.82rem; font-weight: 700; color: var(--charcoal); margin: 0;">Pilih Paket Studio:</label>
+            <label style="font-size: 0.82rem; font-weight: 700; color: var(--charcoal); margin: 0;">Pilih Paket Layanan:</label>
             <select id="quickPackageAddonSelect" class="form-control" style="max-width: 380px; font-size: 0.82rem; font-weight: 600;" onchange="handleQuickPackageChange(this.value)">
               <!-- Rendered dynamically -->
             </select>
@@ -5020,7 +5024,7 @@
             <div style="margin-left: auto; display: flex; gap: 0.4rem; flex-wrap: wrap;">
               <button type="button" class="pill-btn" style="font-size: 0.68rem; padding: 0.2rem 0.5rem;" onclick="toggleAllQuickAddons(true)">Pilih Semua</button>
               <button type="button" class="pill-btn" style="font-size: 0.68rem; padding: 0.2rem 0.5rem;" onclick="toggleAllQuickAddons(false)">Reset</button>
-              <button type="button" class="pill-btn" style="font-size: 0.68rem; padding: 0.2rem 0.5rem; background: #EFE5DC; color: var(--charcoal); font-weight: 700;" onclick="resetQuickAddonToCategory()">⚡ Rekomendasi Resmi</button>
+              <button type="button" class="pill-btn" style="font-size: 0.68rem; padding: 0.2rem 0.5rem; background: #EFE5DC; color: var(--charcoal); font-weight: 700;" onclick="resetQuickAddonToCategory()">⚡ Rekomendasi Freelance</button>
             </div>
           </div>
 
@@ -5038,14 +5042,17 @@
         <div class="filter-panel" style="flex-direction: column; align-items: stretch; gap: 0.85rem;">
           <div
             style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center;">
-            <div class="filter-group">
-              <span class="filter-label">Studio:</span>
-              <button class="pill-btn active" onclick="filterAddonBranch('all', this)">Semua Cabang</button>
-              <button class="pill-btn" onclick="filterAddonBranch('cabang-1', this)">Studio 1 (Junrejo)</button>
-              <button class="pill-btn" onclick="filterAddonBranch('cabang-2', this)">Studio 2 (Dinoyo)</button>
+            <div class="filter-group" style="flex-wrap: wrap;">
+              <span class="filter-label">Kategori:</span>
+              <button class="pill-btn active" onclick="filterAddonCategory('all', this)">Semua</button>
+              <button class="pill-btn" onclick="filterAddonCategory('time', this)">⏰ Waktu &amp; Durasi</button>
+              <button class="pill-btn" onclick="filterAddonCategory('file', this)">🎞️ Editing, Video &amp; File</button>
+              <button class="pill-btn" onclick="filterAddonCategory('prop', this)">🚁 Crew, Drone &amp; Gear</button>
+              <button class="pill-btn" onclick="filterAddonCategory('person', this)">📍 Peserta &amp; Lokasi</button>
+              <button class="pill-btn" onclick="filterAddonCategory('frame', this)">🖼️ Cetak &amp; Frame</button>
             </div>
 
-            <div class="search-box" style="flex-grow: 1; max-width: 380px;">
+            <div class="search-box" style="flex-grow: 1; max-width: 360px;">
               <span class="search-icon">🔍</span>
               <input type="text" id="addonSearchInput" class="search-input"
                 placeholder="Cari nama add-on, harga, atau fungsi..." oninput="handleSearchAddon(this.value)">
@@ -5054,32 +5061,16 @@
 
           <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
             <div class="filter-group" style="flex-wrap: wrap;">
-              <span class="filter-label">Kategori:</span>
-              <button class="pill-btn active" onclick="filterAddonCategory('all', this)">Semua</button>
-              <button class="pill-btn" onclick="filterAddonCategory('person', this)">👥 Orang & Kostum</button>
-              <button class="pill-btn" onclick="filterAddonCategory('time', this)">⏰ Waktu & Durasi</button>
-              <button class="pill-btn" onclick="filterAddonCategory('frame', this)">🖼️ Cetak & Frame</button>
-              <button class="pill-btn" onclick="filterAddonCategory('file', this)">💾 File & Storage</button>
-              <button class="pill-btn" onclick="filterAddonCategory('background', this)">🎨 Background</button>
-              <button class="pill-btn" onclick="filterAddonCategory('prop', this)">✨ Properti & Balon</button>
-              <button class="pill-btn" onclick="filterAddonCategory('selfstudio', this)">📸 Self Studio</button>
-              <button class="pill-btn" onclick="filterAddonCategory('pass-foto', this)">👤 Pass Foto</button>
-            </div>
-          </div>
-
-          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
-            <div class="filter-group" style="flex-wrap: wrap;">
               <span class="filter-label">Paket:</span>
               <button class="pill-btn active" onclick="filterAddonPkg('all', this)">Semua Paket</button>
-              <button class="pill-btn" onclick="filterAddonPkg('grad', this)">Wisuda</button>
-              <button class="pill-btn" onclick="filterAddonPkg('group_family', this)">Group & Family</button>
-              <button class="pill-btn" onclick="filterAddonPkg('couple_prewed', this)">Couple & Prewed</button>
+              <button class="pill-btn" onclick="filterAddonPkg('grad-outdoor', this)">🎓 Wisuda Outdoor</button>
               <button class="pill-btn" onclick="filterAddonPkg('wedding', this)">💐 Wedding &amp; Prewed</button>
               <button class="pill-btn" onclick="filterAddonPkg('event-dokumentasi', this)">📅 Event Dokumentasi</button>
-              <button class="pill-btn" onclick="filterAddonPkg('personal_maternity', this)">Personal &
-                Maternity</button>
-              <button class="pill-btn" onclick="filterAddonPkg('birthday', this)">Birthday</button>
-              <button class="pill-btn" onclick="filterAddonPkg('self-studio', this)">Self Studio</button>
+              <button class="pill-btn" onclick="filterAddonPkg('group_family', this)">👨‍👩‍👧 Group &amp; Family</button>
+              <button class="pill-btn" onclick="filterAddonPkg('couple_prewed', this)">💑 Couple &amp; Prewed</button>
+              <button class="pill-btn" onclick="filterAddonPkg('personal_maternity', this)">👤 Personal &amp; Maternity</button>
+              <button class="pill-btn" onclick="filterAddonPkg('birthday', this)">🎂 Birthday</button>
+              <button class="pill-btn" onclick="filterAddonPkg('undangan', this)">💌 Undangan</button>
             </div>
 
             <div class="filter-group" style="margin-left: auto;">
@@ -8173,11 +8164,11 @@
           <div class="form-group">
             <label class="form-label">Nama Add-On *</label>
             <input type="text" id="addonNameInput" class="form-control"
-              placeholder="Contoh: Tambahan Orang / Cetak 4R Lab">
+              placeholder="Contoh: Tambahan Durasi +1 Jam / Drone Dokumentasi / Express Editing">
           </div>
           <div class="form-group">
             <label class="form-label">ID Add-On (Unik) *</label>
-            <input type="text" id="addonIdInput" class="form-control" placeholder="addon-extra-person">
+            <input type="text" id="addonIdInput" class="form-control" placeholder="freelance-extra-time-60m">
           </div>
         </div>
 
@@ -8185,98 +8176,80 @@
           <div class="form-group">
             <label class="form-label">Kategori *</label>
             <select id="addonCategorySelect" class="form-control">
-              <option value="person">👥 Orang & Kostum (person)</option>
-              <option value="time">⏰ Waktu & Durasi (time)</option>
-              <option value="frame">🖼️ Cetak & Bingkai Frame (frame)</option>
-              <option value="file">💾 File & Drive Storage (file)</option>
-              <option value="background">🎨 Background Studio (background)</option>
-              <option value="prop">✨ Properti, Balon & Lighting (prop)</option>
-              <option value="selfstudio">📸 Self Studio Khusus (selfstudio)</option>
-              <option value="pass-foto">👤 Pass Foto (pass-foto)</option>
+              <option value="time">⏰ Waktu &amp; Durasi (time)</option>
+              <option value="file">🎞️ Editing, Video &amp; File (file)</option>
+              <option value="prop">🚁 Crew, Drone &amp; Gear (prop)</option>
+              <option value="person">📍 Peserta, Lokasi &amp; Transport (person)</option>
+              <option value="frame">🖼️ Cetak Lab &amp; Bingkai (frame)</option>
               <option value="other">📦 Lain-lain (other)</option>
             </select>
           </div>
           <div class="form-group">
             <label class="form-label">Harga (Rp) *</label>
-            <input type="number" id="addonPriceInput" class="form-control" placeholder="15000" min="0" step="500">
+            <input type="number" id="addonPriceInput" class="form-control" placeholder="150000" min="0" step="500">
           </div>
         </div>
 
         <div class="form-group">
           <label class="form-label">Satuan / Unit *</label>
           <input type="text" id="addonUnitInput" class="form-control"
-            placeholder="Contoh: orang, 5 menit, 1 lembar, file, kostum">
+            placeholder="Contoh: 30 menit, jam, foto, video, sesi, lokasi, zona">
           <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.35rem;">
-            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('orang')">orang</button>
-            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('5 menit')">5 menit</button>
-            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('10 menit')">10 menit</button>
-            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('1 lembar')">1 lembar</button>
-            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('2 lembar')">2 lembar</button>
+            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('30 menit')">30 menit</button>
+            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('jam')">jam</button>
             <button type="button" class="badge-tag-btn" onclick="setAddonUnit('foto')">foto</button>
-            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('file')">file</button>
-            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('kostum')">kostum</button>
-            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('bulan')">bulan</button>
+            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('video')">video</button>
             <button type="button" class="badge-tag-btn" onclick="setAddonUnit('sesi')">sesi</button>
+            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('acara')">acara</button>
+            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('orang')">orang</button>
+            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('wisudawan')">wisudawan</button>
+            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('lokasi')">lokasi</button>
+            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('zona')">zona</button>
+            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('bulan')">bulan</button>
             <button type="button" class="badge-tag-btn" onclick="setAddonUnit('pcs')">pcs</button>
-            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('background')">background</button>
+            <button type="button" class="badge-tag-btn" onclick="setAddonUnit('bingkai')">bingkai</button>
           </div>
         </div>
 
         <div class="form-group">
           <label class="form-label">Deskripsi / Penjelasan Add-On</label>
           <textarea id="addonDescInput" class="form-control" rows="2"
-            placeholder="Jelaskan apa yang didapatkan pelanggan saat memilih add-on ini..."></textarea>
+            placeholder="Jelaskan fasilitas tambahan yang didapatkan klien saat memilih add-on ini..."></textarea>
         </div>
 
-        <div class="form-group">
-          <label class="form-label">Berlaku untuk Cabang:</label>
+        <div class="form-group" style="display: none;">
+          <label class="form-label">Cakupan Vendor:</label>
           <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 0.25rem;">
             <label class="checkbox-item" style="font-weight: 600;">
-              <input type="checkbox" id="addonBranch1" value="cabang-1" checked> Studio 1 (Junrejo)
+              <input type="checkbox" id="addonBranch1" value="cabang-1" checked> Hamasa.Pict Utama
             </label>
             <label class="checkbox-item" style="font-weight: 600;">
-              <input type="checkbox" id="addonBranch2" value="cabang-2" checked> Studio 2 (Dinoyo)
+              <input type="checkbox" id="addonBranch2" value="cabang-2" checked> All Area
             </label>
           </div>
         </div>
 
         <div class="form-group">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-            <label class="form-label" style="margin-bottom: 0;">Berlaku untuk Paket / Kategori:</label>
+            <label class="form-label" style="margin-bottom: 0;">Berlaku untuk Paket / Kategori Freelance:</label>
             <button type="button" class="badge-tag-btn" style="color: var(--sage-primary); font-weight: 700;"
               onclick="toggleAllAddonPkgCheckboxes()">Centang / Hapus Semua</button>
           </div>
           <div
-            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.5rem; background: #FAF9F7; border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; max-height: 160px; overflow-y: auto;"
+            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.5rem; background: #FAF9F7; border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; max-height: 170px; overflow-y: auto;"
             id="addonPkgCheckboxesList">
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="all"> 🌐 <b>Semua
-                Paket</b></label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="grad-indoor"> 🎓 Wisuda
-              Indoor</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="grad-outdoor"> 🎓 Wisuda
-              Outdoor</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="group"> 👥 Group</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="family"> 👨‍👩‍👧
-              Family</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="couple"> 💑 Couple</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="prewedding"> 💍
-              Prewedding</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="wedding"> 💐 Wedding &amp;
-              Prewedding</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="event-dokumentasi"> 📅 Event
-              Dokumentasi</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="personal"> 👤 Personal</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="maternity"> 🤰
-              Maternity</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="birthday"> 🎂 Birthday</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="self-studio"> 📸 Self
-              Studio</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="pass-foto"> 🪪 Pass
-              Foto</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="undangan"> 💌 Foto
-              Undangan</label>
-            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="sewa-studio"> 🏢 Sewa
-              Studio</label>
+            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="all"> 🌐 <b>Semua Paket</b></label>
+            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="grad-outdoor"> 🎓 Wisuda Outdoor</label>
+            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="wedding"> 💐 Wedding &amp; Prewedding</label>
+            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="event-dokumentasi"> 📅 Event Dokumentasi</label>
+            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="prewedding"> 💍 Prewedding Outdoor</label>
+            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="group"> 👥 Group Outdoor</label>
+            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="family"> 👨‍👩‍👧 Family Session</label>
+            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="couple"> 💑 Couple Outdoor</label>
+            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="personal"> 👤 Personal Portrait</label>
+            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="maternity"> 🤰 Maternity Session</label>
+            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="birthday"> 🎂 Birthday Coverage</label>
+            <label class="checkbox-item"><input type="checkbox" name="addonPkgCat" value="undangan"> 💌 Foto Undangan</label>
           </div>
         </div>
 
@@ -10087,44 +10060,37 @@
        ========================================================================== */
     let currentPackageSpecificAddOnIds = [];
 
-    // Pemetaan rekomendasi resmi Add-Ons per Kategori (Berdasarkan Foto 1 & 2 Resmi Hamasa.Pict)
+    // Pemetaan rekomendasi resmi Add-Ons Freelance per Kategori
     function getRecommendedAddonIdsForCategory(cat) {
       switch (cat) {
-        case 'grad-indoor':
-          return ['studio-extra-bg', 'studio-kostum', 'studio-edit', 'grad-indoor-extra-person', 'grad-indoor-mua', 'studio-extra-time-10m', 'studio-color-spotlight'];
         case 'grad-outdoor':
-          return ['grad-outdoor-edit', 'grad-outdoor-extra-person', 'grad-outdoor-kostum'];
+        case 'grad-indoor':
         case 'grad-bundling':
-          return ['studio-extra-bg', 'studio-kostum', 'studio-edit', 'grad-indoor-extra-person', 'grad-indoor-mua', 'studio-extra-time-10m', 'studio-color-spotlight', 'grad-outdoor-edit', 'grad-outdoor-extra-person', 'grad-outdoor-kostum'];
+          return ['freelance-extra-time-30m', 'freelance-extra-edit', 'freelance-express-edit', 'freelance-video-reels', 'freelance-extra-person', 'freelance-extra-grad', 'freelance-extra-location', 'freelance-transport-luarkota'];
         case 'group':
         case 'group-family':
-          return ['studio-extra-bg', 'studio-kostum', 'studio-edit', 'group-extra-person', 'group-foto-sendiri'];
+          return ['freelance-extra-time-30m', 'freelance-extra-time-60m', 'freelance-extra-edit', 'freelance-express-edit', 'freelance-video-reels', 'freelance-extra-photographer', 'freelance-extra-person', 'freelance-extra-location', 'freelance-transport-luarkota'];
         case 'family':
-          return ['studio-extra-bg', 'studio-edit', 'family-extra-person', 'studio-kostum', 'grad-indoor-mua', 'studio-extra-time-10m'];
+          return ['freelance-extra-time-30m', 'freelance-extra-time-60m', 'freelance-extra-edit', 'freelance-express-edit', 'freelance-video-reels', 'freelance-lighting-portable', 'freelance-extra-person', 'freelance-extra-location', 'freelance-transport-luarkota'];
         case 'couple':
-          return ['studio-extra-bg', 'studio-kostum', 'couple-mua', 'studio-edit', 'studio-spotlight', 'studio-color-spotlight'];
+          return ['freelance-extra-time-30m', 'freelance-extra-edit', 'freelance-express-edit', 'freelance-video-reels', 'freelance-lighting-portable', 'freelance-extra-location', 'freelance-transport-luarkota'];
         case 'prewed':
         case 'prewedding':
-          return ['studio-extra-bg', 'prewed-hairdo', 'prewed-mua', 'studio-edit', 'studio-spotlight', 'studio-color-spotlight'];
+          return ['freelance-extra-time-60m', 'freelance-extra-edit', 'freelance-express-edit', 'freelance-video-reels', 'freelance-extra-videographer', 'wedding-drone', 'freelance-lighting-portable', 'freelance-extra-location', 'freelance-transport-luarkota'];
         case 'wedding':
+          return ['wedding-drone', 'wedding-photobooth', 'freelance-extra-time-60m', 'freelance-extra-photographer', 'freelance-extra-videographer', 'freelance-same-day-edit', 'freelance-express-edit', 'freelance-transport-luarkota'];
         case 'event-dokumentasi':
-          return ['wedding-drone', 'wedding-photobooth'];
+          return ['wedding-drone', 'wedding-photobooth', 'freelance-extra-time-60m', 'freelance-extra-photographer', 'freelance-extra-videographer', 'freelance-lighting-portable', 'freelance-express-edit', 'freelance-transport-luarkota'];
         case 'personal':
-          return ['studio-extra-bg', 'studio-kostum', 'couple-mua', 'studio-spotlight', 'studio-color-spotlight', 'studio-extra-time-10m', 'studio-edit'];
+          return ['freelance-extra-time-30m', 'freelance-extra-edit', 'freelance-express-edit', 'freelance-video-reels', 'freelance-lighting-portable', 'freelance-extra-location', 'freelance-transport-luarkota'];
         case 'maternity':
-          return ['studio-extra-bg', 'studio-edit', 'family-extra-person', 'studio-kostum', 'grad-indoor-mua', 'studio-extra-time-10m'];
+          return ['freelance-extra-time-30m', 'freelance-extra-edit', 'freelance-express-edit', 'freelance-video-reels', 'freelance-lighting-portable', 'freelance-extra-person', 'freelance-extra-location', 'freelance-transport-luarkota'];
         case 'birthday':
-          return ['studio-extra-bg', 'studio-kostum', 'studio-edit', 'group-extra-person', 'couple-mua', 'studio-extra-time-10m', 'bday-balon-latex', 'bday-balon-hewan', 'bday-balon-angka', 'bday-petasan-kertas', 'studio-spotlight', 'studio-color-spotlight'];
-        case 'pass-foto':
-          return ['passfoto-print-3x3', 'passfoto-print-2x3', 'passfoto-print-3x4', 'passfoto-print-4x6', 'passfoto-kostum', 'passfoto-edit'];
-        case 'sewa-studio':
-          return ['studio-spotlight', 'sewa-lighting-ms300', 'sewa-softbox', 'studio-extra-bg', 'sewa-extra-time-30m', 'sewa-extra-time-60m'];
+          return ['freelance-extra-time-60m', 'freelance-extra-edit', 'freelance-express-edit', 'freelance-video-reels', 'freelance-extra-photographer', 'freelance-extra-videographer', 'wedding-photobooth', 'freelance-lighting-portable', 'freelance-transport-luarkota'];
         case 'undangan':
-          return ['undangan-extra-bg', 'undangan-kostum', 'undangan-spotlight', 'undangan-color-spotlight', 'undangan-extra-time'];
-        case 'self-studio':
-          return ['self-extra-person', 'self-kostum-dino', 'self-add-time-10m', 'self-cetak-strip', 'self-cetak-grid', 'self-keep-drive-1m'];
+          return ['freelance-extra-time-30m', 'freelance-extra-edit', 'freelance-express-edit', 'freelance-video-reels', 'freelance-lighting-portable', 'freelance-extra-location', 'freelance-transport-luarkota'];
         default:
-          return ['studio-extra-bg', 'studio-kostum', 'studio-edit', 'studio-extra-time-10m'];
+          return ['freelance-extra-time-30m', 'freelance-extra-edit', 'freelance-express-edit', 'freelance-video-reels', 'freelance-transport-luarkota'];
       }
     }
 
@@ -18616,34 +18582,27 @@
     // =========================================================================
 
     const ADDON_CAT_META = {
-      person: { label: 'Orang & Kostum', icon: '👥', pillClass: 'cat-pill-person' },
       time: { label: 'Waktu & Durasi', icon: '⏰', pillClass: 'cat-pill-time' },
+      file: { label: 'Editing, Video & File', icon: '🎞️', pillClass: 'cat-pill-file' },
+      prop: { label: 'Crew, Drone & Gear', icon: '🚁', pillClass: 'cat-pill-prop' },
+      person: { label: 'Peserta & Lokasi', icon: '📍', pillClass: 'cat-pill-person' },
       frame: { label: 'Cetak & Frame', icon: '🖼️', pillClass: 'cat-pill-frame' },
-      file: { label: 'File & Storage', icon: '💾', pillClass: 'cat-pill-file' },
-      background: { label: 'Background Studio', icon: '🎨', pillClass: 'cat-pill-background' },
-      prop: { label: 'Properti & Balon', icon: '✨', pillClass: 'cat-pill-prop' },
-      selfstudio: { label: 'Self Studio', icon: '📸', pillClass: 'cat-pill-selfstudio' },
-      'pass-foto': { label: 'Pass Foto', icon: '👤', pillClass: 'cat-pill-pass-foto' },
       other: { label: 'Lain-lain', icon: '📦', pillClass: 'cat-pill-other' }
     };
 
     const ADDON_PKG_NAMES = {
       all: 'Semua Paket',
-      'grad-indoor': 'Wisuda Indoor',
       'grad-outdoor': 'Wisuda Outdoor',
-      group: 'Group',
-      family: 'Family',
-      couple: 'Couple',
-      prewedding: 'Prewedding',
+      group: 'Group Outdoor',
+      family: 'Family Session',
+      couple: 'Couple Outdoor',
+      prewedding: 'Prewedding Outdoor',
       wedding: 'Wedding & Prewed',
       'event-dokumentasi': 'Event Dokumentasi',
-      personal: 'Personal',
-      maternity: 'Maternity',
-      birthday: 'Birthday',
-      'self-studio': 'Self Studio',
-      'pass-foto': 'Pass Foto',
-      undangan: 'Foto Undangan',
-      'sewa-studio': 'Sewa Studio'
+      personal: 'Personal Portrait',
+      maternity: 'Maternity Session',
+      birthday: 'Birthday Coverage',
+      undangan: 'Foto Undangan'
     };
 
 
@@ -18907,7 +18866,7 @@
 
       select.innerHTML = '';
       if (pkgs.length === 0) {
-        select.innerHTML = '<option value="">(Belum ada paket studio)</option>';
+        select.innerHTML = '<option value="">(Belum ada paket layanan)</option>';
         const grid = document.getElementById('quickPackageAddonsGrid');
         if (grid) grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: #8A7D71; padding: 1rem;">Belum ada paket terdaftar.</div>';
         return;
@@ -18942,7 +18901,7 @@
       const addOns = (appConfig.addOns || []).filter(a => a.active !== false);
       const specificIds = Array.isArray(pkg.specificAddOnIds) && pkg.specificAddOnIds.length > 0
         ? pkg.specificAddOnIds
-        : getRecommendedAddonIdsForCategory(pkg.category || 'grad-indoor');
+        : getRecommendedAddonIdsForCategory(pkg.category || 'grad-outdoor');
 
       const selectedSet = new Set(specificIds);
 
@@ -19022,7 +18981,7 @@
       if (!select || !appConfig || !appConfig.studioPackages) return;
       const pkg = appConfig.studioPackages.find(p => p.id === select.value);
       if (!pkg) return;
-      const recIds = getRecommendedAddonIdsForCategory(pkg.category || 'grad-indoor');
+      const recIds = getRecommendedAddonIdsForCategory(pkg.category || 'grad-outdoor');
       const recSet = new Set(recIds);
       const container = document.getElementById('quickPackageAddonsGrid');
       if (!container) return;
@@ -19079,26 +19038,26 @@
       // Update quick metrics
       const activeCount = addOns.filter(a => a.active !== false).length;
       const personCount = addOns.filter(a => a.category === 'person').length;
+      const propCount = addOns.filter(a => a.category === 'prop').length;
       const frameCount = addOns.filter(a => a.category === 'frame' || (a.name || '').toLowerCase().includes('cetak')).length;
-      const timeCount = addOns.filter(a => a.category === 'time' || (a.unit || '').includes('menit') || (a.name || '').toLowerCase().includes('waktu')).length;
-      const fileCount = addOns.filter(a => a.category === 'file' || (a.name || '').toLowerCase().includes('drive')).length;
-      const bgCount = addOns.filter(a => a.category === 'background' || (a.name || '').toLowerCase().includes('background')).length;
+      const timeCount = addOns.filter(a => a.category === 'time' || (a.unit || '').includes('menit') || (a.unit || '').includes('jam') || (a.name || '').toLowerCase().includes('durasi')).length;
+      const fileCount = addOns.filter(a => a.category === 'file' || (a.name || '').toLowerCase().includes('drive') || (a.name || '').toLowerCase().includes('edit')).length;
 
       const mTotal = document.getElementById('addonMetricTotal');
       const mActive = document.getElementById('addonMetricActive');
       const mPerson = document.getElementById('addonMetricPerson');
+      const mProp = document.getElementById('addonMetricProp');
       const mFrame = document.getElementById('addonMetricFrame');
       const mTime = document.getElementById('addonMetricTime');
       const mFile = document.getElementById('addonMetricFile');
-      const mBg = document.getElementById('addonMetricBg');
 
       if (mTotal) mTotal.textContent = addOns.length;
       if (mActive) mActive.textContent = activeCount;
       if (mPerson) mPerson.textContent = personCount;
+      if (mProp) mProp.textContent = propCount;
       if (mFrame) mFrame.textContent = frameCount;
       if (mTime) mTime.textContent = timeCount;
       if (mFile) mFile.textContent = fileCount;
-      if (mBg) mBg.textContent = bgCount;
 
       const container = document.getElementById('addonsGrid');
       if (!container) return;
@@ -19106,7 +19065,7 @@
 
       // Filter add-ons
       const filtered = addOns.map((item, origIndex) => ({ ...item, _origIndex: origIndex })).filter(item => {
-        // Branch filter
+        // Branch filter (Freelance single-vendor: 'all' always passes)
         if (currentAddonBranchFilter !== 'all') {
           const branches = item.applicableBranches || ['all'];
           if (!branches.includes('all') && !branches.includes(currentAddonBranchFilter)) {
@@ -19119,7 +19078,7 @@
           let itemCat = item.category || 'other';
           const nameLower = (item.name || '').toLowerCase();
           if (currentAddonCategoryFilter === 'time') {
-            const isTime = itemCat === 'time' || nameLower.includes('waktu') || (item.unit && item.unit.includes('menit'));
+            const isTime = itemCat === 'time' || nameLower.includes('durasi') || nameLower.includes('waktu') || (item.unit && item.unit.includes('menit'));
             if (!isTime) return false;
           } else if (currentAddonCategoryFilter === 'frame') {
             const isFrame = itemCat === 'frame' || nameLower.includes('cetak') || nameLower.includes('bingkai');
@@ -19133,8 +19092,8 @@
         if (currentAddonPkgFilter !== 'all') {
           const pkgs = item.applicableCategories || ['all'];
           if (!pkgs.includes('all')) {
-            if (currentAddonPkgFilter === 'grad') {
-              if (!pkgs.includes('grad-indoor') && !pkgs.includes('grad-outdoor')) return false;
+            if (currentAddonPkgFilter === 'grad' || currentAddonPkgFilter === 'grad-outdoor') {
+              if (!pkgs.includes('grad-outdoor') && !pkgs.includes('grad-indoor')) return false;
             } else if (currentAddonPkgFilter === 'group_family') {
               if (!pkgs.includes('group') && !pkgs.includes('family')) return false;
             } else if (currentAddonPkgFilter === 'couple_prewed') {
@@ -19170,7 +19129,7 @@
           <div style="grid-column: 1 / -1; padding: 3rem 1.5rem; text-align: center; background: #FAF9F7; border: 1px dashed var(--border); border-radius: 16px;">
             <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🔍</div>
             <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--charcoal); margin-bottom: 0.35rem;">Tidak Ada Add-On Ditemukan</h3>
-            <p style="font-size: 0.85rem; color: #71717A; margin-bottom: 1rem;">Coba sesuaikan kata kunci pencarian atau ubah filter cabang & kategori di atas.</p>
+            <p style="font-size: 0.85rem; color: #71717A; margin-bottom: 1rem;">Coba sesuaikan kata kunci pencarian atau ubah filter kategori & paket di atas.</p>
             <button class="btn btn-add" onclick="openAddAddonModal()">+ Tambah Add-On Baru</button>
           </div>
         `;
@@ -19181,15 +19140,7 @@
         const isInactive = item.active === false;
         const catMeta = ADDON_CAT_META[item.category] || ADDON_CAT_META.other;
 
-        let branchTagHtml = '';
-        const branches = item.applicableBranches || ['all'];
-        if (branches.includes('all') || (branches.includes('cabang-1') && branches.includes('cabang-2'))) {
-          branchTagHtml = '<span class="badge-branch-tag badge-branch-both" style="font-size: 0.66rem;">Studio 1 & 2</span>';
-        } else if (branches.includes('cabang-2')) {
-          branchTagHtml = '<span class="badge-branch-tag badge-branch-2" style="font-size: 0.66rem;">Studio 2 (Dinoyo)</span>';
-        } else {
-          branchTagHtml = '<span class="badge-branch-tag badge-branch-1" style="font-size: 0.66rem;">Studio 1 (Junrejo)</span>';
-        }
+        const branchTagHtml = '<span class="badge-branch-tag badge-branch-both" style="font-size: 0.66rem;">Freelance • All Area</span>';
 
         const pkgs = item.applicableCategories || ['all'];
         let pkgsHtml = '';
@@ -19226,7 +19177,7 @@
               <span class="addon-price-unit">/ ${escapeHtml(item.unit || 'sesi')}</span>
             </div>
 
-            <div class="addon-desc-text" title="${escapeHtml(item.description || '')}">${escapeHtml(item.description || 'Pilihan add-on ekstra Hamasa.Pict.')}</div>
+            <div class="addon-desc-text" title="${escapeHtml(item.description || '')}">${escapeHtml(item.description || 'Pilihan add-on layanan fotografi freelance Hamasa.Pict.')}</div>
 
             <div class="addon-applicable-tags">
               ${pkgsHtml}
@@ -19251,7 +19202,7 @@
         container.appendChild(card);
       });
 
-      // Sinkronkan panel pengaturan cepat add-on khusus per paket studio
+      // Sinkronkan panel pengaturan cepat add-on khusus per paket layanan
       if (typeof renderQuickPackageAddonManager === 'function') {
         renderQuickPackageAddonManager();
       }
@@ -19304,13 +19255,13 @@
     }
 
     function openAddAddonModal() {
-      document.getElementById('addonModalTitle').textContent = 'Tambah Add-On Baru';
+      document.getElementById('addonModalTitle').textContent = 'Tambah Add-On Freelance Baru';
       document.getElementById('addonEditIndex').value = '-1';
       document.getElementById('addonNameInput').value = '';
-      document.getElementById('addonIdInput').value = 'addon-' + Date.now();
-      document.getElementById('addonCategorySelect').value = 'person';
+      document.getElementById('addonIdInput').value = 'freelance-' + Date.now();
+      document.getElementById('addonCategorySelect').value = 'time';
       document.getElementById('addonPriceInput').value = '';
-      document.getElementById('addonUnitInput').value = 'orang';
+      document.getElementById('addonUnitInput').value = 'sesi';
       document.getElementById('addonDescInput').value = '';
       document.getElementById('addonBranch1').checked = true;
       document.getElementById('addonBranch2').checked = true;

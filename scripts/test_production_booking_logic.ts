@@ -1389,4 +1389,25 @@ assert(
   'Apps Script menegakkan aturan server-side QRIS khusus DP <= Rp 500.000 (paritas penuh)'
 );
 
+// Kasus 20: Paritas Add-Ons Freelance (bebas item studio fisik lama) & mirror admin-ui.html
+const cfgAddOns = Array.isArray((studioConfigData as any).addOns) ? (studioConfigData as any).addOns : [];
+assert(
+  cfgAddOns.length >= 25 &&
+  cfgAddOns.every((a: any) => !['background', 'selfstudio', 'pass-foto'].includes(String(a.category || '').toLowerCase())) &&
+  cfgAddOns.every((a: any) => !/background tambahan|kostum dino|bilik foto|sewa studio|ms 300|balon latex/i.test(`${a.name || ''} ${a.description || ''}`)),
+  'Add-Ons Freelance bersih dari item studio fisik lama (background studio, self studio, sewa studio, pass foto, balon)'
+);
+assert(
+  cfgAddOns.some((a: any) => a.id === 'freelance-extra-time-60m') &&
+  cfgAddOns.some((a: any) => a.id === 'freelance-video-reels') &&
+  cfgAddOns.some((a: any) => a.id === 'wedding-drone') &&
+  cfgAddOns.some((a: any) => a.id === 'global-keep-drive-1m'),
+  'Add-Ons inti Freelance (Durasi +1 Jam, Video Reels, Drone, Google Drive) tersedia lengkap'
+);
+assert(
+  fs.readFileSync('public/adminsalto/index.html', 'utf8') ===
+  fs.readFileSync('scripts/admin-ui.html', 'utf8'),
+  'Mirror public/adminsalto/index.html dan scripts/admin-ui.html 100% sinkron'
+);
+
 console.log('Production booking logic tests passed.');

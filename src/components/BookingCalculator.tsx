@@ -292,33 +292,33 @@ export const getPackageCategoryInfo = (pkg: { id?: string; category?: string; na
     return { key: 'self-studio', label: 'Self Studio', badge: 'Self Studio', note: dynamicNote };
   }
   if (cat === 'group' || id.includes('group')) {
-    return { key: 'group', label: 'Paket Group', badge: 'Group Studio', note: dynamicNote };
+    return { key: 'group', label: 'Paket Group', badge: 'Group Outdoor', note: dynamicNote };
   }
   if (cat === 'family' || id.includes('family')) {
-    return { key: 'family', label: 'Paket Family', badge: 'Family Studio', note: dynamicNote };
+    return { key: 'family', label: 'Paket Family', badge: 'Family Session', note: dynamicNote };
   }
   if (cat === 'birthday' || id.includes('birthday')) {
-    return { key: 'birthday', label: 'Paket Birthday', badge: 'Birthday Studio', note: dynamicNote };
+    return { key: 'birthday', label: 'Paket Birthday', badge: 'Birthday Coverage', note: dynamicNote };
   }
   if (cat === 'maternity' || id.includes('maternity')) {
-    return { key: 'maternity', label: 'Paket Maternity', badge: 'Maternity Studio', note: dynamicNote };
+    return { key: 'maternity', label: 'Paket Maternity', badge: 'Maternity Session', note: dynamicNote };
   }
   if (cat === 'personal' || id.includes('personal')) {
-    return { key: 'personal', label: 'Paket Personal', badge: 'Personal Studio', note: dynamicNote };
+    return { key: 'personal', label: 'Paket Personal', badge: 'Personal Portrait', note: dynamicNote };
   }
   if (cat === 'couple' || id.includes('couple')) {
-    return { key: 'couple', label: 'Paket Couple', badge: 'Couple Studio', note: dynamicNote };
+    return { key: 'couple', label: 'Paket Couple', badge: 'Couple Outdoor', note: dynamicNote };
   }
   if (cat === 'prewedding' || cat === 'prewed' || id.includes('prewed')) {
-    return { key: 'prewedding', label: 'Paket Prewedding', badge: 'Prewedding Suite', note: dynamicNote };
+    return { key: 'prewedding', label: 'Paket Prewedding', badge: 'Prewedding Outdoor', note: dynamicNote };
   }
   if (cat === 'undangan' || id.includes('undangan')) {
     return { key: 'undangan', label: 'Paket Undangan', badge: 'Undangan Digital', note: dynamicNote };
   }
   if (cat === 'sewa-studio' || id.includes('sewa')) {
-    return { key: 'sewa-studio', label: 'Paket Sewa Studio', badge: 'Sewa Studio', note: dynamicNote };
+    return { key: 'sewa-studio', label: 'Paket Sewa', badge: 'Sesi Khusus', note: dynamicNote };
   }
-  return { key: cat, label: pkg.name, badge: 'Studio Foto', note: dynamicNote };
+  return { key: cat, label: pkg.name, badge: 'Sesi Fotografi', note: dynamicNote };
 };
 
 export interface PackagePastelTheme {
@@ -6215,7 +6215,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
               const priorityIds = new Set(priorityAddOns.map(a => a.id));
 
-              // 2. ADD-ON LAINNYA: Add-ons global (Cetak Lab, Bingkai, File Google Drive, Flashdisk) & non-prioritas
+              // 2. ADD-ON LAINNYA: Add-ons global (Cetak Lab, Bingkai, Paket Cetak + Bingkai, Perpanjang Drive & Flashdisk)
               const otherAddOns = activeAddOnsList.filter(addOn => {
                 if (priorityIds.has(addOn.id)) return false;
                 if (addOn.id.startsWith('self-keep-drive')) return isSelf;
@@ -6223,18 +6223,16 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                 if (addOn.applicableBranches && addOn.applicableBranches.length > 0 && !addOn.applicableBranches.includes('all')) {
                   if (!addOn.applicableBranches.includes(selectedBranch)) return false;
                 }
-                // Khusus Wedding & Prewedding / Event Dokumentasi: tampilkan hanya add-on global/cetak/frame/file/kategori terkait (sembunyikan add-on studio indoor seperti balon, tambah background, pass foto, sewa lighting)
-                if (isWeddingPackage || isEventDocPackage) {
-                  const cats = addOn.applicableCategories || [];
-                  const targetKey = isWeddingPackage ? 'wedding' : 'event-dokumentasi';
-                  const isRelevantCat = cats.includes(targetKey) || cats.includes('all');
-                  const isMediaOrPrint = addOn.category === 'frame' || addOn.category === 'file';
-                  if (!isRelevantCat && !isMediaOrPrint) return false;
-                }
-                // Jika paket self studio, jangan tampilkan add-on spesifik studio foto pro
-                if (isSelf && !addOn.applicableCategories?.includes('self-studio') && !addOn.applicableCategories?.includes('all')) return false;
-                // Jika paket studio pro, jangan tampilkan add-on spesifik bilik self studio
-                if (!isSelf && addOn.applicableCategories?.includes('self-studio') && !addOn.applicableCategories?.includes('all')) return false;
+                const cats = addOn.applicableCategories || [];
+                const isGlobal = cats.includes('all');
+                const isRelevantCat = cats.includes(packageCatInfo.key);
+                const isPrintOrFrame = addOn.category === 'frame';
+                // Hanya tampilkan add-on global (Cetak Lab, Bingkai, Drive, Flashdisk) atau yang relevan untuk kategori paket aktif
+                if (!isGlobal && !isRelevantCat && !isPrintOrFrame) return false;
+                // Jika paket self studio, jangan tampilkan add-on non-global milik kategori lain
+                if (isSelf && !cats.includes('self-studio') && !isGlobal) return false;
+                // Jika paket non-self, jangan tampilkan add-on khusus self-studio
+                if (!isSelf && cats.includes('self-studio') && !isGlobal) return false;
                 return true;
               });
 
@@ -6276,7 +6274,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                       </span>
                     </div>
                     <p className="text-xs text-stone-500 mb-3">
-                      Daftar add-ons resmi diutamakan untuk <strong className="text-stone-800 font-bold">{packageCatInfo.label}</strong>, dengan opsi tambahan cetak lab, bingkai, dan penyimpanan.
+                      Tambahan layanan produksi, durasi, editing &amp; tim khusus untuk <strong className="text-stone-800 font-bold">{packageCatInfo.label}</strong>, lengkap dengan opsi cetak lab, bingkai, dan penyimpanan file.
                     </p>
 
                     {/* Header Info Paket Terpilih */}
@@ -6319,7 +6317,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
                               ADD-ON KHUSUS {packageCatInfo.label.toUpperCase()} (DIUTAMAKAN):
                             </h5>
                             <span className="text-[11px] text-stone-500">
-                              Pilihan add-on resmi paling sesuai untuk sesi {packageCatInfo.label}
+                              Opsi tambahan paling relevan untuk sesi freelance {packageCatInfo.label}
                             </span>
                           </div>
                         </div>

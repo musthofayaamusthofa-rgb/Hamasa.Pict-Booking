@@ -5475,34 +5475,48 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                               {(weddingAddOns.length > 0 ? weddingAddOns : [
-                                { id: 'wedding-drone', name: 'Drone Dokumentasi', price: 500000, unit: 'sesi', description: 'Pengambilan foto & video udara menggunakan Drone profesional.' },
-                                { id: 'wedding-photobooth', name: 'Photo Booth (Per Jam)', price: 150000, unit: 'jam', description: 'Layanan Photo Booth instan di lokasi acara (Rp 150K per jam).' }
-                              ]).map((addon: any) => (
-                                <div
-                                  key={addon.id}
-                                  className="bg-white rounded-2xl border border-[#E8DDD6] p-3.5 flex items-center justify-between gap-3 shadow-2xs"
-                                >
-                                  <div className="min-w-0">
-                                    <div className="font-serif font-bold text-sm text-[#2A2A2A] flex items-center gap-1.5">
-                                      <span>{addon.name.toLowerCase().includes('drone') ? '🚁' : '📸'}</span>
-                                      <span className="truncate">{addon.name}</span>
+                                { id: 'wedding-drone', name: 'Drone Dokumentasi (Aerial 4K)', price: 500000, unit: 'sesi', category: 'prop', description: 'Pengambilan foto & video udara resolusi 4K menggunakan Drone profesional.' },
+                                { id: 'wedding-photobooth', name: 'Photo Booth Instan (Per Jam)', price: 150000, unit: 'jam', category: 'prop', description: 'Layanan Photo Booth cetak instan langsung di lokasi acara (Rp 150K per jam).' }
+                              ]).map((addon: any) => {
+                                const nm = String(addon.name || '').toLowerCase();
+                                const IconComp = nm.includes('durasi') || addon.category === 'time'
+                                  ? Clock
+                                  : nm.includes('video') || nm.includes('sde') || nm.includes('reels')
+                                    ? Video
+                                    : nm.includes('transport') || nm.includes('lokasi')
+                                      ? MapPin
+                                      : nm.includes('fotografer') || nm.includes('peserta')
+                                        ? Users
+                                        : nm.includes('express') || nm.includes('edit')
+                                          ? Sparkles
+                                          : Camera;
+                                return (
+                                  <div
+                                    key={addon.id}
+                                    className="bg-white rounded-2xl border border-[#E8DDD6] p-3.5 flex items-center justify-between gap-3 shadow-2xs"
+                                  >
+                                    <div className="min-w-0">
+                                      <div className="font-serif font-bold text-sm text-[#2A2A2A] flex items-center gap-1.5">
+                                        <IconComp className="w-3.5 h-3.5 text-[#5C725A] shrink-0" aria-hidden="true" />
+                                        <span className="truncate">{addon.name}</span>
+                                      </div>
+                                      {addon.description && (
+                                        <p className="text-[11px] text-stone-500 font-century mt-0.5 leading-snug line-clamp-2">
+                                          {addon.description}
+                                        </p>
+                                      )}
                                     </div>
-                                    {addon.description && (
-                                      <p className="text-[11px] text-stone-500 font-century mt-0.5 leading-snug">
-                                        {addon.description}
-                                      </p>
-                                    )}
-                                  </div>
-                                  <div className="text-right shrink-0">
-                                    <div className="font-serif font-black text-base text-[#2D452B] leading-none">
-                                      {formatPriceDisplay(addon.price, '150K')}
+                                    <div className="text-right shrink-0">
+                                      <div className="font-serif font-black text-base text-[#2D452B] leading-none">
+                                        {formatPriceDisplay(addon.price, '150K')}
+                                      </div>
+                                      <span className="text-[10px] text-stone-500 font-century">
+                                        / {addon.unit || 'sesi'}
+                                      </span>
                                     </div>
-                                    <span className="text-[10px] text-stone-500 font-century">
-                                      / {addon.unit || 'sesi'}
-                                    </span>
                                   </div>
-                                </div>
-                              ))}
+                                );
+                              })}
                             </div>
                           </div>
 
@@ -5645,34 +5659,48 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                 {(eventAddOns.length > 0 ? eventAddOns : [
-                                  { id: 'wedding-drone', name: 'Drone Dokumentasi', price: 500000, unit: 'sesi', description: 'Pengambilan foto & video udara menggunakan Drone profesional.' },
-                                  { id: 'wedding-photobooth', name: 'Photo Booth (Per Jam)', price: 150000, unit: 'jam', description: 'Layanan Photo Booth instan di lokasi acara (Rp 150K per jam).' }
-                                ]).map((addon: any) => (
-                                  <div
-                                    key={addon.id}
-                                    className="bg-white rounded-2xl border border-[#E8DDD6] p-3.5 flex items-center justify-between gap-3 shadow-2xs"
-                                  >
-                                    <div className="min-w-0">
-                                      <div className="font-serif font-bold text-sm text-[#2A2A2A] flex items-center gap-1.5">
-                                        <span>{addon.name.toLowerCase().includes('drone') ? '🚁' : '📸'}</span>
-                                        <span className="truncate">{addon.name}</span>
+                                  { id: 'wedding-drone', name: 'Drone Dokumentasi (Aerial 4K)', price: 500000, unit: 'sesi', category: 'prop', description: 'Pengambilan foto & video udara resolusi 4K menggunakan Drone profesional.' },
+                                  { id: 'wedding-photobooth', name: 'Photo Booth Instan (Per Jam)', price: 150000, unit: 'jam', category: 'prop', description: 'Layanan Photo Booth cetak instan langsung di lokasi acara (Rp 150K per jam).' }
+                                ]).map((addon: any) => {
+                                  const nm = String(addon.name || '').toLowerCase();
+                                  const IconComp = nm.includes('durasi') || addon.category === 'time'
+                                    ? Clock
+                                    : nm.includes('video') || nm.includes('sde') || nm.includes('reels')
+                                      ? Video
+                                      : nm.includes('transport') || nm.includes('lokasi')
+                                        ? MapPin
+                                        : nm.includes('fotografer') || nm.includes('peserta')
+                                          ? Users
+                                          : nm.includes('express') || nm.includes('edit') || nm.includes('lighting')
+                                            ? Sparkles
+                                            : Camera;
+                                  return (
+                                    <div
+                                      key={addon.id}
+                                      className="bg-white rounded-2xl border border-[#E8DDD6] p-3.5 flex items-center justify-between gap-3 shadow-2xs"
+                                    >
+                                      <div className="min-w-0">
+                                        <div className="font-serif font-bold text-sm text-[#2A2A2A] flex items-center gap-1.5">
+                                          <IconComp className="w-3.5 h-3.5 text-[#5C725A] shrink-0" aria-hidden="true" />
+                                          <span className="truncate">{addon.name}</span>
+                                        </div>
+                                        {addon.description && (
+                                          <p className="text-[11px] text-stone-500 font-century mt-0.5 leading-snug line-clamp-2">
+                                            {addon.description}
+                                          </p>
+                                        )}
                                       </div>
-                                      {addon.description && (
-                                        <p className="text-[11px] text-stone-500 font-century mt-0.5 leading-snug">
-                                          {addon.description}
-                                        </p>
-                                      )}
-                                    </div>
-                                    <div className="text-right shrink-0">
-                                      <div className="font-serif font-black text-base text-[#2D452B] leading-none">
-                                        {formatPriceDisplay(addon.price, '150K')}
+                                      <div className="text-right shrink-0">
+                                        <div className="font-serif font-black text-base text-[#2D452B] leading-none">
+                                          {formatPriceDisplay(addon.price, '150K')}
+                                        </div>
+                                        <span className="text-[10px] text-stone-500 font-century">
+                                          / {addon.unit || 'sesi'}
+                                        </span>
                                       </div>
-                                      <span className="text-[10px] text-stone-500 font-century">
-                                        / {addon.unit || 'sesi'}
-                                      </span>
                                     </div>
-                                  </div>
-                                ))}
+                                  );
+                                })}
                               </div>
                             </div>
                           )}
