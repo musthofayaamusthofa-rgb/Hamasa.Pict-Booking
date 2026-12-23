@@ -4405,7 +4405,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
 
   return (
     <>
-      <div className="fixed inset-0 z-[65] bg-black/80 flex items-center justify-center p-0 sm:p-4 md:p-6 overflow-y-auto animate-modal-backdrop">
+      <div data-lenis-prevent className="fixed inset-0 z-[65] bg-black/80 flex items-center justify-center p-0 sm:p-4 md:p-6 overflow-y-auto animate-modal-backdrop">
         <div
           role="dialog"
           aria-modal="true"
@@ -4488,7 +4488,7 @@ export const BookingCalculator: React.FC<BookingCalculatorProps> = ({
           </div>
 
           {/* Modal Body Content */}
-          <div ref={modalBodyRef} className="p-3.5 sm:p-6 overflow-y-auto space-y-4 sm:space-y-6 flex-1 bg-[#FDFBF7]">
+          <div ref={modalBodyRef} data-lenis-prevent className="p-3.5 sm:p-6 overflow-y-auto space-y-4 sm:space-y-6 flex-1 bg-[#FDFBF7]">
 
             {/* STEP 1: PILIH PAKET, CABANG, JADWAL & LATAR */}
             {step === 1 && (

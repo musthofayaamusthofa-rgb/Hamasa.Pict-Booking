@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import {
   X,
   MapPin,
@@ -200,15 +201,22 @@ export const AlvieroHistoryModal: React.FC<AlvieroHistoryModalProps> = ({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/65 animate-modal-backdrop"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2 }}
+      data-lenis-prevent
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/65"
       onClick={onClose}
     >
-      <div
+      <motion.div
+        initial={{ opacity: 0, y: 24, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: 'spring', bounce: 0.14, visualDuration: 0.3 }}
         role="dialog"
         aria-modal="true"
         aria-labelledby="history-modal-title"
-        className="relative w-full max-w-3xl max-h-[90vh] bg-[#FDFBF7] rounded-2xl border border-[#E5D9D1] shadow-2xl overflow-hidden flex flex-col animate-modal-panel text-left"
+        className="relative w-full max-w-3xl max-h-[90vh] bg-[#FDFBF7] rounded-2xl border border-[#E5D9D1] shadow-2xl overflow-hidden flex flex-col text-left"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -242,7 +250,7 @@ export const AlvieroHistoryModal: React.FC<AlvieroHistoryModalProps> = ({
         </div>
 
         {/* Modal Scrollable Body */}
-        <div className="p-5 sm:p-8 overflow-y-auto space-y-7 flex-1 bg-[#FDFBF7]">
+        <div data-lenis-prevent className="p-5 sm:p-8 overflow-y-auto space-y-7 flex-1 bg-[#FDFBF7]">
           {/* 1. Prologue */}
           <div className="space-y-3 border-b border-[#E5D9D1] pb-6">
             <h3 className="text-[17px] sm:text-xl font-serif font-bold text-[#2A2A2A] leading-snug">
@@ -361,7 +369,7 @@ export const AlvieroHistoryModal: React.FC<AlvieroHistoryModalProps> = ({
             )}
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };

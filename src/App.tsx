@@ -471,6 +471,7 @@ export default function App() {
       <MobileBottomNav
         activeTab={activeTab}
         setActiveTab={setActiveTab}
+        isLanding={mainViewKey === 'landing'}
         onOpenBooking={handleDirectOpenBooking}
         onBackToLanding={handleBackToLanding}
         onNavigateToPricelist={handleNavigateToPricelist}

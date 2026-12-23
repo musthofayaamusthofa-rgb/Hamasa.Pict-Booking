@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Camera, Layers, MapPin, X, ShoppingBag } from 'lucide-react';
+import { Camera, Home, Layers, MapPin, X, ShoppingBag } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { STUDIO_BRANCHES } from '../data/pricelistData';
 import { useMobileBackButton } from '../hooks/useMobileBackButton';
@@ -10,6 +10,7 @@ import { smoothScrollTo } from './SmoothScrollProvider';
 interface MobileBottomNavProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  isLanding?: boolean;
   onOpenBooking: () => void;
   onBackToLanding?: () => void;
   onNavigateToPricelist?: () => void;
@@ -24,6 +25,7 @@ const scrollToTop = () => {
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   activeTab,
   setActiveTab,
+  isLanding = false,
   onBackToLanding,
   onNavigateToPricelist,
   extraCartCount = 0,
@@ -34,8 +36,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   const stripConfig = getActivePhotoStripConfig(studioConfig);
   const isStripEnabled = stripConfig.active !== false;
   const branches: any[] = (studioConfig?.branches && Array.isArray(studioConfig.branches)) ? studioConfig.branches : STUDIO_BRANCHES;
-  const totalNavCols = 3 + (isStripEnabled ? 1 : 0) + (extraCartCount > 0 ? 1 : 0);
-  const gridColClass = totalNavCols === 5 ? 'grid-cols-5' : totalNavCols === 4 ? 'grid-cols-4' : 'grid-cols-3';
+  const totalNavCols = 4 + (isStripEnabled ? 1 : 0) + (extraCartCount > 0 ? 1 : 0);
+  const gridColClass = totalNavCols >= 5 ? 'grid-cols-5' : 'grid-cols-4';
 
   useMobileBackButton(isHelpOpen, () => setIsHelpOpen(false), 'bottom-nav-help');
   useEscapeKey(isHelpOpen, () => setIsHelpOpen(false));
@@ -48,14 +50,15 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
     setIsHelpOpen(false);
   };
 
-  const isPricelistActive = activeTab === 'katalog' || activeTab === 'pricelist-sheets';
+  const isHomeActive = Boolean(isLanding);
+  const isPricelistActive = !isHomeActive && (activeTab === 'katalog' || activeTab === 'pricelist-sheets');
   const isStripActive = activeTab === 'strip-builder';
   const isRulesActive = activeTab === 'rules';
 
   return (
     <nav
       aria-label="Navigasi seluler"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FBF9F5]/95 backdrop-blur-xl border-t border-[#E2DACE] px-2.5 pt-2 pb-safe shadow-[0_-8px_24px_rgba(38,36,34,0.08)]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FBF9F5]/95 backdrop-blur-xl border-t border-[#E2DACE] px-2 pt-2 pb-safe shadow-[0_-8px_24px_rgba(38,36,34,0.08)]"
     >
       <AnimatePresence>
         {isHelpOpen && (
@@ -88,7 +91,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                 <motion.button
                   key={branch.id}
                   type="button"
-                  whileTap={{ scale: 0.98 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={() => openWhatsApp(branch.id)}
                   className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#E5C9A8]/20 bg-white/[0.06] px-3.5 py-2.5 text-left transition-colors hover:border-[#D8B994]/60 hover:bg-white/[0.12]"
                 >
@@ -109,15 +112,41 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         )}
       </AnimatePresence>
 
-      <div className={`grid ${gridColClass} gap-1.5 text-center max-w-md mx-auto`}>
+      <div className={`grid ${gridColClass} gap-1 text-center max-w-md mx-auto`}>
         <motion.button
           type="button"
-          whileTap={{ scale: 0.94 }}
+          whileTap={{ scale: 0.91 }}
+          transition={{ type: 'spring', stiffness: 460, damping: 24 }}
+          onClick={() => {
+            if (onBackToLanding) {
+              onBackToLanding();
+            } else {
+              setActiveTab('katalog');
+            }
+            scrollToTop();
+          }}
+          className={`relative z-0 min-h-[48px] rounded-xl flex flex-col items-center justify-center py-1.5 px-1 transition-colors ${
+            isHomeActive ? 'text-[#FBF9F5] font-bold' : 'text-[#5E5850] hover:bg-[#EFEAE1] font-semibold'
+          }`}
+        >
+          {isHomeActive && (
+            <motion.span
+              layoutId="mobile-bottom-active-tab"
+              transition={{ type: 'spring', bounce: 0.22, visualDuration: 0.34 }}
+              className="absolute inset-0 rounded-xl bg-[#262422] -z-10 shadow-xs"
+            />
+          )}
+          <Home className={`w-4 h-4 mb-1 stroke-[1.9] ${isHomeActive ? 'text-[#DFD5C7]' : 'text-[#8A7B6A]'}`} aria-hidden="true" />
+          <span className="text-[11px] leading-none">Beranda</span>
+        </motion.button>
+
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.91 }}
+          transition={{ type: 'spring', stiffness: 460, damping: 24 }}
           onClick={() => {
             if (onNavigateToPricelist) {
               onNavigateToPricelist();
-            } else if (onBackToLanding) {
-              onBackToLanding();
             } else {
               setActiveTab('katalog');
             }
@@ -130,8 +159,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           {isPricelistActive && (
             <motion.span
               layoutId="mobile-bottom-active-tab"
-              transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.3 }}
-              className="absolute inset-0 rounded-xl bg-[#262422] -z-10"
+              transition={{ type: 'spring', bounce: 0.22, visualDuration: 0.34 }}
+              className="absolute inset-0 rounded-xl bg-[#262422] -z-10 shadow-xs"
             />
           )}
           <Camera className={`w-4 h-4 mb-1 stroke-[1.9] ${isPricelistActive ? 'text-[#DFD5C7]' : 'text-[#8A7B6A]'}`} aria-hidden="true" />
@@ -141,7 +170,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         {isStripEnabled && (
           <motion.button
             type="button"
-            whileTap={{ scale: 0.94 }}
+            whileTap={{ scale: 0.91 }}
+            transition={{ type: 'spring', stiffness: 450, damping: 28 }}
             onClick={() => {
               setActiveTab('strip-builder');
               scrollToTop();
@@ -153,8 +183,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             {isStripActive && (
               <motion.span
                 layoutId="mobile-bottom-active-tab"
-                transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.3 }}
-                className="absolute inset-0 rounded-xl bg-[#262422] -z-10"
+                transition={{ type: 'spring', bounce: 0.22, visualDuration: 0.34 }}
+                className="absolute inset-0 rounded-xl bg-[#262422] -z-10 shadow-sm"
               />
             )}
             <Layers className={`w-4 h-4 mb-1 stroke-[1.9] ${isStripActive ? 'text-[#DFD5C7]' : 'text-[#8A7B6A]'}`} aria-hidden="true" />
@@ -165,7 +195,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         {extraCartCount > 0 && (
           <motion.button
             type="button"
-            whileTap={{ scale: 0.94 }}
+            whileTap={{ scale: 0.91 }}
+            transition={{ type: 'spring', stiffness: 450, damping: 28 }}
             onClick={onOpenExtraCheckout}
             className="min-h-[48px] rounded-xl flex flex-col items-center justify-center py-1.5 px-1 transition-colors bg-[#EFEAE1] border border-[#DDD4C7] text-[#262422] font-bold"
             aria-label={`Keranjang (${extraCartCount} item)`}
@@ -184,7 +215,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
 
         <motion.button
           type="button"
-          whileTap={{ scale: 0.94 }}
+          whileTap={{ scale: 0.91 }}
+          transition={{ type: 'spring', stiffness: 450, damping: 28 }}
           onClick={() => {
             if (branches.length <= 1) {
               openWhatsApp();
@@ -208,7 +240,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
 
         <motion.button
           type="button"
-          whileTap={{ scale: 0.94 }}
+          whileTap={{ scale: 0.91 }}
+          transition={{ type: 'spring', stiffness: 450, damping: 28 }}
           onClick={() => {
             setActiveTab('rules');
             scrollToTop();
@@ -220,8 +253,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           {isRulesActive && (
             <motion.span
               layoutId="mobile-bottom-active-tab"
-              transition={{ type: 'spring', bounce: 0.16, visualDuration: 0.3 }}
-              className="absolute inset-0 rounded-xl bg-[#262422] -z-10"
+              transition={{ type: 'spring', bounce: 0.22, visualDuration: 0.34 }}
+              className="absolute inset-0 rounded-xl bg-[#262422] -z-10 shadow-sm"
             />
           )}
           <MapPin className={`w-4 h-4 mb-1 stroke-[1.9] ${isRulesActive ? 'text-[#DFD5C7]' : 'text-[#8A7B6A]'}`} aria-hidden="true" />

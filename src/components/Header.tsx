@@ -35,6 +35,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [isMarqueePaused, setIsMarqueePaused] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const mobileProgressBarRef = useRef<HTMLDivElement | null>(null);
   const studioConfig = useStudioConfig();
   const branches: any[] = (studioConfig?.branches && Array.isArray(studioConfig.branches)) ? studioConfig.branches : STUDIO_BRANCHES;
   const currentBranchInfo = branches.find((b: any) => b.id === selectedBranch) || branches[0];
@@ -78,22 +79,24 @@ export const Header: React.FC<HeaderProps> = ({
 
   useGSAP(
     () => {
-      const bar = progressBarRef.current;
-      if (!bar) return;
+      const bars = [progressBarRef.current, mobileProgressBarRef.current].filter(
+        (el): el is HTMLDivElement => Boolean(el)
+      );
+      if (bars.length === 0) return;
 
-      gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
-      gsap.to(bar, {
+      gsap.set(bars, { scaleX: 0, transformOrigin: 'left center' });
+      gsap.to(bars, {
         scaleX: 1,
         ease: 'none',
         scrollTrigger: {
           trigger: document.documentElement,
           start: 0,
           end: 'max',
-          scrub: 0.2,
+          scrub: 0.15,
         },
       });
     },
-    { scope: headerRef }
+    []
   );
 
   const handleGoHome = () => {
@@ -111,6 +114,17 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
+      {/* Mobile GSAP ScrollTrigger Hairline Progress Bar */}
+      <div
+        aria-hidden="true"
+        className="lg:hidden pointer-events-none fixed top-0 left-0 right-0 z-50 h-[2.5px] bg-[#E6DFD5]/60 overflow-hidden"
+      >
+        <div
+          ref={mobileProgressBarRef}
+          className="h-full w-full bg-gradient-to-r from-[#8A7B6A] via-[#DFD2C0] to-[#262422] will-change-transform"
+        />
+      </div>
+
       {announcementInfo.active && announcementInfo.text && (
         <div className="lg:hidden bg-[#EFEAE1] text-[#262422] border-b border-[#DDD4C7] py-1.5 px-3 text-xs font-semibold sticky top-0 z-40 flex items-center gap-2">
           <div className={`hamasa-marquee-wrap flex-1 ${isMarqueePaused ? 'hamasa-marquee-paused' : ''}`}>

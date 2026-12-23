@@ -1,6 +1,10 @@
 import studioConfig from '../data/studioConfig.json';
 import { useStudioConfig, formatPriceDisplay, formatBackgroundDimension, getActiveLabPrintItems, getActiveLabPrintBanner, getActiveFrameItems, getActiveAlbumItems, getActiveCategories, getActivePackages, getActiveDisclaimer, tryGitHubRawImageFallback } from '../utils/studioConfigManager';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+import { motion } from 'motion/react';
 import { PRICELIST_SHEETS, PACKAGES, STUDIO_BRANCHES, BACKGROUNDS } from '../data/pricelistData';
 import { PricelistSheet, StudioBranch } from '../types';
 import {
@@ -12,6 +16,8 @@ import {
 } from 'lucide-react';
 import { StudioFacilityGallery } from './StudioFacilityGallery';
 import { DimensionPhotoOverlay, DimensionSpecCard } from './BackgroundDimensionVisual';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface PricelistViewerProps {
   onSelectPackageForBooking: (packageId: string) => void;
@@ -776,6 +782,78 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
     setIsMobilePopupOpen(false);
     setPreviewPhotoIndex(null);
   };
+
+  const catalogRootRef = useRef<HTMLDivElement | null>(null);
+  const detailPanelRef = useRef<HTMLDivElement | null>(null);
+
+  useGSAP(
+    () => {
+      if (activeTab !== 'menu' || !catalogRootRef.current) return;
+      const items = catalogRootRef.current.querySelectorAll('.pricelist-cat-item');
+      if (!items.length) return;
+
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from(items, {
+          opacity: 0,
+          y: 16,
+          scale: 0.94,
+          duration: 0.42,
+          stagger: 0.035,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      });
+    },
+    { scope: catalogRootRef, dependencies: [activeTab, selectedBranch], revertOnUpdate: true }
+  );
+
+  useGSAP(
+    () => {
+      if (activeTab !== 'menu' || !detailPanelRef.current) return;
+      const root = detailPanelRef.current;
+      const cards = root.querySelectorAll('.luxury-pkg-card');
+      const sheet = root.querySelector('.mobile-sheet-panel');
+
+      const mm = gsap.matchMedia();
+      mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+        if (isMobilePopupOpen && sheet) {
+          gsap.from(sheet, {
+            y: 44,
+            opacity: 0.72,
+            duration: 0.36,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          });
+        }
+      });
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        if (cards.length) {
+          gsap.from(cards, {
+            opacity: 0,
+            y: 20,
+            duration: 0.42,
+            stagger: 0.055,
+            delay: isMobilePopupOpen ? 0.08 : 0,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          });
+        }
+      });
+    },
+    {
+      scope: detailPanelRef,
+      dependencies: [
+        activeTab,
+        activeMenuCategory,
+        selectedWeddingSubTab,
+        selectedEventDocSubTab,
+        isMobilePopupOpen,
+      ],
+      revertOnUpdate: true,
+    }
+  );
 
   // Sync initialCategory if changed
   React.useEffect(() => {
@@ -2162,7 +2240,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
     return (
       <div
         key={pkg.id || idx}
-        className="bg-white rounded-2xl sm:rounded-3xl border border-[#E8DDD6] hover:border-[#A9BCA7] p-4 sm:p-6 shadow-[0_2px_12px_-2px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200 space-y-3.5 sm:space-y-4"
+        className="luxury-pkg-card bg-white rounded-2xl sm:rounded-3xl border border-[#E8DDD6] hover:border-[#A9BCA7] p-4 sm:p-6 shadow-[0_2px_12px_-2px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200 space-y-3.5 sm:space-y-4"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
@@ -2296,7 +2374,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
   };
 
   return (
-    <div className="w-full py-3 sm:py-6 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4 sm:space-y-6">
+    <div ref={catalogRootRef} className="w-full py-3 sm:py-6 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4 sm:space-y-6">
 
       {/* Top Segmented Navigation Tabs (Desktop) */}
       <div className="hidden lg:flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-[#E5D9D1]">
@@ -2339,43 +2417,67 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
         {/* Official Palette Tab Switcher */}
         <div className="bg-[#FAF6F2] p-1 flex items-center gap-1 w-full sm:w-auto border border-[#E5D9D1] rounded-xl">
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.96 }}
             onClick={() => { setActiveTab('menu'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className={`min-h-[44px] flex-1 sm:flex-initial px-4 py-2 text-xs font-sans font-bold transition-colors flex items-center justify-center rounded-lg motion-press ${
+            className={`relative z-0 min-h-[44px] flex-1 sm:flex-initial px-4 py-2 text-xs font-sans font-bold transition-colors flex items-center justify-center rounded-lg ${
               isTabActive('menu')
-                ? 'bg-[#2A2A2A] text-white'
+                ? 'text-white'
                 : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
             }`}
           >
+            {isTabActive('menu') && (
+              <motion.span
+                layoutId="pricelist-desktop-subtab"
+                transition={{ type: 'spring', bounce: 0.18, visualDuration: 0.3 }}
+                className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10"
+              />
+            )}
             <span>{isWeddingOnlyMode ? 'Paket Wedding' : isEventDocOnlyMode ? 'Paket Event' : 'Menu Pricelist'}</span>
-          </button>
+          </motion.button>
 
           {!isStandaloneNoSidebarMode && (
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.96 }}
               onClick={() => { setGalleryTargetSection(null); setActiveTab('gallery'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className={`min-h-[44px] flex-1 sm:flex-initial px-4 py-2 text-xs font-sans font-bold transition-colors flex items-center justify-center rounded-lg motion-press ${
+              className={`relative z-0 min-h-[44px] flex-1 sm:flex-initial px-4 py-2 text-xs font-sans font-bold transition-colors flex items-center justify-center rounded-lg ${
                 isTabActive('gallery')
-                  ? 'bg-[#2A2A2A] text-white'
+                  ? 'text-white'
                   : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
               }`}
             >
+              {isTabActive('gallery') && (
+                <motion.span
+                  layoutId="pricelist-desktop-subtab"
+                  transition={{ type: 'spring', bounce: 0.18, visualDuration: 0.3 }}
+                  className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10"
+                />
+              )}
               <span>Peralatan &amp; Gear</span>
-            </button>
+            </motion.button>
           )}
 
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.96 }}
             onClick={() => { setActiveTab('guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className={`min-h-[44px] flex-1 sm:flex-initial px-4 py-2 text-xs font-sans font-bold transition-colors flex items-center justify-center rounded-lg motion-press ${
+            className={`relative z-0 min-h-[44px] flex-1 sm:flex-initial px-4 py-2 text-xs font-sans font-bold transition-colors flex items-center justify-center rounded-lg ${
               isTabActive('guide')
-                ? 'bg-[#2A2A2A] text-white'
+                ? 'text-white'
                 : 'text-[#3A3A3A] hover:bg-[#F2E9E4]'
             }`}
           >
+            {isTabActive('guide') && (
+              <motion.span
+                layoutId="pricelist-desktop-subtab"
+                transition={{ type: 'spring', bounce: 0.18, visualDuration: 0.3 }}
+                className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10"
+              />
+            )}
             <span>Ketentuan Booking</span>
-          </button>
+          </motion.button>
         </div>
       </div>
 
@@ -2428,43 +2530,70 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                 )}
               </div>
 
-              {/* Mobile Mode Switcher (44px+ tap targets) */}
+              {/* Mobile Mode Switcher (44px+ tap targets with Motion spring pill) */}
               <div className={`w-full lg:hidden bg-[#F2E9E4] p-1 rounded-xl grid ${isStandaloneNoSidebarMode ? 'grid-cols-2' : 'grid-cols-3'} gap-1 border border-[#E5D9D1]`}>
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ type: 'spring', stiffness: 450, damping: 28 }}
                   onClick={() => { setActiveTab('menu'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                  className={`min-h-[44px] px-2 py-2 rounded-lg text-xs font-sans font-bold transition-colors flex items-center justify-center text-center motion-press ${
+                  className={`relative z-0 min-h-[44px] px-2 py-2 rounded-lg text-xs font-sans font-bold transition-colors flex items-center justify-center text-center ${
                     isTabActive('menu')
-                      ? 'bg-[#2A2A2A] text-white'
+                      ? 'text-white'
                       : 'text-[#3A3A3A] hover:bg-white/60'
                   }`}
                 >
+                  {isTabActive('menu') && (
+                    <motion.span
+                      layoutId="pricelist-mobile-subtab"
+                      transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.32 }}
+                      className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10 shadow-xs"
+                    />
+                  )}
                   <span>{isWeddingOnlyMode ? 'Paket Wedding' : isEventDocOnlyMode ? 'Paket Event' : 'Menu'}</span>
-                </button>
+                </motion.button>
                 {!isStandaloneNoSidebarMode && (
-                  <button
+                  <motion.button
                     type="button"
+                    whileTap={{ scale: 0.94 }}
+                    transition={{ type: 'spring', stiffness: 450, damping: 28 }}
                     onClick={() => { setGalleryTargetSection(null); setActiveTab('gallery'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className={`min-h-[44px] px-2 py-2 rounded-lg text-xs font-sans font-bold transition-colors flex items-center justify-center text-center motion-press ${
+                    className={`relative z-0 min-h-[44px] px-2 py-2 rounded-lg text-xs font-sans font-bold transition-colors flex items-center justify-center text-center ${
                       isTabActive('gallery')
-                        ? 'bg-[#2A2A2A] text-white'
+                        ? 'text-white'
                         : 'text-[#3A3A3A] hover:bg-white/60'
                     }`}
                   >
+                    {isTabActive('gallery') && (
+                      <motion.span
+                        layoutId="pricelist-mobile-subtab"
+                        transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.32 }}
+                        className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10 shadow-xs"
+                      />
+                    )}
                     <span>Peralatan</span>
-                  </button>
+                  </motion.button>
                 )}
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ type: 'spring', stiffness: 450, damping: 28 }}
                   onClick={() => { setActiveTab('guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                  className={`min-h-[44px] px-2 py-2 rounded-lg text-xs font-sans font-bold transition-colors flex items-center justify-center text-center motion-press ${
+                  className={`relative z-0 min-h-[44px] px-2 py-2 rounded-lg text-xs font-sans font-bold transition-colors flex items-center justify-center text-center ${
                     isTabActive('guide')
-                      ? 'bg-[#2A2A2A] text-white'
+                      ? 'text-white'
                       : 'text-[#3A3A3A] hover:bg-white/60'
                   }`}
                 >
+                  {isTabActive('guide') && (
+                    <motion.span
+                      layoutId="pricelist-mobile-subtab"
+                      transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.32 }}
+                      className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10 shadow-xs"
+                    />
+                  )}
                   <span>Ketentuan</span>
-                </button>
+                </motion.button>
               </div>
 
               {/* Title Section */}
@@ -2519,7 +2648,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                             setSelectedWeddingSubTab(item.id);
                             setIsMobilePopupOpen(true);
                           }}
-                          className="group flex flex-col items-center text-center cursor-pointer active:scale-95 transition-all p-1"
+                          className="pricelist-cat-item group flex flex-col items-center text-center cursor-pointer active:scale-95 transition-all p-1"
                         >
                           <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden flex items-center justify-center text-xl sm:text-2xl mb-1.5 transition-all shadow-2xs border relative ${isSelected
                             ? 'bg-[#232d38] text-white border-[#55735b] ring-3 ring-[#55735b]/35 scale-105 shadow-md'
@@ -2560,7 +2689,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                             setSelectedEventDocSubTab(item.id);
                             setIsMobilePopupOpen(true);
                           }}
-                          className="group flex flex-col items-center text-center cursor-pointer active:scale-95 transition-all p-1"
+                          className="pricelist-cat-item group flex flex-col items-center text-center cursor-pointer active:scale-95 transition-all p-1"
                         >
                           <div className="relative mb-1.5">
                             <div className={`w-14 h-14 sm:w-15 sm:h-15 rounded-full overflow-hidden flex items-center justify-center text-xl sm:text-2xl transition-all shadow-2xs border ${isSelected
@@ -2649,7 +2778,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                             setActiveMenuCategory(item.id);
                             setIsMobilePopupOpen(true);
                           }}
-                          className="group flex flex-col items-center text-center cursor-pointer active:scale-95 transition-all p-1"
+                          className="pricelist-cat-item group flex flex-col items-center text-center cursor-pointer active:scale-95 transition-all p-1"
                         >
                           <div className={`w-14 h-14 sm:w-15 sm:h-15 rounded-full overflow-hidden flex items-center justify-center text-xl sm:text-2xl mb-1.5 transition-all shadow-2xs border relative ${isSelected
                             ? 'bg-[#232d38] text-white border-[#55735b] ring-3 ring-[#55735b]/35 scale-105 shadow-md'
@@ -2725,6 +2854,8 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
           {/* Right Column: Dynamic Category Details (Side-by-Side di Desktop, Popup Modal di HP) */}
           <div
+            ref={detailPanelRef}
+            data-lenis-prevent={isMobilePopupOpen && !isDedicatedFullView ? '' : undefined}
             className={
               isDedicatedFullView
                 ? 'w-full block md:col-span-7 lg:col-span-8 xl:col-span-8 animate-fade-in'
@@ -2733,7 +2864,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                   : 'hidden md:block md:col-span-7 lg:col-span-8 xl:col-span-8'
             }
           >
-            <div className={`bg-white text-slate-900 w-full ${isDedicatedFullView
+            <div className={`mobile-sheet-panel bg-white text-slate-900 w-full ${isDedicatedFullView
               ? 'rounded-2xl shadow-md border border-slate-200 overflow-hidden relative'
               : 'max-h-[92vh] md:max-h-none rounded-t-3xl md:rounded-2xl shadow-2xl md:shadow-md flex flex-col md:block overflow-hidden md:overflow-visible border border-slate-200 relative my-auto md:my-0'
               }`}>
@@ -2911,7 +3042,10 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
               )}
 
               {/* Scrollable Container Body */}
-              <div className="p-4 sm:p-6 lg:p-7 overflow-y-auto lg:overflow-visible space-y-6 flex-1 bg-white">
+              <div
+                data-lenis-prevent={isMobilePopupOpen && !isDedicatedFullView ? '' : undefined}
+                className="p-4 sm:p-6 lg:p-7 overflow-y-auto lg:overflow-visible space-y-6 flex-1 bg-white"
+              >
 
                 {/* Foto hasil sesi sesuai pricelist aktif */}
                 {pricelistPreviewPhotos.length > 0 && (
@@ -4370,7 +4504,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                             : '*Fotografer siap datang langsung ke kampus pilihan Anda';
 
                           return (
-                            <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E8DDD6] hover:border-[#A9BCA7] p-5 sm:p-6 shadow-[0_2px_12px_-2px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200 space-y-4">
+                            <div className="luxury-pkg-card bg-white rounded-2xl sm:rounded-3xl border border-[#E8DDD6] hover:border-[#A9BCA7] p-5 sm:p-6 shadow-[0_2px_12px_-2px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200 space-y-4">
                               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
                                 <div>
                                   <span className="text-[11px] font-bold text-[#8A7D71] uppercase tracking-wider font-century">
@@ -4437,7 +4571,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                           ];
 
                           return (
-                            <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E8DDD6] hover:border-[#A9BCA7] p-5 sm:p-6 shadow-[0_2px_12px_-2px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200 space-y-4">
+                            <div className="luxury-pkg-card bg-white rounded-2xl sm:rounded-3xl border border-[#E8DDD6] hover:border-[#A9BCA7] p-5 sm:p-6 shadow-[0_2px_12px_-2px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200 space-y-4">
                               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
                                 <div>
                                   <div className="flex items-center gap-2">
@@ -4494,7 +4628,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
                         })()}
 
                         {/* Outdoor 3: Group Wisuda Outdoor */}
-                        <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E8DDD6] hover:border-[#A9BCA7] p-5 sm:p-6 shadow-[0_2px_12px_-2px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200 space-y-4">
+                        <div className="luxury-pkg-card bg-white rounded-2xl sm:rounded-3xl border border-[#E8DDD6] hover:border-[#A9BCA7] p-5 sm:p-6 shadow-[0_2px_12px_-2px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200 space-y-4">
                           {(() => {
                             const pkgGroup2 = studioPackagesList.find((p: any) => p.id === 'grad-outdoor-group-2') || getPkg('grad-outdoor-group-2');
                             const pkgGroup3 = studioPackagesList.find((p: any) => p.id === 'grad-outdoor-group-3') || getPkg('grad-outdoor-group-3');
@@ -5684,40 +5818,67 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
       {activeTab === 'gallery' && (
         <div className="space-y-4 sm:space-y-6 animate-fade-in">
 
-          {/* Mobile-only neutral tab switcher (desktop already uses top header tabs) */}
+          {/* Mobile-only neutral tab switcher (shares layoutId with Menu view) */}
           <div className="md:hidden w-full max-w-lg mx-auto bg-[#F2E9E4] p-1 flex items-stretch gap-1 border border-[#E8DDD6] rounded-xl">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 450, damping: 28 }}
               onClick={() => { setActiveTab('menu'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className={`flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('menu')
-                ? 'bg-[#2A2A2A] text-white shadow-xs'
+              className={`relative z-0 flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('menu')
+                ? 'text-white'
                 : 'text-[#3A3A3A] hover:bg-white/60'
                 }`}
             >
+              {isTabActive('menu') && (
+                <motion.span
+                  layoutId="pricelist-mobile-subtab"
+                  transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.32 }}
+                  className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10 shadow-xs"
+                />
+              )}
               <span>{isWeddingOnlyMode ? 'Paket Wedding' : isEventDocOnlyMode ? 'Paket Event' : 'Menu'}</span>
-            </button>
+            </motion.button>
             {!isStandaloneNoSidebarMode && (
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.94 }}
+                transition={{ type: 'spring', stiffness: 450, damping: 28 }}
                 onClick={() => { setGalleryTargetSection(null); setActiveTab('gallery'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                className={`flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('gallery')
-                  ? 'bg-[#2A2A2A] text-white shadow-xs'
+                className={`relative z-0 flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('gallery')
+                  ? 'text-white'
                   : 'text-[#3A3A3A] hover:bg-white/60'
                   }`}
               >
+                {isTabActive('gallery') && (
+                  <motion.span
+                    layoutId="pricelist-mobile-subtab"
+                    transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.32 }}
+                    className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10 shadow-xs"
+                  />
+                )}
                 <span>Peralatan</span>
-              </button>
+              </motion.button>
             )}
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 450, damping: 28 }}
               onClick={() => { setActiveTab('guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className={`flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('guide')
-                ? 'bg-[#2A2A2A] text-white shadow-xs'
+              className={`relative z-0 flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('guide')
+                ? 'text-white'
                 : 'text-[#3A3A3A] hover:bg-white/60'
                 }`}
             >
+              {isTabActive('guide') && (
+                <motion.span
+                  layoutId="pricelist-mobile-subtab"
+                  transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.32 }}
+                  className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10 shadow-xs"
+                />
+              )}
               <span>Ketentuan</span>
-            </button>
+            </motion.button>
           </div>
 
           {/* Komponen Galeri Interaktif: Peralatan & Gear Fotografi */}
@@ -5743,40 +5904,67 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
       {activeTab === 'guide' && (
         <div className="space-y-6 sm:space-y-8 animate-fade-in max-w-5xl mx-auto w-full">
 
-          {/* Mobile-only neutral tab switcher (desktop already uses top header tabs) */}
+          {/* Mobile-only neutral tab switcher (shares layoutId with Menu view) */}
           <div className="md:hidden w-full max-w-lg mx-auto bg-[#F2E9E4] p-1 flex items-stretch gap-1 border border-[#E8DDD6] rounded-xl">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 450, damping: 28 }}
               onClick={() => { setActiveTab('menu'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className={`flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('menu')
-                ? 'bg-[#2A2A2A] text-white shadow-xs'
+              className={`relative z-0 flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('menu')
+                ? 'text-white'
                 : 'text-[#3A3A3A] hover:bg-white/60'
                 }`}
             >
+              {isTabActive('menu') && (
+                <motion.span
+                  layoutId="pricelist-mobile-subtab"
+                  transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.32 }}
+                  className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10 shadow-xs"
+                />
+              )}
               <span>{isWeddingOnlyMode ? 'Paket Wedding' : isEventDocOnlyMode ? 'Paket Event' : 'Menu'}</span>
-            </button>
+            </motion.button>
             {!isStandaloneNoSidebarMode && (
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.94 }}
+                transition={{ type: 'spring', stiffness: 450, damping: 28 }}
                 onClick={() => { setGalleryTargetSection(null); setActiveTab('gallery'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                className={`flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('gallery')
-                  ? 'bg-[#2A2A2A] text-white shadow-xs'
+                className={`relative z-0 flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('gallery')
+                  ? 'text-white'
                   : 'text-[#3A3A3A] hover:bg-white/60'
                   }`}
               >
+                {isTabActive('gallery') && (
+                  <motion.span
+                    layoutId="pricelist-mobile-subtab"
+                    transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.32 }}
+                    className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10 shadow-xs"
+                  />
+                )}
                 <span>Peralatan</span>
-              </button>
+              </motion.button>
             )}
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 450, damping: 28 }}
               onClick={() => { setActiveTab('guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className={`flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('guide')
-                ? 'bg-[#2A2A2A] text-white shadow-xs'
+              className={`relative z-0 flex-1 min-h-[44px] px-3 py-1.5 font-sans text-xs font-semibold transition-colors flex items-center justify-center text-center leading-tight cursor-pointer rounded-lg ${isTabActive('guide')
+                ? 'text-white'
                 : 'text-[#3A3A3A] hover:bg-white/60'
                 }`}
             >
+              {isTabActive('guide') && (
+                <motion.span
+                  layoutId="pricelist-mobile-subtab"
+                  transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.32 }}
+                  className="absolute inset-0 rounded-lg bg-[#2A2A2A] -z-10 shadow-xs"
+                />
+              )}
               <span>Ketentuan</span>
-            </button>
+            </motion.button>
           </div>
 
           {/* 1. DISCLAIMER RESMI POSTER */}
@@ -5940,7 +6128,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
         };
 
         return (
-          <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto animate-modal-backdrop">
+          <div data-lenis-prevent className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto animate-modal-backdrop">
             <div
               role="dialog"
               aria-modal="true"
@@ -6041,7 +6229,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
               </div>
 
               {/* Kolom Kanan: Detail Foto */}
-              <div className="md:w-1/2 p-5 sm:p-7 flex flex-col justify-between space-y-4 overflow-y-auto max-h-[52vh] md:max-h-full">
+              <div data-lenis-prevent className="md:w-1/2 p-5 sm:p-7 flex flex-col justify-between space-y-4 overflow-y-auto max-h-[52vh] md:max-h-full">
                 <div className="space-y-3">
                   <div className="inline-flex items-center gap-1.5 bg-[#3A3A3A] text-[#A9BCA7] text-[10.5px] sm:text-xs font-mono font-bold tracking-wider px-3 py-1 border border-[#5A5A5A] uppercase rounded-md">
                     <span>{activeModalPhoto.packageName}</span>
@@ -6092,7 +6280,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
       {/* Standard Poster Modal (If clicked from Menu view) */}
       {activeModalSheet && (
-        <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto animate-modal-backdrop">
+        <div data-lenis-prevent className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto animate-modal-backdrop">
           <div
             role="dialog"
             aria-modal="true"
@@ -6118,7 +6306,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
               />
             </div>
 
-            <div className="md:w-1/2 p-4 sm:p-6 flex flex-col justify-between space-y-3 overflow-y-auto max-h-[54vh] md:max-h-full">
+            <div data-lenis-prevent className="md:w-1/2 p-4 sm:p-6 flex flex-col justify-between space-y-3 overflow-y-auto max-h-[54vh] md:max-h-full">
               <div className="space-y-2.5">
                 <div className="inline-block bg-[#3A3A3A] text-[#A9BCA7] text-[10.5px] sm:text-xs font-mono font-bold tracking-wider px-3 py-1 border border-[#5A5A5A] uppercase rounded-md">
                   {activeModalSheet.category}
@@ -6163,6 +6351,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
 
         return (
           <div
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label={`Preview foto ${currentPhoto.title}`}
@@ -6272,6 +6461,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
       {/* MODAL INTERAKTIF: SYARAT & KETENTUAN (S&K) PAKET */}
       {activeSnkModalPkg && (
         <div
+          data-lenis-prevent
           className="fixed inset-0 z-[110] bg-black/75 flex items-center justify-center p-3 sm:p-5 overflow-y-auto animate-modal-backdrop"
           onClick={() => setActiveSnkModalPkg(null)}
         >
@@ -6306,7 +6496,7 @@ export const PricelistViewer: React.FC<PricelistViewerProps> = ({
             </div>
 
             {/* Body Modal */}
-            <div className="p-5 sm:p-7 space-y-4 max-h-[68vh] overflow-y-auto">
+            <div data-lenis-prevent className="p-5 sm:p-7 space-y-4 max-h-[68vh] overflow-y-auto">
               <div className="bg-[#FAF8F5] border border-[#E8DDD6] rounded-2xl p-3.5 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#EBF2EA] text-[#3D6345] flex items-center justify-center text-lg shrink-0 border border-[#CDE0CB]">
                   🎁

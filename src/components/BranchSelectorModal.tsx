@@ -145,11 +145,30 @@ export const BackgroundHeroSlider: React.FC<BackgroundHeroSliderProps> = ({
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
         tl.from('.hero-stagger', {
           opacity: 0,
-          y: 22,
-          duration: 0.8,
-          stagger: 0.1,
+          y: 26,
+          duration: 0.72,
+          stagger: 0.09,
           clearProps: 'transform,opacity',
         });
+      });
+
+      mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+        if (!parallax) return;
+        gsap.fromTo(
+          parallax,
+          { yPercent: -4, scale: 1.09 },
+          {
+            yPercent: 6,
+            scale: 1.02,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
       });
 
       mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
@@ -2110,6 +2129,7 @@ export const PromoDetailModal: React.FC<{
 
   return (
     <div
+      data-lenis-prevent
       className="fixed inset-0 z-[72] bg-black/65 flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-modal-backdrop"
       onClick={onClose}
     >
@@ -2143,7 +2163,7 @@ export const PromoDetailModal: React.FC<{
         </div>
 
         {/* Scrollable Content Body (Gaya Aplikasi PLN Mobile) */}
-        <div className="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1">
+        <div data-lenis-prevent className="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1">
           {/* Banner Promo / Multi-Photo Slider */}
           {(() => {
             const promoImages = (promo.images && promo.images.length > 0)
@@ -3102,6 +3122,36 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
     return list.slice(0, 8);
   }, [studioConfig]);
 
+  const servicesStripRef = useRef<HTMLElement | null>(null);
+
+  useGSAP(
+    () => {
+      const stripEl = servicesStripRef.current;
+      if (!stripEl) return;
+
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.service-strip-card', {
+          opacity: 0,
+          y: 22,
+          scale: 0.96,
+          duration: 0.56,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: stripEl,
+            start: 'top 90%',
+            once: true,
+          },
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: servicesStripRef, dependencies: [serviceItems.length] }
+  );
+
   return (
     <div className="w-full overflow-x-clip flex flex-col bg-[#FBF9F5] relative">
       {/* 1. Full-Bleed Soft Editorial Hero */}
@@ -3129,6 +3179,7 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
       {/* 2. Overlapping High-Contrast Matte Charcoal Service Strip (Amore Matte Charcoal × Warm Sand) */}
       {isQuickServicesActive && serviceItems.length > 0 && (
         <section
+          ref={servicesStripRef}
           id="section-services"
           aria-label="Pilih Layanan Hamasa.Pict"
           className="relative z-30 w-full max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-10 -mt-12 sm:-mt-16 scroll-mt-28"
@@ -3159,9 +3210,10 @@ export const BranchSelectorLanding: React.FC<BranchSelectorViewProps> = ({
                     key={item.key}
                     type="button"
                     whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.98 }}
+                    whileTap={{ scale: 0.94 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 24 }}
                     onClick={() => item.onPickStudio1()}
-                    className={`relative group px-4 py-6 sm:px-6 sm:py-7 flex flex-col items-center text-center gap-3 hover:bg-[#312D29] transition-colors cursor-pointer ${
+                    className={`service-strip-card relative group px-4 py-6 sm:px-6 sm:py-7 flex flex-col items-center text-center gap-3 hover:bg-[#312D29] active:bg-[#35302B] transition-colors cursor-pointer ${
                       idx === serviceItems.length - 1 && serviceItems.length % 2 === 1 ? 'col-span-2 sm:col-span-1' : ''
                     }`}
                   >
