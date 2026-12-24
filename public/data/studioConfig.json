@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-22T10:03:11.728Z",
+  "lastUpdated": "2026-12-24T08:25:54.684Z",
   "operationalHours": "Buka Setiap Hari: 08:00 - 21:00 WIB",
   "announcement": "",
   "landingQuickServices": {
@@ -298,7 +298,7 @@
         "self-studio"
       ],
       "active": false,
-      "_origIndex": 18
+      "_origIndex": 9
     },
     {
       "id": "bg-1795944042590",
@@ -317,7 +317,7 @@
         "self-studio"
       ],
       "active": false,
-      "_origIndex": 19
+      "_origIndex": 10
     },
     {
       "id": "bg-1794034559631",
@@ -338,7 +338,7 @@
         "self-studio"
       ],
       "active": false,
-      "_origIndex": 20
+      "_origIndex": 11
     }
   ],
   "timeSlots": [
@@ -965,16 +965,9 @@
       "fullDesc": "Di balik setiap sesi foto ada tim yang memastikan pengalaman Anda tetap nyaman dan terarah. Fotografer, admin, dan tim produksi bekerja bersama untuk membantu persiapan, pencahayaan, pose, hingga proses konfirmasi jadwal.",
       "discountHighlight": "Fotografer & Tim Produksi",
       "period": "Tentang Tim Kami",
-      "imageUrl": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto1_1792673190560_1792673190990.jpg",
+      "imageUrl": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto1_1798100742804_1798100745617.png",
       "images": [
-        "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto1_1792673190560_1792673190990.jpg",
-        "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto6_1793101520460_1793101521124.jpg",
-        "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto3_1796046044203_1796046044468.jpg",
-        "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto4_1796046056578_1796046056931.jpg",
-        "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto5_1796046065544_1796046065923.jpg",
-        "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto6_1796046076528_1796046076856.jpg",
-        "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto7_1796046105082_1796046105454.jpg",
-        "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto8_1796046114733_1796046114889.jpg"
+        "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto1_1798100742804_1798100745617.png"
       ],
       "terms": [
         "Komposisi tim menyesuaikan jenis layanan dan jadwal.",
@@ -985,36 +978,10 @@
         "Datang sesuai jadwal reservasi.",
         "Nikmati sesi foto dengan pendampingan tim Hamasa.Pict."
       ],
+      "applicableBranches": "all",
       "active": true,
       "structureSubtitle": "Struktur Organisasi & Pembagian Peran",
       "teamStructure": [
-        {
-          "id": "team-1",
-          "division": "",
-          "role": "Owner",
-          "name": "M. Azzam Fakhri",
-          "description": "",
-          "badge": "",
-          "photo": "/images/promos/team_studio_manager___creative_director_m__azzam_fakhri_1792773231938_1792773231946.jpg"
-        },
-        {
-          "id": "team-2",
-          "division": "",
-          "role": "",
-          "name": "Ricky",
-          "description": "",
-          "badge": "",
-          "photo": "/images/promos/team_kepala_fotografer_ricky_1792773347828_1792773347835.jpg"
-        },
-        {
-          "id": "team-3",
-          "division": "",
-          "role": "",
-          "name": "Sheila",
-          "description": "",
-          "badge": "",
-          "photo": "/images/promos/team_kepala_admin_sheila_1792773484908_1792773484916.jpg"
-        },
         {
           "id": "team-4",
           "division": "",
@@ -1023,128 +990,14 @@
           "description": "",
           "badge": "",
           "photo": "/images/promos/team_editor_dewa_hasan_musthofa_1792773442191_1792773442198.jpg"
-        },
-        {
-          "id": "team-5",
-          "division": "",
-          "role": "",
-          "name": "Dimas",
-          "description": "",
-          "badge": "",
-          "photo": "/images/promos/team_crew_dimas_1792773538202_1792773538206.jpg"
-        },
-        {
-          "id": "team-1796045798532",
-          "division": "",
-          "role": "",
-          "name": "Masaya",
-          "description": "",
-          "badge": "",
-          "photo": "/images/promos/team_member_masay_1796045823514_1796045823799.jpg"
-        },
-        {
-          "id": "team-1796045851416",
-          "division": "",
-          "role": "",
-          "name": "Sahrul",
-          "description": "",
-          "badge": "",
-          "photo": "/images/promos/team_member_sahrul_1796045864742_1796045864956.jpg"
-        },
-        {
-          "id": "team-1796045828330",
-          "division": "",
-          "role": "",
-          "name": "Ario",
-          "description": "",
-          "badge": "",
-          "photo": "/images/promos/team_kru_fotografi_6_1796045837289_1796045837492.jpg"
-        },
-        {
-          "id": "team-1796045851552",
-          "division": "",
-          "role": "",
-          "name": "Intan",
-          "description": "",
-          "badge": "",
-          "photo": "/images/promos/team_member_intan_1796045906965_1796045907262.jpg"
-        },
-        {
-          "id": "team-1796045851687",
-          "division": "",
-          "role": "",
-          "name": "Fara",
-          "description": "",
-          "badge": "",
-          "photo": "/images/promos/team_member_fara_1796045923814_1796045924007.jpg"
-        },
-        {
-          "id": "team-1796045851888",
-          "division": "",
-          "role": "",
-          "name": "Angel",
-          "description": "",
-          "badge": "",
-          "photo": "/images/promos/team_member_angel_1796045937375_1796045937704.jpg"
-        },
-        {
-          "id": "team-1796045947977",
-          "division": "",
-          "role": "",
-          "name": "Alin",
-          "description": "",
-          "badge": "",
-          "photo": "/images/promos/team_member_alin_1796045971061_1796045971302.jpg"
         }
       ],
       "teamGallery": [
         {
           "id": "gal-1",
-          "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto1_1792673190560_1792673190990.jpg",
+          "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto1_1798100742804_1798100745617.png",
           "category": "BEHIND THE SCENES",
-          "caption": "Foto Bersama Seluruh Kru Hamasa.Pict"
-        },
-        {
-          "id": "gal-2",
-          "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto6_1793101520460_1793101521124.jpg",
-          "category": "BEHIND THE SCENES",
-          "caption": "Foto Main Bersama Seluruh Kru Hamasa.Pict"
-        },
-        {
-          "id": "gal-3",
-          "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto3_1796046044203_1796046044468.jpg",
-          "category": "BEHIND THE SCENES",
-          "caption": "Foto Main Bersama Seluruh Kru Hamasa.Pict"
-        },
-        {
-          "id": "gal-4",
-          "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto4_1796046056578_1796046056931.jpg",
-          "category": "BEHIND THE SCENES",
-          "caption": "Foto Main Bersama Seluruh Kru Hamasa.Pict"
-        },
-        {
-          "id": "gal-5",
-          "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto5_1796046065544_1796046065923.jpg",
-          "category": "BEHIND THE SCENES",
-          "caption": "Foto Bersama Seluruh Kru Hamasa.Pict"
-        },
-        {
-          "id": "gal-6",
-          "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto6_1796046076528_1796046076856.jpg",
-          "category": "BEHIND THE SCENES",
-          "caption": "Foto Bukber Seluruh Kru Hamasa.Pict"
-        },
-        {
-          "id": "gal-7",
-          "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto7_1796046105082_1796046105454.jpg",
-          "category": "BEHIND THE SCENES",
-          "caption": "Foto Bersama Seluruh Kru Hamasa.Pict"
-        },
-        {
-          "id": "gal-8",
-          "url": "/images/promos/promo_kenali_tim_yang_menemani_sesi_foto_anda_foto8_1796046114733_1796046114889.jpg",
-          "category": "BEHIND THE SCENES",
-          "caption": "Foto Bersama Seluruh Kru Hamasa.Pict"
+          "caption": ""
         }
       ],
       "_origIndex": 0
@@ -1338,7 +1191,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 0
     },
     {
       "id": "grad-outdoor-smart-60",
@@ -1386,7 +1240,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 1
     },
     {
       "id": "grad-outdoor-cumlaude",
@@ -1434,7 +1289,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 2
     },
     {
       "id": "grad-outdoor-group-2",
@@ -1482,7 +1338,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 3
     },
     {
       "id": "grad-outdoor-group-3",
@@ -1530,7 +1387,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 4
     },
     {
       "id": "grad-outdoor-group-4-5",
@@ -1578,7 +1436,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 5
     },
     {
       "id": "prewed-casual-outdoor",
@@ -1626,7 +1485,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 6
     },
     {
       "id": "prewed-signature-outdoor",
@@ -1674,7 +1534,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 7
     },
     {
       "id": "family-intimate-outdoor",
@@ -1722,7 +1583,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 8
     },
     {
       "id": "family-gathering-outdoor",
@@ -1770,7 +1632,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 9
     },
     {
       "id": "group-squad-outdoor",
@@ -1818,7 +1681,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 10
     },
     {
       "id": "group-big-team-outdoor",
@@ -1866,7 +1730,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 11
     },
     {
       "id": "couple-casual-outdoor",
@@ -1914,7 +1779,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 12
     },
     {
       "id": "couple-romantic-session",
@@ -1962,7 +1828,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 13
     },
     {
       "id": "personal-portrait-outdoor",
@@ -2010,7 +1877,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 14
     },
     {
       "id": "personal-branding-editorial",
@@ -2058,7 +1926,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 15
     },
     {
       "id": "maternity-home-outdoor",
@@ -2106,7 +1975,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 16
     },
     {
       "id": "maternity-signature-session",
@@ -2154,7 +2024,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 17
     },
     {
       "id": "birthday-intimate-coverage",
@@ -2202,7 +2073,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 18
     },
     {
       "id": "birthday-party-full",
@@ -2250,7 +2122,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 19
     },
     {
       "id": "undangan-mini-session",
@@ -2298,7 +2171,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 20
     },
     {
       "id": "undangan-signature-session",
@@ -2346,7 +2220,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 21
     },
     {
       "id": "wedding-akad-1",
@@ -2405,7 +2280,7 @@
       "imageUrls": [
         "/images/packages/paket_1___lamaran___akad_foto1_1796363264287.jpg"
       ],
-      "_origIndex": 46,
+      "_origIndex": 22,
       "active": true,
       "maxBackdrops": 1,
       "description": ""
@@ -2467,7 +2342,7 @@
       "imageUrls": [
         "/images/packages/paket_2___lamaran___akad_foto1_1796390698549.jpg"
       ],
-      "_origIndex": 47,
+      "_origIndex": 23,
       "active": true,
       "maxBackdrops": 1,
       "description": ""
@@ -2534,7 +2409,7 @@
       "imageUrls": [
         "/images/packages/paket_3___lamaran___akad_foto1_1796390727418.jpg"
       ],
-      "_origIndex": 48,
+      "_origIndex": 24,
       "active": true,
       "maxBackdrops": 1,
       "description": ""
@@ -2604,7 +2479,7 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 49,
+      "_origIndex": 25,
       "active": true,
       "maxBackdrops": 1,
       "description": ""
@@ -2672,7 +2547,7 @@
         "/images/packages/paket_1___resepsi_foto1_1796363996430.jpg",
         "/images/packages/paket_1___resepsi_foto2_1796391058033.jpg"
       ],
-      "_origIndex": 50,
+      "_origIndex": 26,
       "active": true,
       "maxBackdrops": 1,
       "description": ""
@@ -2750,7 +2625,7 @@
         "/images/packages/paket_2___resepsi__foto___video__foto1_1796390738483.jpg",
         "/images/packages/paket_2___resepsi__foto___video__foto2_1796390980467.jpg"
       ],
-      "_origIndex": 51,
+      "_origIndex": 27,
       "active": true,
       "maxBackdrops": 1,
       "description": ""
@@ -2818,7 +2693,7 @@
         "/images/packages/paket_1___akad___resepsi_foto1_1796364223958.jpg",
         "/images/packages/paket_1___akad___resepsi_foto2_1796391002712.jpg"
       ],
-      "_origIndex": 52,
+      "_origIndex": 28,
       "active": true,
       "maxBackdrops": 1,
       "description": ""
@@ -2896,7 +2771,7 @@
         "/images/packages/paket_2___akad___resepsi__foto___video__foto1_1796390786463.jpg",
         "/images/packages/paket_2___akad___resepsi__foto___video__foto2_1796391093733.jpg"
       ],
-      "_origIndex": 53,
+      "_origIndex": 29,
       "active": true,
       "maxBackdrops": 1,
       "description": ""
@@ -2959,7 +2834,7 @@
         "/images/packages/paket_1___prewedding_outdoor_foto1_1796391131043.jpg",
         "/images/packages/paket_1___prewedding_outdoor_foto2_1796391135975.jpg"
       ],
-      "_origIndex": 54,
+      "_origIndex": 30,
       "active": true,
       "maxBackdrops": 1,
       "description": ""
@@ -3032,7 +2907,7 @@
         "/images/packages/paket_2___prewedding_outdoor_foto1_1796390808334.jpg",
         "/images/packages/paket_2___prewedding_outdoor_foto2_1796390816107.jpg"
       ],
-      "_origIndex": 55,
+      "_origIndex": 31,
       "active": true,
       "maxBackdrops": 1,
       "description": ""
@@ -3107,7 +2982,7 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 56,
+      "_origIndex": 32,
       "active": true,
       "maxBackdrops": 1,
       "description": ""
@@ -3167,7 +3042,7 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 57,
+      "_origIndex": 33,
       "active": true,
       "maxBackdrops": 1
     },
@@ -3226,7 +3101,7 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 58,
+      "_origIndex": 34,
       "active": true,
       "maxBackdrops": 1
     },
@@ -3285,7 +3160,7 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 59,
+      "_origIndex": 35,
       "active": true,
       "maxBackdrops": 1
     },
@@ -3346,7 +3221,7 @@
       "imageUrls": [
         "/images/packages/paket_1___group_outdoor_foto1_1796390590138.jpg"
       ],
-      "_origIndex": 60,
+      "_origIndex": 36,
       "active": true,
       "maxBackdrops": 1
     },
@@ -3407,7 +3282,7 @@
       "imageUrls": [
         "/images/packages/paket_2___group_outdoor_foto1_1796390601584.jpg"
       ],
-      "_origIndex": 61,
+      "_origIndex": 37,
       "active": true,
       "maxBackdrops": 1
     },
@@ -3468,7 +3343,7 @@
       "imageUrls": [
         "/images/packages/paket_1___travel___trip__foto__foto1_1796390507920.jpg"
       ],
-      "_origIndex": 62,
+      "_origIndex": 38,
       "active": true,
       "maxBackdrops": 1
     },
@@ -3527,7 +3402,7 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 63,
+      "_origIndex": 39,
       "active": true,
       "maxBackdrops": 1
     },
@@ -3586,7 +3461,7 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 64,
+      "_origIndex": 40,
       "active": true,
       "maxBackdrops": 1
     },
@@ -3652,7 +3527,7 @@
       "imageUrls": [
         "/images/packages/paket_1___travel___trip__foto___video__foto1_1796390535781.jpg"
       ],
-      "_origIndex": 65,
+      "_origIndex": 41,
       "active": true,
       "maxBackdrops": 1
     },
@@ -3716,7 +3591,7 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 66,
+      "_origIndex": 42,
       "active": true,
       "maxBackdrops": 1
     },
@@ -3780,7 +3655,7 @@
       "hasTerms": false,
       "imageUrl": "",
       "imageUrls": [],
-      "_origIndex": 67,
+      "_origIndex": 43,
       "active": true,
       "maxBackdrops": 1
     }
@@ -3833,7 +3708,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 0
     },
     {
       "id": "grad-outdoor-smart-60",
@@ -3881,7 +3757,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 1
     },
     {
       "id": "grad-outdoor-cumlaude",
@@ -3929,7 +3806,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 2
     },
     {
       "id": "grad-outdoor-group-2",
@@ -3977,7 +3855,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 3
     },
     {
       "id": "grad-outdoor-group-3",
@@ -4025,7 +3904,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 4
     },
     {
       "id": "grad-outdoor-group-4-5",
@@ -4073,7 +3953,8 @@
           "label": "File Asli",
           "text": "All File Asli via Google Drive"
         }
-      ]
+      ],
+      "_origIndex": 5
     }
   ],
   "operationalHoursByBranch": {
@@ -4124,1086 +4005,6 @@
     }
   ],
   "showcaseImages": [
-    {
-      "id": "showcase-pkg-grad-indoor-elegant-scholar-1",
-      "packageId": "grad-indoor-elegant-scholar",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Elegant Scholar",
-      "branchId": "all",
-      "src": "/images/packages/elegant_scholar_foto1_1793878813028.jpg",
-      "imageUrl": "/images/packages/elegant_scholar_foto1_1793878813028.jpg",
-      "image": "/images/packages/elegant_scholar_foto1_1793878813028.jpg",
-      "title": "Elegant Scholar (Graduation Indoor 1) — Foto 1",
-      "subtitle": "Sesi Wisuda • Foto Pemotretan Asli Klien",
-      "caption": "Elegant Scholar (Graduation Indoor 1) — Foto 1",
-      "tag": "HASIL FOTO WISUDA",
-      "badge": "HASIL FOTO WISUDA",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-indoor-elegant-scholar-2",
-      "packageId": "grad-indoor-elegant-scholar",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Elegant Scholar",
-      "branchId": "all",
-      "src": "/images/packages/elegant_scholar_foto2_1793878818946.jpg",
-      "imageUrl": "/images/packages/elegant_scholar_foto2_1793878818946.jpg",
-      "image": "/images/packages/elegant_scholar_foto2_1793878818946.jpg",
-      "title": "Elegant Scholar (Graduation Indoor 1) — Foto 2",
-      "subtitle": "Sesi Wisuda • Foto Pemotretan Asli Klien",
-      "caption": "Elegant Scholar (Graduation Indoor 1) — Foto 2",
-      "tag": "HASIL FOTO WISUDA",
-      "badge": "HASIL FOTO WISUDA",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-indoor-supreme-scholar-1",
-      "packageId": "grad-indoor-supreme-scholar",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Supreme Scholar",
-      "branchId": "all",
-      "src": "/images/packages/supreme_scholar_foto1_1794032091262.jpg",
-      "imageUrl": "/images/packages/supreme_scholar_foto1_1794032091262.jpg",
-      "image": "/images/packages/supreme_scholar_foto1_1794032091262.jpg",
-      "title": "Supreme Scholar (Graduation Indoor 2) — Foto 1",
-      "subtitle": "Sesi Wisuda • Foto Pemotretan Asli Klien",
-      "caption": "Supreme Scholar (Graduation Indoor 2) — Foto 1",
-      "tag": "HASIL FOTO WISUDA",
-      "badge": "HASIL FOTO WISUDA",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-indoor-supreme-scholar-2",
-      "packageId": "grad-indoor-supreme-scholar",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Supreme Scholar",
-      "branchId": "all",
-      "src": "/images/packages/supreme_scholar_foto2_1794032105097.jpg",
-      "imageUrl": "/images/packages/supreme_scholar_foto2_1794032105097.jpg",
-      "image": "/images/packages/supreme_scholar_foto2_1794032105097.jpg",
-      "title": "Supreme Scholar (Graduation Indoor 2) — Foto 2",
-      "subtitle": "Sesi Wisuda • Foto Pemotretan Asli Klien",
-      "caption": "Supreme Scholar (Graduation Indoor 2) — Foto 2",
-      "tag": "HASIL FOTO WISUDA",
-      "badge": "HASIL FOTO WISUDA",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-indoor-infinity-scholar-1",
-      "packageId": "grad-indoor-infinity-scholar",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Infinity Scholar",
-      "branchId": "all",
-      "src": "/images/packages/infinity_scholar_foto1_1794032119978.jpg",
-      "imageUrl": "/images/packages/infinity_scholar_foto1_1794032119978.jpg",
-      "image": "/images/packages/infinity_scholar_foto1_1794032119978.jpg",
-      "title": "Infinity Scholar (Graduation Indoor 3) — Foto 1",
-      "subtitle": "Sesi Wisuda • Foto Pemotretan Asli Klien",
-      "caption": "Infinity Scholar (Graduation Indoor 3) — Foto 1",
-      "tag": "HASIL FOTO WISUDA",
-      "badge": "HASIL FOTO WISUDA",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-indoor-infinity-scholar-2",
-      "packageId": "grad-indoor-infinity-scholar",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Infinity Scholar",
-      "branchId": "all",
-      "src": "/images/packages/infinity_scholar_foto2_1794032147681.jpg",
-      "imageUrl": "/images/packages/infinity_scholar_foto2_1794032147681.jpg",
-      "image": "/images/packages/infinity_scholar_foto2_1794032147681.jpg",
-      "title": "Infinity Scholar (Graduation Indoor 3) — Foto 2",
-      "subtitle": "Sesi Wisuda • Foto Pemotretan Asli Klien",
-      "caption": "Infinity Scholar (Graduation Indoor 3) — Foto 2",
-      "tag": "HASIL FOTO WISUDA",
-      "badge": "HASIL FOTO WISUDA",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-bundling-ultimate-1-1",
-      "packageId": "grad-bundling-ultimate-1",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Bundling Smart 1",
-      "branchId": "all",
-      "src": "/images/packages/bundling_smart_1_foto1_1794058763281.jpg",
-      "imageUrl": "/images/packages/bundling_smart_1_foto1_1794058763281.jpg",
-      "image": "/images/packages/bundling_smart_1_foto1_1794058763281.jpg",
-      "title": "Bundling Smart 1 (Bundling 1 • Best Seller) — Foto 1",
-      "subtitle": "Sesi Wisuda • Foto Pemotretan Asli Klien",
-      "caption": "Bundling Smart 1 (Bundling 1 • Best Seller) — Foto 1",
-      "tag": "HASIL FOTO WISUDA",
-      "badge": "HASIL FOTO WISUDA",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-bundling-ultimate-1-2",
-      "packageId": "grad-bundling-ultimate-1",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Bundling Smart 1",
-      "branchId": "all",
-      "src": "/images/packages/bundling_smart_1_foto2_1794058826585.jpg",
-      "imageUrl": "/images/packages/bundling_smart_1_foto2_1794058826585.jpg",
-      "image": "/images/packages/bundling_smart_1_foto2_1794058826585.jpg",
-      "title": "Bundling Smart 1 (Bundling 1 • Best Seller) — Foto 2",
-      "subtitle": "Sesi Wisuda • Foto Pemotretan Asli Klien",
-      "caption": "Bundling Smart 1 (Bundling 1 • Best Seller) — Foto 2",
-      "tag": "HASIL FOTO WISUDA",
-      "badge": "HASIL FOTO WISUDA",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-bundling-ultimate-2-1",
-      "packageId": "grad-bundling-ultimate-2",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Bundling Smart 2",
-      "branchId": "all",
-      "src": "/images/packages/bundling_smart_2_foto1_1794068326174.jpg",
-      "imageUrl": "/images/packages/bundling_smart_2_foto1_1794068326174.jpg",
-      "image": "/images/packages/bundling_smart_2_foto1_1794068326174.jpg",
-      "title": "Bundling Smart 2 (Bundling 2 • Supreme) — Foto 1",
-      "subtitle": "Sesi Wisuda • Foto Pemotretan Asli Klien",
-      "caption": "Bundling Smart 2 (Bundling 2 • Supreme) — Foto 1",
-      "tag": "HASIL FOTO WISUDA",
-      "badge": "HASIL FOTO WISUDA",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-bundling-ultimate-2-2",
-      "packageId": "grad-bundling-ultimate-2",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Bundling Smart 2",
-      "branchId": "all",
-      "src": "/images/packages/bundling_smart_2_foto2_1794068309829.jpg",
-      "imageUrl": "/images/packages/bundling_smart_2_foto2_1794068309829.jpg",
-      "image": "/images/packages/bundling_smart_2_foto2_1794068309829.jpg",
-      "title": "Bundling Smart 2 (Bundling 2 • Supreme) — Foto 2",
-      "subtitle": "Sesi Wisuda • Foto Pemotretan Asli Klien",
-      "caption": "Bundling Smart 2 (Bundling 2 • Supreme) — Foto 2",
-      "tag": "HASIL FOTO WISUDA",
-      "badge": "HASIL FOTO WISUDA",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-outdoor-smart-30-1",
-      "packageId": "grad-outdoor-smart-30",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Smart Outdoor 30 Menit",
-      "branchId": "all",
-      "src": "/images/packages/smart_outdoor_30_menit_foto1_1794141785446.jpg",
-      "imageUrl": "/images/packages/smart_outdoor_30_menit_foto1_1794141785446.jpg",
-      "image": "/images/packages/smart_outdoor_30_menit_foto1_1794141785446.jpg",
-      "title": "Smart Outdoor 30 Menit (Graduation Outdoor 1 (30M)) — Foto 1",
-      "subtitle": "Sesi Wisuda outdoor • Foto Pemotretan Asli Klien",
-      "caption": "Smart Outdoor 30 Menit (Graduation Outdoor 1 (30M)) — Foto 1",
-      "tag": "HASIL FOTO WISUDA OUTDOOR",
-      "badge": "HASIL FOTO WISUDA OUTDOOR",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-outdoor-smart-30-2",
-      "packageId": "grad-outdoor-smart-30",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Smart Outdoor 30 Menit",
-      "branchId": "all",
-      "src": "/images/packages/smart_outdoor_30_menit_foto2_1794141247088.jpg",
-      "imageUrl": "/images/packages/smart_outdoor_30_menit_foto2_1794141247088.jpg",
-      "image": "/images/packages/smart_outdoor_30_menit_foto2_1794141247088.jpg",
-      "title": "Smart Outdoor 30 Menit (Graduation Outdoor 1 (30M)) — Foto 2",
-      "subtitle": "Sesi Wisuda outdoor • Foto Pemotretan Asli Klien",
-      "caption": "Smart Outdoor 30 Menit (Graduation Outdoor 1 (30M)) — Foto 2",
-      "tag": "HASIL FOTO WISUDA OUTDOOR",
-      "badge": "HASIL FOTO WISUDA OUTDOOR",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-outdoor-smart-60-1",
-      "packageId": "grad-outdoor-smart-60",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Smart Outdoor 60 Menit",
-      "branchId": "all",
-      "src": "/images/packages/smart_outdoor_60_menit_foto1_1794141363474.jpg",
-      "imageUrl": "/images/packages/smart_outdoor_60_menit_foto1_1794141363474.jpg",
-      "image": "/images/packages/smart_outdoor_60_menit_foto1_1794141363474.jpg",
-      "title": "Smart Outdoor 60 Menit (Graduation Outdoor 1 (60M)) — Foto 1",
-      "subtitle": "Sesi Wisuda outdoor • Foto Pemotretan Asli Klien",
-      "caption": "Smart Outdoor 60 Menit (Graduation Outdoor 1 (60M)) — Foto 1",
-      "tag": "HASIL FOTO WISUDA OUTDOOR",
-      "badge": "HASIL FOTO WISUDA OUTDOOR",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-outdoor-smart-60-2",
-      "packageId": "grad-outdoor-smart-60",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Smart Outdoor 60 Menit",
-      "branchId": "all",
-      "src": "/images/packages/smart_outdoor_60_menit_foto2_1794141406611.jpg",
-      "imageUrl": "/images/packages/smart_outdoor_60_menit_foto2_1794141406611.jpg",
-      "image": "/images/packages/smart_outdoor_60_menit_foto2_1794141406611.jpg",
-      "title": "Smart Outdoor 60 Menit (Graduation Outdoor 1 (60M)) — Foto 2",
-      "subtitle": "Sesi Wisuda outdoor • Foto Pemotretan Asli Klien",
-      "caption": "Smart Outdoor 60 Menit (Graduation Outdoor 1 (60M)) — Foto 2",
-      "tag": "HASIL FOTO WISUDA OUTDOOR",
-      "badge": "HASIL FOTO WISUDA OUTDOOR",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-group-friendly-frame-1",
-      "packageId": "group-friendly-frame",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Friendly Frame",
-      "branchId": "all",
-      "src": "/images/packages/friendly_frame_foto1_1794142010126.jpg",
-      "imageUrl": "/images/packages/friendly_frame_foto1_1794142010126.jpg",
-      "image": "/images/packages/friendly_frame_foto1_1794142010126.jpg",
-      "title": "Friendly Frame (Group 1) — Foto 1",
-      "subtitle": "Sesi Group • Foto Pemotretan Asli Klien",
-      "caption": "Friendly Frame (Group 1) — Foto 1",
-      "tag": "HASIL FOTO GROUP",
-      "badge": "HASIL FOTO GROUP",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-group-friendly-frame-2",
-      "packageId": "group-friendly-frame",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Friendly Frame",
-      "branchId": "all",
-      "src": "/images/packages/friendly_frame_foto2_1794142028271.jpg",
-      "imageUrl": "/images/packages/friendly_frame_foto2_1794142028271.jpg",
-      "image": "/images/packages/friendly_frame_foto2_1794142028271.jpg",
-      "title": "Friendly Frame (Group 1) — Foto 2",
-      "subtitle": "Sesi Group • Foto Pemotretan Asli Klien",
-      "caption": "Friendly Frame (Group 1) — Foto 2",
-      "tag": "HASIL FOTO GROUP",
-      "badge": "HASIL FOTO GROUP",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-self-normal-narsis-1",
-      "packageId": "self-normal-narsis",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Normal Narsis",
-      "branchId": "all",
-      "src": "/images/packages/normal_narsis_1791787834137.jpg",
-      "imageUrl": "/images/packages/normal_narsis_1791787834137.jpg",
-      "image": "/images/packages/normal_narsis_1791787834137.jpg",
-      "title": "Normal Narsis (Kategori Normal)",
-      "subtitle": "Sesi Selfstudio • Foto Pemotretan Asli Klien",
-      "caption": "Normal Narsis (Kategori Normal)",
-      "tag": "HASIL FOTO SELFSTUDIO",
-      "badge": "HASIL FOTO SELFSTUDIO",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-self-normal-super-narsis-1",
-      "packageId": "self-normal-super-narsis",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Normal Super Narsis",
-      "branchId": "all",
-      "src": "/images/packages/normal_super_narsis_1791787879710.jpg",
-      "imageUrl": "/images/packages/normal_super_narsis_1791787879710.jpg",
-      "image": "/images/packages/normal_super_narsis_1791787879710.jpg",
-      "title": "Normal Super Narsis (Kategori Normal)",
-      "subtitle": "Sesi Selfstudio • Foto Pemotretan Asli Klien",
-      "caption": "Normal Super Narsis (Kategori Normal)",
-      "tag": "HASIL FOTO SELFSTUDIO",
-      "badge": "HASIL FOTO SELFSTUDIO",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-self-special-spotlight-1",
-      "packageId": "self-special-spotlight",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Special Colour Spotlight",
-      "branchId": "all",
-      "src": "/images/packages/special_colour_spotlight_1791787890705.jpg",
-      "imageUrl": "/images/packages/special_colour_spotlight_1791787890705.jpg",
-      "image": "/images/packages/special_colour_spotlight_1791787890705.jpg",
-      "title": "Special Colour Spotlight (Colour Spotlight)",
-      "subtitle": "Sesi Selfstudio • Foto Pemotretan Asli Klien",
-      "caption": "Special Colour Spotlight (Colour Spotlight)",
-      "tag": "HASIL FOTO SELFSTUDIO",
-      "badge": "HASIL FOTO SELFSTUDIO",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-self-normal-spotlight-1",
-      "packageId": "self-normal-spotlight",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Normal Colour Spotlight",
-      "branchId": "all",
-      "src": "/images/packages/normal_colour_spotlight_1791787901644.jpg",
-      "imageUrl": "/images/packages/normal_colour_spotlight_1791787901644.jpg",
-      "image": "/images/packages/normal_colour_spotlight_1791787901644.jpg",
-      "title": "Normal Colour Spotlight (Colour Spotlight)",
-      "subtitle": "Sesi Selfstudio • Foto Pemotretan Asli Klien",
-      "caption": "Normal Colour Spotlight (Colour Spotlight)",
-      "tag": "HASIL FOTO SELFSTUDIO",
-      "badge": "HASIL FOTO SELFSTUDIO",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-self-special-narsis-1",
-      "packageId": "self-special-narsis",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Spesial Narsis",
-      "branchId": "all",
-      "src": "/images/packages/spesial_narsis_1791787912728.jpg",
-      "imageUrl": "/images/packages/spesial_narsis_1791787912728.jpg",
-      "image": "/images/packages/spesial_narsis_1791787912728.jpg",
-      "title": "Spesial Narsis (Kategori Spesial Hemat)",
-      "subtitle": "Sesi Selfstudio • Foto Pemotretan Asli Klien",
-      "caption": "Spesial Narsis (Kategori Spesial Hemat)",
-      "tag": "HASIL FOTO SELFSTUDIO",
-      "badge": "HASIL FOTO SELFSTUDIO",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-self-special-super-narsis-1",
-      "packageId": "self-special-super-narsis",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Spesial Super Narsis",
-      "branchId": "all",
-      "src": "/images/packages/spesial_super_narsis_1791787926134.jpg",
-      "imageUrl": "/images/packages/spesial_super_narsis_1791787926134.jpg",
-      "image": "/images/packages/spesial_super_narsis_1791787926134.jpg",
-      "title": "Spesial Super Narsis (Kategori Spesial Hemat)",
-      "subtitle": "Sesi Selfstudio • Foto Pemotretan Asli Klien",
-      "caption": "Spesial Super Narsis (Kategori Spesial Hemat)",
-      "tag": "HASIL FOTO SELFSTUDIO",
-      "badge": "HASIL FOTO SELFSTUDIO",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-passfoto-1-1",
-      "packageId": "passfoto-1",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Pass Foto 1",
-      "branchId": "all",
-      "src": "/images/packages/pass_foto_1_foto1_1796642056701.jpg",
-      "imageUrl": "/images/packages/pass_foto_1_foto1_1796642056701.jpg",
-      "image": "/images/packages/pass_foto_1_foto1_1796642056701.jpg",
-      "title": "Pass Foto 1 (Pass Foto 1)",
-      "subtitle": "Sesi Pas foto • Foto Pemotretan Asli Klien",
-      "caption": "Pass Foto 1 (Pass Foto 1)",
-      "tag": "HASIL FOTO PAS FOTO",
-      "badge": "HASIL FOTO PAS FOTO",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-passfoto-2-1",
-      "packageId": "passfoto-2",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Pass Foto 2",
-      "branchId": "all",
-      "src": "/images/packages/pass_foto_2_foto1_1796652325073.jpg",
-      "imageUrl": "/images/packages/pass_foto_2_foto1_1796652325073.jpg",
-      "image": "/images/packages/pass_foto_2_foto1_1796652325073.jpg",
-      "title": "Pass Foto 2 (Pass Foto 2)",
-      "subtitle": "Sesi Pas foto • Foto Pemotretan Asli Klien",
-      "caption": "Pass Foto 2 (Pass Foto 2)",
-      "tag": "HASIL FOTO PAS FOTO",
-      "badge": "HASIL FOTO PAS FOTO",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-passfoto-3-1",
-      "packageId": "passfoto-3",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Pass Foto 3",
-      "branchId": "all",
-      "src": "/images/packages/pass_foto_3_foto1_1796652331512.jpg",
-      "imageUrl": "/images/packages/pass_foto_3_foto1_1796652331512.jpg",
-      "image": "/images/packages/pass_foto_3_foto1_1796652331512.jpg",
-      "title": "Pass Foto 3 (Pass Foto 3)",
-      "subtitle": "Sesi Pas foto • Foto Pemotretan Asli Klien",
-      "caption": "Pass Foto 3 (Pass Foto 3)",
-      "tag": "HASIL FOTO PAS FOTO",
-      "badge": "HASIL FOTO PAS FOTO",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-family-sweet-together-1",
-      "packageId": "family-sweet-together",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Sweet Together",
-      "branchId": "all",
-      "src": "/images/packages/sweet_together_foto1_1793946699919.jpg",
-      "imageUrl": "/images/packages/sweet_together_foto1_1793946699919.jpg",
-      "image": "/images/packages/sweet_together_foto1_1793946699919.jpg",
-      "title": "Sweet Together (Family 1) — Foto 1",
-      "subtitle": "Sesi Family • Foto Pemotretan Asli Klien",
-      "caption": "Sweet Together (Family 1) — Foto 1",
-      "tag": "HASIL FOTO FAMILY",
-      "badge": "HASIL FOTO FAMILY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-family-sweet-together-2",
-      "packageId": "family-sweet-together",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Sweet Together",
-      "branchId": "all",
-      "src": "/images/packages/sweet_together_foto2_1793957382427.jpg",
-      "imageUrl": "/images/packages/sweet_together_foto2_1793957382427.jpg",
-      "image": "/images/packages/sweet_together_foto2_1793957382427.jpg",
-      "title": "Sweet Together (Family 1) — Foto 2",
-      "subtitle": "Sesi Family • Foto Pemotretan Asli Klien",
-      "caption": "Sweet Together (Family 1) — Foto 2",
-      "tag": "HASIL FOTO FAMILY",
-      "badge": "HASIL FOTO FAMILY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-family-happy-nest-1",
-      "packageId": "family-happy-nest",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Happy Nest",
-      "branchId": "all",
-      "src": "/images/packages/happy_nest_foto1_1794143345623.jpg",
-      "imageUrl": "/images/packages/happy_nest_foto1_1794143345623.jpg",
-      "image": "/images/packages/happy_nest_foto1_1794143345623.jpg",
-      "title": "Happy Nest (Family 2) — Foto 1",
-      "subtitle": "Sesi Family • Foto Pemotretan Asli Klien",
-      "caption": "Happy Nest (Family 2) — Foto 1",
-      "tag": "HASIL FOTO FAMILY",
-      "badge": "HASIL FOTO FAMILY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-family-happy-nest-2",
-      "packageId": "family-happy-nest",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Happy Nest",
-      "branchId": "all",
-      "src": "/images/packages/happy_nest_foto2_1794143266104.jpg",
-      "imageUrl": "/images/packages/happy_nest_foto2_1794143266104.jpg",
-      "image": "/images/packages/happy_nest_foto2_1794143266104.jpg",
-      "title": "Happy Nest (Family 2) — Foto 2",
-      "subtitle": "Sesi Family • Foto Pemotretan Asli Klien",
-      "caption": "Happy Nest (Family 2) — Foto 2",
-      "tag": "HASIL FOTO FAMILY",
-      "badge": "HASIL FOTO FAMILY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-group-signature-squad-1",
-      "packageId": "group-signature-squad",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Signature Squad",
-      "branchId": "all",
-      "src": "/images/packages/signature_squad_foto1_1794142049116.jpg",
-      "imageUrl": "/images/packages/signature_squad_foto1_1794142049116.jpg",
-      "image": "/images/packages/signature_squad_foto1_1794142049116.jpg",
-      "title": "Signature Squad (Group 2) — Foto 1",
-      "subtitle": "Sesi Group • Foto Pemotretan Asli Klien",
-      "caption": "Signature Squad (Group 2) — Foto 1",
-      "tag": "HASIL FOTO GROUP",
-      "badge": "HASIL FOTO GROUP",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-group-signature-squad-2",
-      "packageId": "group-signature-squad",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Signature Squad",
-      "branchId": "all",
-      "src": "/images/packages/signature_squad_foto2_1794142094010.jpg",
-      "imageUrl": "/images/packages/signature_squad_foto2_1794142094010.jpg",
-      "image": "/images/packages/signature_squad_foto2_1794142094010.jpg",
-      "title": "Signature Squad (Group 2) — Foto 2",
-      "subtitle": "Sesi Group • Foto Pemotretan Asli Klien",
-      "caption": "Signature Squad (Group 2) — Foto 2",
-      "tag": "HASIL FOTO GROUP",
-      "badge": "HASIL FOTO GROUP",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-group-royal-ensemble-1",
-      "packageId": "group-royal-ensemble",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Royal Ensemble",
-      "branchId": "all",
-      "src": "/images/packages/royal_ensemble_foto1_1794142193621.jpg",
-      "imageUrl": "/images/packages/royal_ensemble_foto1_1794142193621.jpg",
-      "image": "/images/packages/royal_ensemble_foto1_1794142193621.jpg",
-      "title": "Royal Ensemble (Group 3) — Foto 1",
-      "subtitle": "Sesi Group • Foto Pemotretan Asli Klien",
-      "caption": "Royal Ensemble (Group 3) — Foto 1",
-      "tag": "HASIL FOTO GROUP",
-      "badge": "HASIL FOTO GROUP",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-group-royal-ensemble-2",
-      "packageId": "group-royal-ensemble",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Royal Ensemble",
-      "branchId": "all",
-      "src": "/images/packages/royal_ensemble_foto2_1794142212428.jpg",
-      "imageUrl": "/images/packages/royal_ensemble_foto2_1794142212428.jpg",
-      "image": "/images/packages/royal_ensemble_foto2_1794142212428.jpg",
-      "title": "Royal Ensemble (Group 3) — Foto 2",
-      "subtitle": "Sesi Group • Foto Pemotretan Asli Klien",
-      "caption": "Royal Ensemble (Group 3) — Foto 2",
-      "tag": "HASIL FOTO GROUP",
-      "badge": "HASIL FOTO GROUP",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-grad-outdoor-group-2-1",
-      "packageId": "grad-outdoor-group-2",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Group Outdoor 2 Wisudawan",
-      "branchId": "all",
-      "src": "/images/packages/group_wisuda_outdoor_foto1_1794142529157.jpg",
-      "imageUrl": "/images/packages/group_wisuda_outdoor_foto1_1794142529157.jpg",
-      "image": "/images/packages/group_wisuda_outdoor_foto1_1794142529157.jpg",
-      "title": "Group Outdoor 2 Wisudawan (Graduation Outdoor 3 (2 Wisudawan))",
-      "subtitle": "Sesi Wisuda outdoor • Foto Pemotretan Asli Klien",
-      "caption": "Group Outdoor 2 Wisudawan (Graduation Outdoor 3 (2 Wisudawan))",
-      "tag": "HASIL FOTO WISUDA OUTDOOR",
-      "badge": "HASIL FOTO WISUDA OUTDOOR",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-couple-eternal-love-1",
-      "packageId": "couple-eternal-love",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Eternal Love",
-      "branchId": "all",
-      "src": "/images/packages/eternal_love_foto1_1794218498417.jpg",
-      "imageUrl": "/images/packages/eternal_love_foto1_1794218498417.jpg",
-      "image": "/images/packages/eternal_love_foto1_1794218498417.jpg",
-      "title": "Eternal Love (Couple 1) — Foto 1",
-      "subtitle": "Sesi Couple • Foto Pemotretan Asli Klien",
-      "caption": "Eternal Love (Couple 1) — Foto 1",
-      "tag": "HASIL FOTO COUPLE",
-      "badge": "HASIL FOTO COUPLE",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-couple-eternal-love-2",
-      "packageId": "couple-eternal-love",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Eternal Love",
-      "branchId": "all",
-      "src": "/images/packages/eternal_love_foto2_1794218651534.jpg",
-      "imageUrl": "/images/packages/eternal_love_foto2_1794218651534.jpg",
-      "image": "/images/packages/eternal_love_foto2_1794218651534.jpg",
-      "title": "Eternal Love (Couple 1) — Foto 2",
-      "subtitle": "Sesi Couple • Foto Pemotretan Asli Klien",
-      "caption": "Eternal Love (Couple 1) — Foto 2",
-      "tag": "HASIL FOTO COUPLE",
-      "badge": "HASIL FOTO COUPLE",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-couple-sweet-memories-1",
-      "packageId": "couple-sweet-memories",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Sweet Memories",
-      "branchId": "all",
-      "src": "/images/packages/sweet_memories_foto1_1794218883186.jpg",
-      "imageUrl": "/images/packages/sweet_memories_foto1_1794218883186.jpg",
-      "image": "/images/packages/sweet_memories_foto1_1794218883186.jpg",
-      "title": "Sweet Memories (Couple 2) — Foto 1",
-      "subtitle": "Sesi Couple • Foto Pemotretan Asli Klien",
-      "caption": "Sweet Memories (Couple 2) — Foto 1",
-      "tag": "HASIL FOTO COUPLE",
-      "badge": "HASIL FOTO COUPLE",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-couple-sweet-memories-2",
-      "packageId": "couple-sweet-memories",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Sweet Memories",
-      "branchId": "all",
-      "src": "/images/packages/sweet_memories_foto2_1794220647489.jpg",
-      "imageUrl": "/images/packages/sweet_memories_foto2_1794220647489.jpg",
-      "image": "/images/packages/sweet_memories_foto2_1794220647489.jpg",
-      "title": "Sweet Memories (Couple 2) — Foto 2",
-      "subtitle": "Sesi Couple • Foto Pemotretan Asli Klien",
-      "caption": "Sweet Memories (Couple 2) — Foto 2",
-      "tag": "HASIL FOTO COUPLE",
-      "badge": "HASIL FOTO COUPLE",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-prewed-sweet-promise-1",
-      "packageId": "prewed-sweet-promise",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Sweet Promise",
-      "branchId": "all",
-      "src": "/images/packages/sweet_promise_foto1_1791967530403.jpg",
-      "imageUrl": "/images/packages/sweet_promise_foto1_1791967530403.jpg",
-      "image": "/images/packages/sweet_promise_foto1_1791967530403.jpg",
-      "title": "Sweet Promise (Prewedding Studio 1) — Foto 1",
-      "subtitle": "Sesi Prewedding • Foto Pemotretan Asli Klien",
-      "caption": "Sweet Promise (Prewedding Studio 1) — Foto 1",
-      "tag": "HASIL FOTO PREWEDDING",
-      "badge": "HASIL FOTO PREWEDDING",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-prewed-sweet-promise-2",
-      "packageId": "prewed-sweet-promise",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Sweet Promise",
-      "branchId": "all",
-      "src": "/images/packages/sweet_promise_foto2_1791967534228.jpg",
-      "imageUrl": "/images/packages/sweet_promise_foto2_1791967534228.jpg",
-      "image": "/images/packages/sweet_promise_foto2_1791967534228.jpg",
-      "title": "Sweet Promise (Prewedding Studio 1) — Foto 2",
-      "subtitle": "Sesi Prewedding • Foto Pemotretan Asli Klien",
-      "caption": "Sweet Promise (Prewedding Studio 1) — Foto 2",
-      "tag": "HASIL FOTO PREWEDDING",
-      "badge": "HASIL FOTO PREWEDDING",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-prewed-velvet-romance-1",
-      "packageId": "prewed-velvet-romance",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Velvet Romance",
-      "branchId": "all",
-      "src": "/images/packages/velvet_romance_foto1_1794230216825.jpg",
-      "imageUrl": "/images/packages/velvet_romance_foto1_1794230216825.jpg",
-      "image": "/images/packages/velvet_romance_foto1_1794230216825.jpg",
-      "title": "Velvet Romance (Prewedding Studio 2)",
-      "subtitle": "Sesi Prewedding • Foto Pemotretan Asli Klien",
-      "caption": "Velvet Romance (Prewedding Studio 2)",
-      "tag": "HASIL FOTO PREWEDDING",
-      "badge": "HASIL FOTO PREWEDDING",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-personal-bold-statement-1",
-      "packageId": "personal-bold-statement",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Bold Statement",
-      "branchId": "all",
-      "src": "/images/packages/bold_statement_foto1_1794218066896.jpg",
-      "imageUrl": "/images/packages/bold_statement_foto1_1794218066896.jpg",
-      "image": "/images/packages/bold_statement_foto1_1794218066896.jpg",
-      "title": "Bold Statement (Personal 1) — Foto 1",
-      "subtitle": "Sesi Personal • Foto Pemotretan Asli Klien",
-      "caption": "Bold Statement (Personal 1) — Foto 1",
-      "tag": "HASIL FOTO PERSONAL",
-      "badge": "HASIL FOTO PERSONAL",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-personal-bold-statement-2",
-      "packageId": "personal-bold-statement",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Bold Statement",
-      "branchId": "all",
-      "src": "/images/packages/bold_statement_foto2_1794218186801.jpg",
-      "imageUrl": "/images/packages/bold_statement_foto2_1794218186801.jpg",
-      "image": "/images/packages/bold_statement_foto2_1794218186801.jpg",
-      "title": "Bold Statement (Personal 1) — Foto 2",
-      "subtitle": "Sesi Personal • Foto Pemotretan Asli Klien",
-      "caption": "Bold Statement (Personal 1) — Foto 2",
-      "tag": "HASIL FOTO PERSONAL",
-      "badge": "HASIL FOTO PERSONAL",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-personal-opulent-shot-1",
-      "packageId": "personal-opulent-shot",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Opulent Shot",
-      "branchId": "all",
-      "src": "/images/packages/opulent_shot_foto1_1794218316793.jpg",
-      "imageUrl": "/images/packages/opulent_shot_foto1_1794218316793.jpg",
-      "image": "/images/packages/opulent_shot_foto1_1794218316793.jpg",
-      "title": "Opulent Shot (Personal 2) — Foto 1",
-      "subtitle": "Sesi Personal • Foto Pemotretan Asli Klien",
-      "caption": "Opulent Shot (Personal 2) — Foto 1",
-      "tag": "HASIL FOTO PERSONAL",
-      "badge": "HASIL FOTO PERSONAL",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-personal-opulent-shot-2",
-      "packageId": "personal-opulent-shot",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Opulent Shot",
-      "branchId": "all",
-      "src": "/images/packages/opulent_shot_foto2_1794218250066.jpg",
-      "imageUrl": "/images/packages/opulent_shot_foto2_1794218250066.jpg",
-      "image": "/images/packages/opulent_shot_foto2_1794218250066.jpg",
-      "title": "Opulent Shot (Personal 2) — Foto 2",
-      "subtitle": "Sesi Personal • Foto Pemotretan Asli Klien",
-      "caption": "Opulent Shot (Personal 2) — Foto 2",
-      "tag": "HASIL FOTO PERSONAL",
-      "badge": "HASIL FOTO PERSONAL",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-maternity-warm-embrace-1",
-      "packageId": "maternity-warm-embrace",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Warm Embrace",
-      "branchId": "all",
-      "src": "/images/packages/warm_embrace_foto1_1794145971419.jpg",
-      "imageUrl": "/images/packages/warm_embrace_foto1_1794145971419.jpg",
-      "image": "/images/packages/warm_embrace_foto1_1794145971419.jpg",
-      "title": "Warm Embrace (Maternity 1) — Foto 1",
-      "subtitle": "Sesi Maternity • Foto Pemotretan Asli Klien",
-      "caption": "Warm Embrace (Maternity 1) — Foto 1",
-      "tag": "HASIL FOTO MATERNITY",
-      "badge": "HASIL FOTO MATERNITY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-maternity-warm-embrace-2",
-      "packageId": "maternity-warm-embrace",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Warm Embrace",
-      "branchId": "all",
-      "src": "/images/packages/warm_embrace_foto2_1794217804512.jpg",
-      "imageUrl": "/images/packages/warm_embrace_foto2_1794217804512.jpg",
-      "image": "/images/packages/warm_embrace_foto2_1794217804512.jpg",
-      "title": "Warm Embrace (Maternity 1) — Foto 2",
-      "subtitle": "Sesi Maternity • Foto Pemotretan Asli Klien",
-      "caption": "Warm Embrace (Maternity 1) — Foto 2",
-      "tag": "HASIL FOTO MATERNITY",
-      "badge": "HASIL FOTO MATERNITY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-maternity-golden-motherhood-1",
-      "packageId": "maternity-golden-motherhood",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Golden Motherhood",
-      "branchId": "all",
-      "src": "/images/packages/golden_motherhood_foto1_1794217835320.jpg",
-      "imageUrl": "/images/packages/golden_motherhood_foto1_1794217835320.jpg",
-      "image": "/images/packages/golden_motherhood_foto1_1794217835320.jpg",
-      "title": "Golden Motherhood (Maternity 2) — Foto 1",
-      "subtitle": "Sesi Maternity • Foto Pemotretan Asli Klien",
-      "caption": "Golden Motherhood (Maternity 2) — Foto 1",
-      "tag": "HASIL FOTO MATERNITY",
-      "badge": "HASIL FOTO MATERNITY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-maternity-golden-motherhood-2",
-      "packageId": "maternity-golden-motherhood",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Golden Motherhood",
-      "branchId": "all",
-      "src": "/images/packages/golden_motherhood_foto2_1794217888133.jpg",
-      "imageUrl": "/images/packages/golden_motherhood_foto2_1794217888133.jpg",
-      "image": "/images/packages/golden_motherhood_foto2_1794217888133.jpg",
-      "title": "Golden Motherhood (Maternity 2) — Foto 2",
-      "subtitle": "Sesi Maternity • Foto Pemotretan Asli Klien",
-      "caption": "Golden Motherhood (Maternity 2) — Foto 2",
-      "tag": "HASIL FOTO MATERNITY",
-      "badge": "HASIL FOTO MATERNITY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-birthday-sweet-light-1",
-      "packageId": "birthday-sweet-light",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Sweet Light",
-      "branchId": "all",
-      "src": "/images/packages/sweet_celebration_foto1_1794734112668.jpg",
-      "imageUrl": "/images/packages/sweet_celebration_foto1_1794734112668.jpg",
-      "image": "/images/packages/sweet_celebration_foto1_1794734112668.jpg",
-      "title": "Sweet Light (Birthday 1) — Foto 1",
-      "subtitle": "Sesi Birthday • Foto Pemotretan Asli Klien",
-      "caption": "Sweet Light (Birthday 1) — Foto 1",
-      "tag": "HASIL FOTO BIRTHDAY",
-      "badge": "HASIL FOTO BIRTHDAY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-birthday-sweet-light-2",
-      "packageId": "birthday-sweet-light",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Sweet Light",
-      "branchId": "all",
-      "src": "/images/packages/sweet_celebration_foto2_1794734247926.jpg",
-      "imageUrl": "/images/packages/sweet_celebration_foto2_1794734247926.jpg",
-      "image": "/images/packages/sweet_celebration_foto2_1794734247926.jpg",
-      "title": "Sweet Light (Birthday 1) — Foto 2",
-      "subtitle": "Sesi Birthday • Foto Pemotretan Asli Klien",
-      "caption": "Sweet Light (Birthday 1) — Foto 2",
-      "tag": "HASIL FOTO BIRTHDAY",
-      "badge": "HASIL FOTO BIRTHDAY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-birthday-sweet-celebration-1",
-      "packageId": "birthday-sweet-celebration",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Sweet Celebration",
-      "branchId": "all",
-      "src": "/images/packages/glow_sweet_celebration_foto1_1794734187849.jpg",
-      "imageUrl": "/images/packages/glow_sweet_celebration_foto1_1794734187849.jpg",
-      "image": "/images/packages/glow_sweet_celebration_foto1_1794734187849.jpg",
-      "title": "Sweet Celebration (Birthday 2) — Foto 1",
-      "subtitle": "Sesi Birthday • Foto Pemotretan Asli Klien",
-      "caption": "Sweet Celebration (Birthday 2) — Foto 1",
-      "tag": "HASIL FOTO BIRTHDAY",
-      "badge": "HASIL FOTO BIRTHDAY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-birthday-sweet-celebration-2",
-      "packageId": "birthday-sweet-celebration",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Sweet Celebration",
-      "branchId": "all",
-      "src": "/images/packages/glow_sweet_celebration_foto2_1794734210836.jpg",
-      "imageUrl": "/images/packages/glow_sweet_celebration_foto2_1794734210836.jpg",
-      "image": "/images/packages/glow_sweet_celebration_foto2_1794734210836.jpg",
-      "title": "Sweet Celebration (Birthday 2) — Foto 2",
-      "subtitle": "Sesi Birthday • Foto Pemotretan Asli Klien",
-      "caption": "Sweet Celebration (Birthday 2) — Foto 2",
-      "tag": "HASIL FOTO BIRTHDAY",
-      "badge": "HASIL FOTO BIRTHDAY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-birthday-sweet-luxe-1",
-      "packageId": "birthday-sweet-luxe",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Sweet Luxe",
-      "branchId": "all",
-      "src": "/images/packages/sweet_light_birthday_foto1_1794734351163.jpg",
-      "imageUrl": "/images/packages/sweet_light_birthday_foto1_1794734351163.jpg",
-      "image": "/images/packages/sweet_light_birthday_foto1_1794734351163.jpg",
-      "title": "Sweet Luxe (Birthday 3) — Foto 1",
-      "subtitle": "Sesi Birthday • Foto Pemotretan Asli Klien",
-      "caption": "Sweet Luxe (Birthday 3) — Foto 1",
-      "tag": "HASIL FOTO BIRTHDAY",
-      "badge": "HASIL FOTO BIRTHDAY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-birthday-sweet-luxe-2",
-      "packageId": "birthday-sweet-luxe",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Sweet Luxe",
-      "branchId": "all",
-      "src": "/images/packages/sweet_light_birthday_foto2_1794734360676.jpg",
-      "imageUrl": "/images/packages/sweet_light_birthday_foto2_1794734360676.jpg",
-      "image": "/images/packages/sweet_light_birthday_foto2_1794734360676.jpg",
-      "title": "Sweet Luxe (Birthday 3) — Foto 2",
-      "subtitle": "Sesi Birthday • Foto Pemotretan Asli Klien",
-      "caption": "Sweet Luxe (Birthday 3) — Foto 2",
-      "tag": "HASIL FOTO BIRTHDAY",
-      "badge": "HASIL FOTO BIRTHDAY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-birthday-sweet-exclusive-1",
-      "packageId": "birthday-sweet-exclusive",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Sweet Exclusive",
-      "branchId": "all",
-      "src": "/images/packages/sweet_exclusive_foto1_1796390870872.jpg",
-      "imageUrl": "/images/packages/sweet_exclusive_foto1_1796390870872.jpg",
-      "image": "/images/packages/sweet_exclusive_foto1_1796390870872.jpg",
-      "title": "Sweet Exclusive (Birthday 4)",
-      "subtitle": "Sesi Birthday • Foto Pemotretan Asli Klien",
-      "caption": "Sweet Exclusive (Birthday 4)",
-      "tag": "HASIL FOTO BIRTHDAY",
-      "badge": "HASIL FOTO BIRTHDAY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-undangan-paket-1-1",
-      "packageId": "undangan-paket-1",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Paket Lite 1",
-      "branchId": "all",
-      "src": "/images/packages/paket_lite_1_foto1_1797160447660.jpg",
-      "imageUrl": "/images/packages/paket_lite_1_foto1_1797160447660.jpg",
-      "image": "/images/packages/paket_lite_1_foto1_1797160447660.jpg",
-      "title": "Paket Lite 1 (Undangan Digital 1) — Foto 1",
-      "subtitle": "Sesi Undangan • Foto Pemotretan Asli Klien",
-      "caption": "Paket Lite 1 (Undangan Digital 1) — Foto 1",
-      "tag": "HASIL FOTO UNDANGAN",
-      "badge": "HASIL FOTO UNDANGAN",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-undangan-paket-2-1",
-      "packageId": "undangan-paket-2",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Paket Lite 2",
-      "branchId": "all",
-      "src": "/images/packages/paket_lite_2_foto1_1797160712750.jpg",
-      "imageUrl": "/images/packages/paket_lite_2_foto1_1797160712750.jpg",
-      "image": "/images/packages/paket_lite_2_foto1_1797160712750.jpg",
-      "title": "Paket Lite 2 (Undangan Digital 2)",
-      "subtitle": "Sesi Undangan • Foto Pemotretan Asli Klien",
-      "caption": "Paket Lite 2 (Undangan Digital 2)",
-      "tag": "HASIL FOTO UNDANGAN",
-      "badge": "HASIL FOTO UNDANGAN",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-family-1793957045916-1",
-      "packageId": "family-1793957045916",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Family Group 1",
-      "branchId": "all",
-      "src": "/images/packages/family_group_1_foto1_1794217665449.jpg",
-      "imageUrl": "/images/packages/family_group_1_foto1_1794217665449.jpg",
-      "image": "/images/packages/family_group_1_foto1_1794217665449.jpg",
-      "title": "Family Group 1 (FamilyGroup1) — Foto 1",
-      "subtitle": "Sesi Family • Foto Pemotretan Asli Klien",
-      "caption": "Family Group 1 (FamilyGroup1) — Foto 1",
-      "tag": "HASIL FOTO FAMILY",
-      "badge": "HASIL FOTO FAMILY",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-family-1793957045916-2",
-      "packageId": "family-1793957045916",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Family Group 1",
-      "branchId": "all",
-      "src": "/images/packages/family_group_1_foto2_1794217692437.jpg",
-      "imageUrl": "/images/packages/family_group_1_foto2_1794217692437.jpg",
-      "image": "/images/packages/family_group_1_foto2_1794217692437.jpg",
-      "title": "Family Group 1 (FamilyGroup1) — Foto 2",
-      "subtitle": "Sesi Family • Foto Pemotretan Asli Klien",
-      "caption": "Family Group 1 (FamilyGroup1) — Foto 2",
-      "tag": "HASIL FOTO FAMILY",
-      "badge": "HASIL FOTO FAMILY",
-      "active": true,
-      "_userCustomized": false
-    },
     {
       "id": "showcase-pkg-wedding-akad-1-1",
       "packageId": "wedding-akad-1",
@@ -5543,42 +4344,6 @@
       "caption": "Paket 1 — Travel & Trip (Foto + Video) (Dokumentasi Travel & Trip • Foto + Video)",
       "tag": "HASIL FOTO STUDIO",
       "badge": "HASIL FOTO STUDIO",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-pass-foto-bundling-1",
-      "packageId": "pass-foto-bundling",
-      "photoIndex": 0,
-      "source": "package",
-      "packageName": "Pass Foto Bundling",
-      "branchId": "all",
-      "src": "/images/packages/pass_foto_bundling__foto1_1797159042131.jpg",
-      "imageUrl": "/images/packages/pass_foto_bundling__foto1_1797159042131.jpg",
-      "image": "/images/packages/pass_foto_bundling__foto1_1797159042131.jpg",
-      "title": "Pass Foto Bundling (Pass Foto Bundling) — Foto 1",
-      "subtitle": "Sesi Pas foto • Foto Pemotretan Asli Klien",
-      "caption": "Pass Foto Bundling (Pass Foto Bundling) — Foto 1",
-      "tag": "HASIL FOTO PAS FOTO",
-      "badge": "HASIL FOTO PAS FOTO",
-      "active": true,
-      "_userCustomized": false
-    },
-    {
-      "id": "showcase-pkg-pass-foto-bundling-2",
-      "packageId": "pass-foto-bundling",
-      "photoIndex": 1,
-      "source": "package",
-      "packageName": "Pass Foto Bundling",
-      "branchId": "all",
-      "src": "/images/packages/pass_foto_bundling__foto2_1797159090830.jpg",
-      "imageUrl": "/images/packages/pass_foto_bundling__foto2_1797159090830.jpg",
-      "image": "/images/packages/pass_foto_bundling__foto2_1797159090830.jpg",
-      "title": "Pass Foto Bundling (Pass Foto Bundling) — Foto 2",
-      "subtitle": "Sesi Pas foto • Foto Pemotretan Asli Klien",
-      "caption": "Pass Foto Bundling (Pass Foto Bundling) — Foto 2",
-      "tag": "HASIL FOTO PAS FOTO",
-      "badge": "HASIL FOTO PAS FOTO",
       "active": true,
       "_userCustomized": false
     },
@@ -6437,7 +5202,7 @@
       "name": "Bingkai Uk 10Rs",
       "price": 35000,
       "unit": "bingkai",
-      "description": "Bingkai pigura minimalis modern ukuran 10Rs (29,2 X 39,2 CM).",
+      "description": "Bingkai pigura minimalis modern ukuran 10Rs (28,2 X 38,2 CM).",
       "category": "frame",
       "applicableCategories": [
         "all"
@@ -6669,14 +5434,14 @@
     },
     "qris": {
       "name": "QRIS Nasional Hamasa.Pict",
-      "imageUrl": "",
+      "imageUrl": "/images/qris-alviero.png",
       "feePercent": 0,
       "active": false
     },
     "bcaAccountNumber": "0113324021",
     "bcaAccountName": "Muhammad Azzam Fakhri",
     "bcaBankName": "Bank Central Asia (BCA)",
-    "qrisImageUrl": "",
+    "qrisImageUrl": "/images/qris-alviero.png",
     "bcaEnabled": true,
     "qrisEnabled": false,
     "dpEnabled": true,
@@ -7952,7 +6717,9 @@
   "googleReviewSummary": {
     "branch1Rating": "4.9",
     "branch1ReviewCount": "775+ Ulasan",
-    "branch1ReviewUrl": ""
+    "branch1ReviewUrl": "",
+    "branch2Rating": "5.0",
+    "branch2ReviewCount": "Google Review"
   },
   "showcaseExcludedUrls": [
     "/images/packages/sewa_studio_hourly_foto1_1796004676612.jpg",
