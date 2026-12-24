@@ -3130,7 +3130,7 @@
       }
     }
 
-    /* Freelance Photography Vendor Mode (Hamasa.Pict): Hide unused Studio-only, Cabang-2, Self-Studio, Photo Strip, Backdrop & MUA controls cleanly */
+    /* Freelance Photography Vendor Mode (Hamasa.Pict): Hide ALL Studio-only, Studio 1/2, Cabang, Self-Studio, Photo Strip, Backdrop & MUA controls cleanly */
     #tab-mua,
     #tab-backgrounds,
     #tab-photostrip,
@@ -3153,6 +3153,8 @@
     #crFilterC2,
     #secBranch2,
     #promoBranchBtn_cabang-2,
+    #galleryBranchFilterRow,
+    #galleryItemBranchGroup,
     button[onclick*="'cabang-2'"],
     option[value="cabang-2"],
     label:has(#qsCardMua),
@@ -3161,7 +3163,22 @@
     label:has(#addonBranch2),
     label:has(input[name="crPasteBranchRadio"][value="cabang-2"]),
     .form-row:has(#invMuaSummaryInput),
-    .form-group:has(#invBackdropInput) {
+    .form-group:has(#invBackdropInput),
+    .form-group:has(#invBranchSelect),
+    .form-group:has(#promoBranchBtn_all),
+    .form-group:has(#slotBranch1),
+    .form-group:has(#dateOvBranch1),
+    .form-group:has(input[name="crPasteBranchRadio"]),
+    .form-group:has(#crModalBranch),
+    .form-group:has(#addonBranch1),
+    .filter-group:has(button[onclick*="filterPromosBranch"]),
+    .filter-group:has(#slotBranchFilterAll),
+    .filter-group:has(button[onclick*="filterDateOverrideBranch"]),
+    .filter-group:has(button[onclick*="filterAddonBranch"]),
+    div:has(> #crFilterAll),
+    div:has(> div #gReviewBranch2Rating),
+    #tab-slots table th:nth-child(3),
+    #tab-slots table td:nth-child(3) {
       display: none !important;
     }
   </style>
@@ -3986,7 +4003,7 @@
                   <span>🌐</span> <span>Ringkasan Rating &amp; Badge Google Review (Header Website)</span>
                 </h4>
                 <p style="font-size: 0.76rem; color: #71717A; margin: 0.25rem 0 0 0;">
-                  Atur nilai rating bintang, teks jumlah ulasan, dan tautan resmi Google Maps untuk kedua cabang studio yang tampil di atas carousel ulasan.
+                  Atur nilai rating bintang, teks jumlah ulasan, dan tautan resmi Google Maps Hamasa.Pict yang tampil di atas carousel ulasan.
                 </p>
               </div>
               <button type="button" class="btn btn-save-local" onclick="saveGoogleReviewSummary()" style="padding: 0.45rem 1rem; font-size: 0.78rem;">
@@ -3994,14 +4011,14 @@
               </button>
             </div>
 
-            <!-- Grid 2 Cabang Studio -->
+            <!-- Kartu Ringkasan Rating Hamasa.Pict -->
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
-              <!-- Cabang 1: Junrejo -->
+              <!-- Hamasa.Pict Utama -->
               <div style="background: #FFFFFF; border: 1px solid #E8DDD6; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 0.65rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                   <span style="font-weight: 800; font-size: 0.85rem; color: #3A3A3A; display: flex; align-items: center; gap: 0.35rem;">
-                    <span style="background: #EBF2EA; color: #5C725A; padding: 2px 7px; border-radius: 6px; font-size: 0.7rem; font-weight: 700;">Studio 1</span>
-                    Junrejo (Kota Batu)
+                    <span style="background: #EBF2EA; color: #5C725A; padding: 2px 7px; border-radius: 6px; font-size: 0.7rem; font-weight: 700;">Hamasa.Pict</span>
+                    Google Review
                   </span>
                   <a id="gReviewBranch1LinkTest" href="#" target="_blank" rel="noopener noreferrer" style="font-size: 0.72rem; color: #6E856C; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 3px;">
                     ↗ Buka Maps
@@ -4029,7 +4046,7 @@
                   <span style="color: #71717A; font-size: 0.68rem; font-weight: 600;">Pratinjau Badge:</span>
                   <div id="previewPillBranch1" style="display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: #3A3A3A;">
                     <span style="color: #4285F4;">G</span>
-                    <span>Studio 1:</span>
+                    <span>Hamasa.Pict:</span>
                     <span id="previewRating1">4.9</span>
                     <span style="color: #F59E0B;">★★★★★</span>
                     <span style="color: #D1D5DB;">•</span>
@@ -10545,16 +10562,7 @@
         const kindIcon = p.kind === 'berita' ? '📰' : p.kind === 'tim' ? '👥' : '🏷️';
         const tagCodePrefix = p.kind === 'berita' ? 'INFO:' : p.kind === 'tim' ? 'PROFIL:' : 'KODE:';
 
-        const normalizedBr = Array.isArray(p.applicableBranches) ? (p.applicableBranches[0] || 'all') : (p.applicableBranches || 'all');
-        const brBadgeStyle = normalizedBr === 'cabang-1'
-          ? 'color: #166534; background: #DCFCE7; border: 1px solid #86EFAC;'
-          : (normalizedBr === 'cabang-2'
-            ? 'color: #92400E; background: #FEF3C7; border: 1px solid #FCD34D;'
-            : 'color: #44403C; background: #F5F5F4; border: 1px solid #E7E5E4;');
-        const brBadgeLabel = normalizedBr === 'cabang-1'
-          ? '🏛️ Khusus Studio 1'
-          : (normalizedBr === 'cabang-2' ? '🏢 Khusus Studio 2' : '🌐 Semua Studio');
-        const brBadgeHtml = `<span style="font-size: 0.68rem; font-weight: 800; ${brBadgeStyle} padding: 0.14rem 0.48rem; border-radius: 999px;">${brBadgeLabel}</span>`;
+        const brBadgeHtml = '';
 
         let promoRuleBadgesHtml = '';
         if (!p.kind || p.kind === 'promo') {
@@ -13474,12 +13482,7 @@
       }
 
       container.innerHTML = indexed.map(({ item, idx }) => {
-        const branches = Array.isArray(item.branches) && item.branches.length > 0 ? item.branches : ['cabang-1', 'cabang-2'];
-        const hasB1 = branches.includes('cabang-1');
-        const hasB2 = branches.includes('cabang-2');
-        const branchBadge = hasB1 && hasB2
-          ? '<span class="badge-branch-tag badge-branch-both">🏛️ Studio 1 &amp; 🏢 Studio 2</span>'
-          : (hasB1 ? '<span class="badge-branch-tag badge-branch-1">🏛️ Studio 1 (Junrejo)</span>' : '<span class="badge-branch-tag badge-branch-2">🏢 Studio 2 (Dinoyo)</span>');
+        const branchBadge = '<span class="badge-branch-tag badge-branch-1">📷 Hamasa.Pict</span>';
 
         const isClosed = item.mode === 'closed_all_day';
         const isPast = String(item.date) < todayIso;
@@ -15615,13 +15618,6 @@
         };
 
         let branchBadgeHtml = '';
-        if (item.branchId === 'cabang-1') {
-          branchBadgeHtml = '<span class="badge-branch-tag badge-branch-1">🏛️ Studio 1 (Junrejo)</span>';
-        } else if (item.branchId === 'cabang-2') {
-          branchBadgeHtml = '<span class="badge-branch-tag badge-branch-2">🏢 Studio 2 (Dinoyo)</span>';
-        } else if (currentGallerySection === 'showcase') {
-          branchBadgeHtml = '<span class="badge-branch-tag badge-branch-both">🏛️ Studio 1 &amp; 🏢 Studio 2</span>';
-        }
 
         let sourceBadgeHtml = '';
         if (currentGallerySection === 'showcase') {
@@ -20571,8 +20567,7 @@
 
       filtered.forEach(({ rev, originalIdx }) => {
         const isActive = rev.active !== false;
-        const isBranch2 = rev.branch === 'cabang-2';
-        const badgeText = rev.studioBadge || (isBranch2 ? 'Studio 2 (Dinoyo)' : 'Studio 1 (Junrejo)');
+        const badgeText = 'Hamasa.Pict';
         const starVal = Math.max(1, Math.min(5, Math.round(Number(rev.stars) || Number(rev.rating) || 5)));
         const starDisplay = '★'.repeat(starVal) + '☆'.repeat(5 - starVal);
         const reviewText = rev.text || rev.review || '';
@@ -23418,7 +23413,7 @@
       const dateInput = document.getElementById('invDateInput')?.value || new Date().toISOString().slice(0, 10);
       const compact = dateInput.replace(/[^0-9]/g, '').slice(0, 8) || new Date().toISOString().slice(0, 10).replace(/-/g, '');
       const rand = Math.random().toString(36).slice(2, 7).toUpperCase();
-      return 'INV-ALV-' + compact + '-' + rand;
+      return 'INV-HMS-' + compact + '-' + rand;
     }
 
     function regenerateAdminInvoiceNo() {
@@ -23526,19 +23521,19 @@
       const scheduleText = `${formatAdminDateIndo(dateYmd)}${timeStr ? ' • ' + timeStr : ''}`;
       const issuedAt = new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date()) + ' WIB';
 
+      const primaryBranch = (appConfig && Array.isArray(appConfig.branches) && appConfig.branches[0]) || {};
+
       return {
         invoiceNo: (document.getElementById('invNoInput')?.value || '').trim() || generateAdminManualInvoiceNo(),
         issuedAt,
-        branch,
-        studioName: isStudio2 ? 'Hamasa.Pict — Studio 2 (Dinoyo)' : 'Hamasa.Pict — Studio 1 (Junrejo)',
-        studioAddress: isStudio2
-          ? 'Ruko Gajayana, Jl. Simpang Gajayana No.Kav.P, Dinoyo, Kec. Lowokwaru, Kota Malang'
-          : 'Ruko Hijau, Jl. Ir. Soekarno No.2, Dadaprejo, Kec. Junrejo, Kota Batu',
-        studioWhatsappDisplay: isStudio2 ? '0895-2462-7688' : '0895-2462-7688',
+        branch: 'cabang-1',
+        studioName: primaryBranch.name || 'Hamasa.Pict',
+        studioAddress: primaryBranch.address || 'Malang Raya, Kota Batu & Sekitarnya (Layanan On-Location & Outdoor)',
+        studioWhatsappDisplay: primaryBranch.whatsappDisplay || '0895-2462-7688',
         customerName: (document.getElementById('invCustomerNameInput')?.value || '').trim() || 'Nama Pemesan',
         customerPhone: (document.getElementById('invCustomerPhoneInput')?.value || '').trim() || '-',
         instagram: (document.getElementById('invCustomerIgInput')?.value || '').trim().replace(/^@/, ''),
-        packageName: (document.getElementById('invPackageNameInput')?.value || '').trim() || 'Paket Foto Studio',
+        packageName: (document.getElementById('invPackageNameInput')?.value || '').trim() || 'Paket Fotografi Hamasa.Pict',
         dateYmd,
         timeStr,
         scheduleText,

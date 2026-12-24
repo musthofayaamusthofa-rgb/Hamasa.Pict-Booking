@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-12-24T08:26:00.293Z",
+  "lastUpdated": "2026-12-24T08:30:03.820Z",
   "operationalHours": "Buka Setiap Hari: 08:00 - 21:00 WIB",
   "announcement": "",
   "landingQuickServices": {
@@ -978,7 +978,9 @@
         "Datang sesuai jadwal reservasi.",
         "Nikmati sesi foto dengan pendampingan tim Hamasa.Pict."
       ],
-      "applicableBranches": "all",
+      "applicableBranches": [
+        "all"
+      ],
       "active": true,
       "structureSubtitle": "Struktur Organisasi & Pembagian Peran",
       "teamStructure": [
@@ -4346,45 +4348,6 @@
       "badge": "HASIL FOTO STUDIO",
       "active": true,
       "_userCustomized": false
-    },
-    {
-      "id": "showcase-selfphoto",
-      "branchId": "all",
-      "src": "/images/categories/selfphoto.jpg",
-      "imageUrl": "/images/categories/selfphoto.jpg",
-      "image": "/images/categories/selfphoto.jpg",
-      "title": "SelfStudio — Bebas Berekspresi dengan Wireless Shutter",
-      "subtitle": "Bebas berekspresi tanpa canggung dengan remote shutter nirkabel.",
-      "caption": "SelfStudio — Bebas Berekspresi dengan Wireless Shutter",
-      "tag": "HASIL FOTO SELFSTUDIO",
-      "badge": "HASIL FOTO SELFSTUDIO",
-      "active": true
-    },
-    {
-      "id": "showcase-grad-indoor-7",
-      "branchId": "all",
-      "src": "/images/gallery/graduation-indoor/grad-indoor-7.jpg",
-      "imageUrl": "/images/gallery/graduation-indoor/grad-indoor-7.jpg",
-      "image": "/images/gallery/graduation-indoor/grad-indoor-7.jpg",
-      "title": "Wisuda Studio — Senyum Hangat Wisudawan",
-      "subtitle": "Senyum hangat wisudawan bersama toga dan bunga kebanggaan.",
-      "caption": "Wisuda Studio — Senyum Hangat Wisudawan",
-      "tag": "HASIL FOTO WISUDA",
-      "badge": "HASIL FOTO WISUDA",
-      "active": true
-    },
-    {
-      "id": "showcase-grad-indoor-4",
-      "branchId": "all",
-      "src": "/images/gallery/graduation-indoor/grad-indoor-4.jpg",
-      "imageUrl": "/images/gallery/graduation-indoor/grad-indoor-4.jpg",
-      "image": "/images/gallery/graduation-indoor/grad-indoor-4.jpg",
-      "title": "Wisuda Studio — Detail Anggun Kebaya & Toga",
-      "subtitle": "Detail anggun kebaya dan toga wisuda dalam tata cahaya studio.",
-      "caption": "Wisuda Studio — Detail Anggun Kebaya & Toga",
-      "tag": "HASIL FOTO WISUDA",
-      "badge": "HASIL FOTO WISUDA",
-      "active": true
     }
   ],
   "facilityItems": [

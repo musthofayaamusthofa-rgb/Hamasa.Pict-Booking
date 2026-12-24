@@ -130,7 +130,7 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Struktur konfigurasi tidak valid.' });
       }
 
-      // Single-studio Hamasa.Pict backend guard: pastikan hanya 1 studio utama & fitur MUA nonaktif
+      // Freelance Vendor Hamasa.Pict backend guard: pastikan 1 vendor utama & fitur studio fisik/MUA nonaktif
       if (Array.isArray(newConfig.branches) && newConfig.branches.length > 0) {
         const primary = newConfig.branches.find((b) => b && b.id === 'cabang-1') || newConfig.branches[0];
         newConfig.branches = [
@@ -144,6 +144,10 @@ export default async function handler(req, res) {
       }
       if (newConfig.landingQuickServices && newConfig.landingQuickServices.visibleCards) {
         newConfig.landingQuickServices.visibleCards.mua = false;
+        newConfig.landingQuickServices.visibleCards.selfStudio = false;
+      }
+      if (newConfig.photoStripConfig && typeof newConfig.photoStripConfig === 'object') {
+        newConfig.photoStripConfig.active = false;
       }
       newConfig.muaVendors = [];
       newConfig.kebayaColorCatalog = [];
